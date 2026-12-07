@@ -112,16 +112,23 @@
   /* The court's voice, used nowhere else here */
   --court: #6f4a2e;
 
-  /* The two sides */
-  --p: #b0302a;
-  --p-dim: #8d3830;
-  --p-wash: rgba(176, 48, 42, 0.085);
-  --p-edge: rgba(176, 48, 42, 0.4);
+  /* The two sides, in brick and slate. Until December 2026 they were a
+     flag red (#b0302a) and a royal blue (#1f4076), which made the red
+     the loudest thing on warm stock and the blue the one cold note. The
+     brick is kin to the sepia, and the slate is a blue gone grey. The
+     brick is set exactly as dark against the stock as the red was
+     (5.3:1 on the paper, 4.8:1 on a band), so small type in it reads
+     as well as before; the slate is lighter than the blue was but stays
+     the darker of the two, which keeps the left ink the lighter one. */
+  --p: #9d442f;
+  --p-dim: #7f4233;
+  --p-wash: rgba(157, 68, 47, 0.085);
+  --p-edge: rgba(157, 68, 47, 0.4);
 
-  --d: #1f4076;
-  --d-dim: #35507e;
-  --d-wash: rgba(31, 64, 118, 0.085);
-  --d-edge: rgba(31, 64, 118, 0.4);
+  --d: #465f75;
+  --d-dim: #3e5264;
+  --d-wash: rgba(70, 95, 117, 0.085);
+  --d-edge: rgba(70, 95, 117, 0.4);
 
   /* ── The bindings ──
      A fourth family, and the only one here with no argument to carry.
@@ -4392,18 +4399,21 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-key-p { color: var(--tl-p-ink); font-weight: 600; }
 .cf-key-d { color: var(--tl-d-ink); font-weight: 600; }
 
-/* Each is the mark it names: the rule along the head of a side's card,
-   the court's diamond filled or hollow, and the line in its two
-   weights. */
+/* Each is the mark it names: a side's card, lit in its ink, the
+   court's diamond filled or hollow, and the line in its two weights. */
 .cf-key-p::before,
 .cf-key-d::before {
-  width: 18px;
-  height: 4px;
-  border-radius: 1px;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
   background: var(--p);
+  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--p) 45%, transparent);
 }
 
-.cf-key-d::before { background: var(--d); }
+.cf-key-d::before {
+  background: var(--d);
+  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--d) 45%, transparent);
+}
 
 .cf-key-done::before,
 .cf-key-open::before {
@@ -4689,8 +4699,45 @@ span.cr-cite { margin: 0; white-space: normal; }
   border-top: 3px solid var(--court);
 }
 
-.cf-p { border-top: 3px solid var(--p); }
-.cf-d { border-top: 3px solid var(--d); }
+/* A side's card is lit in its side's ink rather than ruled with it: a
+   fine outline, light falling in from its head, and a halo of the ink
+   on the band around it. The lanes already say whose it is by where it
+   stands, so the colour can be quiet. One the case has actually
+   reached burns brighter than the ones it passed, so on a finished map
+   the real outcome stands out. */
+.cf-p { --cf-side: var(--p); }
+.cf-d { --cf-side: var(--d); }
+
+:is(.cf-p, .cf-d) {
+  border-color: color-mix(in oklab, var(--cf-side) 42%, var(--tl-card));
+  background: radial-gradient(130% 75% at 50% 0%,
+      color-mix(in oklab, var(--cf-side) 12%, var(--tl-card)), var(--tl-card) 72%);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--cf-side) 9%, transparent),
+    0 14px 30px -12px color-mix(in oklab, var(--cf-side) 50%, transparent);
+}
+
+.cf-way.is-done > :is(.cf-p, .cf-d) {
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--cf-side) 18%, transparent),
+    0 0 26px 2px color-mix(in oklab, var(--cf-side) 30%, transparent),
+    0 14px 30px -12px color-mix(in oklab, var(--cf-side) 55%, transparent);
+}
+
+@media (hover: hover) {
+  :is(.cf-p, .cf-d):hover {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--cf-side) 14%, transparent),
+      0 20px 38px -14px color-mix(in oklab, var(--cf-side) 62%, transparent);
+  }
+
+  .cf-way.is-done > :is(.cf-p, .cf-d):hover {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--cf-side) 22%, transparent),
+      0 0 30px 3px color-mix(in oklab, var(--cf-side) 36%, transparent),
+      0 20px 38px -14px color-mix(in oklab, var(--cf-side) 62%, transparent);
+  }
+}
 
 /* What sort of thing the card is, in a line over its text. It is folded
    away with the rest, so a shut card is its text and nothing more. */
@@ -4771,11 +4818,20 @@ span.cr-cite { margin: 0; white-space: normal; }
    of two smaller questions is, or only if both are. Those stand inside
    the card of the question they answer, under a line that says which
    it is, so the ways out of the card are still the answers to the
-   question at its head. */
+   question at its head.
+
+   A smaller question is the court's to answer, not either side's, so
+   it carries no side's ink. Its strip is the cloth the hub binds its
+   volumes in, the one family here with no argument to carry, lettered
+   in the stock's own colour the way a spine is, and the lines between
+   the parts are set in the same cloth. Whatever ink the markup gives
+   a part's strip (cf-ban-p on every one so far) is set aside. */
 
 .cf-own { position: relative; }
 
 .cf-parts {
+  --cf-cloth: var(--bind-6);
+
   margin-top: 15px;
   padding-top: 13px;
   border-top: 1px solid var(--rule);
@@ -4789,7 +4845,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: var(--tl-c-ink);
+  color: color-mix(in oklab, var(--cf-cloth) 80%, var(--ink));
 }
 
 .cf-rule { margin-bottom: 11px; }
@@ -4801,10 +4857,16 @@ span.cr-cite { margin: 0; white-space: normal; }
 
   position: relative;
   padding: var(--cf-pt) var(--cf-px) 14px;
-  border: 1px solid var(--tl-edge);
+  border: 1px solid color-mix(in oklab, var(--cf-cloth) 34%, var(--tl-card));
   border-radius: 3px;
-  background: color-mix(in oklab, var(--tl-card) 52%, var(--bg-band));
+  background: var(--tl-card);
   overflow: clip;
+}
+
+.cf-part > .cf-ban {
+  border-bottom-color: var(--cf-cloth);
+  background: var(--cf-cloth);
+  color: var(--paper);
 }
 
 .cf-q .cf-part .cf-h { font-size: 1.08rem; }
@@ -4998,10 +5060,12 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 /* ── an ending ── */
 
-.cf-out { border-top-width: 4px; }
-.cf-out.cf-p { background: color-mix(in oklab, var(--p) 6%, var(--tl-card)); }
-.cf-out.cf-d { background: color-mix(in oklab, var(--d) 6%, var(--tl-card)); }
-.cf-out.cf-c { background: color-mix(in oklab, var(--court) 8%, var(--tl-card)); }
+/* The court's own endings keep the ruled head, a shade heavier than a
+   question's. A side's is lit instead (see "a card"). */
+.cf-out.cf-c {
+  border-top-width: 4px;
+  background: color-mix(in oklab, var(--court) 8%, var(--tl-card));
+}
 .cf-out > .cf-h { font-size: 1.3rem; }
 
 /* What follows from it, under a rule. */
