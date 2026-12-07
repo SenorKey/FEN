@@ -82,43 +82,45 @@
   if (!flow) return;
 
   const FOLD = '.cf-card, .cf-part';
-  const wired = [];
-  const bare = [];
+
+  /* Every card and part, with its own control where it has one. Whether
+     it is open is kept in one place, its is-open class, and set() is the
+     only thing that changes it. */
+  const items = [...flow.querySelectorAll(FOLD)].map((card) => ({
+    card,
+    btn: [...card.querySelectorAll('.cf-more')].find((b) => b.closest(FOLD) === card) ?? null,
+  }));
+  const wired = items.filter((item) => item.btn);
+  if (!wired.length) return;
 
   const all = flow.querySelector('.cf-all');
   const label = all?.querySelector('.da-l');
   const OPEN = 'Open every card';
   const SHUT = 'Shut every card';
 
+  const isOpen = (item) => item.card.classList.contains('is-open');
+
   function set(item, open) {
     item.card.classList.toggle('is-open', open);
-    item.btn.setAttribute('aria-expanded', open);
+    item.btn?.setAttribute('aria-expanded', open);
   }
 
-  const allOpen = () => wired.every((item) => item.card.classList.contains('is-open'));
-
-  /* Keeps the button honest when cards are opened one at a time. */
+  /* Keeps the button honest when cards are opened one at a time. A card
+     with no control only follows the button, so it is not counted. */
   function sync() {
     if (!all) return;
-    const open = allOpen();
+    const open = wired.every(isOpen);
     all.setAttribute('aria-expanded', open);
     all.classList.toggle('is-open', open);
     label.textContent = open ? SHUT : OPEN;
   }
 
-  for (const card of flow.querySelectorAll(FOLD)) {
-    const btn = [...card.querySelectorAll('.cf-more')].find((b) => b.closest(FOLD) === card);
-    if (!btn) {
-      bare.push(card);
-      continue;
-    }
-
-    const item = { card, btn };
-    wired.push(item);
+  for (const item of wired) {
+    const { card, btn } = item;
     btn.hidden = false;
 
     const toggle = () => {
-      set(item, !card.classList.contains('is-open'));
+      set(item, !isOpen(item));
       sync();
     };
 
@@ -137,13 +139,10 @@
     });
   }
 
-  if (!wired.length) return;
-
   if (all) {
     all.addEventListener('click', () => {
-      const open = !allOpen();
-      for (const item of wired) set(item, open);
-      for (const card of bare) card.classList.toggle('is-open', open);
+      const open = !wired.every(isOpen);
+      for (const item of items) set(item, open);
       sync();
     });
     all.hidden = false;
@@ -164,10 +163,14 @@
    when they are joined by "and", a no when by "or"), a line leaves each
    part and the lines run together into the answer, which is drawn as a
    gate: flat where they come in and round where the one line goes on
-   from it, the way an AND gate is drawn. Where any one part is enough (a yes
-   joined by "or", a no joined by "and") each part has a line of its own,
-   with the answer on each, and each comes down to the ending on its own.
-   The ending moves down its lane to stand under the lines.
+   from it, the way an AND gate is drawn. Where any one part is enough
+   (a yes joined by "or", a no joined by "and") each part has a line of
+   its own, with the answer on each, and each comes down to the ending
+   on its own. The ending moves down its lane to stand under the lines.
+
+   Which it is comes from the words: the "and" or "or" over the parts,
+   and a "no" or "not" in the answer. So a reworded answer can change
+   the drawing; every one on the pages so far reads right.
 
    These lines depend on where the parts happen to be, which changes as
    cards open, so they are measured and drawn here, onto an SVG in the
@@ -178,13 +181,23 @@
 
 (() => {
   const flow = document.querySelector('.cf');
-  if (!flow || !('ResizeObserver' in window)) return;
+  const map = flow?.querySelector('.cf-flow');
+  if (!map || !('ResizeObserver' in window)) return;
 
-  const R = 12;       /* a turn, as --cf-r */
-  const CLEAR = 9;    /* an answer off what it leaves, as --cf-clear */
-  const DROP = 47;    /* from a line to the head of the ending under it: --cf-fall less --cf-tap */
-  const BACK = 34;    /* from the card's edge to the back of a gate: --cf-gap */
-  const LANE = 26;    /* between separate lines where they come down a lane */
+  /* The stylesheet's own measures, so the lines meet the card and the
+     ending where it puts them. All in px; if one is not, nothing is
+     drawn and the ways keep the plain line. */
+  const css = getComputedStyle(map);
+  const px = (name) => {
+    const v = css.getPropertyValue(name).trim();
+    return /^-?[\d.]+px$/.test(v) ? parseFloat(v) : NaN;
+  };
+  const R = px('--cf-r');                         /* a turn */
+  const CLEAR = px('--cf-clear');                 /* an answer off what it leaves */
+  const DROP = px('--cf-fall') - px('--cf-tap');  /* from a line to the head of the ending under it */
+  const BACK = px('--cf-gap');                    /* from the card's edge to the back of a gate */
+  const LANE = 26;    /* between separate lines where they come down a lane: only here */
+  if (![R, CLEAR, DROP, BACK].every(Number.isFinite)) return;
 
   const jobs = [];
 
@@ -253,7 +266,10 @@
     return `${d} L${lx} ${ly}`;
   }
 
-  /* The arrow on the head of an ending, as the stylesheet draws it. */
+  /* The arrow on the head of an ending, as the stylesheet draws it, and
+     the line stopping short of the head by the arrow's length, as the
+     stylesheet's does. */
+  const SHORT = 9;
   const tip = (u, head) => `<path class="cf-tip" d="M${u - 6.5} ${head - 13}H${u + 6.5}L${u} ${head - 4}Z"/>`;
 
   /* Where everything is, in the way's own frame. Across the lane u runs
@@ -282,6 +298,7 @@
     const at = [];
     let svg = '';
     let head;
+    let gate = '';
     let top = Math.min(...m.ys);
 
     if (job.merge) {
@@ -308,14 +325,14 @@
       const front = BACK + m.caps[0];
       const turn = Math.round(Math.max(m.mid, front + 4 + R));
       head = g + DROP;
-      svg += `<path class="cf-wire" d="${wire([[front - 1, g], [turn, g], [turn, head - 9]])}"/>`;
+      svg += `<path class="cf-wire" d="${wire([[front - 1, g], [turn, g], [turn, head - SHORT]])}"/>`;
       svg += tip(turn, head);
       at.push([BACK, g]);
       top = Math.min(top, g - 16);
 
       /* Deep enough at the back to take every line, with room over and
          under the outer ones. */
-      job.caps[0].style.setProperty('--cf-gate-h', `${s * (n - 1) + 12}px`);
+      gate = `${s * (n - 1) + 12}px`;
     } else {
       /* Each line out to a column of its own and down, the highest
          furthest out, so the ones under it end before they reach it. */
@@ -325,7 +342,7 @@
 
       m.ys.forEach((y, k) => {
         const col = first - LANE * k;
-        svg += `<path class="cf-wire" d="${wire([[from, y], [col, y], [col, head - 9]])}"/>`;
+        svg += `<path class="cf-wire" d="${wire([[from, y], [col, y], [col, head - SHORT]])}"/>`;
         svg += tip(col, head);
         at.push([CLEAR, y]);
       });
@@ -334,6 +351,8 @@
     top -= 4;
     const flip = job.left ? ' scale(-1 1)' : '';
     const html = `<g transform="translate(${m.edge} ${-top})${flip}">${svg}</g>`;
+    /* Everything above only works it out; from here it is written, and
+       only if it has changed since the last time. */
     const key = `${html}|${top}|${head}`;
     if (key === job.last) return;
     job.last = key;
@@ -342,6 +361,7 @@
     job.svg.style.height = `${head - top}px`;
     job.svg.innerHTML = html;
     job.way.style.setProperty('--cf-drop', `${head}px`);
+    if (gate) job.caps[0].style.setProperty('--cf-gate-h', gate);
     job.caps.forEach((cap, k) => {
       cap.style.setProperty('--cf-x', `${at[k][0]}px`);
       cap.style.setProperty('--cf-y', `${at[k][1]}px`);
@@ -358,7 +378,15 @@
   /* A card changes size as it, or a part in it, opens and shuts, frame
      by frame while it moves, and when the window does; an answer when
      its face arrives. Writing moves only the endings, which nothing
-     here watches. */
+     here watches.
+
+     Moving an ending can change the length of the page, inside this
+     callback. The exhibit wash watches the body for that, so it hears
+     of it a frame later, and the browser says so with an error event,
+     "ResizeObserver loop completed with undelivered notifications".
+     That is a notice and not a fault: nothing is lost, nothing shows,
+     and the console stays quiet. Doing the writing a frame later
+     instead would leave the lines a frame behind the cards. */
   const watch = new ResizeObserver(update);
   for (const job of jobs) {
     watch.observe(job.card);

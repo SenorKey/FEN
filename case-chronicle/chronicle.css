@@ -4449,6 +4449,9 @@ span.cr-cite { margin: 0; white-space: normal; }
   --cf-stem: 83px;       /* from a question down to the next, at least */
   --cf-r: 12px;          /* a turn */
 
+  /* chronicle.js reads all of those but --cf-stem to draw the ways out
+     of a question answered by others, so keep them in px. */
+
   /* The line, the same line once the case has been along it, and the
      ink for a word set on it. */
   --cf-pale: var(--tl-c-line);
@@ -4640,10 +4643,10 @@ span.cr-cite { margin: 0; white-space: normal; }
    Where a question holds parts, its ways out to a lane leave from the
    parts and not from its side, and say the logic between them. Every
    part has to agree: a line from each runs into the answer, which is
-   flat where they come in and round where the one line goes on, the way
-   an AND gate is drawn. Any one part is enough: each has its own line and its own
-   answer, and each comes down to the ending on its own. The ending
-   moves down its lane to stand under them.
+   flat where they come in and round where the one line goes on, the
+   way an AND gate is drawn. Any one part is enough: each has its own
+   line and its own answer, and each comes down to the ending on its
+   own. The ending moves down its lane to stand under them.
 
    chronicle.js (block "the ways out of a question answered by others")
    measures the parts and draws the lines onto an SVG in the way, and
@@ -5171,10 +5174,10 @@ span.cr-cite { margin: 0; white-space: normal; }
    With less room than three columns need there are no lanes. The line
    runs down the left of the cards instead, and each way out of a
    question is a rung off it, in the order the page gives them: the
-   answer, and then the ending it leads to, set in from the
-   line. The way on to the next question is the line itself. Asked of
-   the map's own
-   width and not the window's, so it is right wherever the map is put. */
+   answer, and then the ending it leads to, set in from the line. The
+   way on to the next question is the line itself. Asked of the map's
+   own width and not the window's, so it is right wherever the map is
+   put. */
 
 @container cf (width < 940px) {
 
