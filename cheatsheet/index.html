@@ -500,8 +500,8 @@ package x does not exist  typo in System</code></pre>
             <section class="unit" id="u1" data-title="Values &amp; arithmetic">
                 <h2><span class="num">Unit 1</span> <span class="title">Values &amp; arithmetic</span></h2>
                 <div class="groups">
-                    <div class="group" id="u1-variables" data-title="Variables">
-                        <h3>Variables</h3>
+                    <div class="group" id="u1-variables" data-title="Variables &amp; types">
+                        <h3>Variables &amp; types</h3>
                         <article class="entry" data-lesson="1.1" data-tags="int variable declare assign reassign = integer type">
                             <h4>int variable</h4>
                             <pre><code class="language-java">int a = 7;      // declare + assign (type once)
@@ -509,6 +509,17 @@ a = 12;         // reassign (no type)
 a = a + 1;      // right side first: a is now 13
 int c;          // declare only; assign before use</code></pre>
                             <p class="desc"><code>=</code> is assignment: evaluate the right side, then store it in the left.</p>
+                        </article>
+                        <article class="entry" data-lesson="1.5" data-tags="long Integer.MAX_VALUE MIN_VALUE overflow wrap range L suffix 64-bit 32-bit">
+                            <h4>long and overflow</h4>
+                            <pre><code class="language-java">Integer.MAX_VALUE        // 2147483647  (2^31 - 1)
+Integer.MAX_VALUE + 1    // -2147483648 wraps, no error
+long n = 3000000000L;    // L suffix for long literals
+long p = a * b;          // int multiply overflows first
+long p = (long) a * b;   // multiply in long
+Math.abs(Integer.MIN_VALUE)  // -2147483648
+Math.multiplyExact(a, b) // throws ArithmeticException on overflow</code></pre>
+                            <p class="desc">int arithmetic is mod 2<sup>32</sup>: overflow wraps silently. <code>addExact</code>, <code>subtractExact</code>, <code>multiplyExact</code> throw instead.</p>
                         </article>
                     </div>
 
