@@ -155,6 +155,219 @@
   sync();
 })();
 
+/* ── case flow: the ways out of a question answered by others ──
+   A question that is answered by others holds them as parts, with an
+   "and" or an "or" between them. Its ways out to a lane are drawn from
+   the parts, so the lines say the logic the words over the parts do.
+
+   Where every part has to say the same for the answer to follow (a yes
+   when they are joined by "and", a no when by "or"), a line leaves each
+   part and the lines run together into the answer, which is drawn as a
+   gate: flat where they come in and round where the one line goes on
+   from it, the way an AND gate is drawn. Where any one part is enough (a yes
+   joined by "or", a no joined by "and") each part has a line of its own,
+   with the answer on each, and each comes down to the ending on its own.
+   The ending moves down its lane to stand under the lines.
+
+   These lines depend on where the parts happen to be, which changes as
+   cards open, so they are measured and drawn here, onto an SVG in the
+   way. The stylesheet only shows them where the lanes stand beside the
+   card, and only on screen. With no JavaScript, in one column and on
+   paper the way keeps the line it has without this: out of the side of
+   the card, with its one answer. */
+
+(() => {
+  const flow = document.querySelector('.cf');
+  if (!flow || !('ResizeObserver' in window)) return;
+
+  const R = 12;       /* a turn, as --cf-r */
+  const CLEAR = 9;    /* an answer off what it leaves, as --cf-clear */
+  const DROP = 47;    /* from a line to the head of the ending under it: --cf-fall less --cf-tap */
+  const BACK = 34;    /* from the card's edge to the back of a gate: --cf-gap */
+  const LANE = 26;    /* between separate lines where they come down a lane */
+
+  const jobs = [];
+
+  for (const step of flow.querySelectorAll('.cf-step')) {
+    const card = step.querySelector(':scope > .cf-card');
+    const box = card?.querySelector(':scope > .cf-parts');
+    if (!box) continue;
+
+    const parts = [...box.querySelectorAll(':scope > .cf-part')];
+    const ops = [...box.querySelectorAll(':scope > .cf-op')].map((op) => op.textContent.trim().toLowerCase());
+    const and = ops.every((op) => op === 'and');
+    if (parts.length < 2 || !(and || ops.every((op) => op === 'or'))) continue;
+
+    for (const way of step.querySelectorAll(':scope > :is(.cf-way-l, .cf-way-r)')) {
+      const ans = way.querySelector(':scope > .cf-ans');
+      if (!ans || !way.querySelector(':scope > .cf-card')) continue;
+
+      /* A yes joined by "and" and a no joined by "or" both need every
+         part to say it. */
+      const no = /\bnot?\b/i.test(ans.textContent);
+      const merge = and !== no;
+
+      const caps = [ans];
+      if (merge) ans.classList.add('cf-ans-gate');
+      else {
+        for (let k = 1; k < parts.length; k++) {
+          const cap = ans.cloneNode(true);
+          cap.classList.add('cf-ans-x');
+          cap.setAttribute('aria-hidden', 'true');
+          caps[k - 1].after(cap);
+          caps.push(cap);
+        }
+      }
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'cf-logic');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      way.prepend(svg);
+      way.classList.add('has-logic');
+
+      jobs.push({ card, parts, way, caps, svg, merge, left: way.classList.contains('cf-way-l'), last: '' });
+    }
+  }
+
+  if (!jobs.length) return;
+
+  /* A line through axis-aligned points, every corner rounded as far as
+     the stretches either side of it allow. */
+  function wire(pts) {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1];
+      const [x, y] = pts[i];
+      const [nx, ny] = pts[i + 1];
+      const inLen = Math.abs(x - px) + Math.abs(y - py);
+      const outLen = Math.abs(nx - x) + Math.abs(ny - y);
+      if (!inLen || !outLen) continue;
+      const r = Math.min(R, i === 1 ? inLen : inLen / 2, i === pts.length - 2 ? outLen : outLen / 2);
+      const ix = Math.sign(x - px), iy = Math.sign(y - py);
+      const ox = Math.sign(nx - x), oy = Math.sign(ny - y);
+      const sweep = ix * oy - iy * ox > 0 ? 1 : 0;
+      d += ` L${x - ix * r} ${y - iy * r} A${r} ${r} 0 0 ${sweep} ${x + ox * r} ${y + oy * r}`;
+    }
+    const [lx, ly] = pts[pts.length - 1];
+    return `${d} L${lx} ${ly}`;
+  }
+
+  /* The arrow on the head of an ending, as the stylesheet draws it. */
+  const tip = (u, head) => `<path class="cf-tip" d="M${u - 6.5} ${head - 13}H${u + 6.5}L${u} ${head - 4}Z"/>`;
+
+  /* Where everything is, in the way's own frame. Across the lane u runs
+     out from the card's edge, so one drawing serves either side. */
+  function measure(job) {
+    const o = job.way.getBoundingClientRect();
+    const c = job.card.getBoundingClientRect();
+    if (job.left ? o.right > c.left : o.left < c.right) return null;
+
+    const p = job.parts[0].getBoundingClientRect();
+    return {
+      edge: job.left ? c.left - o.left : c.right - o.left,
+      inset: job.left ? p.left - c.left : c.right - p.right,
+      mid: job.left ? c.left - o.left - o.width / 2 : o.width / 2 - (c.right - o.left),
+      ys: job.parts.map((part) => {
+        const r = (part.querySelector(':scope > .cf-h') ?? part).getBoundingClientRect();
+        return Math.round(r.top + r.height / 2 - o.top);
+      }),
+      caps: job.caps.map((cap) => cap.offsetWidth),
+    };
+  }
+
+  function draw(job, m) {
+    const n = m.ys.length;
+    const from = -m.inset;
+    const at = [];
+    let svg = '';
+    let head;
+    let top = Math.min(...m.ys);
+
+    if (job.merge) {
+      /* The answer is the gate: flat at the back, where the lines come
+         into it, a slot to each, and round at the front, where the one
+         line goes on, as an AND gate is drawn. Lines that come down take
+         the column further out the higher they start, and lines that
+         come up the same from below, so none crosses another. */
+      const s = n > 2 ? 6 : 8;
+      const g = Math.round((m.ys[0] + m.ys[n - 1]) / 2);
+      const slots = m.ys.map((_, k) => g + (k - (n - 1) / 2) * s);
+      const depth = [];
+      for (let k = 0, i = 0; k < n; k++) if (slots[k] > m.ys[k]) depth[k] = i++;
+      for (let k = n - 1, i = 0; k >= 0; k--) if (slots[k] < m.ys[k]) depth[k] = i++;
+
+      m.ys.forEach((y, k) => {
+        const col = BACK - R - s * (depth[k] ?? 0);
+        const pts = y === slots[k]
+          ? [[from, y], [BACK + 1, y]]
+          : [[from, y], [col, y], [col, slots[k]], [BACK + 1, slots[k]]];
+        svg += `<path class="cf-wire" d="${wire(pts)}"/>`;
+      });
+
+      const front = BACK + m.caps[0];
+      const turn = Math.round(Math.max(m.mid, front + 4 + R));
+      head = g + DROP;
+      svg += `<path class="cf-wire" d="${wire([[front - 1, g], [turn, g], [turn, head - 9]])}"/>`;
+      svg += tip(turn, head);
+      at.push([BACK, g]);
+      top = Math.min(top, g - 16);
+
+      /* Deep enough at the back to take every line, with room over and
+         under the outer ones. */
+      job.caps[0].style.setProperty('--cf-gate-h', `${s * (n - 1) + 12}px`);
+    } else {
+      /* Each line out to a column of its own and down, the highest
+         furthest out, so the ones under it end before they reach it. */
+      head = Math.max(...m.ys) + DROP;
+      const room = CLEAR + Math.max(...m.caps) + 4 + R;
+      const first = Math.round(Math.max(m.mid + (LANE * (n - 1)) / 2, room + LANE * (n - 1)));
+
+      m.ys.forEach((y, k) => {
+        const col = first - LANE * k;
+        svg += `<path class="cf-wire" d="${wire([[from, y], [col, y], [col, head - 9]])}"/>`;
+        svg += tip(col, head);
+        at.push([CLEAR, y]);
+      });
+    }
+
+    top -= 4;
+    const flip = job.left ? ' scale(-1 1)' : '';
+    const html = `<g transform="translate(${m.edge} ${-top})${flip}">${svg}</g>`;
+    const key = `${html}|${top}|${head}`;
+    if (key === job.last) return;
+    job.last = key;
+
+    job.svg.style.top = `${top}px`;
+    job.svg.style.height = `${head - top}px`;
+    job.svg.innerHTML = html;
+    job.way.style.setProperty('--cf-drop', `${head}px`);
+    job.caps.forEach((cap, k) => {
+      cap.style.setProperty('--cf-x', `${at[k][0]}px`);
+      cap.style.setProperty('--cf-y', `${at[k][1]}px`);
+    });
+  }
+
+  /* Everything is read before anything is written, so a page of these
+     costs one layout and not one for every way. */
+  function update() {
+    const read = jobs.map(measure);
+    jobs.forEach((job, i) => read[i] && draw(job, read[i]));
+  }
+
+  /* A card changes size as it, or a part in it, opens and shuts, frame
+     by frame while it moves, and when the window does; an answer when
+     its face arrives. Writing moves only the endings, which nothing
+     here watches. */
+  const watch = new ResizeObserver(update);
+  for (const job of jobs) {
+    watch.observe(job.card);
+    for (const cap of job.caps) watch.observe(cap);
+  }
+
+  update();
+})();
+
 /* ── the two sides: each card shut to its name ──
    A side's card says who it is and what they are in a line, and opens
    for the rest: from its own control, or from a press anywhere on the

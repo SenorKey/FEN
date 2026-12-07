@@ -4315,7 +4315,10 @@ span.cr-cite { margin: 0; white-space: normal; }
 
    Every connector is a border or a background on an element that is
    already there. Nothing is measured and nothing is drawn by script, so
-   the map is whole with JavaScript off and reflows like text.
+   the map is whole with JavaScript off and reflows like text. The one
+   exception is the ways out of a question answered by others (see that
+   block), which the script redraws from its parts and which fall back
+   to the plain way out of the card's side.
 
    What a page writes:
 
@@ -4633,6 +4636,68 @@ span.cr-cite { margin: 0; white-space: normal; }
   border-top-color: var(--cf-ink);
 }
 
+/* ── the ways out of a question answered by others ──
+   Where a question holds parts, its ways out to a lane leave from the
+   parts and not from its side, and say the logic between them. Every
+   part has to agree: a line from each runs into the answer, which is
+   flat where they come in and round where the one line goes on, the way
+   an AND gate is drawn. Any one part is enough: each has its own line and its own
+   answer, and each comes down to the ending on its own. The ending
+   moves down its lane to stand under them.
+
+   chronicle.js (block "the ways out of a question answered by others")
+   measures the parts and draws the lines onto an SVG in the way, and
+   copies the answer for every line after the first. Here they are only
+   shown, and only on screen where the lanes stand beside the card: in
+   one column and on paper the way keeps its own line out of the card's
+   side, with its one answer, which is also what a reader with no
+   JavaScript has. */
+
+/* Weighted past the one-column rules, which set every answer inline. */
+.cf-logic,
+.cf-way > .cf-ans.cf-ans-x { display: none; }
+
+.cf-logic {
+  position: absolute;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--cf-ink);
+}
+
+.cf-wire { fill: none; stroke: currentColor; stroke-width: 2; }
+.cf-tip { fill: currentColor; }
+
+@media screen {
+  @container cf (width >= 940px) {
+    .cf-way.has-logic { padding-top: var(--cf-drop, var(--cf-fall)); }
+
+    .cf-way.has-logic::before,
+    .cf-way.has-logic > .cf-card::before { content: none; }
+
+    .cf-way.has-logic > :is(.cf-logic, .cf-ans.cf-ans-x) { display: block; }
+
+    .cf-way.has-logic > .cf-ans { top: var(--cf-y, calc(var(--cf-tap) + 1px)); }
+    .cf-way-l.has-logic > .cf-ans { right: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
+    .cf-way-r.has-logic > .cf-ans { left: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
+
+    /* The answer as a gate: square at the back, toward the card, where
+       the lines come in, and round toward the ending. Deep enough at the
+       back for every line, with its words kept in the middle. */
+    .cf-way.has-logic > .cf-ans-gate {
+      display: flex;
+      align-items: center;
+      min-height: var(--cf-gate-h, 0);
+      padding-inline: 13px 15px;
+    }
+
+    .cf-way-l.has-logic > .cf-ans-gate { border-radius: 999px 2px 2px 999px; padding-inline: 15px 13px; }
+    .cf-way-r.has-logic > .cf-ans-gate { border-radius: 2px 999px 999px 2px; }
+  }
+}
+
 /* ── how far the case has got ──
    Whatever the case has been through is drawn dark. Where the browser
    can tie an animation to the scroll, the dark runs down the route as
@@ -4649,6 +4714,11 @@ span.cr-cite { margin: 0; white-space: normal; }
   to { border-color: var(--cf-dark); }
 }
 
+@keyframes cf-ink {
+  from { color: var(--cf-pale); }
+  to { color: var(--cf-dark); }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
 
@@ -4660,6 +4730,11 @@ span.cr-cite { margin: 0; white-space: normal; }
     .cf-way-l.is-done::before,
     .cf-way-r.is-done::before {
       animation: cf-turn linear both;
+      animation-timeline: view(block 46% 54%);
+    }
+
+    .cf-way.is-done > .cf-logic {
+      animation: cf-ink linear both;
       animation-timeline: view(block 46% 54%);
     }
   }
