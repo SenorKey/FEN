@@ -4431,8 +4431,9 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-flow {
   --cf-gap: 34px;        /* between a lane and the middle */
   --cf-tap: 31px;        /* how far down a card's side an answer leaves it */
+  --cf-clear: 9px;       /* how far an answer stands off the card it leaves */
   --cf-fall: 78px;       /* from the head of a step to an ending in its lane */
-  --cf-stem: 62px;       /* from a question down to the next, at least */
+  --cf-stem: 83px;       /* from a question down to the next, at least */
   --cf-r: 12px;          /* a turn */
 
   /* The line, the same line once the case has been along it, and the
@@ -4521,7 +4522,9 @@ span.cr-cite { margin: 0; white-space: normal; }
 /* ── the way down ──
    The line is the way's own background, in two layers: the pale line,
    and the dark one laid over as much of it as the case has travelled.
-   The answer sits on the bottom edge of the card it answers. */
+   The answer stands on the line just clear of the card it answers, as
+   it does on a way out, and the line runs on under it to the next
+   question. */
 
 .cf-way-d {
   grid-column: 2;
@@ -4541,7 +4544,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   background: repeating-linear-gradient(to bottom, var(--cf-ink) 0 5px, transparent 5px 9px) no-repeat 50% 0 / 2px 100%;
 }
 
-.cf-way-d > .cf-ans { margin-top: -12px; }
+.cf-way-d > .cf-ans { margin-top: var(--cf-clear); }
 
 /* ── the ways out ──
    Out of the card's side, along to the middle of the lane, round the
@@ -4604,8 +4607,8 @@ span.cr-cite { margin: 0; white-space: normal; }
   translate: 0 -50%;
 }
 
-.cf-way-l > .cf-ans { right: calc(var(--cf-gap) * -1 + 9px); }
-.cf-way-r > .cf-ans { left: calc(var(--cf-gap) * -1 + 9px); }
+.cf-way-l > .cf-ans { right: calc(var(--cf-gap) * -1 + var(--cf-clear)); }
+.cf-way-r > .cf-ans { left: calc(var(--cf-gap) * -1 + var(--cf-clear)); }
 
 /* The arrow a lane ends in, on the head of the ending. */
 .cf-way-l > .cf-card::before,
