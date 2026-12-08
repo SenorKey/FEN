@@ -168,9 +168,11 @@
    its own, with the answer on each, and each comes down to the ending
    on its own. The ending moves down its lane to stand under the lines.
 
-   Which it is comes from the words: the "and" or "or" over the parts,
-   and a "no" or "not" in the answer. So a reworded answer can change
-   the drawing; every one on the pages so far reads right.
+   Which it is comes from two labels in the markup, never from the words
+   a reader sees, so those can be put any way: data-logic="and" or "or"
+   on the box of parts, and data-answer="yes" or "no" on each answer
+   that leads to an ending beside the card. A way missing either keeps
+   its plain line, and the console says so.
 
    These lines depend on where the parts happen to be, which changes as
    cards open, so they are measured and drawn here, onto an SVG in the
@@ -207,18 +209,22 @@
     if (!box) continue;
 
     const parts = [...box.querySelectorAll(':scope > .cf-part')];
-    const ops = [...box.querySelectorAll(':scope > .cf-op')].map((op) => op.textContent.trim().toLowerCase());
-    const and = ops.every((op) => op === 'and');
-    if (parts.length < 2 || !(and || ops.every((op) => op === 'or'))) continue;
+    if (parts.length < 2) continue;
+    const { logic } = box.dataset;
 
     for (const way of step.querySelectorAll(':scope > :is(.cf-way-l, .cf-way-r)')) {
       const ans = way.querySelector(':scope > .cf-ans');
       if (!ans || !way.querySelector(':scope > .cf-card')) continue;
 
+      const { answer } = ans.dataset;
+      if (!['and', 'or'].includes(logic) || !['yes', 'no'].includes(answer)) {
+        console.warn('Case flow: this answer needs data-answer="yes" or "no", and its question\'s .cf-parts data-logic="and" or "or". Drawing the plain line.', ans);
+        continue;
+      }
+
       /* A yes joined by "and" and a no joined by "or" both need every
          part to say it. */
-      const no = /\bnot?\b/i.test(ans.textContent);
-      const merge = and !== no;
+      const merge = (logic === 'and') !== (answer === 'no');
 
       const caps = [ans];
       if (merge) ans.classList.add('cf-ans-gate');

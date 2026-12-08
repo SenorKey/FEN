@@ -4331,15 +4331,19 @@ span.cr-cite { margin: 0; white-space: normal; }
      .cf-way-d       the answer that goes down to the next question
      .cf-way-l, -r   an answer that goes out to a lane, holding the
                      ending it leads to
-     p.cf-ans        the answer, on its line
-     p.cf-ban        a strip across the head of a card: what the
+     p.cf-ans        the answer, on its line. Out to a lane from a
+                     question with div.cf-parts, data-answer="yes" or
+                     "no" says which it is, for chronicle.js to draw
+                     its lines by; the words can say it any way
+     p.cf-ban       a strip across the head of a card: what the
                      question is about, where its own words do not say
      div.cf-own      in a question that is answered by others, the
                      part of the card that is its own
      div.cf-parts    the others: a p.cf-rule saying how many are
                      needed, then a div.cf-part for each, with a
-                     p.cf-op between them
-     .is-done        on whatever the case has been through
+                     p.cf-op between them. data-logic="and" or "or"
+                     on it says the same for chronicle.js
+     .is-done       on whatever the case has been through
      .is-here        on the step the case is waiting at, with a
                      p.cf-here in its card
      .cf-dash        on a way that is not an answer
