@@ -389,7 +389,7 @@
     <div class="shell">
         <header class="mast">
             <h1>Java <span>cheat sheet</span></h1>
-            <p class="updated">Last updated <time datetime="2026-11-09">Nov 9, 2026</time></p>
+            <p class="updated">Last updated <time datetime="2026-12-08">Dec 8, 2026</time></p>
         </header>
 
         <aside class="side">
@@ -520,6 +520,16 @@ long p = (long) a * b;   // multiply in long
 Math.abs(Integer.MIN_VALUE)  // -2147483648
 Math.multiplyExact(a, b) // throws ArithmeticException on overflow</code></pre>
                             <p class="desc">int arithmetic is mod 2<sup>32</sup>: overflow wraps silently. <code>addExact</code>, <code>subtractExact</code>, <code>multiplyExact</code> throw instead.</p>
+                        </article>
+                        <article class="entry" data-lesson="1.6" data-tags="char character code unicode ascii letter digit cast (char) '0' single quote">
+                            <h4>char as a number</h4>
+                            <pre><code class="language-java">char c = 'w';             // single quotes
+(int) 'a'                 // 97
+'a' + 1                   // 98   promoted to int
+(char) ('a' + 1)          // 'b'
+'7' - '0'                 // 7    digit char → int
+char d = c + 1;           // error: lossy conversion from int to char</code></pre>
+                            <p class="desc"><code>'0'</code>–<code>'9'</code> and <code>'a'</code>–<code>'z'</code> are consecutive codes.</p>
                         </article>
                     </div>
 
