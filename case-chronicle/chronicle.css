@@ -7697,7 +7697,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 :root {
   /* What the lamp throws: a warm pool round the bulb, and at the dark
      levels a little shade with distance from it. Where the bulb is the
-     script works out. */
+     script works out (--lx, --ly, on .lamp-light). */
   --glow-rgb: 255 200 128;
   --pool-a: 0.07;
   --pool-r1: 180px;
@@ -7705,8 +7705,6 @@ span.cr-cite { margin: 0; white-space: normal; }
   --fall-a: 0;
   --fall-r: 34%;
   --lamp-on: 1;
-  --lx: 88vw;
-  --ly: 260px;
 
   /* The lamp's own colours: linen for the shade, and for its trim the
      court's sepia, with a bronze light on it. Late afternoon keeps
@@ -7873,6 +7871,8 @@ html.lamp-fade *::after {
    comes from that side. Above the grain and the exhibit wash, below the
    bar. Only where there is a lamp. */
 .lamp-light {
+  --lx: 88vw;
+  --ly: 260px;
   position: fixed;
   inset: 0;
   z-index: 5;
@@ -7957,7 +7957,11 @@ html.lamp-fade *::after {
 .lamp-chain circle { fill: #a77b3a; }
 .lamp-bob { fill: url(#lamp-glass); stroke: var(--bob-edge); stroke-width: 0.8; }
 
-.lamp-pull:hover .lamp-chain-art { animation: lamp-sway 1.6s ease-in-out; }
+/* Sway only for a real pointer: a touch screen keeps :hover after a tap,
+   so every tap would end in a sway. */
+@media (hover: hover) {
+  .lamp-pull:hover .lamp-chain-art { animation: lamp-sway 1.6s ease-in-out; }
+}
 .lamp-pull.is-pulled .lamp-chain-art { animation: lamp-tug 0.9s cubic-bezier(.3, .7, .3, 1); }
 .lamp-pull:focus-visible { outline: 2px solid var(--court); outline-offset: 2px; }
 

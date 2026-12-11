@@ -2289,40 +2289,49 @@
     } catch (e) { return TOP; }
   };
 
-  let level = read();
-  let fadeT = 0;
-
-  /* The head script has already set whatever was stored; a stored 3 has
-     just been read as Dusk, so set that. */
-  if (level === TOP) delete root.dataset.light;
-  else root.dataset.light = String(level);
-
   /* The bar's mark has a night drawing. CSS swaps it where it can; this
      is for the browsers that will not put content: on an <img>. */
   const mark = document.querySelector('.nav-mark img');
   const DAY = mark ? mark.getAttribute('src') : '';
-  const setMark = () => {
-    if (mark && DAY.includes('/mark.svg')) mark.src = level <= 3 ? DAY.replace('/mark.svg', '/mark-night.svg') : DAY;
-  };
+  const NIGHT = DAY.includes('/mark.svg') ? DAY.replace('/mark.svg', '/mark-night.svg') : '';
+
+  /* The level is one value, and show() is the only way it changes: it
+     sets data-light, the mark and every lamp's name together, and does
+     nothing if the level is already showing. 0 is "nothing shown yet". */
+  const lamps = [];
+  let level = 0;
+  let fadeT = 0;
 
   const show = (to, fade) => {
-    level = to;
+    if (to === level) return;
     if (fade) {
       root.classList.add('lamp-fade');
       clearTimeout(fadeT);
       fadeT = setTimeout(() => root.classList.remove('lamp-fade'), 850);
     }
+    level = to;
     if (to === TOP) delete root.dataset.light;
     else root.dataset.light = String(to);
+    if (NIGHT) {
+      const src = to <= 2 ? NIGHT : DAY;
+      if (mark.getAttribute('src') !== src) mark.setAttribute('src', src);
+    }
     lamps.forEach((l) => l.name());
-    setMark();
   };
-  setMark();
 
-  /* Another tab pulled the chain: follow it. */
-  addEventListener('storage', (e) => { if (e.key === KEY) show(read(), true); });
+  /* The head script has already set whatever was stored; this squares
+     it with what read() makes of it (a stored 3 is Dusk). */
+  show(read(), false);
 
-  const lamps = [];
+  /* Another tab pulled the chain, or cleared storage: follow it. */
+  addEventListener('storage', (e) => {
+    if (e.key === KEY || e.key === null) show(read(), true);
+  });
+
+  /* A page brought back by Back or Forward is the page as it was left,
+     and may have missed a pull made on another page: catch it up. */
+  addEventListener('pageshow', (e) => { if (e.persisted) show(read(), false); });
+
   const mounts = [...document.querySelectorAll('.lamp-mount')];
   if (!mounts.length) return;
 
@@ -2396,18 +2405,31 @@
     entry.name();
     lamps.push(entry);
 
-    btn.addEventListener('click', () => {
-      const to = next(level);
-      try { localStorage.setItem(KEY, String(to)); } catch (e) { /* kept for this page only */ }
-      show(to, true);
+    /* The chain's motion. .is-pulled tugs it (shakes the bulb on a
+       phone); a mouse resting on it sways it (CSS). The class comes off
+       once the tug is over and the pointer has gone, whichever is later:
+       taken off under the pointer, it would hand the chain straight to
+       the sway, and every pull would end in a second swing. */
+    const tugging = () => btn.getAnimations({ subtree: true })
+      .some((a) => a.animationName !== 'lamp-sway' && a.playState !== 'finished');
+    const settle = () => {
+      if (!btn.matches(':hover') && !tugging()) btn.classList.remove('is-pulled');
+    };
+    btn.addEventListener('animationend', settle);
+    btn.addEventListener('pointerleave', settle);
 
+    btn.addEventListener('click', () => {
+      /* Restart the tug first, while the reflow it needs is cheap: after
+         the level changes it would restyle the whole page then and there. */
       btn.classList.remove('is-pulled');
       void btn.offsetWidth;
       btn.classList.add('is-pulled');
 
+      const to = next(level);
+      try { localStorage.setItem(KEY, String(to)); } catch (e) { /* kept for this page only */ }
+      show(to, true);
       say.textContent = NAMES[to];
     });
-    btn.addEventListener('animationend', () => btn.classList.remove('is-pulled'));
   });
 
   /* The light. One layer for the page, thrown from the first lamp. */
@@ -2417,15 +2439,23 @@
   document.body.appendChild(light);
 
   /* Thrown from the lamp's bulb, or on a phone from the bulb button's
-     glass, whichever is showing. */
+     glass, whichever is showing.
+     The position is set on the light layer, the one thing that uses it:
+     set on <html> it restyled the whole page on every frame of a scroll.
+     And only when it has moved, so a lamp parked off the top costs
+     nothing. */
   const { art, bulb } = lamps[0];
   let queued = false;
+  let lx = '';
+  let ly = '';
   const place = () => {
     queued = false;
     const big = art.getClientRects().length > 0;
     const r = (big ? art : bulb).getBoundingClientRect();
-    root.style.setProperty('--lx', (r.left + r.width * (big ? BULB_X : 0.5)).toFixed(1) + 'px');
-    root.style.setProperty('--ly', Math.max(r.top + r.height * (big ? BULB_Y : 0.36), -90).toFixed(1) + 'px');
+    const x = (r.left + r.width * (big ? BULB_X : 0.5)).toFixed(1) + 'px';
+    const y = Math.max(r.top + r.height * (big ? BULB_Y : 0.36), -90).toFixed(1) + 'px';
+    if (x !== lx) light.style.setProperty('--lx', lx = x);
+    if (y !== ly) light.style.setProperty('--ly', ly = y);
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
   addEventListener('scroll', queue, { passive: true });
