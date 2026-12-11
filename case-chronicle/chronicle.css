@@ -7660,7 +7660,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 /* ═══════════════════════════════════════════════
    The light levels and the lamp
 
-   A brass wall lamp with a slate trim hangs on the hub and on every
+   A brass wall lamp with a bronze trim hangs on the hub and on every
    case's own page. Its chain steps the whole Chronicle through four
    levels of light, darkest after brightest, and the choice is kept
    (localStorage "cc-light") and worn by every page of the Chronicle, the
@@ -7708,13 +7708,20 @@ span.cr-cite { margin: 0; white-space: normal; }
   --lx: 88vw;
   --ly: 260px;
 
-  /* The lamp's own colours: linen for the shade, slate for its trim. */
+  /* The lamp's own colours: linen for the shade, and for its trim the
+     court's sepia, with a bronze light on it. Late afternoon keeps
+     these; Dusk and Midnight trim it in pale slate. */
   --shade-lo: #dccaa4;
   --shade-hi: #f7eed9;
   --shade-edge: #7d6a52;
-  --trim: #465f75;
-  --trim-hi: #6f8aa3;
-  --enamel: #3a5068;
+  --trim: #6f4a2e;
+  --trim-hi: #a9794a;
+  --enamel: #573923;
+  /* The ball on the chain, bronze to match; slate glass in the dark. */
+  --bob-hi: #e2b57c;
+  --bob-mid: #a9794a;
+  --bob-lo: #5a3a20;
+  --bob-edge: #3f2814;
 }
 
 @media screen {
@@ -7772,6 +7779,10 @@ span.cr-cite { margin: 0; white-space: normal; }
     --trim: #86a7c6;
     --trim-hi: #b2cbe1;
     --enamel: #557493;
+    --bob-hi: #9cc3e6;
+    --bob-mid: #3f6f9a;
+    --bob-lo: #1f3d5c;
+    --bob-edge: #1f3347;
   }
 
   :root[data-light="1"] {
@@ -7803,6 +7814,10 @@ span.cr-cite { margin: 0; white-space: normal; }
     --trim: #86a7c6;
     --trim-hi: #b2cbe1;
     --enamel: #557493;
+    --bob-hi: #9cc3e6;
+    --bob-mid: #3f6f9a;
+    --bob-lo: #1f3d5c;
+    --bob-edge: #1f3347;
   }
 
   /* The nav's links are a hard-coded grey a shade lighter than --faint;
@@ -7940,7 +7955,7 @@ html.lamp-fade *::after {
 }
 .lamp-pull .lamp-bulb { display: none; }
 .lamp-chain circle { fill: #a77b3a; }
-.lamp-bob { fill: url(#lamp-glass); stroke: #1f3347; stroke-width: 0.8; }
+.lamp-bob { fill: url(#lamp-glass); stroke: var(--bob-edge); stroke-width: 0.8; }
 
 .lamp-pull:hover .lamp-chain-art { animation: lamp-sway 1.6s ease-in-out; }
 .lamp-pull.is-pulled .lamp-chain-art { animation: lamp-tug 0.9s cubic-bezier(.3, .7, .3, 1); }

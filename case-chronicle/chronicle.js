@@ -2333,14 +2333,14 @@
     '<path d="M14.6 71.6a2.8 2.8 0 0 1 2.2-2" fill="none" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/></svg>';
 
   /* Drawn on a 150 by 150 box: the wall plate at the right, the arm out
-     of it, the linen shade, its slate trim, and the light out of its
+     of it, the linen shade, its trim, and the light out of its
      foot. The bulb is at (68, 101), where the light is thrown from. */
   const artSvg = (n) =>
     '<svg class="lamp-art" viewBox="0 0 150 150" aria-hidden="true" focusable="false"><defs>' +
       `<linearGradient id="lamp-brass${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5626"/><stop offset=".45" stop-color="#d5ad62"/><stop offset=".7" stop-color="#a77b3a"/><stop offset="1" stop-color="#6a4a20"/></linearGradient>` +
       `<linearGradient id="lamp-linen${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--shade-lo)"/><stop offset=".5" stop-color="var(--shade-hi)"/><stop offset="1" stop-color="var(--shade-lo)"/></linearGradient>` +
       `<radialGradient id="lamp-lit${n}" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#ffd58e" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56e" stop-opacity="0"/></radialGradient>` +
-      (n === 0 ? '<linearGradient id="lamp-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc3e6"/><stop offset=".45" stop-color="#3f6f9a"/><stop offset="1" stop-color="#1f3d5c"/></linearGradient>' : '') +
+      (n === 0 ? '<linearGradient id="lamp-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--bob-hi)"/><stop offset=".45" style="stop-color:var(--bob-mid)"/><stop offset="1" style="stop-color:var(--bob-lo)"/></linearGradient>' : '') +
     '</defs>' +
     `<rect x="128" y="6" width="15" height="62" rx="6" fill="url(#lamp-brass${n})" stroke="#4d3615" stroke-width=".8"/>` +
     '<rect x="131.5" y="22" width="8" height="30" rx="3" fill="var(--enamel)" stroke="#4d3615" stroke-width=".6"/>' +
