@@ -2256,12 +2256,12 @@
 
 /* ── the lamp ──
    A brass wall lamp on the hub and on each case's own page. Its chain
-   steps the whole Chronicle through four levels of light, darkest after
-   brightest, and the level is kept for every page of the Chronicle (see
-   "The light levels and the lamp" in chronicle.css).
+   switches the whole Chronicle between Daylight and Midnight, and the
+   choice is kept for every page of the Chronicle (see "The light levels
+   and the lamp" in chronicle.css).
 
-   The head of each page that takes part sets data-lamp, and data-light
-   for any level but full daylight, before the page is drawn. This block
+   The head of each page that takes part sets data-lamp, and
+   data-light="1" for Midnight, before the page is drawn. This block
    hangs the lamp where a page has a .lamp-mount, throws its light, and
    keeps open tabs in step with one another. */
 
@@ -2269,31 +2269,31 @@
   const root = document.documentElement;
   if (!root.hasAttribute('data-lamp')) return;
 
-  /* The levels the chain steps through, brightest first, by the number
-     stored and set as data-light. 3 was Twilight, since taken out: one
-     left in storage is read as Dusk. */
+  /* The two levels, by the number stored and set as data-light: 5 is
+     Daylight (no data-light at all), 1 is Midnight. There were three
+     between, taken out: one left in storage is read as the nearer end,
+     Late afternoon (4) as Daylight, Twilight (3) and Dusk (2) as
+     Midnight, and stored that way. */
   const KEY = 'cc-light';
   const TOP = 5;
-  const ORDER = [5, 4, 2, 1];
-  const NAMES = { 5: 'Daylight', 4: 'Late afternoon', 2: 'Dusk', 1: 'Midnight' };
-  const next = (v) => ORDER[(ORDER.indexOf(v) + 1) % ORDER.length];
+  const NIGHT_LEVEL = 1;
+  const NAMES = { 5: 'Daylight', 1: 'Midnight' };
+  const next = (v) => (v === TOP ? NIGHT_LEVEL : TOP);
 
   const read = () => {
     try {
-      let v = Number(localStorage.getItem(KEY));
-      if (v === 3) {
-        v = 2;
-        localStorage.setItem(KEY, '2');
-      }
-      return ORDER.includes(v) ? v : TOP;
+      const raw = localStorage.getItem(KEY);
+      const v = /^[1-3]$/.test(raw) ? NIGHT_LEVEL : TOP;
+      if (raw !== null && raw !== String(v)) localStorage.setItem(KEY, String(v));
+      return v;
     } catch (e) { return TOP; }
   };
 
   /* The bar's mark has a night drawing. CSS swaps it where it can; this
      is for the browsers that will not put content: on an <img>. */
   const mark = document.querySelector('.nav-mark img');
-  const DAY = mark ? mark.getAttribute('src') : '';
-  const NIGHT = DAY.includes('/mark.svg') ? DAY.replace('/mark.svg', '/mark-night.svg') : '';
+  const DAY_MARK = mark ? mark.getAttribute('src') : '';
+  const NIGHT_MARK = DAY_MARK.includes('/mark.svg') ? DAY_MARK.replace('/mark.svg', '/mark-night.svg') : '';
 
   /* The level is one value, and show() is the only way it changes: it
      sets data-light, the mark and every lamp's name together, and does
@@ -2312,15 +2312,15 @@
     level = to;
     if (to === TOP) delete root.dataset.light;
     else root.dataset.light = String(to);
-    if (NIGHT) {
-      const src = to <= 2 ? NIGHT : DAY;
+    if (NIGHT_MARK) {
+      const src = to === NIGHT_LEVEL ? NIGHT_MARK : DAY_MARK;
       if (mark.getAttribute('src') !== src) mark.setAttribute('src', src);
     }
     lamps.forEach((l) => l.name());
   };
 
   /* The head script has already set whatever was stored; this squares
-     it with what read() makes of it (a stored 3 is Dusk). */
+     it with what read() makes of it. */
   show(read(), false);
 
   /* Another tab pulled the chain, or cleared storage: follow it. */
@@ -2399,7 +2399,7 @@
       art: lamp.querySelector('.lamp-art'),
       bulb: lamp.querySelector('.lamp-bulb'),
       name() {
-        btn.setAttribute('aria-label', `Lamp: ${NAMES[level]}. Pull for ${level > 1 ? 'less light' : 'full daylight'}.`);
+        btn.setAttribute('aria-label', `Lamp: ${NAMES[level]}. Pull for ${NAMES[next(level)]}.`);
       }
     };
     entry.name();

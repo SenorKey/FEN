@@ -7661,31 +7661,28 @@ span.cr-cite { margin: 0; white-space: normal; }
    The light levels and the lamp
 
    A brass wall lamp with a bronze trim hangs on the hub and on every
-   case's own page. Its chain steps the whole Chronicle through four
-   levels of light, darkest after brightest, and the choice is kept
-   (localStorage "cc-light") and worn by every page of the Chronicle, the
-   views and the quiz included, whether or not that page has a lamp.
+   case's own page. Its chain switches the whole Chronicle between two
+   levels of light, and the choice is kept (localStorage "cc-light") and
+   worn by every page of the Chronicle, the views and the quiz included,
+   whether or not that page has a lamp.
 
-     5  Daylight        the stock as it is; no data-light at all
-     4  Late afternoon  the stock taken down as far as black ink allows
-     2  Dusk            slate
-     1  Midnight        blue-black
+     5  Daylight   the stock as it is; no data-light at all
+     1  Midnight   blue-black
 
-   The numbers are what is stored and set, and 3 is not used: there was a
-   Twilight (plum) between Late afternoon and Dusk, taken out on
-   2026-12-11. The script reads a 3 left in storage as Dusk.
+   The numbers are what is stored and set. There were three levels
+   between (4 Late afternoon, 3 Twilight, 2 Dusk), taken out on
+   2026-12-11: the head script and the lamp's script read a 2 or 3 left
+   in storage as Midnight and a 4 as Daylight.
 
    A small script in each page's head sets data-light on <html> before
-   anything is drawn, so a dark level never flashes light first, and
+   anything is drawn, so Midnight never flashes light first, and
    data-lamp to say the page takes part. The Restricted Section leaves
    both out, the shelf and its volumes alike: it has its own light, a
    lantern at night, whatever the lamp says.
 
-   Every level restates the stock, the ink and the three spot inks, and
+   Midnight restates the stock, the ink and the three spot inks, and
    everything else is mixed from those. Every line of text holds 4.5:1
-   on every surface at every level, the notes band included, which is
-   what sets how dark Late afternoon can go: its faint and muted greys
-   are taken nearer the ink to get there.
+   on every surface at both levels, the notes band included.
 
    Screen only. On paper a page is always daylight.
    ═══════════════════════════════════════════════ */
@@ -7707,8 +7704,8 @@ span.cr-cite { margin: 0; white-space: normal; }
   --lamp-on: 1;
 
   /* The lamp's own colours: linen for the shade, and for its trim the
-     court's sepia, with a bronze light on it. Late afternoon keeps
-     these; Dusk and Midnight trim it in pale slate. */
+     court's sepia, with a bronze light on it. Midnight trims it in
+     pale slate. */
   --shade-lo: #dccaa4;
   --shade-hi: #f7eed9;
   --shade-edge: #7d6a52;
@@ -7723,66 +7720,6 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 @media screen {
-  :root[data-light="4"] {
-    --paper: #b9a989;
-    --bg-band: #af9e7c;
-    --bg-deep: #a5926b;
-    --card: #c5b89d;
-    --card-rgb: 197 184 157;
-    --ink: #0b0907;
-    --ink-rgb: 11 9 7;
-    --shade-rgb: 11 9 7;
-    --muted: rgb(var(--ink-rgb) / 0.86);
-    --faint: rgb(var(--ink-rgb) / 0.74);
-    --court: #492406;
-    --court-rgb: 73 36 6;
-    --p: #541b05;
-    --p-dim: #481804;
-    --p-wash: rgba(84, 27, 5, 0.09);
-    --p-edge: rgba(84, 27, 5, 0.42);
-    --d: #182f44;
-    --d-dim: #14283a;
-    --d-wash: rgba(24, 47, 68, 0.09);
-    --d-edge: rgba(24, 47, 68, 0.42);
-    --pool-a: 0.11;
-    --lamp-on: 0.92;
-  }
-
-  :root[data-light="2"] {
-    --paper: #222a31;
-    --bg-band: #28313a;
-    --bg-deep: #1a2027;
-    --card: #2e3842;
-    --card-rgb: 46 56 66;
-    --ink: #e4e8e9;
-    --ink-rgb: 228 232 233;
-    --shade-rgb: 0 0 0;
-    --court: #cfba8e;
-    --court-rgb: 207 186 142;
-    --p: #e9987f;
-    --p-dim: #d08570;
-    --p-wash: rgba(233, 152, 127, 0.12);
-    --p-edge: rgba(233, 152, 127, 0.48);
-    --d: #a0c3e1;
-    --d-dim: #8cadca;
-    --d-wash: rgba(160, 195, 225, 0.12);
-    --d-edge: rgba(160, 195, 225, 0.48);
-    --stamp: rgba(228, 232, 233, 0.86);
-    --glow-rgb: 255 224 168;
-    --pool-a: 0.22;
-    --pool-r1: 220px;
-    --pool-r2: 860px;
-    --fall-a: 0.16;
-    --lamp-on: 0.84;
-    --trim: #86a7c6;
-    --trim-hi: #b2cbe1;
-    --enamel: #557493;
-    --bob-hi: #9cc3e6;
-    --bob-mid: #3f6f9a;
-    --bob-lo: #1f3d5c;
-    --bob-edge: #1f3347;
-  }
-
   :root[data-light="1"] {
     --paper: #0e141a;
     --bg-band: #121920;
@@ -7818,42 +7755,29 @@ span.cr-cite { margin: 0; white-space: normal; }
     --bob-edge: #1f3347;
   }
 
-  /* The nav's links are a hard-coded grey a shade lighter than --faint;
-     at Late afternoon that is too light for the darker bar. */
-  :root[data-light="4"] .site-nav a,
-  :root[data-light="4"] .nav-dropdown-toggle { color: rgb(var(--ink-rgb) / 0.74); }
-
-  /* The corrections form's send button sits on a tint of the court's
-     ink; at Late afternoon the tint costs the label its contrast. */
-  :root[data-light="4"] .fix-send:not(:hover) { background: transparent; }
-
   /* In the dark a label mixed from the cloth takes more of the ink, or
      dark cloth on a dark card would not read; and the court's tint
      under a chip is thinner, for the same reason. */
-  :root[data-light="2"],
   :root[data-light="1"] { --cloth-ink: 30%; }
 
-  :root[data-light="2"] .chip-p,
   :root[data-light="1"] .chip-p { background: color-mix(in oklab, var(--court) 12%, transparent); }
 
-  /* At Dusk the hub's brown cloth on a TLDR's inner strips was the one
-     brown on a slate page, so there the strips are bound in the page's
-     own deep slate, lettered in the court's tan as its pills are. The
-     lines and labels between the parts follow the cloth. */
-  :root[data-light="2"] .cf-parts { --cf-cloth: var(--bg-deep); }
-  :root[data-light="2"] .cf-part > .cf-ban { color: var(--court); }
+  /* In the dark the hub's brown cloth on a TLDR's inner strips is the
+     one brown on a blue-black page, so there the strips are bound in the
+     page's own deep slate, lettered in the court's tan as its pills are.
+     The lines and labels between the parts follow the cloth. */
+  :root[data-light="1"] .cf-parts { --cf-cloth: var(--bg-deep); }
+  :root[data-light="1"] .cf-part > .cf-ban { color: var(--court); }
 
   /* In the dark the tooth of the stock is laid over as light and shade,
      as it is in the Restricted Section: multiplied into dark it would
      not show. */
-  :root[data-light="2"] body::after,
   :root[data-light="1"] body::after {
     mix-blend-mode: soft-light;
     opacity: 0.28;
   }
 
   /* And the mark in the bar is the one drawn for the dark. */
-  :root[data-light="2"] .nav-mark img,
   :root[data-light="1"] .nav-mark img { content: url("/case-chronicle/mark-night.svg?v=20261020a"); }
 }
 
