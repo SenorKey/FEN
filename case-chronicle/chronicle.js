@@ -2252,3 +2252,158 @@
     e.preventDefault();
   });
 })();
+
+
+/* ── the lamp ──
+   A brass wall lamp on the hub and on each case's own page. Its chain
+   steps the whole Chronicle through five levels of light, darkest after
+   brightest, and the level is kept for every page of the Chronicle (see
+   "The light levels and the lamp" in chronicle.css).
+
+   The head of each page that takes part sets data-lamp, and data-light
+   for any level but full daylight, before the page is drawn. This block
+   hangs the lamp where a page has a .lamp-mount, throws its light, and
+   keeps open tabs in step with one another. */
+
+(() => {
+  const root = document.documentElement;
+  if (!root.hasAttribute('data-lamp')) return;
+
+  const KEY = 'cc-light';
+  const TOP = 5;
+  const NAMES = { 5: 'Daylight', 4: 'Late afternoon', 3: 'Twilight', 2: 'Dusk', 1: 'Midnight' };
+
+  const read = () => {
+    try {
+      const v = Number(localStorage.getItem(KEY));
+      return v >= 1 && v <= TOP ? v : TOP;
+    } catch (e) { return TOP; }
+  };
+
+  let level = read();
+  let fadeT = 0;
+
+  /* The bar's mark has a night drawing. CSS swaps it where it can; this
+     is for the browsers that will not put content: on an <img>. */
+  const mark = document.querySelector('.nav-mark img');
+  const DAY = mark ? mark.getAttribute('src') : '';
+  const setMark = () => {
+    if (mark && DAY.includes('/mark.svg')) mark.src = level <= 3 ? DAY.replace('/mark.svg', '/mark-night.svg') : DAY;
+  };
+
+  const show = (to, fade) => {
+    level = to;
+    if (fade) {
+      root.classList.add('lamp-fade');
+      clearTimeout(fadeT);
+      fadeT = setTimeout(() => root.classList.remove('lamp-fade'), 850);
+    }
+    if (to === TOP) delete root.dataset.light;
+    else root.dataset.light = String(to);
+    lamps.forEach((l) => l.name());
+    setMark();
+  };
+  setMark();
+
+  /* Another tab pulled the chain: follow it. */
+  addEventListener('storage', (e) => { if (e.key === KEY) show(read(), true); });
+
+  const lamps = [];
+  const mounts = [...document.querySelectorAll('.lamp-mount')];
+  if (!mounts.length) return;
+
+  const chainSvg =
+    '<svg viewBox="0 0 34 92" aria-hidden="true" focusable="false"><g class="lamp-chain">' +
+    Array.from({ length: 17 }, (_, i) => `<circle cx="17" cy="${2 + i * 4}" r="1.45"/>`).join('') +
+    '</g><path class="lamp-bob" d="M17 69c-3.6 0-6 3.2-6 7.2 0 5 3.4 9.4 6 12.8 2.6-3.4 6-7.8 6-12.8 0-4-2.4-7.2-6-7.2z"/>' +
+    '<path d="M14.2 73.5c.8-1.4 2-2.1 3.2-2.2" fill="none" stroke="#fff6dc" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></svg>';
+
+  /* Drawn on a 150 by 150 box: the wall plate at the right, the arm out
+     of it, the linen shade, its slate trim, and the light out of its
+     foot. The bulb is at (68, 101), where the light is thrown from. */
+  const artSvg = (n) =>
+    '<svg class="lamp-art" viewBox="0 0 150 150" aria-hidden="true" focusable="false"><defs>' +
+      `<linearGradient id="lamp-brass${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5626"/><stop offset=".45" stop-color="#d5ad62"/><stop offset=".7" stop-color="#a77b3a"/><stop offset="1" stop-color="#6a4a20"/></linearGradient>` +
+      `<linearGradient id="lamp-linen${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--shade-lo)"/><stop offset=".5" stop-color="var(--shade-hi)"/><stop offset="1" stop-color="var(--shade-lo)"/></linearGradient>` +
+      `<radialGradient id="lamp-lit${n}" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#ffd58e" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56e" stop-opacity="0"/></radialGradient>` +
+      (n === 0 ? '<linearGradient id="lamp-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc3e6"/><stop offset=".45" stop-color="#3f6f9a"/><stop offset="1" stop-color="#1f3d5c"/></linearGradient>' : '') +
+    '</defs>' +
+    `<rect x="128" y="6" width="15" height="62" rx="6" fill="url(#lamp-brass${n})" stroke="#4d3615" stroke-width=".8"/>` +
+    '<rect x="131.5" y="22" width="8" height="30" rx="3" fill="var(--enamel)" stroke="#4d3615" stroke-width=".6"/>' +
+    '<path d="M133 25v24" stroke="var(--trim-hi)" stroke-opacity=".6" stroke-width=".8"/>' +
+    '<circle cx="135.5" cy="16" r="1.6" fill="#4d3615"/><circle cx="135.5" cy="58" r="1.6" fill="#4d3615"/>' +
+    '<path d="M128 34C110 34 103 19 86 22 75 24 69 31 68 40" fill="none" stroke="#4d3615" stroke-width="5.4" stroke-linecap="round"/>' +
+    `<path d="M128 34C110 34 103 19 86 22 75 24 69 31 68 40" fill="none" stroke="url(#lamp-brass${n})" stroke-width="3.4" stroke-linecap="round"/>` +
+    '<rect x="61" y="38" width="14" height="7" rx="1.5" fill="var(--enamel)" stroke="#4d3615" stroke-width=".7"/>' +
+    `<path d="M53 45H83L107 96Q68 104 29 96Z" fill="url(#lamp-linen${n})" stroke="var(--shade-edge)" stroke-width=".9"/>` +
+    `<path d="M53 45H83L107 96Q68 104 29 96Z" fill="url(#lamp-lit${n})" style="opacity:calc(var(--lamp-on) * .85)"/>` +
+    '<g stroke="var(--shade-edge)" stroke-opacity=".38" stroke-width=".7"><path d="M57 45 37 97.6M61 45 46 99.2M65 45 55 100.3M68 45V100.8M71 45 81 100.3M75 45 90 99.2M79 45 99 97.6"/></g>' +
+    '<path d="M53 45.5H83" stroke="var(--trim)" stroke-width="3"/>' +
+    '<path d="M54 44.6H82" stroke="var(--trim-hi)" stroke-opacity=".7" stroke-width=".7"/>' +
+    '<path d="M29.5 95Q68 103 106.5 95" fill="none" stroke="var(--trim)" stroke-width="3.6"/>' +
+    '<path d="M30 93.6Q68 101.6 106 93.6" fill="none" stroke="var(--trim-hi)" stroke-opacity=".6" stroke-width=".7"/>' +
+    '<ellipse cx="68" cy="100" rx="34" ry="5.5" fill="#fff0c4" style="opacity:calc(var(--lamp-on) * .9)"/>' +
+    '</svg>';
+
+  const BULB_X = 68 / 150;
+  const BULB_Y = 101 / 150;
+
+  let sayT = 0;
+
+  mounts.forEach((mount, n) => {
+    const lamp = document.createElement('div');
+    lamp.className = 'lamp';
+    lamp.innerHTML = artSvg(n) +
+      '<button class="lamp-pull" type="button">' + chainSvg + '</button>' +
+      '<span class="lamp-say" role="status"></span>';
+    mount.appendChild(lamp);
+
+    const btn = lamp.querySelector('.lamp-pull');
+    const say = lamp.querySelector('.lamp-say');
+
+    const entry = {
+      art: lamp.querySelector('.lamp-art'),
+      name() {
+        btn.setAttribute('aria-label', `Lamp: ${NAMES[level]}, ${level} of ${TOP}. Pull for ${level > 1 ? 'less light' : 'full daylight'}.`);
+      }
+    };
+    entry.name();
+    lamps.push(entry);
+
+    btn.addEventListener('click', () => {
+      const to = level === 1 ? TOP : level - 1;
+      try { localStorage.setItem(KEY, String(to)); } catch (e) { /* kept for this page only */ }
+      show(to, true);
+
+      btn.classList.remove('is-pulled');
+      void btn.offsetWidth;
+      btn.classList.add('is-pulled');
+
+      say.textContent = `${NAMES[to]} · ${to}/${TOP}`;
+      say.classList.add('is-on');
+      clearTimeout(sayT);
+      sayT = setTimeout(() => say.classList.remove('is-on'), 2000);
+    });
+    btn.addEventListener('animationend', () => btn.classList.remove('is-pulled'));
+  });
+
+  /* The light. One layer for the page, thrown from the first lamp. */
+  const light = document.createElement('div');
+  light.className = 'lamp-light';
+  light.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(light);
+
+  const art = lamps[0].art;
+  let queued = false;
+  const place = () => {
+    queued = false;
+    const r = art.getBoundingClientRect();
+    root.style.setProperty('--lx', (r.left + r.width * BULB_X).toFixed(1) + 'px');
+    root.style.setProperty('--ly', Math.max(r.top + r.height * BULB_Y, -90).toFixed(1) + 'px');
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new ResizeObserver(queue).observe(document.body);
+  place();
+})();

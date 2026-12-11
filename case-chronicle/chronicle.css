@@ -103,14 +103,28 @@
      over stock, and the hierarchy is held by the gaps between these
      four rather than by how faint the faintest one is. */
   --ink: #17140f;
-  --ink-2: rgba(23, 20, 15, 0.9);
-  --muted: rgba(23, 20, 15, 0.8);
-  --faint: rgba(23, 20, 15, 0.66);
-  --rule: rgba(23, 20, 15, 0.15);
-  --rule-soft: rgba(23, 20, 15, 0.075);
+  --ink-2: rgb(var(--ink-rgb) / 0.9);
+  --muted: rgb(var(--ink-rgb) / 0.8);
+  --faint: rgb(var(--ink-rgb) / 0.66);
+  --rule: rgb(var(--ink-rgb) / 0.15);
+  --rule-soft: rgb(var(--ink-rgb) / 0.075);
 
   /* The court's voice, used nowhere else here */
   --court: #6f4a2e;
+
+  /* The same three as channels, for the places that thin them with
+     alpha, so a light level can restate one colour and every tint of it
+     follows. Shadows have their own, since on a dark stock a shadow made
+     of the light ink would be a glow. And the lighter stock the cards
+     are cut from. */
+  --ink-rgb: 23 20 15;
+  --shade-rgb: 23 20 15;
+  --print-rgb: 23 20 15;   /* ink on a surface whose colour is fixed: never restated */
+  --print-stock: #efe9dc;  /* the stock's colour lettered onto cloth: never restated */
+  --cloth-ink: 80%;        /* how much cloth goes into a label mixed from it */
+  --court-rgb: 111 74 46;
+  --card: #fbf7ef;
+  --card-rgb: 251 247 239;
 
   /* The two sides, in brick and slate. Until December 2026 they were a
      flag red (#b0302a) and a royal blue (#1f4076), which made the red
@@ -217,7 +231,7 @@ body::after {
 }
 
 ::selection {
-  background: rgba(111, 74, 46, 0.24);
+  background: rgb(var(--court-rgb) / 0.24);
   color: var(--ink);
 }
 
@@ -233,7 +247,7 @@ body::after {
   background: var(--bg-deep);
   border-bottom: 1px solid transparent;
   border-image: linear-gradient(90deg, transparent, var(--p-edge),
-      rgba(111, 74, 46, 0.4), var(--d-edge), transparent) 1;
+      rgb(var(--court-rgb) / 0.4), var(--d-edge), transparent) 1;
   padding: 0 var(--gut);
   display: flex;
   align-items: center;
@@ -245,7 +259,7 @@ body::after {
 }
 
 .site-nav a {
-  color: rgba(23, 20, 15, 0.62);
+  color: rgb(var(--ink-rgb) / 0.62);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -296,7 +310,7 @@ body::after {
 .nav-dropdown { position: relative; display: flex; align-items: center; height: 100%; }
 
 .nav-dropdown-toggle {
-  color: rgba(23, 20, 15, 0.62);
+  color: rgb(var(--ink-rgb) / 0.62);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -315,7 +329,7 @@ body::after {
   left: 0;
   background: var(--bg-deep);
   border-top: 1px solid var(--rule);
-  box-shadow: 0 6px 18px rgba(23, 20, 15, 0.11);
+  box-shadow: 0 6px 18px rgb(var(--shade-rgb) / 0.11);
   min-width: 160px;
   padding: 6px 0;
   z-index: 100;
@@ -507,7 +521,7 @@ body::after {
 
 .pip-open {
   background: var(--court);
-  box-shadow: 0 0 0 3px rgba(111, 74, 46, 0.2);
+  box-shadow: 0 0 0 3px rgb(var(--court-rgb) / 0.2);
 }
 
 /* A case the court has finished with. Hollow rather than filled: the
@@ -575,7 +589,7 @@ body::after {
   display: block;
   font-size: 0.98rem;
   line-height: 1.5;
-  color: rgba(23, 20, 15, 0.78);
+  color: rgb(var(--ink-rgb) / 0.78);
 }
 
 .mhq-go {
@@ -684,8 +698,8 @@ body::after {
 
 .party-more:hover,
 .tl-more:hover {
-  border-color: rgba(23, 20, 15, 0.34);
-  background: rgba(23, 20, 15, 0.045);
+  border-color: rgb(var(--ink-rgb) / 0.34);
+  background: rgb(var(--ink-rgb) / 0.045);
   color: var(--ink);
 }
 
@@ -1042,7 +1056,7 @@ body::after {
   margin-top: 44px;
   padding: 44px 48px;
   border: 1px dashed var(--rule);
-  background: rgba(23, 20, 15, 0.014);
+  background: rgb(var(--ink-rgb) / 0.014);
 }
 
 .pending-l {
@@ -1384,7 +1398,7 @@ body::after {
   bottom: calc(var(--board) * -1);
   height: var(--board);
   background: linear-gradient(180deg, #c9bda4 0, #ab9c80 42%, #8e7f66 100%);
-  box-shadow: 0 14px 26px rgba(23, 20, 15, 0.24),
+  box-shadow: 0 14px 26px rgb(var(--shade-rgb) / 0.24),
               inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -1423,7 +1437,7 @@ body::after {
       rgba(255, 255, 255, 0.05) 58%,
       rgba(0, 0, 0, 0.09) 84%,
       rgba(0, 0, 0, 0.36) 100%);
-  box-shadow: 0 10px 20px rgba(23, 20, 15, 0.2),
+  box-shadow: 0 10px 20px rgb(var(--shade-rgb) / 0.2),
               inset 0 1px 0 rgba(255, 255, 255, 0.1),
               inset 0 -1px 0 rgba(0, 0, 0, 0.3);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1550,27 +1564,27 @@ body::after {
 /* Not written yet. Plain boards, and lettered in ink rather than
    stamped into them, because there is nothing bound inside to stamp. */
 .bk-unbound .sp {
-  box-shadow: 0 6px 14px rgba(23, 20, 15, 0.1),
+  box-shadow: 0 6px 14px rgb(var(--shade-rgb) / 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.18),
               inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 }
 
 .bk-unbound .sp-name {
-  color: rgba(23, 20, 15, 0.46);
+  color: rgb(var(--print-rgb) / 0.46);
   text-shadow: none;
 }
 
-.bk-unbound .sp-vol { color: rgba(23, 20, 15, 0.32); }
+.bk-unbound .sp-vol { color: rgb(var(--print-rgb) / 0.32); }
 
 .bk-unbound .sp .pip-closed {
-  box-shadow: inset 0 0 0 1.5px rgba(23, 20, 15, 0.38);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--shade-rgb) / 0.38);
 }
 
 /* A case still in court, on a volume nobody has written. The same mark
    in the same ink as the lettering, since the pale one is for cloth. */
 .bk-unbound .sp .pip-open {
-  background: rgba(23, 20, 15, 0.46);
-  box-shadow: 0 0 0 3px rgba(23, 20, 15, 0.1);
+  background: rgb(var(--ink-rgb) / 0.46);
+  box-shadow: 0 0 0 3px rgb(var(--shade-rgb) / 0.1);
 }
 
 /* ── the plate, once there is room beside the shelf ──
@@ -1909,7 +1923,7 @@ body::after {
   padding: 72px 0 64px;
   border-bottom: 1px solid var(--rule);
   /* The wall, a shade deeper towards the floor. */
-  background: linear-gradient(180deg, transparent 55%, rgba(23, 20, 15, 0.045));
+  background: linear-gradient(180deg, transparent 55%, rgb(var(--ink-rgb) / 0.045));
 }
 
 /* From here up there is room for all four in one row. */
@@ -1987,9 +2001,9 @@ body::after {
   height: calc(var(--dw) * 0.1);
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(23, 20, 15, 0), rgba(23, 20, 15, 0.5) var(--fade-l), rgba(23, 20, 15, 0.5) calc(100% - var(--fade-r)), rgba(23, 20, 15, 0))
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 0), rgb(var(--ink-rgb) / 0.5) var(--fade-l), rgb(var(--ink-rgb) / 0.5) calc(100% - var(--fade-r)), rgb(var(--ink-rgb) / 0))
       top / 100% 1px no-repeat,
-    radial-gradient(ellipse calc(var(--dw) * 0.8) 100% at calc(var(--floor-l) + var(--dw) / 2) 0, rgba(23, 20, 15, 0.1), rgba(23, 20, 15, 0));
+    radial-gradient(ellipse calc(var(--dw) * 0.8) 100% at calc(var(--floor-l) + var(--dw) / 2) 0, rgb(var(--ink-rgb) / 0.1), rgb(var(--ink-rgb) / 0));
 }
 
 @media (width < 700px) {
@@ -2079,7 +2093,7 @@ body::after {
   z-index: 3;
   pointer-events: none;
   background: url("/case-chronicle/door-casing.svg") center / 100% 100% no-repeat;
-  filter: drop-shadow(calc(var(--dw) * 0.012) calc(var(--dw) * 0.028) calc(var(--dw) * 0.035) rgba(23, 20, 15, 0.34));
+  filter: drop-shadow(calc(var(--dw) * 0.012) calc(var(--dw) * 0.028) calc(var(--dw) * 0.035) rgb(var(--shade-rgb) / 0.34));
 }
 
 /* The light on the floor: a sheet lying flat in front of the sill,
@@ -2140,8 +2154,8 @@ body::after {
   background: linear-gradient(112deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.09) 44%, rgba(255, 255, 255, 0) 58%);
   box-shadow:
     inset 0 0 0 calc(var(--dw) * 0.02) #3b2e21,
-    inset 0 0 0 calc(var(--dw) * 0.023) rgba(23, 20, 15, 0.6),
-    inset 0 calc(var(--dw) * 0.04) calc(var(--dw) * 0.04) rgba(23, 20, 15, 0.22);
+    inset 0 0 0 calc(var(--dw) * 0.023) rgb(var(--shade-rgb) / 0.6),
+    inset 0 calc(var(--dw) * 0.04) calc(var(--dw) * 0.04) rgb(var(--shade-rgb) / 0.22);
 }
 
 .door-pane svg {
@@ -2422,7 +2436,7 @@ body::after {
   width: max(26px, calc(var(--dw) * 0.118));
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 2px 3px rgba(23, 20, 15, 0.55));
+  filter: drop-shadow(0 2px 3px rgb(var(--shade-rgb) / 0.55));
   transform-origin: 50% 16%;
   transition: transform 0.2s;
 }
@@ -2439,21 +2453,21 @@ body::after {
 .door-lock-s path + path { stroke: #dbd0b6; stroke-width: 3.6; }
 
 .door-lock-b { fill: #bfa770; stroke: #2a231b; stroke-width: 1.1; }
-.door-lock-d { fill: rgba(23, 20, 15, 0.17); }
+.door-lock-d { fill: rgb(var(--ink-rgb) / 0.17); }
 .door-lock-h { fill: none; stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.3; stroke-linecap: round; }
 .door-lock-k { fill: #2a231b; }
 
 .door-unlock-l {
   padding: 4px 8px 3px;
   background: var(--bind-2);
-  box-shadow: 0 0 0 1px rgba(239, 233, 220, 0.3), 0 2px 5px rgba(23, 20, 15, 0.4);
+  box-shadow: 0 0 0 1px rgba(239, 233, 220, 0.3), 0 2px 5px rgb(var(--shade-rgb) / 0.4);
 }
 
 .door-unlock:hover .door-lock,
 .door-unlock:focus-visible .door-lock { transform: rotate(-7deg); }
 
 .door-unlock:hover .door-unlock-l,
-.door-unlock:focus-visible .door-unlock-l { box-shadow: 0 0 0 1px var(--paper), 0 2px 5px rgba(23, 20, 15, 0.4); }
+.door-unlock:focus-visible .door-unlock-l { box-shadow: 0 0 0 1px var(--paper), 0 2px 5px rgb(var(--shade-rgb) / 0.4); }
 
 .door-unlock:focus-visible {
   outline: 2px solid var(--paper);
@@ -2588,9 +2602,9 @@ body::after {
   transform: translateX(-50%);
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(23, 20, 15, 0), rgba(23, 20, 15, 0.5) 16%, rgba(23, 20, 15, 0.5) 84%, rgba(23, 20, 15, 0))
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 0), rgb(var(--ink-rgb) / 0.5) 16%, rgb(var(--ink-rgb) / 0.5) 84%, rgb(var(--ink-rgb) / 0))
       top / 100% 1px no-repeat,
-    radial-gradient(ellipse 50% 100% at 50% 0, rgba(23, 20, 15, 0.22), rgba(23, 20, 15, 0));
+    radial-gradient(ellipse 50% 100% at 50% 0, rgb(var(--ink-rgb) / 0.22), rgb(var(--ink-rgb) / 0));
 }
 
 /* And the lamplight that gets out under it. */
@@ -2901,7 +2915,7 @@ body::after {
   text-align: center;
   text-decoration: none;
   color: var(--muted);
-  background: rgba(23, 20, 15, 0.035);
+  background: rgb(var(--ink-rgb) / 0.035);
   box-shadow: inset 0 -1px 0 var(--rule);
   transition: background-color 0.2s, color 0.2s;
 }
@@ -2909,7 +2923,7 @@ body::after {
 .view + .view { border-left: 1px solid var(--rule); }
 
 .view:hover,
-.view:focus-visible { color: var(--ink); background: rgba(23, 20, 15, 0.012); }
+.view:focus-visible { color: var(--ink); background: rgb(var(--ink-rgb) / 0.012); }
 
 .view:focus-visible { outline-offset: -4px; }
 
@@ -3000,9 +3014,9 @@ body::after {
   z-index: 4;
   display: flex;
   align-items: stretch;
-  border: 1px solid rgba(111, 74, 46, 0.55);
+  border: 1px solid rgb(var(--court-rgb) / 0.55);
   background: var(--bg-deep);
-  box-shadow: 0 6px 20px rgba(23, 20, 15, 0.14);
+  box-shadow: 0 6px 20px rgb(var(--shade-rgb) / 0.14);
 }
 
 .ct-step {
@@ -3029,7 +3043,7 @@ body::after {
 .ct-step:focus-visible { background: var(--bg-band); color: var(--ink); }
 
 .ct-step:focus-visible { outline-offset: -4px; }
-.ct-step:disabled { color: rgba(23, 20, 15, 0.3); cursor: default; }
+.ct-step:disabled { color: rgb(var(--ink-rgb) / 0.3); cursor: default; }
 
 .ct-step-a { transition: transform 0.2s; }
 .ct-prev:hover:not(:disabled) .ct-step-a { transform: translateX(-2px); }
@@ -3063,7 +3077,7 @@ body::after {
   width: 2px;
   height: 14px;
   margin-left: -1px;
-  background: rgba(23, 20, 15, 0.34);
+  background: rgb(var(--ink-rgb) / 0.34);
 }
 
 .ct-tick.is-key { height: 26px; }
@@ -3158,7 +3172,7 @@ body::after {
   width: 100%;
   aspect-ratio: 760 / 880;
   background: var(--paper);
-  box-shadow: 0 1px 0 rgba(23, 20, 15, 0.05), 0 10px 30px rgba(23, 20, 15, 0.08);
+  box-shadow: 0 1px 0 rgb(var(--shade-rgb) / 0.05), 0 10px 30px rgb(var(--shade-rgb) / 0.08);
 }
 
 .cr-svg {
@@ -3167,17 +3181,17 @@ body::after {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgba(23, 20, 15, 0.5);
+  stroke: rgb(var(--ink-rgb) / 0.5);
   stroke-width: 1.5;
 }
 
 .cr-wall { stroke: var(--ink); stroke-width: 3; }
 .cr-door { stroke: var(--ink); stroke-width: 3; }
-.cr-desk { fill: rgba(23, 20, 15, 0.09); }
-.cr-box { fill: rgba(23, 20, 15, 0.035); }
-.cr-pew { fill: rgba(23, 20, 15, 0.05); stroke: rgba(23, 20, 15, 0.3); }
+.cr-desk { fill: rgb(var(--ink-rgb) / 0.09); }
+.cr-box { fill: rgb(var(--ink-rgb) / 0.035); }
+.cr-pew { fill: rgb(var(--ink-rgb) / 0.05); stroke: rgb(var(--ink-rgb) / 0.3); }
 .cr-bar { stroke: var(--ink); stroke-width: 2.5; }
-.cr-gate { stroke: rgba(23, 20, 15, 0.45); stroke-dasharray: 3 4; }
+.cr-gate { stroke: rgb(var(--ink-rgb) / 0.45); stroke-dasharray: 3 4; }
 
 /* The part of the room that acted in this moment: a table, or the
    bench. Invisible until the script names it. */
@@ -3187,13 +3201,13 @@ body::after {
   transition: fill 0.3s;
 }
 
-.cr-area[data-area="court"] { fill: rgba(23, 20, 15, 0.03); stroke: rgba(23, 20, 15, 0.3); }
+.cr-area[data-area="court"] { fill: rgb(var(--ink-rgb) / 0.03); stroke: rgb(var(--ink-rgb) / 0.3); }
 .cr-area.is-acting[data-area="p"] { fill: var(--p-wash); stroke: var(--p-edge); }
 .cr-area.is-acting[data-area="d"] { fill: var(--d-wash); stroke: var(--d-edge); }
-.cr-area.is-acting[data-area="court"] { fill: rgba(111, 74, 46, 0.12); stroke: rgba(111, 74, 46, 0.6); }
+.cr-area.is-acting[data-area="court"] { fill: rgb(var(--court-rgb) / 0.12); stroke: rgb(var(--court-rgb) / 0.6); }
 
 .cr-seat {
-  stroke: rgba(23, 20, 15, 0.34);
+  stroke: rgb(var(--ink-rgb) / 0.34);
   stroke-dasharray: 3 3.5;
   transition: fill 0.25s, stroke 0.25s;
 }
@@ -3208,12 +3222,12 @@ body::after {
 /* The public: unnamed, and only there when a source says the benches
    had people on them. Smaller and greyer than anyone with a name. */
 .cr-pub { stroke: none; fill: none; transition: fill 0.25s; }
-.cr-pub.is-on { fill: rgba(23, 20, 15, 0.36); }
+.cr-pub.is-on { fill: rgb(var(--ink-rgb) / 0.36); }
 
-.cr-seat-j.is-on { stroke-dasharray: none; stroke: none; fill: rgba(23, 20, 15, 0.6); }
+.cr-seat-j.is-on { stroke-dasharray: none; stroke: none; fill: rgb(var(--ink-rgb) / 0.6); }
 .cr-seat-j.is-on.is-p { fill: var(--p); }
 .cr-seat-j.is-on.is-d { fill: var(--d); }
-.cr-seat-j.is-on.is-alt { fill: none; stroke: rgba(23, 20, 15, 0.6); stroke-width: 2; }
+.cr-seat-j.is-on.is-alt { fill: none; stroke: rgb(var(--ink-rgb) / 0.6); stroke-width: 2; }
 
 /* A jury that exists and is not in the room at this moment. */
 .cr-seat-j.is-on.is-ghost { fill-opacity: 0.28; stroke-opacity: 0.4; }
@@ -3252,8 +3266,8 @@ body::after {
   margin: -13px 0 0 -13px;
   border: 2px solid var(--paper);
   border-radius: 50%;
-  background: var(--side-ink, rgba(23, 20, 15, 0.6));
-  box-shadow: 0 1px 4px rgba(23, 20, 15, 0.35);
+  background: var(--side-ink, rgb(var(--ink-rgb) / 0.6));
+  box-shadow: 0 1px 4px rgb(var(--shade-rgb) / 0.35);
   cursor: help;
   /* Above the part of the room they are in, by rule and not by the
      order the script happened to add them in. */
@@ -3270,7 +3284,7 @@ body::after {
 .cr-node:focus-visible,
 .cr-node.is-open {
   transform: scale(1.22);
-  box-shadow: 0 0 0 3px rgba(23, 20, 15, 0.16), 0 2px 8px rgba(23, 20, 15, 0.4);
+  box-shadow: 0 0 0 3px rgb(var(--shade-rgb) / 0.16), 0 2px 8px rgb(var(--shade-rgb) / 0.4);
   z-index: 2;
 }
 
@@ -3285,13 +3299,13 @@ body::after {
    on, so the room keeps its shape when it is nearly all hollow. */
 .cr-node.is-case {
   background: var(--paper);
-  border: 2px dashed var(--side-ink, rgba(23, 20, 15, 0.5));
+  border: 2px dashed var(--side-ink, rgb(var(--ink-rgb) / 0.5));
   box-shadow: none;
 }
 
 .cr-node.is-remote {
-  border: 2px solid var(--side-ink, rgba(23, 20, 15, 0.6));
-  background: radial-gradient(circle, var(--side-ink, rgba(23, 20, 15, 0.6)) 0 34%, var(--paper) 38%);
+  border: 2px solid var(--side-ink, rgb(var(--ink-rgb) / 0.6));
+  background: radial-gradient(circle, var(--side-ink, rgb(var(--ink-rgb) / 0.6)) 0 34%, var(--paper) 38%);
 }
 
 /* The jury is many circles and one thing to point at: the node is a
@@ -3300,7 +3314,7 @@ body::after {
   width: auto;
   height: auto;
   margin: 0;
-  border: 1px dashed rgba(23, 20, 15, 0.42);
+  border: 1px dashed rgb(var(--ink-rgb) / 0.42);
   border-radius: 4px;
   background: transparent;
   box-shadow: none;
@@ -3313,7 +3327,7 @@ body::after {
 .cr-node-group:focus-visible,
 .cr-node-group.is-open {
   transform: none;
-  background: rgba(23, 20, 15, 0.07);
+  background: rgb(var(--ink-rgb) / 0.07);
   box-shadow: none;
 }
 
@@ -3354,8 +3368,8 @@ body::after {
 .cr-node-zone:focus-visible,
 .cr-node-zone.is-open {
   transform: none;
-  border-color: rgba(111, 74, 46, 0.6);
-  background: rgba(111, 74, 46, 0.07);
+  border-color: rgb(var(--court-rgb) / 0.6);
+  background: rgb(var(--court-rgb) / 0.07);
   box-shadow: none;
   z-index: 0;
 }
@@ -3367,7 +3381,7 @@ body::after {
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  border: 1px solid rgba(111, 74, 46, 0.7);
+  border: 1px solid rgb(var(--court-rgb) / 0.7);
   background: var(--bg-deep);
   color: var(--court);
   font-family: var(--mono);
@@ -3404,14 +3418,14 @@ body::after {
   border-radius: 50%;
 }
 
-.cr-k-in { background: rgba(23, 20, 15, 0.6); }
-.cr-k-remote { border: 2px solid rgba(23, 20, 15, 0.6); background: radial-gradient(circle, rgba(23, 20, 15, 0.6) 0 30%, transparent 36%); }
-.cr-k-case { border: 2px dashed rgba(23, 20, 15, 0.5); }
+.cr-k-in { background: rgb(var(--ink-rgb) / 0.6); }
+.cr-k-remote { border: 2px solid rgb(var(--ink-rgb) / 0.6); background: radial-gradient(circle, rgb(var(--ink-rgb) / 0.6) 0 30%, transparent 36%); }
+.cr-k-case { border: 2px dashed rgb(var(--ink-rgb) / 0.5); }
 
 .cr-k-q {
   width: 15px;
   height: 15px;
-  border: 1px solid rgba(111, 74, 46, 0.7);
+  border: 1px solid rgb(var(--court-rgb) / 0.7);
   color: var(--court);
   font-size: 0.56rem;
   font-weight: 600;
@@ -3428,11 +3442,11 @@ body::after {
   width: min(280px, calc(100% - 20px));
   padding: 15px 17px 16px;
   background: var(--bg-deep);
-  border: 1px solid rgba(111, 74, 46, 0.55);
+  border: 1px solid rgb(var(--court-rgb) / 0.55);
   box-shadow:
     0 0 0 2px var(--bg-deep),
     0 0 0 3px var(--court),
-    0 12px 32px 3px rgba(23, 20, 15, 0.28);
+    0 12px 32px 3px rgb(var(--shade-rgb) / 0.28);
   pointer-events: none;
   animation: gloss-in 0.16s ease-out;
 }
@@ -3501,7 +3515,7 @@ body::after {
 }
 
 [data-status="in"] > .cr-status,
-[data-status="remote"] > .cr-status { color: var(--ink); border-color: rgba(23, 20, 15, 0.4); }
+[data-status="remote"] > .cr-status { color: var(--ink); border-color: rgb(var(--ink-rgb) / 0.4); }
 
 /* In the list the heading has already said it. By video still says so. */
 .cr-cast > [data-status="in"] > .cr-status { display: none; }
@@ -3552,7 +3566,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 .cm-who[data-side="p"] { color: var(--p); border-color: var(--p-edge); }
 .cm-who[data-side="d"] { color: var(--d); border-color: var(--d-edge); }
-.cm-who[data-side="court"] { color: var(--court); border-color: rgba(111, 74, 46, 0.5); }
+.cm-who[data-side="court"] { color: var(--court); border-color: rgb(var(--court-rgb) / 0.5); }
 
 .cm-h {
   font-family: var(--display);
@@ -3577,13 +3591,13 @@ span.cr-cite { margin: 0; white-space: normal; }
   margin-top: 16px;
   padding: 11px 14px 12px;
   border-left: 2px solid var(--rule);
-  background: rgba(23, 20, 15, 0.03);
+  background: rgb(var(--ink-rgb) / 0.03);
   font-size: 0.86rem;
   line-height: 1.55;
   color: var(--ink-2);
 }
 
-.cm-room[data-kind="court"] { border-left-color: var(--court); background: rgba(111, 74, 46, 0.07); }
+.cm-room[data-kind="court"] { border-left-color: var(--court); background: rgb(var(--court-rgb) / 0.07); }
 
 .cm-room-k {
   display: block;
@@ -3608,7 +3622,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   letter-spacing: 0.04em;
   color: var(--court);
   text-decoration: none;
-  border-bottom: 1px solid rgba(111, 74, 46, 0.35);
+  border-bottom: 1px solid rgb(var(--court-rgb) / 0.35);
   padding-bottom: 2px;
 }
 
@@ -3650,20 +3664,20 @@ span.cr-cite { margin: 0; white-space: normal; }
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--side-ink, rgba(23, 20, 15, 0.6));
+  background: var(--side-ink, rgb(var(--ink-rgb) / 0.6));
 }
 
-.cr-who[data-side="alt"]::before { background: none; box-shadow: inset 0 0 0 1.5px rgba(23, 20, 15, 0.6); }
+.cr-who[data-side="alt"]::before { background: none; box-shadow: inset 0 0 0 1.5px rgb(var(--shade-rgb) / 0.6); }
 
 /* The list wears the same three marks as the plan. */
 .cr-who[data-status="case"]::before {
   background: none;
-  border: 1.5px dashed var(--side-ink, rgba(23, 20, 15, 0.5));
+  border: 1.5px dashed var(--side-ink, rgb(var(--ink-rgb) / 0.5));
   width: 10px;
   height: 10px;
 }
 
-.cr-who[data-status="remote"]::before { box-shadow: 0 0 0 2px var(--bg-band), 0 0 0 3.5px rgba(23, 20, 15, 0.5); width: 6px; height: 6px; left: 2px; top: 21px; }
+.cr-who[data-status="remote"]::before { box-shadow: 0 0 0 2px var(--bg-band), 0 0 0 3.5px rgb(var(--shade-rgb) / 0.5); width: 6px; height: 6px; left: 2px; top: 21px; }
 
 /* A note on a part of the room, not a person. */
 .cr-about::before {
@@ -3672,7 +3686,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   width: 14px;
   height: 14px;
   left: -3px;
-  border: 1px solid rgba(111, 74, 46, 0.7);
+  border: 1px solid rgb(var(--court-rgb) / 0.7);
   background: none;
   color: var(--court);
   font-family: var(--mono);
@@ -3708,7 +3722,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 .cr-sits li[data-kind="away"] .cr-sit-d { color: var(--faint); }
 
-.cr-who.is-lit { background: rgba(111, 74, 46, 0.07); box-shadow: -10px 0 0 rgba(111, 74, 46, 0.07), 10px 0 0 rgba(111, 74, 46, 0.07); }
+.cr-who.is-lit { background: rgb(var(--court-rgb) / 0.07); box-shadow: -10px 0 0 rgb(var(--court-rgb) / 0.07), 10px 0 0 rgb(var(--court-rgb) / 0.07); }
 
 .cr-cast .cr-name { font-size: 1rem; margin-bottom: 4px; }
 
@@ -3781,10 +3795,10 @@ span.cr-cite { margin: 0; white-space: normal; }
 .band-tree,
 .band-time,
 .mh {
-  --tl-card: #fbf7ef;
-  --tl-edge: rgba(23, 20, 15, 0.16);
-  --tl-lift: 0 1px 1px rgba(23, 20, 15, 0.05), 0 14px 24px -16px rgba(23, 20, 15, 0.34);
-  --tl-lift-up: 0 1px 1px rgba(23, 20, 15, 0.06), 0 24px 34px -18px rgba(23, 20, 15, 0.46);
+  --tl-card: var(--card);
+  --tl-edge: rgb(var(--ink-rgb) / 0.16);
+  --tl-lift: 0 1px 1px rgb(var(--shade-rgb) / 0.05), 0 14px 24px -16px rgb(var(--shade-rgb) / 0.34);
+  --tl-lift-up: 0 1px 1px rgb(var(--shade-rgb) / 0.06), 0 24px 34px -18px rgb(var(--shade-rgb) / 0.46);
 
   /* Ink for small type, a shade down from the spot colour. */
   --tl-p-ink: color-mix(in oklab, var(--p) 84%, var(--ink));
@@ -3949,7 +3963,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .row-court {
   margin-top: 26px;
   padding: 12px 0 12px 18px;
-  border-left: 2px solid rgba(111, 74, 46, 0.5);
+  border-left: 2px solid rgb(var(--court-rgb) / 0.5);
   font-size: 0.9rem;
   color: var(--muted);
 }
@@ -3967,7 +3981,7 @@ span.cr-cite { margin: 0; white-space: normal; }
    neither side, like the lawyers for the victims at the ICC. Set like
    the court's line and in nobody's ink, with the court's line closed
    up under it so the two read as one group. */
-.row-third { border-left-color: rgba(23, 20, 15, 0.26); }
+.row-third { border-left-color: rgb(var(--ink-rgb) / 0.26); }
 .row-third .rc-mark { color: var(--muted); }
 .row-third + .row-court { margin-top: 10px; }
 
@@ -4016,8 +4030,8 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 .depth-all:hover {
-  background: rgba(23, 20, 15, 0.05);
-  border-color: rgba(23, 20, 15, 0.24);
+  background: rgb(var(--ink-rgb) / 0.05);
+  border-color: rgb(var(--ink-rgb) / 0.24);
   color: var(--ink);
 }
 
@@ -4043,7 +4057,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   padding: 11px 16px;
   border: 1px solid var(--rule);
   border-radius: 2px;
-  background: rgba(255, 252, 245, 0.5);
+  background: rgb(var(--card-rgb) / 0.5);
   transition: background 0.18s, border-color 0.18s;
   user-select: none;
   -webkit-user-select: none;
@@ -4053,8 +4067,8 @@ span.cr-cite { margin: 0; white-space: normal; }
 .drawer > summary::marker { content: ''; }
 
 .drawer > summary:hover {
-  background: rgba(255, 252, 245, 0.9);
-  border-color: rgba(23, 20, 15, 0.2);
+  background: rgb(var(--card-rgb) / 0.9);
+  border-color: rgb(var(--ink-rgb) / 0.2);
 }
 
 /* A drawer's mark is a pixel larger than the rest. */
@@ -4142,8 +4156,8 @@ span.cr-cite { margin: 0; white-space: normal; }
   margin-top: 24px;
   padding: 14px 16px;
   border-radius: 2px;
-  background: rgba(23, 20, 15, 0.035);
-  border-left: 2px solid rgba(23, 20, 15, 0.24);
+  background: rgb(var(--ink-rgb) / 0.035);
+  border-left: 2px solid rgb(var(--ink-rgb) / 0.24);
 }
 
 .dp-weak h4 { color: var(--muted); }
@@ -4259,14 +4273,14 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cn-out::before {
   background: var(--court);
   border-color: var(--court);
-  box-shadow: 0 0 0 4px rgba(111, 74, 46, 0.16);
+  box-shadow: 0 0 0 4px rgb(var(--court-rgb) / 0.16);
 }
 
 .cn-out {
   margin-top: 6px;
   padding: 16px 20px;
   border-radius: 2px;
-  background: linear-gradient(100deg, rgba(111, 74, 46, 0.13), transparent 68%);
+  background: linear-gradient(100deg, rgb(var(--court-rgb) / 0.13), transparent 68%);
   border-left: 2px solid var(--court);
   background-blend-mode: multiply;
 }
@@ -4361,7 +4375,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-now {
   max-width: 46em;
   padding: 12px 0 12px 18px;
-  border-left: 2px solid rgba(111, 74, 46, 0.5);
+  border-left: 2px solid rgb(var(--court-rgb) / 0.5);
   font-size: 0.98rem;
   color: var(--ink-2);
 }
@@ -4892,7 +4906,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   line-height: 1.55;
   text-align: left;
   text-wrap: pretty;
-  color: rgba(23, 20, 15, 0.84);
+  color: rgb(var(--ink-rgb) / 0.84);
 }
 
 .cf-b + .cf-b { margin-top: 0.75em; }
@@ -4929,7 +4943,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--cf-cloth) 80%, var(--ink));
+  color: color-mix(in oklab, var(--cf-cloth) var(--cloth-ink), var(--ink));
 }
 
 .cf-rule { margin-bottom: 11px; }
@@ -4950,7 +4964,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-part > .cf-ban {
   border-bottom-color: var(--cf-cloth);
   background: var(--cf-cloth);
-  color: var(--paper);
+  color: var(--print-stock);
 }
 
 .cf-q .cf-part .cf-h { font-size: 1.08rem; }
@@ -4986,7 +5000,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   transition: background-color 0.18s, border-color 0.18s;
 }
 
-.cf-more:hover { border-color: rgba(23, 20, 15, 0.34); background: rgba(23, 20, 15, 0.045); }
+.cf-more:hover { border-color: rgb(var(--ink-rgb) / 0.34); background: rgb(var(--ink-rgb) / 0.045); }
 
 /* In the same place on a card whose own part is the upper half of it:
    the corner of that part, out at the card's edge. */
@@ -5556,7 +5570,7 @@ span.cr-cite { margin: 0; white-space: normal; }
    may have come a long way down the page to find it. Two classes deep
    on purpose, so it beats the shadow a card takes under the pointer.
    The last shadow is the one every card casts. */
-.tl .tl-ev:target .tl-c { box-shadow: 0 0 0 2px var(--court), 0 0 0 7px rgba(111, 74, 46, 0.16), var(--tl-lift); }
+.tl .tl-ev:target .tl-c { box-shadow: 0 0 0 2px var(--court), 0 0 0 7px rgb(var(--court-rgb) / 0.16), var(--tl-lift); }
 
 .tl-date {
   display: flex;
@@ -5592,7 +5606,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   font-size: 0.95rem;
   line-height: 1.55;
   text-wrap: pretty;
-  color: rgba(23, 20, 15, 0.84);
+  color: rgb(var(--ink-rgb) / 0.84);
 }
 
 /* the beats the case actually turns on */
@@ -5781,7 +5795,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   max-width: 680px;
   margin: 40px auto 0;
   padding-left: 20px;
-  border-left: 2px solid rgba(111, 74, 46, 0.45);
+  border-left: 2px solid rgb(var(--court-rgb) / 0.45);
   font-size: 0.97rem;
   color: var(--ink-2);
 }
@@ -5897,7 +5911,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   margin: 0 auto;
   font-size: 0.95rem;
   text-wrap: pretty;
-  color: rgba(23, 20, 15, 0.84);
+  color: rgb(var(--ink-rgb) / 0.84);
 }
 
 /* ── terminal: what is still open ── */
@@ -5962,7 +5976,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .tl-end-n {
   margin-top: 18px;
   font-size: 0.93rem;
-  color: rgba(23, 20, 15, 0.84);
+  color: rgb(var(--ink-rgb) / 0.84);
 }
 
 /* ── three columns ──
@@ -6270,7 +6284,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   padding: 10px 14px 10px 13px;
   border: 1px solid var(--ink);
   background: var(--ink);
-  box-shadow: 0 6px 22px rgba(23, 20, 15, 0.32);
+  box-shadow: 0 6px 22px rgb(var(--shade-rgb) / 0.32);
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
@@ -6552,11 +6566,11 @@ span.cr-cite { margin: 0; white-space: normal; }
   line-height: 1.55;
   margin: 0 0 34px;
   padding: 12px 14px 11px;
-  border: 1px solid rgba(23, 20, 15, 0.17);
+  border: 1px solid rgb(var(--ink-rgb) / 0.17);
   /* A card lighter than the stock reads as a white box sitting on top of
      the page. Ink is subtractive, so the card is instead the faintest
      possible darkening of the paper, and its edge does the rest. */
-  background: rgba(23, 20, 15, 0.025);
+  background: rgb(var(--ink-rgb) / 0.025);
 }
 
 .ex-col-p .ex-c { border-left: 2px solid var(--p); }
@@ -6626,7 +6640,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .ex-att {
   margin-top: 6px;
   padding: 13px 15px;
-  background: rgba(23, 20, 15, 0.06);
+  background: rgb(var(--ink-rgb) / 0.06);
   color: var(--muted);
 }
 
@@ -6712,7 +6726,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .ex-sms .ex-bub {
   padding: 10px 13px;
   border-radius: 14px;
-  background: rgba(23, 20, 15, 0.07);
+  background: rgb(var(--ink-rgb) / 0.07);
   color: var(--ink-2);
   text-align: left;
 }
@@ -6753,7 +6767,7 @@ span.cr-cite { margin: 0; white-space: normal; }
      sections and the plain ones alike, and stays legible over the text
      it covers. */
   background: var(--bg-deep);
-  box-shadow: 0 5px 18px rgba(23, 20, 15, 0.14);
+  box-shadow: 0 5px 18px rgb(var(--shade-rgb) / 0.14);
 
   transition: transform 0.25s;
 }
@@ -6847,7 +6861,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   padding: 11px 15px;
   border: 1px solid var(--rule);
   background: var(--bg-deep);
-  box-shadow: 0 5px 18px rgba(23, 20, 15, 0.14);
+  box-shadow: 0 5px 18px rgb(var(--shade-rgb) / 0.14);
 
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -6929,7 +6943,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   gap: 7px;
   padding: 8px 13px;
   border: 1px solid var(--rule);
-  background: rgba(255, 252, 245, 0.5);
+  background: rgb(var(--card-rgb) / 0.5);
   font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.04em;
@@ -6944,7 +6958,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 .fix-kind label:has(input:checked) {
   border-color: var(--court);
-  background: rgba(111, 74, 46, 0.09);
+  background: rgb(var(--court-rgb) / 0.09);
   color: var(--ink);
 }
 
@@ -6956,7 +6970,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   margin-bottom: 12px;
   padding: 12px 14px;
   border: 1px solid var(--rule);
-  background: rgba(255, 252, 245, 0.62);
+  background: rgb(var(--card-rgb) / 0.62);
   font-family: var(--body);
   font-size: 0.92rem;
   line-height: 1.55;
@@ -6969,7 +6983,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .fix-in:focus {
   outline: none;
   border-color: var(--court);
-  background: rgba(255, 252, 245, 0.95);
+  background: rgb(var(--card-rgb) / 0.95);
 }
 
 .fix-detail { resize: vertical; min-height: 6.5em; }
@@ -6997,7 +7011,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .fix-send {
   padding: 11px 20px;
   border: 1px solid var(--court);
-  background: rgba(111, 74, 46, 0.1);
+  background: rgb(var(--court-rgb) / 0.1);
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -7037,7 +7051,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .term {
   color: inherit;
   text-decoration: underline dotted;
-  text-decoration-color: rgba(111, 74, 46, 0.45);
+  text-decoration-color: rgb(var(--court-rgb) / 0.45);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   cursor: help;
@@ -7048,7 +7062,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 .term:focus-visible {
   color: var(--court);
   text-decoration-color: var(--court);
-  background-color: rgba(111, 74, 46, 0.08);
+  background-color: rgb(var(--court-rgb) / 0.08);
 }
 
 /* A ruling's stamp is a term as well: what "denied" or "stricken" means
@@ -7091,19 +7105,19 @@ span.cr-cite { margin: 0; white-space: normal; }
 @keyframes term-found {
   0% {
     background-color: rgba(255, 244, 214, 0);
-    box-shadow: 0 0 0 1px rgba(111, 74, 46, 0), 0 0 0 0 rgba(196, 132, 44, 0);
+    box-shadow: 0 0 0 1px rgb(var(--court-rgb) / 0), 0 0 0 0 rgba(196, 132, 44, 0);
   }
   10% {
     background-color: rgba(255, 244, 214, 0.96);
-    box-shadow: 0 0 0 1px rgba(111, 74, 46, 0.7), 0 0 18px 4px rgba(196, 132, 44, 0.7);
+    box-shadow: 0 0 0 1px rgb(var(--court-rgb) / 0.7), 0 0 18px 4px rgba(196, 132, 44, 0.7);
   }
   45% {
     background-color: rgba(255, 244, 214, 0.8);
-    box-shadow: 0 0 0 1px rgba(111, 74, 46, 0.5), 0 0 14px 2px rgba(196, 132, 44, 0.45);
+    box-shadow: 0 0 0 1px rgb(var(--court-rgb) / 0.5), 0 0 14px 2px rgba(196, 132, 44, 0.45);
   }
   100% {
     background-color: rgba(255, 244, 214, 0);
-    box-shadow: 0 0 0 1px rgba(111, 74, 46, 0), 0 0 0 0 rgba(196, 132, 44, 0);
+    box-shadow: 0 0 0 1px rgb(var(--court-rgb) / 0), 0 0 0 0 rgba(196, 132, 44, 0);
   }
 }
 
@@ -7169,7 +7183,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   padding: 11px 15px;
   border: 1px solid var(--rule);
   background: var(--bg-deep);
-  box-shadow: 0 5px 18px rgba(23, 20, 15, 0.14);
+  box-shadow: 0 5px 18px rgb(var(--shade-rgb) / 0.14);
 
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -7210,11 +7224,11 @@ span.cr-cite { margin: 0; white-space: normal; }
      are shadows rather than a second border because the panel scrolls,
      and anything drawn inside the padding would have the entries run
      across it. Sepia, since this is the court's vocabulary. */
-  border: 1px solid rgba(111, 74, 46, 0.55);
+  border: 1px solid rgb(var(--court-rgb) / 0.55);
   box-shadow:
     0 0 0 3px var(--bg-deep),
     0 0 0 5px var(--court),
-    0 18px 50px 5px rgba(23, 20, 15, 0.3);
+    0 18px 50px 5px rgb(var(--shade-rgb) / 0.3);
 }
 
 .gloss[open] .gloss-p { animation: gloss-in 0.24s ease-out; }
@@ -7496,10 +7510,10 @@ span.cr-cite { margin: 0; white-space: normal; }
   height: 32px;
   padding: 0 10px 0 14px;
   background: var(--bg-deep);
-  border: 1px solid rgba(111, 74, 46, 0.3);
+  border: 1px solid rgb(var(--court-rgb) / 0.3);
   border-top: 0;
   border-radius: 0 0 12px 12px;
-  box-shadow: 0 7px 14px -9px rgba(23, 20, 15, 0.4);
+  box-shadow: 0 7px 14px -9px rgb(var(--shade-rgb) / 0.4);
   cursor: text;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -7507,8 +7521,8 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cs[data-under="key"] .cs-tab { background: var(--bg-band); }
 
 .cs-tab:focus-within {
-  border-color: rgba(111, 74, 46, 0.62);
-  box-shadow: 0 7px 14px -9px rgba(23, 20, 15, 0.4), 0 0 0 2px rgba(111, 74, 46, 0.18);
+  border-color: rgb(var(--court-rgb) / 0.62);
+  box-shadow: 0 7px 14px -9px rgb(var(--shade-rgb) / 0.4), 0 0 0 2px rgb(var(--court-rgb) / 0.18);
 }
 
 .cs-i {
@@ -7564,9 +7578,9 @@ span.cr-cite { margin: 0; white-space: normal; }
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
-  border: 1px solid rgba(111, 74, 46, 0.35);
+  border: 1px solid rgb(var(--court-rgb) / 0.35);
   border-radius: 12px;
-  box-shadow: 0 18px 44px -12px rgba(23, 20, 15, 0.35);
+  box-shadow: 0 18px 44px -12px rgb(var(--shade-rgb) / 0.35);
 }
 
 .cs-pop[hidden] { display: none; }
@@ -7640,4 +7654,424 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 @media print {
   .cs { display: none; }
+}
+
+
+/* ═══════════════════════════════════════════════
+   The light levels and the lamp
+
+   A brass wall lamp with a slate trim hangs on the hub and on every
+   case's own page. Its chain steps the whole Chronicle through five
+   levels of light, darkest after brightest, and the choice is kept
+   (localStorage "cc-light") and worn by every page of the Chronicle, the
+   views and the quiz included, whether or not that page has a lamp.
+
+     5  Daylight        the stock as it is; no data-light at all
+     4  Late afternoon  the stock taken down as far as black ink allows
+     3  Twilight        the turn: dark, plum, the ink the stock's colour
+     2  Dusk            slate
+     1  Midnight        blue-black
+
+   A small script in each page's head sets data-light on <html> before
+   anything is drawn, so a dark level never flashes light first, and
+   data-lamp to say the page takes part. The Restricted Section leaves
+   both out, the shelf and its volumes alike: it has its own light, a
+   lantern at night, whatever the lamp says.
+
+   Every level restates the stock, the ink and the three spot inks, and
+   everything else is mixed from those. Every line of text holds 4.5:1
+   on every surface at every level, the notes band included, which is
+   what sets how dark Late afternoon can go: its faint and muted greys
+   are taken nearer the ink to get there.
+
+   Screen only. On paper a page is always daylight.
+   ═══════════════════════════════════════════════ */
+
+@property --pool-a { syntax: '<number>'; inherits: true; initial-value: 0.07; }
+@property --fall-a { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --lamp-on { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:root {
+  /* What the lamp throws: a warm pool round the bulb, and at the dark
+     levels a little shade with distance from it. Where the bulb is the
+     script works out. */
+  --glow-rgb: 255 200 128;
+  --pool-a: 0.07;
+  --pool-r1: 180px;
+  --pool-r2: 760px;
+  --fall-a: 0;
+  --fall-r: 34%;
+  --lamp-on: 1;
+  --lx: 88vw;
+  --ly: 260px;
+
+  /* The lamp's own colours: linen for the shade, slate for its trim. */
+  --shade-lo: #dccaa4;
+  --shade-hi: #f7eed9;
+  --shade-edge: #7d6a52;
+  --trim: #465f75;
+  --trim-hi: #6f8aa3;
+  --enamel: #3a5068;
+}
+
+@media screen {
+  :root[data-light="4"] {
+    --paper: #b9a989;
+    --bg-band: #af9e7c;
+    --bg-deep: #a5926b;
+    --card: #c5b89d;
+    --card-rgb: 197 184 157;
+    --ink: #0b0907;
+    --ink-rgb: 11 9 7;
+    --shade-rgb: 11 9 7;
+    --muted: rgb(var(--ink-rgb) / 0.86);
+    --faint: rgb(var(--ink-rgb) / 0.74);
+    --court: #492406;
+    --court-rgb: 73 36 6;
+    --p: #541b05;
+    --p-dim: #481804;
+    --p-wash: rgba(84, 27, 5, 0.09);
+    --p-edge: rgba(84, 27, 5, 0.42);
+    --d: #182f44;
+    --d-dim: #14283a;
+    --d-wash: rgba(24, 47, 68, 0.09);
+    --d-edge: rgba(24, 47, 68, 0.42);
+    --pool-a: 0.11;
+    --lamp-on: 0.92;
+  }
+
+  /* Twilight: plum, which is what lies between the browns above it and
+     the slates below. The ink is still warm; the court's sepia has gone
+     to a gold halfway to brass. */
+  :root[data-light="3"] {
+    --paper: #38333e;
+    --bg-band: #3e3944;
+    --bg-deep: #2d2933;
+    --card: #443f4b;
+    --card-rgb: 68 63 75;
+    --ink: #ece5da;
+    --ink-rgb: 236 229 218;
+    --shade-rgb: 0 0 0;
+    --faint: rgb(var(--ink-rgb) / 0.7);
+    --court: #d2b789;
+    --court-rgb: 210 183 137;
+    --p: #efa58f;
+    --p-dim: #d6927c;
+    --p-wash: rgba(239, 165, 143, 0.12);
+    --p-edge: rgba(239, 165, 143, 0.48);
+    --d: #a3c3e0;
+    --d-dim: #8fb0cc;
+    --d-wash: rgba(163, 195, 224, 0.12);
+    --d-edge: rgba(163, 195, 224, 0.48);
+    --stamp: rgba(236, 229, 218, 0.86);
+    --glow-rgb: 255 206 140;
+    --pool-a: 0.17;
+    --pool-r1: 210px;
+    --pool-r2: 840px;
+    --fall-a: 0.1;
+    --lamp-on: 0.86;
+    --trim: #7f9fbd;
+    --trim-hi: #a9c3da;
+    --enamel: #4f6b87;
+  }
+
+  :root[data-light="2"] {
+    --paper: #222a31;
+    --bg-band: #28313a;
+    --bg-deep: #1a2027;
+    --card: #2e3842;
+    --card-rgb: 46 56 66;
+    --ink: #e4e8e9;
+    --ink-rgb: 228 232 233;
+    --shade-rgb: 0 0 0;
+    --court: #cfba8e;
+    --court-rgb: 207 186 142;
+    --p: #e9987f;
+    --p-dim: #d08570;
+    --p-wash: rgba(233, 152, 127, 0.12);
+    --p-edge: rgba(233, 152, 127, 0.48);
+    --d: #a0c3e1;
+    --d-dim: #8cadca;
+    --d-wash: rgba(160, 195, 225, 0.12);
+    --d-edge: rgba(160, 195, 225, 0.48);
+    --stamp: rgba(228, 232, 233, 0.86);
+    --glow-rgb: 255 224 168;
+    --pool-a: 0.22;
+    --pool-r1: 220px;
+    --pool-r2: 860px;
+    --fall-a: 0.16;
+    --lamp-on: 0.84;
+    --trim: #86a7c6;
+    --trim-hi: #b2cbe1;
+    --enamel: #557493;
+  }
+
+  :root[data-light="1"] {
+    --paper: #0e141a;
+    --bg-band: #121920;
+    --bg-deep: #090d12;
+    --card: #19222b;
+    --card-rgb: 25 34 43;
+    --ink: #dce3e7;
+    --ink-rgb: 220 227 231;
+    --shade-rgb: 0 0 0;
+    --court: #c8b184;
+    --court-rgb: 200 177 132;
+    --p: #e4907a;
+    --p-dim: #cb7e6a;
+    --p-wash: rgba(228, 144, 122, 0.12);
+    --p-edge: rgba(228, 144, 122, 0.48);
+    --d: #97bbdc;
+    --d-dim: #84a7c6;
+    --d-wash: rgba(151, 187, 220, 0.12);
+    --d-edge: rgba(151, 187, 220, 0.48);
+    --stamp: rgba(220, 227, 231, 0.86);
+    --glow-rgb: 255 224 168;
+    --pool-a: 0.3;
+    --pool-r1: 240px;
+    --pool-r2: 900px;
+    --fall-a: 0.2;
+    --lamp-on: 0.74;
+    --trim: #86a7c6;
+    --trim-hi: #b2cbe1;
+    --enamel: #557493;
+  }
+
+  /* The nav's links are a hard-coded grey a shade lighter than --faint;
+     at Late afternoon that is too light for the darker bar. */
+  :root[data-light="4"] .site-nav a,
+  :root[data-light="4"] .nav-dropdown-toggle { color: rgb(var(--ink-rgb) / 0.74); }
+
+  /* The corrections form's send button sits on a tint of the court's
+     ink; at Late afternoon the tint costs the label its contrast. */
+  :root[data-light="4"] .fix-send:not(:hover) { background: transparent; }
+
+  /* In the dark a label mixed from the cloth takes more of the ink, or
+     dark cloth on a dark card would not read; and the court's tint
+     under a chip is thinner, for the same reason. */
+  :root[data-light="3"],
+  :root[data-light="2"],
+  :root[data-light="1"] { --cloth-ink: 30%; }
+
+  :root[data-light="3"] .chip-p,
+  :root[data-light="2"] .chip-p,
+  :root[data-light="1"] .chip-p { background: color-mix(in oklab, var(--court) 12%, transparent); }
+
+  /* In the dark the tooth of the stock is laid over as light and shade,
+     as it is in the Restricted Section: multiplied into dark it would
+     not show. */
+  :root[data-light="3"] body::after,
+  :root[data-light="2"] body::after,
+  :root[data-light="1"] body::after {
+    mix-blend-mode: soft-light;
+    opacity: 0.28;
+  }
+
+  /* And the mark in the bar is the one drawn for the dark. */
+  :root[data-light="3"] .nav-mark img,
+  :root[data-light="2"] .nav-mark img,
+  :root[data-light="1"] .nav-mark img { content: url("/case-chronicle/mark-night.svg?v=20261020a"); }
+}
+
+/* While the light changes, and only then, the page's colours ease across
+   rather than jump. Set for the moment of the change by the script, so
+   nothing picks up a transition it does not otherwise have. */
+:root {
+  transition: --pool-a 0.8s ease, --fall-a 0.8s ease, --lamp-on 0.5s ease;
+}
+
+html.lamp-fade *,
+html.lamp-fade *::before,
+html.lamp-fade *::after {
+  transition: background-color 0.7s ease, color 0.7s ease,
+              border-color 0.7s ease, box-shadow 0.7s ease,
+              fill 0.7s ease, stroke 0.7s ease !important;
+}
+
+/* ── The light it throws ──
+   Fixed to the window, centred on the bulb while the lamp is in view and
+   parked at the top edge once it has scrolled off, so the light still
+   comes from that side. Above the grain and the exhibit wash, below the
+   bar. Only where there is a lamp. */
+.lamp-light {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.lamp-light::before,
+.lamp-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.lamp-light::before {
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--lx) var(--ly),
+      rgb(var(--glow-rgb) / var(--pool-a)) 0,
+      rgb(var(--glow-rgb) / calc(var(--pool-a) * 0.5)) var(--pool-r1),
+      rgb(var(--glow-rgb) / 0) var(--pool-r2));
+}
+
+.lamp-light::after {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle at var(--lx) var(--ly),
+      rgb(0 0 0 / 0) var(--fall-r),
+      rgb(0 0 0 / var(--fall-a)) 115%);
+}
+
+/* ── The lamp ──
+   The script draws it into .lamp-mount, so a page read without scripts
+   has no chain that does nothing. On a case's page the mount is under
+   the defendant's card; on the hub it hangs on the wall to the right of
+   the shelf, under the rule. */
+.lamp-mount:empty { display: none; }
+
+.lamp {
+  position: relative;
+  z-index: 6;
+  width: 150px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lamp-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The chain is the button, its box wider than the chain so a finger can
+   find it. It hangs from the top and swings from there. */
+.lamp-pull {
+  position: absolute;
+  top: 65.3%;
+  left: 62.7%;
+  width: 34px;
+  height: 92px;
+  margin-left: -17px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-pull svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lamp-chain circle { fill: #a77b3a; }
+.lamp-bob { fill: url(#lamp-glass); stroke: #1f3347; stroke-width: 0.8; }
+
+.lamp-pull:hover { animation: lamp-sway 1.6s ease-in-out; }
+.lamp-pull.is-pulled { animation: lamp-tug 0.9s cubic-bezier(.3, .7, .3, 1); }
+.lamp-pull:focus-visible { outline: 2px solid var(--court); outline-offset: 2px; }
+
+@keyframes lamp-tug {
+  0%   { transform: translateY(0); }
+  16%  { transform: translateY(11px); }
+  34%  { transform: translateY(-2px) rotate(5deg); }
+  54%  { transform: rotate(-3.5deg); }
+  74%  { transform: rotate(1.6deg); }
+  100% { transform: none; }
+}
+
+@keyframes lamp-sway {
+  0%, 100% { transform: none; }
+  30% { transform: rotate(3deg); }
+  65% { transform: rotate(-2deg); }
+}
+
+/* The level's name, under the lamp for a moment after a pull. It is a
+   status region, so a screen reader hears it too. */
+.lamp-say {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--faint);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lamp-say.is-on { opacity: 1; }
+
+/* On a case's page, wide: under the defendant's card, to the right. */
+.mh-side-d .lamp-mount { margin-top: 34px; }
+.mh-side-d .lamp { margin-left: auto; }
+
+/* Narrower, there is no corner column: the lamp goes on the right-hand
+   wall at the top of the masthead, smaller, and scrolls away with it.
+   It hangs in the masthead's empty top padding, above .mh (which it is
+   placed from), so that the chain, shortened with the lamp, ends above
+   the title; the court line keeps clear of it by a gutter on its right,
+   once the lamp is there.
+   The chain's box keeps its width, so a finger still finds it. */
+@media screen and (width < 1200px) {
+  .mh-side-d .lamp-mount {
+    position: absolute;
+    top: -60px;
+    right: clamp(8px, 2vw, 24px);
+    margin: 0;
+    z-index: 6;
+  }
+  .mh-side-d .lamp { width: 96px; }
+  .mh-side-d .lamp-pull { height: 61.3%; }
+  .masthead-case:has(.lamp) .eyebrow { padding-right: 84px; }
+
+  /* The level's name to the left of the shade, in the empty band
+     above the crumb, rather than under the lamp over the court line. */
+  .mh-side-d .lamp-say {
+    top: 30%;
+    right: 100%;
+    margin-right: 4px;
+  }
+}
+
+/* A phone: the search tab spans the bar, so the lamp hangs just below
+   it, smaller again. */
+@media screen and (width <= 720px) {
+  .mh-side-d .lamp-mount { top: -36px; }
+  .mh-side-d .lamp { width: 72px; }
+  .masthead-case:has(.lamp) .eyebrow { padding-right: 44px; }
+}
+
+/* On the hub: on the wall to the right of the shelf, under the rule. */
+#cases { position: relative; }
+
+.hub-lamp {
+  position: absolute;
+  top: 18px;
+  right: clamp(10px, 2.2vw, 40px);
+  z-index: 6;
+}
+
+@media (width < 1440px) {
+  .hub-lamp .lamp { width: 104px; }
+}
+
+@media (width <= 720px) {
+  .hub-lamp .lamp { width: 78px; }
+  .hub-lamp .lamp-pull { height: 61.3%; }   /* clear of the spines below */
+  .lamp-say { font-size: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  .lamp-pull:hover,
+  .lamp-pull.is-pulled { animation: none; }
+  html.lamp-fade *,
+  html.lamp-fade *::before,
+  html.lamp-fade *::after { transition: none !important; }
+}
+
+@media print {
+  .lamp-mount,
+  .lamp-light { display: none; }
 }
