@@ -607,8 +607,15 @@ def escape_discord_md(s):
 
 
 def get_client_ip():
-    """First hop from X-Forwarded-For if present, else the socket peer."""
-    return request.headers.get('X-Forwarded-For', request.remote_addr or '').split(',')[0].strip()
+    """The address Apache saw, else the socket peer.
+
+    Apache's mod_proxy appends the address it saw to X-Forwarded-For, so
+    the last entry is the real one. Anything before it came in on the
+    request and can be written by anyone: reading the first entry let one
+    machine put a new address on every request and walk past every per-IP
+    limit here. Same rule as client_ip() in hire-me/server/chat.py."""
+    fwd = request.headers.get('X-Forwarded-For', '')
+    return fwd.split(',')[-1].strip() if fwd else (request.remote_addr or '')
 
 
 def bar_short_label(president, bar_id):
