@@ -121,7 +121,7 @@ MAX_LENGTHS = {'president': 80, 'event': 200, 'source': 500, 'why': 600}
 
 # The case-page form. `kind` is a closed set, so it is checked by membership
 # rather than by length.
-CASE_MAX_LENGTHS = {'detail': 1500, 'source': 500}
+CASE_MAX_LENGTHS = {'detail': 1500, 'source': 500, 'alias': 40}
 CASE_KINDS = ('missed', 'misrepresented', 'unfairly portrayed')
 
 # Every page in the Case Chronicle, slug -> the name a correction arrives
@@ -969,10 +969,17 @@ with db() as conn:
             ip          TEXT,
             status      TEXT NOT NULL DEFAULT 'pending',
             processed_at TEXT,
-            notes       TEXT
+            notes       TEXT,
+            alias       TEXT
         )
         """
     )
+    # The alias a reader asked to be credited by, if their correction makes
+    # the page (added 2026-12-11). CREATE TABLE IF NOT EXISTS leaves a table
+    # that already exists alone, so a database made before then gets the
+    # column here. Harmless on every start after the first.
+    if 'alias' not in {r['name'] for r in conn.execute('PRAGMA table_info(case_suggestions)')}:
+        conn.execute('ALTER TABLE case_suggestions ADD COLUMN alias TEXT')
 
     # Answers from /hire-me/. One row a submission; any of the four may be
     # NULL, but never all of them (the route refuses an empty one).
@@ -1317,6 +1324,9 @@ def suggest_case():
     kind = clean_input(data.get('kind')).lower()
     detail = clean_input(data.get('detail'))
     source = clean_input(data.get('source'))
+    # Optional. Nothing shows it publicly: it is credited on a page only
+    # when Key writes it there by hand, after reading it.
+    alias = clean_input(data.get('alias'))
 
     if kind not in CASE_KINDS:
         log.info('rejected (case %s): bad kind %r', slug, kind[:40])
@@ -1326,7 +1336,7 @@ def suggest_case():
         log.info('rejected (case %s): empty detail', slug)
         return jsonify(ok=False, error='tell me what to look at'), 400
 
-    for name, val in (('detail', detail), ('source', source)):
+    for name, val in (('detail', detail), ('source', source), ('alias', alias)):
         if len(val) > CASE_MAX_LENGTHS[name]:
             log.info('rejected (case %s): %s exceeds %d chars (len=%d)',
                      slug, name, CASE_MAX_LENGTHS[name], len(val))
@@ -1342,9 +1352,9 @@ def suggest_case():
 
     with db() as conn:
         cur = conn.execute(
-            'INSERT INTO case_suggestions (received_at, page, kind, detail, source, user_agent, ip)'
-            ' VALUES (?,?,?,?,?,?,?)',
-            (now_utc_iso(), slug, kind, detail, source or None, ua, ip),
+            'INSERT INTO case_suggestions (received_at, page, kind, detail, source, user_agent, ip, alias)'
+            ' VALUES (?,?,?,?,?,?,?,?)',
+            (now_utc_iso(), slug, kind, detail, source or None, ua, ip, alias or None),
         )
         sid = cur.lastrowid
 
@@ -1354,7 +1364,7 @@ def suggest_case():
     # The row is durable before this runs; a Discord outage must not reach
     # the submitter as an error.
     try:
-        post_case_to_discord(sid, case_name, kind, detail, source)
+        post_case_to_discord(sid, case_name, kind, detail, source, alias)
     except Exception as exc:
         notify.warning('discord notify failed for case #%d: %s', sid, exc)
 
@@ -1846,7 +1856,7 @@ def post_to_discord(sid, president, event, source, why):
     r.raise_for_status()
 
 
-def post_case_to_discord(sid, case_name, kind, detail, source):
+def post_case_to_discord(sid, case_name, kind, detail, source, alias=''):
     """Corrections embed for a Case Chronicle page. Same truncate-then-escape
     order as post_to_discord, for the same reason.
 
@@ -1858,6 +1868,8 @@ def post_case_to_discord(sid, case_name, kind, detail, source):
     ]
     if source:
         fields.append({'name': 'Source', 'value': escape_discord_md(source[:1024]), 'inline': False})
+    if alias:
+        fields.append({'name': 'Credit as', 'value': escape_discord_md(alias[:1024]), 'inline': True})
 
     payload = {
         'username': 'Court Reporter',

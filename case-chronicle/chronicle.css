@@ -7091,6 +7091,83 @@ span.cr-cite { margin: 0; white-space: normal; }
   background-color: color-mix(in oklab, var(--court) 78%, var(--ink));
 }
 
+/* ── reader credits ──
+   Words that changed because a reader wrote in through the corrections
+   form. A highlighter band low on each line, so it can't be taken for
+   a glossary word's dotted rule; it fills the line on a hover, a focus
+   or a tap, and chronicle.js puts up a bubble saying which correction
+   it was. The bubble's words are in the markup too (.credit-n, kept off
+   the screen), so a screen reader hears them in line and a page with
+   no script still carries them. The band is clone-broken so every line
+   of a long passage gets its own. */
+.credit {
+  background-image: linear-gradient(rgb(var(--court-rgb) / 0.18), rgb(var(--court-rgb) / 0.18));
+  background-repeat: no-repeat;
+  background-size: 100% 0.45em;
+  background-position: 0 92%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: help;
+  transition: background-size 0.2s ease;
+}
+
+.credit:hover,
+.credit:focus-visible,
+.credit.is-on { background-size: 100% 100%; }
+
+.credit:focus { outline: none; }
+.credit:focus-visible { outline: 1px dotted var(--court); outline-offset: 2px; }
+
+/* The bubble: the bookmark's ink-on-paper label, allowed to wrap. The
+   script places it over the line under the pointer, or under it when
+   there is no room above, and moves the tip if the bubble has had to
+   keep inside the window. Its words are aria-hidden, being a copy. */
+.credit-pop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  /* Its own width, not what is left of the page past its left edge,
+     which near the right of a phone is a narrow column. */
+  width: max-content;
+  max-width: min(300px, calc(100vw - 20px));
+  padding: 7px 11px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% calc(-100% - 10px);
+  transition: opacity 0.15s, visibility 0.15s;
+}
+
+.credit-pop.is-below { translate: -50% 10px; }
+.credit-pop.is-on { opacity: 1; visibility: visible; }
+
+.credit-pop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--tip, 0px));
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.credit-pop.is-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--ink);
+}
+
 /* Where the reader lands. The panel opens in a corner the eye has just
    left, so the entry has to call it back: the row flares as lit paper
    with a lamp-coloured halo, well past anything else on the page, and

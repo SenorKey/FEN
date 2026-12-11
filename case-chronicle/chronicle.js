@@ -1177,6 +1177,106 @@
   });
 })();
 
+/* ── reader credits ──
+   A .credit is text that changed because a reader wrote in. Its note
+   (.credit-n, off the screen) says which correction; this puts the
+   same words up in a bubble over it. A mouse shows it while over the
+   text, the keyboard while the text has focus, and a finger by tapping,
+   which a second tap, a press anywhere else or Escape takes down.
+
+   The bubble goes over the line the pointer is on, not over the first
+   line of the passage, since a credit can run several lines and the
+   reader's eye is where the pointer is. One bubble for the page. */
+
+(() => {
+  const credits = document.querySelectorAll('.credit');
+  if (!credits.length) return;
+
+  const pop = document.createElement('div');
+  pop.className = 'credit-pop';
+  pop.setAttribute('aria-hidden', 'true');
+  document.body.append(pop);
+
+  let on = null;      /* the credit showing */
+  let line = null;    /* the line box it is showing over */
+  let pressed = null; /* the credit a pointer has just pressed, so the focus that press brings is not a keyboard focus */
+  let kind = '';      /* what pressed it: mouse, touch or pen */
+
+  const lineAt = (el, x, y) => {
+    const rects = [...el.getClientRects()];
+    if (y != null) {
+      const hit = rects.find((r) => y >= r.top - 1 && y <= r.bottom + 1 && x >= r.left - 2 && x <= r.right + 2);
+      if (hit) return hit;
+    }
+    return rects[0];
+  };
+
+  function show(el, x, y) {
+    const r = lineAt(el, x, y);
+    if (!r) return;
+    if (on && on !== el) on.classList.remove('is-on');
+    on = el;
+    line = r;
+    el.classList.add('is-on');
+    pop.textContent = (el.querySelector('.credit-n')?.textContent.trim() ?? '').replace(/\.$/, '');
+
+    const vw = document.documentElement.clientWidth;
+    const mid = Math.min(Math.max(x ?? r.left + r.width / 2, r.left), r.right);
+    const w = pop.offsetWidth;
+    const left = Math.min(Math.max(mid, w / 2 + 10), vw - w / 2 - 10);
+    const below = r.top - pop.offsetHeight - 14 < 8;
+    const tip = Math.min(Math.max(mid - left, -w / 2 + 10), w / 2 - 10);
+
+    pop.classList.toggle('is-below', below);
+    pop.style.left = `${left + scrollX}px`;
+    pop.style.top = `${(below ? r.bottom : r.top) + scrollY}px`;
+    pop.style.setProperty('--tip', `${tip}px`);
+    pop.classList.add('is-on');
+  }
+
+  function hide() {
+    on?.classList.remove('is-on');
+    on = line = null;
+    pop.classList.remove('is-on');
+  }
+
+  for (const el of credits) {
+    el.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') show(el, e.clientX, e.clientY);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || on !== el) return;
+      const r = lineAt(el, e.clientX, e.clientY);
+      if (r && line && r.top !== line.top) show(el, e.clientX, e.clientY);
+    });
+    el.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && on === el) hide();
+    });
+    el.addEventListener('pointerdown', (e) => { pressed = el; kind = e.pointerType; });
+    el.addEventListener('focus', () => {
+      if (pressed !== el) show(el);
+    });
+    el.addEventListener('blur', () => {
+      if (on === el) hide();
+    });
+    /* The kind of pointer is read from the press, not the click: older
+       Safari sends a click with no pointerType at all. */
+    el.addEventListener('click', (e) => {
+      pressed = null;
+      if (kind === 'mouse') return;
+      if (on === el) { hide(); el.blur(); } else show(el, e.clientX, e.clientY);
+    });
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (on && !e.target.closest?.('.credit')) hide();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && on) hide();
+  });
+  addEventListener('resize', () => { if (on) hide(); });
+})();
+
 /* ── the locked door ──
    A courtroom is locked until the court has sat in it. The case page
    says so itself: data-door-lock goes on the slot its Courtroom door
@@ -2099,8 +2199,9 @@
    new script. The slug is only a claim until the service checks it: the
    route rejects anything not on its own allowlist, which is what decides
    the title the correction arrives under. Sending it here rather than
-   asking the reader keeps a third control off a form that already has
-   three.
+   asking the reader keeps another control off a form that already has
+   four. The alias is optional and goes only to Key; a page shows it
+   when Key writes it into a credit by hand (see "reader credits").
 
    A form with no action is not inert. Left to itself it submits to its own
    page's address, with everything the reader typed in the query string. So
@@ -2165,6 +2266,7 @@
       kind: field('kind'),
       detail: field('detail').trim(),
       source: field('source').trim(),
+      alias: field('alias').trim(),
       website: ''
     };
 
