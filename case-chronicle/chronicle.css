@@ -7661,16 +7661,19 @@ span.cr-cite { margin: 0; white-space: normal; }
    The light levels and the lamp
 
    A brass wall lamp with a slate trim hangs on the hub and on every
-   case's own page. Its chain steps the whole Chronicle through five
+   case's own page. Its chain steps the whole Chronicle through four
    levels of light, darkest after brightest, and the choice is kept
    (localStorage "cc-light") and worn by every page of the Chronicle, the
    views and the quiz included, whether or not that page has a lamp.
 
      5  Daylight        the stock as it is; no data-light at all
      4  Late afternoon  the stock taken down as far as black ink allows
-     3  Twilight        the turn: dark, plum, the ink the stock's colour
      2  Dusk            slate
      1  Midnight        blue-black
+
+   The numbers are what is stored and set, and 3 is not used: there was a
+   Twilight (plum) between Late afternoon and Dusk, taken out on
+   2026-12-11. The script reads a 3 left in storage as Dusk.
 
    A small script in each page's head sets data-light on <html> before
    anything is drawn, so a dark level never flashes light first, and
@@ -7738,41 +7741,6 @@ span.cr-cite { margin: 0; white-space: normal; }
     --d-edge: rgba(24, 47, 68, 0.42);
     --pool-a: 0.11;
     --lamp-on: 0.92;
-  }
-
-  /* Twilight: plum, which is what lies between the browns above it and
-     the slates below. The ink is still warm; the court's sepia has gone
-     to a gold halfway to brass. */
-  :root[data-light="3"] {
-    --paper: #38333e;
-    --bg-band: #3e3944;
-    --bg-deep: #2d2933;
-    --card: #443f4b;
-    --card-rgb: 68 63 75;
-    --ink: #ece5da;
-    --ink-rgb: 236 229 218;
-    --shade-rgb: 0 0 0;
-    --faint: rgb(var(--ink-rgb) / 0.7);
-    --court: #d2b789;
-    --court-rgb: 210 183 137;
-    --p: #efa58f;
-    --p-dim: #d6927c;
-    --p-wash: rgba(239, 165, 143, 0.12);
-    --p-edge: rgba(239, 165, 143, 0.48);
-    --d: #a3c3e0;
-    --d-dim: #8fb0cc;
-    --d-wash: rgba(163, 195, 224, 0.12);
-    --d-edge: rgba(163, 195, 224, 0.48);
-    --stamp: rgba(236, 229, 218, 0.86);
-    --glow-rgb: 255 206 140;
-    --pool-a: 0.17;
-    --pool-r1: 210px;
-    --pool-r2: 840px;
-    --fall-a: 0.1;
-    --lamp-on: 0.86;
-    --trim: #7f9fbd;
-    --trim-hi: #a9c3da;
-    --enamel: #4f6b87;
   }
 
   :root[data-light="2"] {
@@ -7849,18 +7817,15 @@ span.cr-cite { margin: 0; white-space: normal; }
   /* In the dark a label mixed from the cloth takes more of the ink, or
      dark cloth on a dark card would not read; and the court's tint
      under a chip is thinner, for the same reason. */
-  :root[data-light="3"],
   :root[data-light="2"],
   :root[data-light="1"] { --cloth-ink: 30%; }
 
-  :root[data-light="3"] .chip-p,
   :root[data-light="2"] .chip-p,
   :root[data-light="1"] .chip-p { background: color-mix(in oklab, var(--court) 12%, transparent); }
 
   /* In the dark the tooth of the stock is laid over as light and shade,
      as it is in the Restricted Section: multiplied into dark it would
      not show. */
-  :root[data-light="3"] body::after,
   :root[data-light="2"] body::after,
   :root[data-light="1"] body::after {
     mix-blend-mode: soft-light;
@@ -7868,7 +7833,6 @@ span.cr-cite { margin: 0; white-space: normal; }
   }
 
   /* And the mark in the bar is the one drawn for the dark. */
-  :root[data-light="3"] .nav-mark img,
   :root[data-light="2"] .nav-mark img,
   :root[data-light="1"] .nav-mark img { content: url("/case-chronicle/mark-night.svg?v=20261020a"); }
 }
@@ -7944,29 +7908,42 @@ html.lamp-fade *::after {
   overflow: visible;
 }
 
-/* The chain is the button, its box wider than the chain so a finger can
-   find it. It hangs from the top and swings from there. */
+/* The chain and its ball are one button: a box that holds still,
+   wider than the chain and reaching past the ball, so a finger finds it
+   and it stays put while the drawing in it swings from the top.
+   --chain-h is the drawing's height; the box is that and a margin. */
 .lamp-pull {
+  --chain-h: 80px;
   position: absolute;
   top: 65.3%;
   left: 62.7%;
-  width: 34px;
-  height: 92px;
-  margin-left: -17px;
+  width: 48px;
+  height: calc(var(--chain-h) + 16px);
+  margin-left: -24px;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
-  transform-origin: 50% 0;
   -webkit-tap-highlight-color: transparent;
 }
 
-.lamp-pull svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lamp-pull .lamp-chain-art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: 34px;
+  height: var(--chain-h);
+  margin-left: -17px;
+  overflow: visible;
+  transform-origin: 50% 0;
+}
+.lamp-pull .lamp-bulb { display: none; }
 .lamp-chain circle { fill: #a77b3a; }
 .lamp-bob { fill: url(#lamp-glass); stroke: #1f3347; stroke-width: 0.8; }
 
-.lamp-pull:hover { animation: lamp-sway 1.6s ease-in-out; }
-.lamp-pull.is-pulled { animation: lamp-tug 0.9s cubic-bezier(.3, .7, .3, 1); }
+.lamp-pull:hover .lamp-chain-art { animation: lamp-sway 1.6s ease-in-out; }
+.lamp-pull.is-pulled .lamp-chain-art { animation: lamp-tug 0.9s cubic-bezier(.3, .7, .3, 1); }
 .lamp-pull:focus-visible { outline: 2px solid var(--court); outline-offset: 2px; }
 
 @keyframes lamp-tug {
@@ -7984,23 +7961,17 @@ html.lamp-fade *::after {
   65% { transform: rotate(-2deg); }
 }
 
-/* The level's name, under the lamp for a moment after a pull. It is a
-   status region, so a screen reader hears it too. */
+/* The level's name after a pull, for a screen reader only: a status
+   region kept off the page. To the eye the colours say it. */
 .lamp-say {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  color: var(--faint);
-  opacity: 0;
-  transition: opacity 0.4s ease;
 }
-
-.lamp-say.is-on { opacity: 1; }
 
 /* On a case's page, wide: under the defendant's card, to the right. */
 .mh-side-d .lamp-mount { margin-top: 34px; }
@@ -8012,7 +7983,8 @@ html.lamp-fade *::after {
    placed from), so that the chain, shortened with the lamp, ends above
    the title; the court line keeps clear of it by a gutter on its right,
    once the lamp is there.
-   The chain's box keeps its width, so a finger still finds it. */
+   The chain's box keeps its width and margin, so a finger still finds
+   it; only the drawing is shorter (by the lamp's own scale). */
 @media screen and (width < 1200px) {
   .mh-side-d .lamp-mount {
     position: absolute;
@@ -8022,24 +7994,50 @@ html.lamp-fade *::after {
     z-index: 6;
   }
   .mh-side-d .lamp { width: 96px; }
-  .mh-side-d .lamp-pull { height: 61.3%; }
+  .mh-side-d .lamp-pull { --chain-h: 51px; }
   .masthead-case:has(.lamp) .eyebrow { padding-right: 84px; }
-
-  /* The level's name to the left of the shade, in the empty band
-     above the crumb, rather than under the lamp over the court line. */
-  .mh-side-d .lamp-say {
-    top: 30%;
-    right: 100%;
-    margin-right: 4px;
-  }
 }
 
-/* A phone: the search tab spans the bar, so the lamp hangs just below
-   it, smaller again. */
+/* A phone: no room for the lamp, so it is a bulb, the button itself,
+   up in the crumb's row on a case's page (clear of the court line, which
+   gets its full width back) and in the lamp's corner on the hub. The
+   glass is lit as the shade is; the button is 44px square for a finger,
+   the bulb inside it smaller. A press gives it a little shake. */
 @media screen and (width <= 720px) {
-  .mh-side-d .lamp-mount { top: -36px; }
-  .mh-side-d .lamp { width: 72px; }
-  .masthead-case:has(.lamp) .eyebrow { padding-right: 44px; }
+  .lamp { width: 44px; }
+  .lamp-art,
+  .lamp-pull .lamp-chain-art { display: none; }
+  .lamp-pull {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  .lamp-pull .lamp-bulb { display: block; width: auto; height: 30px; }
+  .lamp-bulb-glass { fill: var(--shade-hi); stroke: var(--shade-edge); stroke-width: 0.9; }
+  .lamp-bulb-lit { fill: #ffd58e; stroke: none; opacity: calc(var(--lamp-on) * .7); }
+  .lamp-bulb-wire { fill: none; stroke: #8a5a1c; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+  .lamp-bulb-base { fill: #a77b3a; stroke: #4d3615; stroke-width: 0.6; }
+  .lamp-bulb-thread { stroke: #4d3615; stroke-width: 0.7; }
+  .lamp-pull .lamp-bulb { transform-origin: 50% 85%; }
+  .lamp-pull.is-pulled .lamp-bulb { animation: lamp-shake 0.6s ease-out; }
+  .lamp-pull:focus-visible { outline-offset: -2px; }
+
+  .mh-side-d .lamp-mount { top: -12px; right: 13px; }
+  .mh-side-d .lamp { width: 44px; }
+  .mh-side-d .lamp-pull { height: 44px; }
+  .masthead-case:has(.lamp) .eyebrow { padding-right: 0; }
+}
+
+@keyframes lamp-shake {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(-12deg); }
+  45% { transform: rotate(9deg); }
+  70% { transform: rotate(-4deg); }
 }
 
 /* On the hub: on the wall to the right of the shelf, under the rule. */
@@ -8056,16 +8054,16 @@ html.lamp-fade *::after {
   .hub-lamp .lamp { width: 104px; }
 }
 
-@media (width <= 720px) {
-  .hub-lamp .lamp { width: 78px; }
-  .hub-lamp .lamp-pull { height: 61.3%; }   /* clear of the spines below */
-  .lamp-say { font-size: 0.6rem; }
+@media screen and (width <= 720px) {
+  .hub-lamp { top: 8px; right: 6px; }
+  .hub-lamp .lamp { width: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { transition: none; }
-  .lamp-pull:hover,
-  .lamp-pull.is-pulled { animation: none; }
+  .lamp-pull:hover .lamp-chain-art,
+  .lamp-pull.is-pulled .lamp-chain-art,
+  .lamp-pull.is-pulled .lamp-bulb { animation: none; }
   html.lamp-fade *,
   html.lamp-fade *::before,
   html.lamp-fade *::after { transition: none !important; }

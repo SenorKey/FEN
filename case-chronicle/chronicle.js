@@ -2256,7 +2256,7 @@
 
 /* ── the lamp ──
    A brass wall lamp on the hub and on each case's own page. Its chain
-   steps the whole Chronicle through five levels of light, darkest after
+   steps the whole Chronicle through four levels of light, darkest after
    brightest, and the level is kept for every page of the Chronicle (see
    "The light levels and the lamp" in chronicle.css).
 
@@ -2269,19 +2269,33 @@
   const root = document.documentElement;
   if (!root.hasAttribute('data-lamp')) return;
 
+  /* The levels the chain steps through, brightest first, by the number
+     stored and set as data-light. 3 was Twilight, since taken out: one
+     left in storage is read as Dusk. */
   const KEY = 'cc-light';
   const TOP = 5;
-  const NAMES = { 5: 'Daylight', 4: 'Late afternoon', 3: 'Twilight', 2: 'Dusk', 1: 'Midnight' };
+  const ORDER = [5, 4, 2, 1];
+  const NAMES = { 5: 'Daylight', 4: 'Late afternoon', 2: 'Dusk', 1: 'Midnight' };
+  const next = (v) => ORDER[(ORDER.indexOf(v) + 1) % ORDER.length];
 
   const read = () => {
     try {
-      const v = Number(localStorage.getItem(KEY));
-      return v >= 1 && v <= TOP ? v : TOP;
+      let v = Number(localStorage.getItem(KEY));
+      if (v === 3) {
+        v = 2;
+        localStorage.setItem(KEY, '2');
+      }
+      return ORDER.includes(v) ? v : TOP;
     } catch (e) { return TOP; }
   };
 
   let level = read();
   let fadeT = 0;
+
+  /* The head script has already set whatever was stored; a stored 3 has
+     just been read as Dusk, so set that. */
+  if (level === TOP) delete root.dataset.light;
+  else root.dataset.light = String(level);
 
   /* The bar's mark has a night drawing. CSS swaps it where it can; this
      is for the browsers that will not put content: on an <img>. */
@@ -2313,10 +2327,10 @@
   if (!mounts.length) return;
 
   const chainSvg =
-    '<svg viewBox="0 0 34 92" aria-hidden="true" focusable="false"><g class="lamp-chain">' +
+    '<svg class="lamp-chain-art" viewBox="0 0 34 80" aria-hidden="true" focusable="false"><g class="lamp-chain">' +
     Array.from({ length: 17 }, (_, i) => `<circle cx="17" cy="${2 + i * 4}" r="1.45"/>`).join('') +
-    '</g><path class="lamp-bob" d="M17 69c-3.6 0-6 3.2-6 7.2 0 5 3.4 9.4 6 12.8 2.6-3.4 6-7.8 6-12.8 0-4-2.4-7.2-6-7.2z"/>' +
-    '<path d="M14.2 73.5c.8-1.4 2-2.1 3.2-2.2" fill="none" stroke="#fff6dc" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></svg>';
+    '</g><circle class="lamp-bob" cx="17" cy="72.5" r="4.6"/>' +
+    '<path d="M14.6 71.6a2.8 2.8 0 0 1 2.2-2" fill="none" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"/></svg>';
 
   /* Drawn on a 150 by 150 box: the wall plate at the right, the arm out
      of it, the linen shade, its slate trim, and the light out of its
@@ -2345,16 +2359,27 @@
     '<ellipse cx="68" cy="100" rx="34" ry="5.5" fill="#fff0c4" style="opacity:calc(var(--lamp-on) * .9)"/>' +
     '</svg>';
 
+  /* On a phone the lamp is too big for its corner, so the button shows
+     a bulb instead of the chain (chronicle.css swaps them): its glass is
+     lit as the shade is, brass at its foot. Drawn on 24 by 32. */
+  const bulbSvg =
+    '<svg class="lamp-bulb" viewBox="0 0 24 32" aria-hidden="true" focusable="false">' +
+    '<path class="lamp-bulb-glass" d="M12 2.5C6.5 2.5 3 6.6 3 11.3c0 3.4 1.8 5.5 3.4 7.3 1.1 1.3 1.6 2.5 1.6 3.9h8c0-1.4.5-2.6 1.6-3.9 1.6-1.8 3.4-3.9 3.4-7.3 0-4.7-3.5-8.8-9-8.8z"/>' +
+    '<path class="lamp-bulb-lit" d="M12 2.5C6.5 2.5 3 6.6 3 11.3c0 3.4 1.8 5.5 3.4 7.3 1.1 1.3 1.6 2.5 1.6 3.9h8c0-1.4.5-2.6 1.6-3.9 1.6-1.8 3.4-3.9 3.4-7.3 0-4.7-3.5-8.8-9-8.8z"/>' +
+    '<path class="lamp-bulb-wire" d="M10 22.3v-6.6l-1.6-2.4M14 22.3v-6.6l1.6-2.4M8.4 13.3q1.2 1.6 2.4 0t2.4 0 2.4 0"/>' +
+    '<rect class="lamp-bulb-base" x="7.6" y="22.3" width="8.8" height="6" rx="1.2"/>' +
+    '<path class="lamp-bulb-thread" d="M7.8 24.3h8.4M7.8 26.3h8.4"/>' +
+    '<path class="lamp-bulb-base" d="M10 28.3h4l-.8 2.2h-2.4z"/>' +
+    '</svg>';
+
   const BULB_X = 68 / 150;
   const BULB_Y = 101 / 150;
-
-  let sayT = 0;
 
   mounts.forEach((mount, n) => {
     const lamp = document.createElement('div');
     lamp.className = 'lamp';
     lamp.innerHTML = artSvg(n) +
-      '<button class="lamp-pull" type="button">' + chainSvg + '</button>' +
+      '<button class="lamp-pull" type="button">' + chainSvg + bulbSvg + '</button>' +
       '<span class="lamp-say" role="status"></span>';
     mount.appendChild(lamp);
 
@@ -2363,15 +2388,16 @@
 
     const entry = {
       art: lamp.querySelector('.lamp-art'),
+      bulb: lamp.querySelector('.lamp-bulb'),
       name() {
-        btn.setAttribute('aria-label', `Lamp: ${NAMES[level]}, ${level} of ${TOP}. Pull for ${level > 1 ? 'less light' : 'full daylight'}.`);
+        btn.setAttribute('aria-label', `Lamp: ${NAMES[level]}. Pull for ${level > 1 ? 'less light' : 'full daylight'}.`);
       }
     };
     entry.name();
     lamps.push(entry);
 
     btn.addEventListener('click', () => {
-      const to = level === 1 ? TOP : level - 1;
+      const to = next(level);
       try { localStorage.setItem(KEY, String(to)); } catch (e) { /* kept for this page only */ }
       show(to, true);
 
@@ -2379,10 +2405,7 @@
       void btn.offsetWidth;
       btn.classList.add('is-pulled');
 
-      say.textContent = `${NAMES[to]} · ${to}/${TOP}`;
-      say.classList.add('is-on');
-      clearTimeout(sayT);
-      sayT = setTimeout(() => say.classList.remove('is-on'), 2000);
+      say.textContent = NAMES[to];
     });
     btn.addEventListener('animationend', () => btn.classList.remove('is-pulled'));
   });
@@ -2393,13 +2416,16 @@
   light.setAttribute('aria-hidden', 'true');
   document.body.appendChild(light);
 
-  const art = lamps[0].art;
+  /* Thrown from the lamp's bulb, or on a phone from the bulb button's
+     glass, whichever is showing. */
+  const { art, bulb } = lamps[0];
   let queued = false;
   const place = () => {
     queued = false;
-    const r = art.getBoundingClientRect();
-    root.style.setProperty('--lx', (r.left + r.width * BULB_X).toFixed(1) + 'px');
-    root.style.setProperty('--ly', Math.max(r.top + r.height * BULB_Y, -90).toFixed(1) + 'px');
+    const big = art.getClientRects().length > 0;
+    const r = (big ? art : bulb).getBoundingClientRect();
+    root.style.setProperty('--lx', (r.left + r.width * (big ? BULB_X : 0.5)).toFixed(1) + 'px');
+    root.style.setProperty('--ly', Math.max(r.top + r.height * (big ? BULB_Y : 0.36), -90).toFixed(1) + 'px');
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
   addEventListener('scroll', queue, { passive: true });
