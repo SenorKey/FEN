@@ -228,7 +228,8 @@ QUIZ_GLOBAL_MAX = int(os.environ.get('QUIZ_GLOBAL_MAX', '600'))
 QUIZ_GLOBAL_WINDOW_SEC = int(os.environ.get('QUIZ_GLOBAL_WINDOW_SEC', '60'))
 # Each finished quiz is a line in Discord (QUIZ_WEBHOOK_URL's channel, else
 # the alerts one), the way each rating is. Answers never are: ten lines a
-# reader would bury everything else.
+# reader would bury everything else. A run set aside is a line too, ending
+# in its reason, so the channel shows all the traffic, counted or not.
 QUIZ_LOG_TO_DISCORD = os.environ.get(
     'QUIZ_LOG_TO_DISCORD', '1'
 ).strip().lower() not in ('0', 'false', 'no', '')
@@ -1950,9 +1951,8 @@ def quiz_result():
     if cur.rowcount:
         msg = 'quiz: %s finished as %s (ip=%s)' % (req['slug'], label, req['ip_hash'][:8])
         if aside:
-            log.info('%s, set aside: %s', msg, aside)
-        else:
-            (quiz_notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
+            msg += ', set aside: %s' % aside
+        (quiz_notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
     # ARTIFICIAL: result_seed made-up results per type (quizzes.py), added to
     # the reply only, never stored. With a seed there is no 100%-of-one-reader
     # to hide, so the share is sent from the first result on.

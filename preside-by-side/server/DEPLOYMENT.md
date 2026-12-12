@@ -34,8 +34,9 @@ There are now **four** webhooks the service uses:
   journalctl as the only log sink.
 - `QUIZ_WEBHOOK_URL` — *optional* channel for finished Case Chronicle
   quizzes, one line per finish, every quiz in the one channel. Falls back to
-  `LOG_WEBHOOK_URL`. Runs the quiz review sets aside, and every finish while
-  `QUIZ_LOG_TO_DISCORD=0`, stay in journalctl only. Quiz rate-limit warnings
+  `LOG_WEBHOOK_URL`. A run the quiz review sets aside is posted too, its
+  line ending in `set aside: <reason>`. With `QUIZ_LOG_TO_DISCORD=0` every
+  finish stays in journalctl only. Quiz rate-limit warnings
   stay in the alerts channel. Needs a restart to take effect.
 
 ---
