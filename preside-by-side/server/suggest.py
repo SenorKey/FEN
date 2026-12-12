@@ -53,6 +53,7 @@ import hashlib
 import hmac
 import json
 import logging
+import math
 import os
 import pathlib
 import queue
@@ -184,6 +185,23 @@ HIRE_ME_NOTE_MAX = 600
 # send, in page order. They live in quizzes.py, beside this file, so that
 # quiz_stats.py reads the same list.
 from quizzes import QUIZZES, QUIZ_CHOICES  # noqa: E402
+
+# An optional review of quiz runs: quiz_review.py beside this file, if the
+# machine has one. It is kept out of the repository (.gitignore), so a
+# checkout without it runs every quiz unreviewed. Its judge(rows, finished)
+# gets a run's answers so far, oldest first, each a dict of received_at,
+# question, choice, click_dx and click_dy, and returns a short reason to
+# set the run aside, or None. A run set aside is answered exactly as any
+# other, with its own picks in its numbers, and left out of everyone
+# else's. Loaded after the config file, so it can read its settings from
+# the environment.
+try:
+    import quiz_review as _quiz_review  # noqa: E402
+except ModuleNotFoundError:
+    _quiz_review = None
+except Exception as _exc:  # a broken file must not keep the service down
+    sys.stderr.write(f'quiz_review.py failed to load, quizzes run unreviewed: {_exc!r}\n')
+    _quiz_review = None
 
 # A run is one go at a quiz in one browser tab. The page makes up the id and
 # keeps it in sessionStorage; it lets an answer sent twice (a reload, a flaky
@@ -1085,6 +1103,23 @@ with db() as conn:
         """
     )
     conn.execute('CREATE INDEX IF NOT EXISTS idx_quiz_results_quiz ON quiz_results(quiz)')
+    # Review columns, added on start for an existing database. click_dx and
+    # click_dy: where the pick was pressed, in CSS pixels from the middle of
+    # the answer pressed, as quiz.js sends it (NULL for a key, or a page that
+    # sent none). quarantined: the run was set aside by the review hook
+    # (_quiz_review below). Its rows are kept, with the reason, but no count
+    # includes them.
+    for table, cols in (
+        ('quiz_answers', (('click_dx', 'REAL'), ('click_dy', 'REAL'),
+                          ('quarantined', 'INTEGER NOT NULL DEFAULT 0'),
+                          ('quarantine_reason', 'TEXT'))),
+        ('quiz_results', (('quarantined', 'INTEGER NOT NULL DEFAULT 0'),
+                          ('quarantine_reason', 'TEXT'))),
+    ):
+        have = {r['name'] for r in conn.execute(f'PRAGMA table_info({table})')}
+        for name, decl in cols:
+            if name not in have:
+                conn.execute(f'ALTER TABLE {table} ADD COLUMN {name} {decl}')
     # Reader types renamed on a quiz page keep their results. Doe's
     # "destiny-hater" became "burnt-bridge" on 2026-11-27. Harmless to run
     # on every start: once the rows are moved there is nothing to update.
@@ -1736,17 +1771,69 @@ def _quiz_counts(rows, keys):
     return counts, sum(counts.values())
 
 
+def _click_offset(v):
+    """A press offset as quiz.js sends it, or None: a finite number of CSS
+    pixels, rounded to a tenth. Anything else (a key, an old page, junk)
+    is stored as NULL rather than refused, the way a bad key date is."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    if not math.isfinite(v) or abs(v) > 4000:
+        return None
+    return round(float(v), 1)
+
+
+def _quiz_set_aside(conn, slug, run, finished):
+    """The reason this run is set aside, or None. A run set aside stays set
+    aside; otherwise the review hook, if there is one, judges its answers
+    so far, and a reason from it marks every row of the run, in both
+    tables, including any added since. Called after each new row, inside
+    the same connection, so the mark lands before the counts are read."""
+    row = conn.execute(
+        'SELECT quarantine_reason FROM quiz_answers WHERE quiz=? AND run=? AND quarantined=1 '
+        'UNION ALL '
+        'SELECT quarantine_reason FROM quiz_results WHERE quiz=? AND run=? AND quarantined=1 '
+        'LIMIT 1',
+        (slug, run, slug, run),
+    ).fetchone()
+    reason = (row['quarantine_reason'] or 'set aside') if row else None
+    if reason is None and _quiz_review is not None:
+        rows = [dict(r) for r in conn.execute(
+            'SELECT received_at, question, choice, click_dx, click_dy FROM quiz_answers '
+            'WHERE quiz=? AND run=? ORDER BY received_at, id',
+            (slug, run),
+        )]
+        try:
+            verdict = _quiz_review.judge(rows, finished)
+        except Exception as exc:  # the hook must never cost a reader the quiz
+            log.warning('quiz review failed for run %s: %r', run[:8], exc)
+            verdict = None
+        reason = str(verdict)[:40] if verdict else None
+    if reason:
+        for table in ('quiz_answers', 'quiz_results'):
+            conn.execute(
+                f'UPDATE {table} SET quarantined=1, quarantine_reason=? '
+                'WHERE quiz=? AND run=? AND quarantined=0',
+                (reason, slug, run),
+            )
+    return reason
+
+
 @app.route('/suggest/quiz/answer', methods=['POST'])
 def quiz_answer():
     """Count one answer and say how every reader has answered.
 
     Body: {"quiz": "<slug>", "run": "<hex>", "q": "<question id>",
-           "choice": "yes"|"unsure"|"no", "v": "<YYYY-MM-DD>"}
+           "choice": "yes"|"unsure"|"no", "v": "<YYYY-MM-DD>",
+           "dx": <px>, "dy": <px>}
+
+    dx and dy, where the pick was pressed, are optional (see quiz.js).
 
     Returns {"ok": true, "total": n} and, once n reaches QUIZ_MIN_DISPLAY,
     "counts": {"yes": a, "unsure": b, "no": c}. The reader's own answer is
     in the numbers. A run that has already answered the question gets the
     numbers and changes nothing: its first answer is the one that counts.
+    A run set aside (_quiz_set_aside) gets the same reply, its own answer
+    added to numbers that leave every run set aside out.
     """
     req, err = _quiz_request('quiz/answer')
     if err:
@@ -1759,22 +1846,37 @@ def quiz_answer():
     if choice not in QUIZ_CHOICES:
         return jsonify(ok=False, error='choice must be yes, unsure or no'), 400
 
+    dx = _click_offset(req['data'].get('dx'))
+    dy = _click_offset(req['data'].get('dy'))
+    if dx is None or dy is None:
+        dx = dy = None
+
     with db() as conn:
         cur = conn.execute(
             'INSERT OR IGNORE INTO quiz_answers '
-            '(received_at, quiz, key_version, run, question, choice, ip_hash) '
-            'VALUES (?,?,?,?,?,?,?)',
-            (now_utc_iso(), req['slug'], req['key'], req['run'], q, choice, req['ip_hash']),
+            '(received_at, quiz, key_version, run, question, choice, ip_hash, click_dx, click_dy) '
+            'VALUES (?,?,?,?,?,?,?,?,?)',
+            (now_utc_iso(), req['slug'], req['key'], req['run'], q, choice, req['ip_hash'], dx, dy),
         )
+        aside = _quiz_set_aside(conn, req['slug'], req['run'], finished=False)
         rows = conn.execute(
             'SELECT choice AS k, COUNT(*) AS n FROM quiz_answers '
-            'WHERE quiz=? AND question=? GROUP BY choice',
+            'WHERE quiz=? AND question=? AND quarantined=0 GROUP BY choice',
             (req['slug'], q),
         ).fetchall()
+        # The run's own first answer, which is the one it sees itself in.
+        own = conn.execute(
+            'SELECT choice FROM quiz_answers WHERE quiz=? AND run=? AND question=?',
+            (req['slug'], req['run'], q),
+        ).fetchone()
 
     counts, total = _quiz_counts(rows, QUIZ_CHOICES)
-    log.info('quiz answer: %s/%s %s (%s) ip=%s', req['slug'], q, choice,
-             'new' if cur.rowcount else 'repeat', req['ip_hash'][:8])
+    if aside and own and own['choice'] in counts:
+        counts[own['choice']] += 1
+        total += 1
+    log.info('quiz answer: %s/%s %s (%s) ip=%s%s', req['slug'], q, choice,
+             'new' if cur.rowcount else 'repeat', req['ip_hash'][:8],
+             f' set aside: {aside}' if aside else '')
     if total < QUIZ_MIN_DISPLAY:
         return jsonify(ok=True, total=total)
     return jsonify(ok=True, total=total, counts=counts)
@@ -1790,7 +1892,9 @@ def quiz_result():
     The type is worked out on the page and taken as sent. It is checked
     against the quiz's own list, so the worst a forged one can do is add
     one to a real type, which is no more than taking the quiz again does.
-    Same reply shape as /suggest/quiz/answer, counts keyed by type.
+    Same reply shape as /suggest/quiz/answer, counts keyed by type, and
+    the same for a run set aside: its own type added, everyone set aside
+    left out.
     """
     req, err = _quiz_request('quiz/result')
     if err:
@@ -1807,16 +1911,27 @@ def quiz_result():
             'VALUES (?,?,?,?,?,?)',
             (now_utc_iso(), req['slug'], req['key'], req['run'], label, req['ip_hash']),
         )
+        aside = _quiz_set_aside(conn, req['slug'], req['run'], finished=True)
         rows = conn.execute(
             'SELECT label AS k, COUNT(*) AS n FROM quiz_results '
-            'WHERE quiz=? GROUP BY label',
+            'WHERE quiz=? AND quarantined=0 GROUP BY label',
             (req['slug'],),
         ).fetchall()
+        own = conn.execute(
+            'SELECT label FROM quiz_results WHERE quiz=? AND run=?',
+            (req['slug'], req['run']),
+        ).fetchone()
 
     counts, total = _quiz_counts(rows, req['quiz']['types'])
+    if aside and own and own['label'] in counts:
+        counts[own['label']] += 1
+        total += 1
     if cur.rowcount:
         msg = 'quiz: %s finished as %s (ip=%s)' % (req['slug'], label, req['ip_hash'][:8])
-        (notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
+        if aside:
+            log.info('%s, set aside: %s', msg, aside)
+        else:
+            (notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
     # ARTIFICIAL: result_seed made-up results per type (quizzes.py), added to
     # the reply only, never stored. With a seed there is no 100%-of-one-reader
     # to hide, so the share is sent from the first result on.

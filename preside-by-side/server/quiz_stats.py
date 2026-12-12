@@ -24,6 +24,10 @@ one browser tab), the date the page's answer key was as of, and a keyed
 hash of the reader's IP. The hash can be counted and compared but not
 turned back into an address. A run's first answer to a question is the
 one kept, so a question's count is the number of runs that answered it.
+
+Runs the service set aside (quarantined, with a reason) are left out of
+every figure and every CSV row, the way the page leaves them out, and
+counted on their own under "Set aside".
 """
 
 import argparse
@@ -67,8 +71,18 @@ def table(head, rows):
         print(line(r))
 
 
-def fetch(conn, sql, quiz, since_utc):
+def has_quarantine(conn):
+    # A database the service has not opened since the review columns came
+    # in has none, and then nothing is set aside.
+    return 'quarantined' in {r['name'] for r in conn.execute('PRAGMA table_info(quiz_answers)')}
+
+
+def fetch(conn, sql, quiz, since_utc, aside=False):
     where = 'quiz = ?' + (' AND received_at >= ?' if since_utc else '')
+    if has_quarantine(conn):
+        where += ' AND quarantined = ' + ('1' if aside else '0')
+    elif aside:
+        return []
     args = (quiz, since_utc) if since_utc else (quiz,)
     return conn.execute(sql.format(where=where), args).fetchall()
 
@@ -82,6 +96,7 @@ def report(conn, quiz, spec, tz, since_utc):
     print(f'\n=== {quiz} ===')
     if not answers and not results:
         print('No answers yet.')
+        aside(conn, quiz, since_utc)
         return
 
     # ── overview ──
@@ -143,6 +158,29 @@ def report(conn, quiz, spec, tz, since_utc):
     table(['Day', 'Answers', 'Finished', 'Readers'],
           [[f'{d:%a %b %d, %Y}', v['answers'], v['finished'], len(v['readers'])]
            for d, v in sorted(days.items())])
+
+    aside(conn, quiz, since_utc)
+
+
+def aside(conn, quiz, since_utc):
+    """What the service set aside: runs, answers and results by reason."""
+    answers = fetch(conn, 'SELECT run, quarantine_reason AS why FROM quiz_answers WHERE {where}',
+                    quiz, since_utc, aside=True)
+    results = fetch(conn, 'SELECT run, quarantine_reason AS why FROM quiz_results WHERE {where}',
+                    quiz, since_utc, aside=True)
+    if not answers and not results:
+        return
+    by = defaultdict(lambda: {'runs': set(), 'answers': 0, 'results': 0})
+    for a in answers:
+        by[a['why']]['runs'].add(a['run'])
+        by[a['why']]['answers'] += 1
+    for r in results:
+        by[r['why']]['runs'].add(r['run'])
+        by[r['why']]['results'] += 1
+    print('\nSet aside (kept, not counted anywhere above or on the page):')
+    table(['Reason', 'Runs', 'Answers', 'Finished'],
+          [[why or '-', len(v['runs']), v['answers'], v['results']]
+           for why, v in sorted(by.items(), key=lambda kv: -len(kv[1]['runs']))])
 
 
 def dump(conn, which, quizzes, tz, since_utc):

@@ -358,14 +358,17 @@
 
   const HOW = 'How readers answered';
 
-  async function count(q, choice) {
+  /* `press` is where the pick was pressed (pressAt() below), sent with a
+     fresh pick only. Asking again for a pick already made, after a
+     reload, sends none. */
+  async function count(q, choice, press = null) {
     const crowd = q.querySelector('.qz-crowd');
     const asked = run;
     paint(crowd, 'counting', { title: HOW });
 
     let reply;
     try {
-      reply = await post(ANSWER_URL, { q: q.dataset.q, choice });
+      reply = await post(ANSWER_URL, { q: q.dataset.q, choice, ...(press || {}) });
     } catch {
       /* The service is down or refused it. The explanation still
          stands, so the numbers just are not shown. */
@@ -388,14 +391,44 @@
     });
   }
 
+  /* Where a pick was pressed, for the service's review of runs: the
+     offset in CSS pixels from the middle of the answer pressed (its label,
+     or the radio itself), taken at pointerdown, before the page moves.
+     A key never makes a pointerdown, so a pick made from the keyboard
+     sends no offset at all, and neither does one whose press is more
+     than two seconds old or was on another answer. */
+  const presses = new WeakMap();
+
+  function notePress(q, e) {
+    const el = e.target.closest?.('.qz-opt, .qz-r');
+    if (!el) return;
+    const box = el.getBoundingClientRect();
+    const at = (n) => Math.round(n * 10) / 10;
+    presses.set(q, {
+      value: el.matches('.qz-r') ? el.value : document.getElementById(el.htmlFor)?.value,
+      t: performance.now(),
+      dx: at(e.clientX - (box.left + box.width / 2)),
+      dy: at(e.clientY - (box.top + box.height / 2)),
+    });
+  }
+
+  function pressAt(q, value) {
+    const p = presses.get(q);
+    presses.delete(q);
+    if (!p || p.value !== value || performance.now() - p.t > 2000) return null;
+    return { dx: p.dx, dy: p.dy };
+  }
+
   for (const q of questions) {
+    q.addEventListener('pointerdown', (e) => notePress(q, e));
+
     q.addEventListener('change', (e) => {
       const r = e.target.closest('.qz-r');
       if (!r || !r.checked || isAnswered(q)) return;
       answer(q.dataset.q, r.value);
       lock(q, r.value);
       say(q, r.value);
-      count(q, r.value);
+      count(q, r.value, pressAt(q, r.value));
       /* Up to the top with the question, so the record's answer under
          it and Next at its foot are in view with as little scrolling
          as the screen allows. */
