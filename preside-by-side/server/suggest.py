@@ -34,6 +34,10 @@ to /etc/preside-by-side/config.env). Keys:
                                  suggestions one). If unset, Discord-bound
                                  alerts are silently disabled and the
                                  service still logs to journalctl as before.
+    QUIZ_WEBHOOK_URL             optional — channel for finished Case
+                                 Chronicle quizzes, one for every quiz (each
+                                 line names its quiz). Falls back to
+                                 LOG_WEBHOOK_URL, where they went before.
     DB_PATH                      default /var/lib/preside-by-side/suggestions.db
     LISTEN_HOST                  default 127.0.0.1
     LISTEN_PORT                  default 8787
@@ -222,8 +226,9 @@ QUIZ_IP_MAX = int(os.environ.get('QUIZ_IP_MAX', '400'))
 QUIZ_IP_WINDOW_SEC = int(os.environ.get('QUIZ_IP_WINDOW_SEC', '86400'))
 QUIZ_GLOBAL_MAX = int(os.environ.get('QUIZ_GLOBAL_MAX', '600'))
 QUIZ_GLOBAL_WINDOW_SEC = int(os.environ.get('QUIZ_GLOBAL_WINDOW_SEC', '60'))
-# Each finished quiz is a line in the alerts channel, the way each rating
-# is. Answers never are: ten lines a reader would bury everything else.
+# Each finished quiz is a line in Discord (QUIZ_WEBHOOK_URL's channel, else
+# the alerts one), the way each rating is. Answers never are: ten lines a
+# reader would bury everything else.
 QUIZ_LOG_TO_DISCORD = os.environ.get(
     'QUIZ_LOG_TO_DISCORD', '1'
 ).strip().lower() not in ('0', 'false', 'no', '')
@@ -518,6 +523,22 @@ if LOG_WEBHOOK_URL:
     atexit.register(_discord_handler.close)
 else:
     log.info('LOG_WEBHOOK_URL not set — Discord alerts disabled')
+
+# Finished quizzes get their own channel when one is set, so a busy evening
+# on a quiz doesn't bury the service alerts. Their own logger, so nothing
+# else reaches that channel; it still propagates to journalctl. Without the
+# setting they go to the alerts channel, as before. Quiz warnings (a rate
+# limit tripped) stay with the alerts either way: they are about the service.
+QUIZ_WEBHOOK_URL = os.environ.get('QUIZ_WEBHOOK_URL', '').strip()
+if QUIZ_WEBHOOK_URL:
+    quiz_notify = logging.getLogger('chronicle.quiz')
+    quiz_notify.setLevel(logging.INFO)
+    quiz_notify.propagate = True
+    _quiz_discord_handler = DiscordWebhookHandler(QUIZ_WEBHOOK_URL, username='Case Chronicle Quiz')
+    quiz_notify.addHandler(_quiz_discord_handler)
+    atexit.register(_quiz_discord_handler.close)
+else:
+    quiz_notify = notify
 
 
 # --- Helpers ----------------------------------------------------------------
@@ -1931,7 +1952,7 @@ def quiz_result():
         if aside:
             log.info('%s, set aside: %s', msg, aside)
         else:
-            (notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
+            (quiz_notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
     # ARTIFICIAL: result_seed made-up results per type (quizzes.py), added to
     # the reply only, never stored. With a seed there is no 100%-of-one-reader
     # to hide, so the share is sent from the first result on.

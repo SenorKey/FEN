@@ -32,6 +32,11 @@ There are now **four** webhooks the service uses:
   *different* channel with a *different* webhook URL so the two can be
   rotated independently. If unset, the service runs identically but with
   journalctl as the only log sink.
+- `QUIZ_WEBHOOK_URL` — *optional* channel for finished Case Chronicle
+  quizzes, one line per finish, every quiz in the one channel. Falls back to
+  `LOG_WEBHOOK_URL`. Runs the quiz review sets aside, and every finish while
+  `QUIZ_LOG_TO_DISCORD=0`, stay in journalctl only. Quiz rate-limit warnings
+  stay in the alerts channel. Needs a restart to take effect.
 
 ---
 
