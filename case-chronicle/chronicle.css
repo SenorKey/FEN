@@ -7093,30 +7093,48 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 /* ── reader credits ──
    Words that changed because a reader wrote in through the corrections
-   form. A highlighter band low on each line, so it can't be taken for
-   a glossary word's dotted rule; it fills the line on a hover, a focus
-   or a tap, and chronicle.js puts up a bubble saying which correction
-   it was. The bubble's words are in the markup too (.credit-n, kept off
-   the screen), so a screen reader hears them in line and a page with
-   no script still carries them. The band is clone-broken so every line
-   of a long passage gets its own. */
+   form. A corner mark opens the passage at its top left and another
+   closes it at its bottom right, like the marks a proofreader puts
+   round a change. They rest small and faint, and grow and darken while
+   the passage is hovered, focused or tapped, when chronicle.js also
+   puts up a bubble saying which submission it was. The bubble's words
+   are in the markup too (.credit-n, kept off the screen), so a screen
+   reader hears them in line and a page with no script still carries
+   them.
+
+   The marks are backgrounds, not pseudo-elements. An inline box broken
+   across lines paints its background as one strip laid end to end
+   (box-decoration-break: slice, the default), so a mark at left top
+   lands at the start of the first line and one at right bottom at the
+   end of the last, however the passage wraps. A pseudo-element can be
+   left behind at the end of the line before. The padding is the room
+   the marks stand in, and the equal negative margin keeps the words
+   where they were. The side padding is about half a space, so each
+   mark's upright stands in the middle of the gap between the passage
+   and the words either side, not against the next letter. In em, so it
+   stays half a space at any size. */
+@property --credit-a { syntax: '<number>'; inherits: false; initial-value: 0.3; }
+@property --credit-l { syntax: '<length>'; inherits: false; initial-value: 5px; }
+
 .credit {
-  background-image: linear-gradient(rgb(var(--court-rgb) / 0.18), rgb(var(--court-rgb) / 0.18));
-  background-repeat: no-repeat;
-  background-size: 100% 0.45em;
-  background-position: 0 92%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  --credit-ink: rgb(var(--court-rgb) / var(--credit-a));
+  --credit-w: 1.5px;
+  padding: 2px 0.17em;
+  margin: 0 -0.17em;
+  background:
+    linear-gradient(var(--credit-ink), var(--credit-ink)) left top / var(--credit-l) var(--credit-w) no-repeat,
+    linear-gradient(var(--credit-ink), var(--credit-ink)) left top / var(--credit-w) var(--credit-l) no-repeat,
+    linear-gradient(var(--credit-ink), var(--credit-ink)) right bottom / var(--credit-l) var(--credit-w) no-repeat,
+    linear-gradient(var(--credit-ink), var(--credit-ink)) right bottom / var(--credit-w) var(--credit-l) no-repeat;
   cursor: help;
-  transition: background-size 0.2s ease;
+  transition: --credit-a 0.2s ease, --credit-l 0.2s ease;
 }
 
 .credit:hover,
 .credit:focus-visible,
-.credit.is-on { background-size: 100% 100%; }
+.credit.is-on { --credit-a: 1; --credit-l: 9px; }
 
 .credit:focus { outline: none; }
-.credit:focus-visible { outline: 1px dotted var(--court); outline-offset: 2px; }
 
 /* The bubble: the bookmark's ink-on-paper label, allowed to wrap. The
    script places it over the line under the pointer, or under it when
