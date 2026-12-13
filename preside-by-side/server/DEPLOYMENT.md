@@ -84,6 +84,7 @@ Browser ──POST /api/suggest──> Apache ──proxy──> Python service 
 | `backfill_bar_ids.py` | One-off (idempotent) script: assigns stable 10-char `id`s to bars in `data/presidents/*.json` so the ratings table has a stable foreign key. Re-run after authoring new bars. |
 | `quizzes.py` | The Case Chronicle quizzes: each quiz's question ids and reader types, in page order, and its `result_seed`. Read by `suggest.py` and `quiz_stats.py`. |
 | `quiz_stats.py` | Read-only quiz report: answers per question, labels awarded, runs, finish rate, readers, per day; `--csv answers\|results` dumps the rows. Run as `sudo -u preside python3 quiz_stats.py`. |
+| `quiz_report.py` | Read-only side-by-side report, set-aside runs included: reader types, each question's Yes/Unsure/No, and where readers came from, their devices and browsers (matched to Apache's log), in columns Before/Since a `--split` time, All and Today. `--add-from` adds rows found only in a backup. Run as `sudo python3 quiz_report.py`: it reads the logs as root, then switches to the database's owner before opening it. |
 | `quiz_review.py` | Optional, machine-local, not in the repository (`.gitignore`). If present beside `suggest.py`, it reviews quiz runs and may set one aside: kept in the database with `quarantined = 1` and a reason, left out of every count, and answered as normal. Without it, nothing is set aside. |
 | `requirements.txt` | `flask`, `gunicorn`, `requests`. |
 | `config.env.example` | Template for `/etc/preside-by-side/config.env`. |
