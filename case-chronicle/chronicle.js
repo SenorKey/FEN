@@ -2357,10 +2357,10 @@
 
 
 /* ── the lamp ──
-   A brass wall lamp on the hub and on each case's own page. Its chain
-   switches the whole Chronicle between Daylight and Midnight, and the
-   choice is kept for every page of the Chronicle (see "The light levels
-   and the lamp" in chronicle.css).
+   A brass wall lamp on the hub, on each case's own page and on a
+   case's quiz. Its chain switches the whole Chronicle between Daylight
+   and Midnight, and the choice is kept for every page of the Chronicle
+   (see "The light levels and the lamp" in chronicle.css).
 
    The head of each page that takes part sets data-lamp, and
    data-light="1" for Midnight, before the page is drawn. This block

@@ -772,6 +772,59 @@
   .qz-dist .qz-bar { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 3em; }
 }
 
+/* ═══════════════════════════════════════════════
+   The lamp
+
+   The same lamp as the hub's and the case page's (chronicle.css, "The
+   light levels and the lamp"; chronicle.js draws it into .lamp-mount),
+   hung on the right of the masthead, in with the title: its wall plate
+   at the right edge of the column, the shade beside the crumb and the
+   court line, and the chain down beside the title. It starts up in the
+   masthead's top padding, so all of it, chain and ball too, ends above
+   the bar of views and never lies over a view.
+
+   The court line and the title keep a gutter on their right as wide as
+   the lamp once it is there, so a longer case name wraps before it runs
+   under the shade or the chain. --qz-lamp is the lamp's width.
+
+   Narrower it is smaller, as on the case page; on a phone it is the
+   bulb, in the crumb's row on the right.
+   ═══════════════════════════════════════════════ */
+
+.masthead-view { --qz-lamp: 150px; }
+
+.masthead-view .lamp-mount {
+  position: absolute;
+  top: -44px;
+  right: var(--gut);
+  z-index: 6;
+}
+
+.masthead-view .lamp { width: var(--qz-lamp); }
+
+/* Screen only: on paper there is no lamp (chronicle.css). */
+@media screen {
+  .masthead-view:has(.lamp) :is(.eyebrow, .masthead-title) {
+    padding-right: calc(var(--qz-lamp) + 16px);
+  }
+}
+
+/* With the gutter the court line wraps at some widths it did not
+   before, and a browser will break a case number at its hyphens
+   ("1:25-CV-" / "20757-JB"). The number goes down a line whole. */
+.eyebrow-no { white-space: nowrap; }
+
+@media screen and (width < 1200px) {
+  .masthead-view { --qz-lamp: 110px; }
+  .masthead-view .lamp-pull { --chain-h: 60px; }
+}
+
+@media screen and (width <= 720px) {
+  .masthead-view { --qz-lamp: 44px; }
+  .masthead-view .lamp-mount { top: -12px; right: calc(var(--gut) - 11px); }
+  .masthead-view:has(.lamp) :is(.eyebrow, .masthead-title) { padding-right: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .qz-bar-f,
   .qz-line-dot,
