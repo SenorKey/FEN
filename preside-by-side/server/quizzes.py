@@ -37,13 +37,11 @@ QUIZZES = {
         # result_seed above; 0 removes it.
         'result_seed': 1,
     },
-    # Draft: thirteen questions written 2026-12-13 for Key to cut to ten.
-    # Drop the ids of the three cut from the page here too.
+    # Ten questions, cut by Key on 2026-12-13 from a draft of thirteen.
     'depp-v-heard': {
         'questions': (
-            'named', 'falsity', 'heard-abuser', 'london', 'police',
-            'staged', 'heard-tape', 'depp-tape', 'finger', 'charity',
-            'pirates', 'aquaman', 'juror',
+            'falsity', 'heard-abuser', 'police', 'staged', 'heard-tape',
+            'depp-tape', 'finger', 'charity', 'pirates', 'aquaman',
         ),
         'types': (
             'justice-for-johnny', 'depp-fan', 'knower', 'heard-fan',
