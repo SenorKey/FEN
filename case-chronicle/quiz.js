@@ -18,9 +18,11 @@
    step after.
 
    Everything about the case is read from the page: the questions and
-   what the record shows on each from their attributes, the seven
-   reader types, their lines and their pictures from the list at the
-   end. Nothing here names a case, so another case's quiz page can load
+   what the record shows on each from their attributes, which party
+   sits on which end of the line from data-left and data-right on .qz,
+   and the seven reader types, their places on the line (data-slot),
+   their lines and their pictures from the list at the end. Nothing
+   here names a case or a party, so another case's quiz page can load
    this as it is.
 
    A run is one go at the quiz in one tab: an id made up here and kept
@@ -98,6 +100,11 @@
   const MILD = Number(root.dataset.mild) || 2;
   const KNOWER = Number(root.dataset.knower) || 8;
   const FENCE = Number(root.dataset.fence) || 3;
+  /* The two parties, as the page names them in data-lean-yes and
+     data-lean-no: the plaintiff on the left, as everywhere else in the
+     Chronicle, and the defendant on the right. */
+  const LEFT = root.dataset.left || '';
+  const RIGHT = root.dataset.right || '';
 
   const ANSWER_URL = '/api/suggest/quiz/answer';
   const RESULT_URL = '/api/suggest/quiz/result';
@@ -113,6 +120,11 @@
   const steps = [...questions, end];
   const types = new Map(
     [...root.querySelectorAll('.qz-types [data-type]')].map((li) => [li.dataset.type, li])
+  );
+  /* Which type stands in which place on the line. The places are fixed
+     here; the page says which of its types is in each. */
+  const slots = new Map(
+    [...types.values()].map((li) => [li.dataset.slot, li.dataset.type])
   );
   const go = root.querySelector('.qz-go');
 
@@ -467,7 +479,8 @@
 
   function lean(q, choice) {
     const side = q.dataset[choice === 'yes' ? 'leanYes' : 'leanNo'];
-    return side === 'steven' ? 1 : side === 'doe' ? -1 : 0;
+    if (!side) return 0;
+    return side === RIGHT ? 1 : side === LEFT ? -1 : 0;
   }
 
   function typeOf() {
@@ -483,16 +496,16 @@
       else tilt += lean(q, choice);
     }
 
-    let type;
-    if (tilt >= STRONG) type = 'dgger';
-    else if (tilt >= MILD) type = 'destiny-fan';
-    else if (tilt <= -STRONG) type = 'burnt-bridge';
-    else if (tilt <= -MILD) type = 'doe-fan';
-    else if (match >= KNOWER) type = 'knower';
-    else if (unsure >= FENCE) type = 'fence-sitter';
-    else type = 'made-for-you';
+    let slot;
+    if (tilt >= STRONG) slot = 'right-strong';
+    else if (tilt >= MILD) slot = 'right';
+    else if (tilt <= -STRONG) slot = 'left-strong';
+    else if (tilt <= -MILD) slot = 'left';
+    else if (match >= KNOWER) slot = 'knower';
+    else if (unsure >= FENCE) slot = 'fence';
+    else slot = 'none';
 
-    return { type, tilt };
+    return { type: slots.get(slot), tilt };
   }
 
   /* The one writer for the end card. Each state sets every part, so
@@ -528,9 +541,9 @@
        side they lean to, if they lean enough to be called for it. */
     const at = 50 + Math.max(-5, Math.min(5, tilt)) * 10;
     resLine.style.setProperty('--at', `${at}%`);
-    resLine.dataset.side = tilt <= -MILD ? 'doe' : tilt >= MILD ? 'steven' : '';
+    resLine.dataset.side = tilt <= -MILD ? 'left' : tilt >= MILD ? 'right' : '';
     resLine.querySelector('.qz-line-n span').textContent = name;
-    resLine.classList.toggle('is-hollow', type === 'fence-sitter' || type === 'made-for-you');
+    resLine.classList.toggle('is-hollow', li.dataset.slot === 'fence' || li.dataset.slot === 'none');
   }
 
   /* Worked out, drawn and sent when the end card opens; a card already
