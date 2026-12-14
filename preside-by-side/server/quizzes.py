@@ -8,9 +8,9 @@ Every value a quiz page sends is one of a closed set, so the counts can
 only ever be counts of questions and reader types the page really offers.
 A question id is the data-q on its <section>, in page order. A type is the
 data-type in the list at the end of the page, in the order of the line
-drawn under the result (Doe's side first), then the two that sit in the
-middle without a lean. Changing either on the page means changing it here
-too, or the service refuses it.
+drawn under the result (the plaintiff's side first), then the two that sit
+in the middle without a lean. Changing either on the page means changing it
+here too, or the service refuses it.
 
 Adding a quiz: a row here, keyed by the data-quiz on its .qz.
 
@@ -35,6 +35,21 @@ QUIZZES = {
         ),
         # ARTIFICIAL: one made-up result per type, added 2026-11-27. See
         # result_seed above; 0 removes it.
+        'result_seed': 1,
+    },
+    # Draft: thirteen questions written 2026-12-13 for Key to cut to ten.
+    # Drop the ids of the three cut from the page here too.
+    'depp-v-heard': {
+        'questions': (
+            'named', 'falsity', 'heard-abuser', 'london', 'police',
+            'staged', 'heard-tape', 'depp-tape', 'finger', 'charity',
+            'pirates', 'aquaman', 'juror',
+        ),
+        'types': (
+            'justice-for-johnny', 'depp-fan', 'knower', 'heard-fan',
+            'stand-with-amber', 'fence-sitter', 'made-for-you',
+        ),
+        # ARTIFICIAL, as for Doe. See result_seed above; 0 removes it.
         'result_seed': 1,
     },
 }

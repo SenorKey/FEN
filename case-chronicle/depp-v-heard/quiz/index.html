@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <script>(function(){var r=document.documentElement;r.setAttribute('data-lamp','');try{var l=localStorage.getItem('cc-light');if(/^[1-3]$/.test(l))r.setAttribute('data-light','1')}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- A draft: thirteen questions to be cut to ten. Kept out of search,
+         the sitemap and the case page until then. -->
+    <meta name="robots" content="noindex">
+
+    <!-- The Case Intuition Quiz for this case. Not one of the four views:
+         it is the door in front of them, so its masthead offers the four
+         views underneath without marking any as the current one.
+
+         chronicle.css gives it the Chronicle's stock, inks and cards,
+         depp-v-heard.css this case's own inks, and quiz.css lays out the
+         questions. Nothing in the shared two names a case. Everything
+         about this case, the questions, the record's answers and which
+         way a wrong answer leans, is in this file. -->
+    <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261211c">
+    <link rel="stylesheet" href="/case-chronicle/depp-v-heard/depp-v-heard.css?v=20261211c">
+    <link rel="stylesheet" href="/case-chronicle/quiz.css?v=20261213b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <meta name="description"
+        content="Thirteen yes-or-no questions about the Johnny Depp and Amber Heard trial, Depp v. Heard, answered from the court record, with how other readers answered each one.">
+    <link rel="canonical" href="https://frontendneeded.com/case-chronicle/depp-v-heard/quiz/">
+
+    <meta property="og:site_name" content="Case Chronicle">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://frontendneeded.com/case-chronicle/depp-v-heard/quiz/">
+    <meta property="og:title" content="Johnny Depp and Amber Heard trial quiz: what does the Depp v. Heard record say?">
+    <meta property="og:description"
+        content="Thirteen yes-or-no questions about the Johnny Depp and Amber Heard trial, Depp v. Heard, answered from the court record, with how other readers answered each one.">
+    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Case Chronicle, beside five bound volumes standing on a shelf.">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>Johnny Depp and Amber Heard trial quiz: what does the Depp v. Heard record say?</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TVD9746XT1');
+    </script>
+</head>
+
+<body data-case="depp-v-heard">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <nav class="site-nav">
+        <a href="/" class="nav-home">FEN</a>
+        <div class="nav-dropdown">
+            <span class="nav-dropdown-toggle" tabindex="0">Projects &rsaquo;</span>
+            <div class="nav-dropdown-menu">
+                <a href="/case-chronicle" class="active">Case Chronicle</a>
+                <a href="/fresh-pull">Fresh Pull</a>
+                <a href="/match-analysis-ad">Match Analysis</a>
+                <a href="/preside-by-side-ad">Preside by Side</a>
+                <a href="/tarella-notes">Tarella Notes</a>
+                <a href="/wfpc">WF Price Checker</a>
+            </div>
+        </div>
+        <a href="/my-kings-cadence">NFL</a>
+        <a href="/todo-tensor/">To-do</a>
+        <a class="nav-mark" href="/case-chronicle/" title="Case Chronicle home"><img src="/case-chronicle/mark.svg?v=20261020a" alt="Case Chronicle" width="46" height="27"></a>
+        <a href="/hire-me">Hire Me</a>
+    </nav>
+
+    <main id="main-content">
+
+        <header class="masthead masthead-view masthead-books" id="top">
+            <div class="wrap">
+                <p class="crumb"><a href="/case-chronicle/depp-v-heard/">&larr;&nbsp; Depp v. Heard</a></p>
+                <p class="eyebrow">Circuit Court of Fairfax County, Virginia &middot; No. CL-2019-0002911</p>
+                <h1 class="masthead-title">Depp <em>v.</em> Heard</h1>
+                <!-- The lamp, as on the case's own page: chronicle.js draws
+                     it in, quiz.css hangs it on the right beside the title. -->
+                <div class="lamp-mount"></div>
+
+                <nav class="views" aria-label="Views of this case">
+                    <a class="view" href="/case-chronicle/depp-v-heard/flow/">
+                        <span class="view-t">TLDR View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/depp-v-heard/chronology/">
+                        <span class="view-t">Chronological View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/depp-v-heard/argument/">
+                        <span class="view-t">Argument View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/depp-v-heard/courtroom/">
+                        <span class="view-t">Courtroom View</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+             The quiz
+
+             Built the way the Doe v. Bonnell quiz is, and read by the same
+             quiz.js and quiz.css; that page's notes on how the markup works
+             hold here too. In short, per question:
+
+               data-q          the id the server counts answers under,
+                               listed in quizzes.py beside suggest.py.
+                               Reword a question enough to change what it
+                               asks and it needs a new id.
+               data-record     what the record shows: yes or no. (Open,
+                               for a question no court decided, is
+                               possible too; none here is.)
+               data-lean-yes   which side a wrong Yes favors, and
+               data-lean-no    which side a wrong No favors: depp, heard,
+                               or nothing for neither.
+
+             data-left and data-right on .qz say which of those names sits
+             on which end of the line drawn under the result: Depp's on
+             the left and Heard's on the right, as everywhere else in the
+             Chronicle.
+
+             The trial record is closed: the case ended on December 19,
+             2022. data-key is the day the answers were last checked
+             against it.
+
+             This page is written by a script outside the site, from the
+             questions kept beside it, so edit the questions there and
+             write the page again rather than editing them here.
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-tree band-quiz" id="quiz" aria-labelledby="quiz-h">
+            <div class="wrap">
+                <div class="qz" data-quiz="depp-v-heard" data-key="2026-12-13"
+                    data-left="depp" data-right="heard"
+                    data-strong="4" data-mild="2" data-knower="8" data-fence="3">
+                    <!-- Marks the quiz as run by quiz.js before question 1
+                         is drawn, so it never flashes up before Start is
+                         pressed. If quiz.js has not run by the time the
+                         page has loaded, the mark comes off and the quiz
+                         works the way it does with no JavaScript. -->
+                    <script>(function (q) { q.classList.add('is-js'); addEventListener('load', function () { if (!q.dataset.ready) q.classList.remove('is-js'); }); })(document.currentScript.parentElement);</script>
+
+                    <div class="qz-intro">
+                        <article class="cf-card cf-c qz-intro-card">
+                            <p class="cf-k">Case Intuition Quiz</p>
+                            <h2 class="qz-intro-h" id="quiz-h">Do you know what the record actually says?</h2>
+                            <p class="cf-b">Thirteen yes-or-no questions about Depp v. Heard, the kind that still get argued in comment sections years after the verdict. Every answer comes from the court record, with the transcript or filing linked so you can check it yourself.</p>
+                            <p class="cf-b">After each one you&rsquo;ll see how other readers answered. At the end you&rsquo;ll find out what kind of reader you are.</p>
+                            <p class="qz-asof">Answers from the court record, final since <span class="mono">December 19, 2022</span></p>
+                            <a class="qz-go" href="#q1">Start <span aria-hidden="true">&darr;</span></a>
+                        </article>
+                    </div>
+
+                    <!-- ── 1 ── -->
+                    <section class="qz-q" id="q1" data-q="named" data-record="no" data-lean-yes="" data-lean-no="" aria-labelledby="q1-h">
+                        <p class="qz-n">Question 1 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q1-h">Did Heard&rsquo;s op-ed name Johnny Depp?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 1</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q1" id="q1-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q1-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q1" id="q1-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q1-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q1" id="q1-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q1-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. The op-ed Heard wrote for The Washington Post in December 2018 never mentions Depp by name, and nobody in the case ever said it did. The court pointed that out when it let the lawsuit go ahead in March 2020, and Depp&rsquo;s own lawyers opened the trial with it: &ldquo;Ms. Heard did not use Mr. Depp&rsquo;s name in the op-ed. She didn&rsquo;t have to.&rdquo;</p>
+                                <p class="cf-b">Their point was that everyone knew who she meant. The op-ed said that &ldquo;two years ago&rdquo; she had become &ldquo;a public figure representing domestic abuse,&rdquo; and two years before that, in 2016, she had accused Depp of abuse during their divorce. That&rsquo;s why the whole case was about what the op-ed implied, not anything it said outright. One of the lines Depp sued over was the online headline, which Heard tweeted a link to the day after it went up.</p>
+                                <p class="cf-b">Leaving the name out was on purpose. The ACLU&rsquo;s Terence Dougherty testified that an ACLU staffer wrote the first draft, and the emails that went around with it said Heard&rsquo;s lawyers should review it &ldquo;for the way I skirted around talking about your marriage,&rdquo; so that nothing in it put her &ldquo;in jeopardy with your NDA,&rdquo; the nondisclosure agreement from the divorce.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://web.archive.org/web/20250811211929id_/https://www.fairfaxcounty.gov/circuit/sites/circuit/files/Assets/Documents/PDF/Opinions/cl-2019-2911-depp-II-v-heard-3-27-2020.pdf#page=2" target="_blank" rel="noopener" aria-label="Letter opinion of March 27, 2020, archived copy, opens as a PDF at page 2">Op. Mar 27, 2020</a> at&nbsp;2
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220412-Opening-statements-and-Christi-Dembrowski.pdf#page=3" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 12, 2022, opens at page 3">Pool TV feed, Apr 12, 2022</a> at&nbsp;3
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220428-Terence-Dougherty-Edward-White-Malcolm-Connolly-Starling-Jenkins.pdf#page=37" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 28, 2022, opens at page 37">Pool TV feed, Apr 28, 2022</a> at&nbsp;37&ndash;38
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220527-Jury-instructions-and-closing-arguments.pdf#page=7" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 27, 2022, opens at page 7">Pool TV feed, May 27, 2022</a> at&nbsp;7</p>
+                            </article>
+                            <a class="qz-next" href="#q2">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 2 ── -->
+                    <section class="qz-q" id="q2" data-q="falsity" data-record="yes" data-lean-yes="" data-lean-no="heard" aria-labelledby="q2-h">
+                        <p class="qz-n">Question 2 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q2-h">Did Depp have to prove the op-ed&rsquo;s hint that he abused Heard was false?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 2</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q2" id="q2-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q2-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q2" id="q2-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q2-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q2" id="q2-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q2-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes, and it was the heart of his case. When the court let the lawsuit go ahead in 2020, it said the hint Depp was suing over was &ldquo;that Mr. Depp abused Ms. Heard.&rdquo; At trial the judge told the jury that Depp carried the <a class="term" href="#t-burden" data-term="t-burden" title="Burden: Which side has to prove a thing. If they do not, they lose that point, even if the other side proves nothing either.">burden</a> on every part of his claim, including this one: &ldquo;are the implications or insinuations about Mr. Depp in Ms. Heard&rsquo;s statements false?&rdquo;</p>
+                                <p class="cf-b">For each of the three lines, he had to show it was more likely than not that the line was false and carried that hint, and then show by <a class="term" href="#t-clear-and-convincing" data-term="t-clear-and-convincing" title="Clear and convincing: A standard of proof above the usual civil one of more likely than not, and below the criminal one of beyond a reasonable doubt.">clear and convincing</a> evidence that Heard wrote it with <a class="term" href="#t-actual-malice" data-term="t-actual-malice" title="Actual malice: Putting a statement out knowing it was false, or with serious doubts about whether it was true. It has nothing to do with spite. A public figure has to prove it.">actual malice</a>, meaning she knew it was false or had &ldquo;a high degree of awareness&rdquo; that it probably was. Heard didn&rsquo;t have to prove anything true. The judge told the jury that neither side had to prove its own words true, and that each side had to prove the words it was suing over false. Heard&rsquo;s lawyer put it plainly in closing: &ldquo;if Amber was abused by Mr. Depp, even one time, then she wins.&rdquo;</p>
+                                <p class="cf-b">The jury found for Depp on all three lines. It was never asked about any one night, so the verdict doesn&rsquo;t say what happened on any of them. What it does say is that Depp proved to that jury that the op-ed&rsquo;s hint about him was more likely false than true.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://web.archive.org/web/20250811211929id_/https://www.fairfaxcounty.gov/circuit/sites/circuit/files/Assets/Documents/PDF/Opinions/cl-2019-2911-depp-II-v-heard-3-27-2020.pdf#page=5" target="_blank" rel="noopener" aria-label="Letter opinion of March 27, 2020, archived copy, opens as a PDF at page 5">Op. Mar 27, 2020</a> at&nbsp;5&ndash;6
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220527-Jury-instructions-and-closing-arguments.pdf#page=3" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 27, 2022, opens at page 3">Pool TV feed, May 27, 2022</a> at&nbsp;3&ndash;8, 44&ndash;45</p>
+                            </article>
+                            <a class="qz-next" href="#q3">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 3 ── -->
+                    <section class="qz-q" id="q3" data-q="heard-abuser" data-record="no" data-lean-yes="depp" data-lean-no="" aria-labelledby="q3-h">
+                        <p class="qz-n">Question 3 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q3-h">Did the jury find that Heard abused Depp?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 3</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q3" id="q3-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q3-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q3" id="q3-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q3-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q3" id="q3-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q3-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. The jury was never asked that. Depp&rsquo;s lawsuit was about whether three lines in Heard&rsquo;s op-ed <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact, put out to other people, that damages someone&rsquo;s reputation.">defamed</a> him, and Heard&rsquo;s <a class="term" href="#t-counterclaim" data-term="t-counterclaim" title="Counterclaim: A claim the person being sued brings back against the person who sued them. Both are tried together as one case.">counterclaim</a> was about three statements Depp&rsquo;s then-lawyer Adam Waldman gave the press in 2020. Neither of them sued over the abuse itself, and none of the questions the jury had to answer asked whether Heard abused Depp.</p>
+                                <p class="cf-b">What the jury did find was that Heard&rsquo;s three lines were false, defamatory and written with actual malice, and it awarded Depp $10 million in <a class="term" href="#t-compensatory" data-term="t-compensatory" title="Compensatory damages: Money meant to make up for harm actually done.">compensatory</a> and $5 million in <a class="term" href="#t-punitive" data-term="t-punitive" title="Punitive damages: Money awarded as punishment, on top of what makes up for the harm. Some states cap it by law, and Virginia is one.">punitive</a> damages. The judge cut the punitive part to $350,000, the most Virginia law allows. It also found that one of Waldman&rsquo;s three statements defamed Heard, and awarded her $2 million.</p>
+                                <p class="cf-b">The jury heard plenty about violence from both sides, including Depp&rsquo;s own testimony about things he said Heard did to him. But a verdict only answers the questions put to it, and whether Heard abused Depp wasn&rsquo;t one of them.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220527-Jury-instructions-and-closing-arguments.pdf#page=3" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 27, 2022, opens at page 3">Pool TV feed, May 27, 2022</a> at&nbsp;3&ndash;6
+                                    &middot; <a class="cite-doc" href="https://web.archive.org/web/20250110130708id_/https://s3.documentcloud.org/documents/23260381/depp-v-heard-depp-brief-virginia-court-of-appeals-11-2-2022.pdf#page=10" target="_blank" rel="noopener" aria-label="Depp's brief to the Court of Appeals of Virginia, November 2, 2022, opens as a PDF at page 2">Depp&rsquo;s appeal brief</a> at&nbsp;2
+                                    &middot; <a class="cite-doc" href="https://www.virginiadefamationlawyer.com/wp-content/uploads/sites/53/2022/11/2022-11-23-Heard-Brief-of-Appellant-VCA.pdf#page=20" target="_blank" rel="noopener" aria-label="Heard's brief to the Court of Appeals of Virginia, November 23, 2022, opens as a PDF at page 9">Heard&rsquo;s appeal brief</a> at&nbsp;9
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/04/Depp-v-Heard-Week-2-Day-7-20-April-2022.pdf#page=26" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 20, 2022, opens at page 26">Pool TV feed, Apr 20, 2022</a> at&nbsp;26</p>
+                            </article>
+                            <a class="qz-next" href="#q4">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 4 ── -->
+                    <section class="qz-q" id="q4" data-q="london" data-record="no" data-lean-yes="depp" data-lean-no="" aria-labelledby="q4-h">
+                        <p class="qz-n">Question 4 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q4-h">Did the Virginia verdict overturn the London ruling?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 4</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q4" id="q4-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q4-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q4" id="q4-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q4-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q4" id="q4-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q4-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. A court in Virginia can&rsquo;t overturn a court in England, and this one never tried. The London case was Depp suing the publisher of The Sun over a 2018 column that called him a &ldquo;wife beater.&rdquo; In November 2020 the judge there ruled the column was &ldquo;substantially true.&rdquo; Of the 14 incidents The Sun relied on, the judge found 12 proved to the civil standard, which means more likely than not. Depp&rsquo;s appeal was refused, and the ruling became final in April 2021.</p>
+                                <p class="cf-b">Heard then asked the Virginia court to hold Depp to that ruling. In August 2021 it said no. Heard hadn&rsquo;t been a party in London, and English libel law works very differently: there it was The Sun that had to prove the column true, while in Virginia it was Depp who had to prove Heard&rsquo;s words false. The same opinion says the court &ldquo;should enforce the UK Court&rsquo;s judgment&rdquo; as far as The Sun goes. Depp just wasn&rsquo;t suing The Sun this time.</p>
+                                <p class="cf-b">So both rulings stand, against different defendants over different words. The Virginia jury was never told how London came out. Heard&rsquo;s lawyers asked during the trial to show it the judgment, and the judge said no. The instructions did draw a line at that date, though: Depp couldn&rsquo;t recover <a class="term" href="#t-damages" data-term="t-damages" title="Damages: Money a court orders one side to pay the other.">damages</a> for any harm after November 2, 2020, the day the London ruling came down.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://caselaw.nationalarchives.gov.uk/ewhc/qb/2020/2911#para_14" target="_blank" rel="noopener" aria-label="Judgment of the High Court in London, November 2, 2020, opens at paragraph 14">[2020] EWHC 2911 (QB)</a> &para;&para;&nbsp;14, 575
+                                    &middot; <a class="cite-doc" href="https://web.archive.org/web/20260705170945id_/https://www.fairfaxcounty.gov/circuit/sites/circuit/files/assets/documents/pdf/opinions/cl-2019-2911-depp-ii-v-heard-08172021.pdf#page=2" target="_blank" rel="noopener" aria-label="Letter opinion of August 17, 2021, archived copy, opens as a PDF at page 2">Op. Aug 17, 2021</a> at&nbsp;2, 5, 9&ndash;10
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220524-Walter-Hamada-Dr-David-Kulber-Richard-Marks-Michael-Spindler-Doug-Bania-Morgan-Night-Dr-Richard-Shaw-Jennifer-Howell-Candy-Goldbronn.pdf#page=133" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 24, 2022, opens at page 133">Pool TV feed, May 24, 2022</a> at&nbsp;133&ndash;134
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220527-Jury-instructions-and-closing-arguments.pdf#page=10" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 27, 2022, opens at page 10">Pool TV feed, May 27, 2022</a> at&nbsp;10
+                                    &middot; <a class="cite-doc" href="https://www.virginiadefamationlawyer.com/wp-content/uploads/sites/53/2022/11/2022-11-23-Heard-Brief-of-Appellant-VCA.pdf#page=49" target="_blank" rel="noopener" aria-label="Heard's brief to the Court of Appeals of Virginia, November 23, 2022, opens as a PDF at page 38">Heard&rsquo;s appeal brief</a> at&nbsp;38</p>
+                            </article>
+                            <a class="qz-next" href="#q5">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 5 ── -->
+                    <section class="qz-q" id="q5" data-q="police" data-record="no" data-lean-yes="heard" data-lean-no="" aria-labelledby="q5-h">
+                        <p class="qz-n">Question 5 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q5-h">Did the police who came to the penthouse in May 2016 see injuries on Heard?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 5</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q5" id="q5-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q5-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q5" id="q5-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q5-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q5" id="q5-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q5-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. Both Los Angeles police officers who came that night, May 21, 2016, testified to seeing no injuries on Heard. Officer Melissa Saenz agreed there were no injuries, no property damage and nothing out of the ordinary, and that seeing either would have meant writing a report. Saenz also testified to seeing no swelling on Heard&rsquo;s face. Officer Tyler Hadden said Heard turned down medical treatment and &ldquo;had no visible injuries.&rdquo;</p>
+                                <p class="cf-b">Both did say Heard had been crying and her face was red. Saenz said that was &ldquo;consistent with her crying,&rdquo; and Hadden agreed, though only &ldquo;from a distance.&rdquo; Heard testified she didn&rsquo;t want to talk to the officers and had a neighbor ask them to leave, because &ldquo;I wanted to protect Johnny.&rdquo; Her friend Raquel Pennington, who was there that night, testified she saw a &ldquo;red swollen cheek,&rdquo; and the jury saw photos of Heard&rsquo;s face that Pennington said showed how Heard looked that evening.</p>
+                                <p class="cf-b">So the record has two sides on what there was to see. What it doesn&rsquo;t have is a police officer who saw an injury.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220426-Tara-Roberts-Dr-Shannon-Curry-Melissa-Saenz.pdf#page=115" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 26, 2022, opens at page 115">Pool TV feed, Apr 26, 2022</a> at&nbsp;115, 120, 139
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220427-Tyler-Hadden-William-Gatlin-Alejandro-Romero-Christian-Carino-Laura-Wasser.pdf#page=8" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 27, 2022, opens at page 8">Pool TV feed, Apr 27, 2022</a> at&nbsp;8
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220516-Amber-Heard-Day-3.pdf#page=57" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 16, 2022, opens at page 57">Pool TV feed, May 16, 2022</a> at&nbsp;57&ndash;58
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220518-Raquel-Pennington-Whitney-Henriquez-Elizabeth-Marz-Melanie-Inglessis-Kristina-Sexton.pdf#page=47" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 18, 2022, opens at page 47">Pool TV feed, May 18, 2022</a> at&nbsp;47</p>
+                            </article>
+                            <a class="qz-next" href="#q6">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 6 ── -->
+                    <section class="qz-q" id="q6" data-q="staged" data-record="no" data-lean-yes="depp" data-lean-no="" aria-labelledby="q6-h">
+                        <p class="qz-n">Question 6 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q6-h">Did the jury find that Heard and her friends staged the penthouse scene?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 6</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q6" id="q6-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q6-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q6" id="q6-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q6-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q6" id="q6-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q6-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. On the one claim like that it was asked about, it found the opposite. In April 2020 Depp&rsquo;s then-lawyer Adam Waldman told the Daily Mail that the night of May 21, 2016 was &ldquo;an ambush, a hoax,&rdquo; and that &ldquo;Amber and her friends spilled a little wine and roughed the place up, got their story straight under the direction of a lawyer and publicist, and then placed a second call to 911.&rdquo; Heard made that statement part of her counterclaim, and the jury found it was false, that Waldman made it with actual malice, and that Waldman was speaking for Depp at the time. It awarded her $2 million.</p>
+                                <p class="cf-b">It was the only one of Heard&rsquo;s three counterclaim statements she won. The other two called her accusations a &ldquo;hoax&rdquo; in general terms, and the jury sided with Depp on those. Raquel Pennington, who was at the penthouse that night, testified that nobody spilled wine to stage the damage.</p>
+                                <p class="cf-b">Depp appealed that part of the verdict, arguing Waldman&rsquo;s words were opinion rather than a statement of fact. No appeals court ever ruled on it, because both appeals were dropped when the two of them settled in December 2022. The verdict doesn&rsquo;t say what did happen that night. It says this version of it was false.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220527-Jury-instructions-and-closing-arguments.pdf#page=4" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 27, 2022, opens at page 4">Pool TV feed, May 27, 2022</a> at&nbsp;4, 6
+                                    &middot; <a class="cite-doc" href="https://web.archive.org/web/20250110130708id_/https://s3.documentcloud.org/documents/23260381/depp-v-heard-depp-brief-virginia-court-of-appeals-11-2-2022.pdf#page=10" target="_blank" rel="noopener" aria-label="Depp's brief to the Court of Appeals of Virginia, November 2, 2022, opens as a PDF at page 2">Depp&rsquo;s appeal brief</a> at&nbsp;2, 6&ndash;7, 26
+                                    &middot; <a class="cite-doc" href="https://www.virginiadefamationlawyer.com/wp-content/uploads/sites/53/2022/11/2022-11-23-Heard-Brief-of-Appellant-VCA.pdf#page=20" target="_blank" rel="noopener" aria-label="Heard's brief to the Court of Appeals of Virginia, November 23, 2022, opens as a PDF at page 9">Heard&rsquo;s appeal brief</a> at&nbsp;9
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220518-Raquel-Pennington-Whitney-Henriquez-Elizabeth-Marz-Melanie-Inglessis-Kristina-Sexton.pdf#page=46" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 18, 2022, opens at page 46">Pool TV feed, May 18, 2022</a> at&nbsp;46</p>
+                            </article>
+                            <a class="qz-next" href="#q7">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 7 ── -->
+                    <section class="qz-q" id="q7" data-q="heard-tape" data-record="yes" data-lean-yes="" data-lean-no="heard" aria-labelledby="q7-h">
+                        <p class="qz-n">Question 7 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q7-h">Did the jury hear a recording of Heard saying she hit Depp?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 7</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q7" id="q7-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q7-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q7" id="q7-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q7-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q7" id="q7-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q7-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes. Depp&rsquo;s lawyers played it while Depp was on the stand. On it Heard says, &ldquo;I&rsquo;m sorry that I didn&rsquo;t hit you across the face in a proper slap, but I was hitting you,&rdquo; and when Depp says she starts physical fights, she answers, &ldquo;I did start a physical fight.&rdquo;</p>
+                                <p class="cf-b">Heard&rsquo;s own lawyer played the same recording again when Heard testified, so she could explain it. Heard said she was describing a night she was trying to hold their bedroom door shut while Depp forced his way through, hitting his arms and body as he did, and pointing out &ldquo;the difference between a punch, which Johnny did often, and me having to hit him in my defense.&rdquo;</p>
+                                <p class="cf-b">So the jury had the recording and both readings of it: Depp&rsquo;s, that she was the one who started fights, and Heard&rsquo;s, that she was hitting back.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/04/Depp-v-Heard-Week-2-Day-7-20-April-2022.pdf#page=39" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 20, 2022, opens at page 39">Pool TV feed, Apr 20, 2022</a> at&nbsp;39&ndash;40
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220516-Amber-Heard-Day-3.pdf#page=21" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 16, 2022, opens at page 21">Pool TV feed, May 16, 2022</a> at&nbsp;21&ndash;22</p>
+                            </article>
+                            <a class="qz-next" href="#q8">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 8 ── -->
+                    <section class="qz-q" id="q8" data-q="depp-tape" data-record="yes" data-lean-yes="" data-lean-no="depp" aria-labelledby="q8-h">
+                        <p class="qz-n">Question 8 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q8-h">Did the jury hear a recording of Depp saying he headbutted Heard?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 8</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q8" id="q8-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q8-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q8" id="q8-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q8-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q8" id="q8-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q8-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes. Heard&rsquo;s lawyer played it while cross-examining Depp. On it Heard says, &ldquo;You can headbutt somebody who&rsquo;s screaming,&rdquo; and Depp answers, &ldquo;I head-butted you in the [expletive] forehead,&rdquo; and then, &ldquo;That doesn&rsquo;t break a nose.&rdquo;</p>
+                                <p class="cf-b">Depp didn&rsquo;t deny saying it. &ldquo;I did say those words,&rdquo; he told the jury, but he said he &ldquo;was using the words that Ms. Heard was using,&rdquo; that it was &ldquo;not an intentional headbutt,&rdquo; and that &ldquo;if you want to have a peaceful conversation with Ms. Heard, you might have to placate just a little bit.&rdquo; Just before the tape was played, asked about a night in December 2015, he had said their heads might have bumped while he was restraining her, but that a headbutt is &ldquo;a pretty extreme definition of that.&rdquo;</p>
+                                <p class="cf-b">The jury heard both the words and Depp&rsquo;s explanation of them.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/04/Depp-v-Heard-Week-2-Day-8-Thu-21-April-2022.pdf#page=86" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 21, 2022, opens at page 86">Pool TV feed, Apr 21, 2022</a> at&nbsp;86&ndash;88</p>
+                            </article>
+                            <a class="qz-next" href="#q9">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 9 ── -->
+                    <section class="qz-q" id="q9" data-q="finger" data-record="no" data-lean-yes="depp" data-lean-no="" aria-labelledby="q9-h">
+                        <p class="qz-n">Question 9 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q9-h">Has a court found that Heard cut off the tip of Depp&rsquo;s finger?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 9</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q9" id="q9-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q9-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q9" id="q9-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q9-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q9" id="q9-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q9-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. The only court that decided who was responsible found it wasn&rsquo;t Heard. In London the judge wrote, &ldquo;I do not accept that Ms Heard was responsible for the injury to Mr Depp&rsquo;s finger,&rdquo; noting that Depp&rsquo;s first account, a text to his doctor, said he cut his finger, not that she did.</p>
+                                <p class="cf-b">In Virginia the jury heard both accounts of that night in Australia in March 2015. Depp testified that Heard threw a large vodka bottle that shattered on his hand and took the fingertip off, and that he told the emergency room doctor he had caught it in an accordion door because he &ldquo;didn&rsquo;t want to get her in trouble.&rdquo; Heard testified she didn&rsquo;t think she threw anything at him, that she watched Depp smash a wall phone against the wall, and that the next day she found him with his hand wrapped and part of a finger missing, telling her, &ldquo;Look what you made me do.&rdquo;</p>
+                                <p class="cf-b">The jury was never asked about the finger, and nothing in its verdict says what happened to it.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://caselaw.nationalarchives.gov.uk/ewhc/qb/2020/2911#para_370" target="_blank" rel="noopener" aria-label="Judgment of the High Court in London, November 2, 2020, opens at paragraph 370">[2020] EWHC 2911 (QB)</a> &para;&nbsp;370
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/04/Depp-v-Heard-Week-2-Day-7-20-April-2022.pdf#page=26" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 20, 2022, opens at page 26">Pool TV feed, Apr 20, 2022</a> at&nbsp;26&ndash;28
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220505-Amber-Heard-Day-2.pdf#page=63" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 5, 2022, opens at page 63">Pool TV feed, May 5, 2022</a> at&nbsp;63&ndash;66</p>
+                            </article>
+                            <a class="qz-next" href="#q10">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 10 ── -->
+                    <section class="qz-q" id="q10" data-q="charity" data-record="no" data-lean-yes="heard" data-lean-no="" aria-labelledby="q10-h">
+                        <p class="qz-n">Question 10 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q10-h">Has Heard paid all $7 million of her divorce settlement to charity?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 10</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q10" id="q10-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q10-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q10" id="q10-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q10-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q10" id="q10-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q10-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. Heard&rsquo;s divorce settlement was $7 million, and she said publicly she would give all of it to charity, half to the ACLU and half to Children&rsquo;s Hospital Los Angeles. The ACLU&rsquo;s witness testified that about $1.3 million had come in under her name. Of that, $100,000 had been paid by Depp, and $500,000 came through a donor fund. Heard testified that was Elon Musk, her boyfriend at the time, giving in her name, and that it didn&rsquo;t count toward her pledge. The hospital&rsquo;s witness said it had received $250,000 from her, and that her pledge hadn&rsquo;t expired.</p>
+                                <p class="cf-b">Asked about it on the stand, Heard said she hadn&rsquo;t finished paying &ldquo;yet&rdquo; because Depp sued her for $50 million in March 2019. Pressed on why she had talked about the money as donated, she said she uses &ldquo;pledge&rdquo; and &ldquo;donation&rdquo; to mean the same thing.</p>
+                                <p class="cf-b">So she didn&rsquo;t give nothing, and she didn&rsquo;t give it all.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220428-Terence-Dougherty-Edward-White-Malcolm-Connolly-Starling-Jenkins.pdf#page=4" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 28, 2022, opens at page 4">Pool TV feed, Apr 28, 2022</a> at&nbsp;4&ndash;5, 32&ndash;33
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220516-Amber-Heard-Day-3.pdf#page=92" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 16, 2022, opens at page 92">Pool TV feed, May 16, 2022</a> at&nbsp;92, 145, 155, 159
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220524-Walter-Hamada-Dr-David-Kulber-Richard-Marks-Michael-Spindler-Doug-Bania-Morgan-Night-Dr-Richard-Shaw-Jennifer-Howell-Candy-Goldbronn.pdf#page=127" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 24, 2022, opens at page 127">Pool TV feed, May 24, 2022</a> at&nbsp;127&ndash;129</p>
+                            </article>
+                            <a class="qz-next" href="#q11">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 11 ── -->
+                    <section class="qz-q" id="q11" data-q="pirates" data-record="no" data-lean-yes="depp" data-lean-no="" aria-labelledby="q11-h">
+                        <p class="qz-n">Question 11 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q11-h">Did anyone from Disney testify that the op-ed cost Depp Pirates 6?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 11</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q11" id="q11-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q11-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q11" id="q11-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q11-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q11" id="q11-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q11-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. Nobody from Disney testified at the trial. What the jury heard about Pirates of the Caribbean 6 came mostly from Depp&rsquo;s agent, Jack Whigham, who said a deal had been closed for Depp to play Jack Sparrow again for $22.5 million, and that early in 2019 &ldquo;it became clear they were going in a different direction.&rdquo; When Depp&rsquo;s lawyer asked how the op-ed affected Depp&rsquo;s chances at studio roles, the judge didn&rsquo;t let Whigham answer.</p>
+                                <p class="cf-b">On cross-examination Whigham agreed he had never seen a contract for it, and said deals like that are often &ldquo;verbal in nature.&rdquo; Heard&rsquo;s lawyers pointed to a news report from October 2018, two months before the op-ed, saying Depp was already out as Jack Sparrow, which Depp said he hadn&rsquo;t known about. And Depp agreed on the stand that even for &ldquo;$300 million and a million alpacas,&rdquo; nothing would get him back to make another Pirates film with Disney.</p>
+                                <p class="cf-b">The jury did award Depp $10 million in compensatory damages, but it didn&rsquo;t say what that money was for, so nothing in the verdict ties any of it to Pirates.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220502-Travis-McGivern-Jack-Whigham-Richard-Marks-Doug-Bania-Erin-Falati-nee-Boerum.pdf#page=30" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 2, 2022, opens at page 30">Pool TV feed, May 2, 2022</a> at&nbsp;30, 34, 36, 40
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/04/Depp-v-Heard-Week-2-Day-7-20-April-2022.pdf#page=77" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, April 20, 2022, opens at page 77">Pool TV feed, Apr 20, 2022</a> at&nbsp;77&ndash;78
+                                    &middot; <a class="cite-doc" href="https://web.archive.org/web/20250110130708id_/https://s3.documentcloud.org/documents/23260381/depp-v-heard-depp-brief-virginia-court-of-appeals-11-2-2022.pdf#page=10" target="_blank" rel="noopener" aria-label="Depp's brief to the Court of Appeals of Virginia, November 2, 2022, opens as a PDF at page 2">Depp&rsquo;s appeal brief</a> at&nbsp;2</p>
+                            </article>
+                            <a class="qz-next" href="#q12">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 12 ── -->
+                    <section class="qz-q" id="q12" data-q="aquaman" data-record="no" data-lean-yes="heard" data-lean-no="" aria-labelledby="q12-h">
+                        <p class="qz-n">Question 12 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q12-h">Did Warner Bros. testify that Heard&rsquo;s Aquaman 2 role was cut because of Depp?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 12</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q12" id="q12-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q12-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q12" id="q12-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q12-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q12" id="q12-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q12-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. Warner Bros.&rsquo; witness, Walter Hamada, who ran its DC film production, testified the opposite. He said the size of Heard&rsquo;s role was settled early in writing the script, in 2018, and that the movie was always built around Jason Momoa and Patrick Wilson, &ldquo;always pitched as a buddy comedy&rdquo; between them. Her role was never reduced, he said, and her pay wasn&rsquo;t affected by anything Depp, Waldman or anyone speaking for Depp said. The studio did take weeks to pick up her option, over worries about her &ldquo;chemistry&rdquo; with Momoa. Asked what part her dispute with Depp played in that, Hamada said, &ldquo;There was none from our end.&rdquo;</p>
+                                <p class="cf-b">On cross-examination Hamada agreed that Heard tested well with audiences and that, as far as he knew, the production &ldquo;went very smoothly.&rdquo; Heard testified that she ended up with &ldquo;a very pared-down version of that role,&rdquo; with scenes taken out of later versions of the script. When she started to say the studio &ldquo;didn&rsquo;t want to include me,&rdquo; the judge sustained an objection to it as <a class="term" href="#t-hearsay" data-term="t-hearsay" title="Hearsay: Repeating what someone said outside court to prove it was true. Generally not allowed, with many exceptions.">hearsay</a>. The next day she said Warner Bros. &ldquo;released me from my contract, and I fought to stay in it, and they kept me in it.&rdquo; Hamada had testified she was never released.</p>
+                                <p class="cf-b">So the record has Heard saying her part shrank, and the studio saying it was never cut and that Depp had nothing to do with its decisions.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220524-Walter-Hamada-Dr-David-Kulber-Richard-Marks-Michael-Spindler-Doug-Bania-Morgan-Night-Dr-Richard-Shaw-Jennifer-Howell-Candy-Goldbronn.pdf#page=16" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 24, 2022, opens at page 16">Pool TV feed, May 24, 2022</a> at&nbsp;16&ndash;19, 23
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220516-Amber-Heard-Day-3.pdf#page=110" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 16, 2022, opens at page 110">Pool TV feed, May 16, 2022</a> at&nbsp;110&ndash;111
+                                    &middot; <a class="cite-doc" href="https://reportingdeppvheard.net/wp-content/uploads/2022/08/20220517-Amber-Heard-Day-4-iO-Tillett-Wright-Raquel-Pennington.pdf#page=97" target="_blank" rel="noopener" aria-label="Pool TV feed transcript, May 17, 2022, opens at page 97">Pool TV feed, May 17, 2022</a> at&nbsp;97</p>
+                            </article>
+                            <a class="qz-next" href="#q13">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 13 ── -->
+                    <section class="qz-q" id="q13" data-q="juror" data-record="no" data-lean-yes="heard" data-lean-no="" aria-labelledby="q13-h">
+                        <p class="qz-n">Question 13 of 13</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q13-h">Was the verdict thrown out over a mix-up with one of the jurors?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 13</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q13" id="q13-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q13-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q13" id="q13-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q13-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q13" id="q13-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q13-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. After the verdict Heard asked for a new trial, partly because Juror 15 didn&rsquo;t match the information on the jury list her lawyers had been given. In July 2022 the judge said no. The summons had gone to that juror&rsquo;s legal name and address, he filled in his questionnaire as himself with his correct birth date, the court vetted him, and both sides spent a full day questioning the jury panel and accepted it. In the order&rsquo;s words, &ldquo;There is no evidence of fraud or wrongdoing.&rdquo;</p>
+                                <p class="cf-b">The judge also said Heard had waited too long. She had the jury list five days before the trial started, and under Virginia law a mistake on that list isn&rsquo;t grounds for a mistrial. And she hadn&rsquo;t shown the mix-up hurt her. The only evidence, the order says, is that this juror and all the others &ldquo;followed their oaths, the Court&rsquo;s instructions, and orders.&rdquo;</p>
+                                <p class="cf-b">Heard&rsquo;s appeal brief, filed that November, didn&rsquo;t raise the juror at all, and both appeals were dropped when the two of them settled in December 2022.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://static.foxnews.com/foxnews.com/content/uploads/2022/07/Amber-Heard-post-trial.pdf" target="_blank" rel="noopener" aria-label="Order of July 13, 2022, on the post-trial motions, opens as a PDF">Order, Jul 13, 2022</a> at&nbsp;1&ndash;3
+                                    &middot; <a class="cite-doc" href="https://www.virginiadefamationlawyer.com/wp-content/uploads/sites/53/2022/11/2022-11-23-Heard-Brief-of-Appellant-VCA.pdf#page=14" target="_blank" rel="noopener" aria-label="Heard's brief to the Court of Appeals of Virginia, November 23, 2022, opens as a PDF at page 3">Heard&rsquo;s appeal brief</a> at&nbsp;3</p>
+                            </article>
+                            <a class="qz-next qz-next-last" href="#qz-end">What kind of reader are you? <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── the end ──
+                         The reader type, worked out by quiz.js from the
+                         answers. The seven types, in the order of the line
+                         drawn under the result, Depp's side on the left and
+                         Heard's on the right; data-slot is each one's place
+                         on it. quiz.js reads the names and lines from here.
+
+                         A data-type is the id the server counts under
+                         (quizzes.py beside suggest.py), so changing one
+                         means changing both. A name alone can change here
+                         freely. The pictures are this case's inks: the
+                         knower's, the fence sitter's and the last one are
+                         the Doe quiz's own. -->
+                    <section class="qz-end" id="qz-end" aria-labelledby="qz-end-h">
+                        <article class="cf-card cf-c qz-res">
+                            <p class="cf-k">What kind of reader you are</p>
+                            <h2 class="qz-res-h" id="qz-end-h">Your reader type</h2>
+                            <p class="qz-res-t" hidden></p>
+                            <div class="qz-line" hidden aria-hidden="true">
+                                <div class="qz-line-bar"><span class="qz-line-dot"></span></div>
+                                <p class="qz-line-n"><span></span></p>
+                            </div>
+                            <div class="qz-dist" hidden></div>
+                            <noscript><p class="cf-b qz-res-ns">Your reader type is worked out by a small script, and scripts are switched off here. Every answer and source above still stands, and the case itself is one click away.</p></noscript>
+                            <div class="qz-acts">
+                                <button class="qz-act qz-again" type="button" hidden>Take it again</button>
+                                <a class="qz-act qz-act-main" href="/case-chronicle/depp-v-heard/">Read the case <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+
+                        <ul class="qz-types" hidden>
+                            <li data-type="justice-for-johnny" data-slot="left-strong"><b>#JusticeForJohnny</b> <span>You came in with a side, and your side had a hashtag.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" text-anchor="middle"><text x="107" y="302" font-size="16" fill="#84403e" fill-opacity="0.22" transform="rotate(-2 107 302)">#</text><text x="34" y="298" font-size="38" fill="#cbafae" fill-opacity="0.11" transform="rotate(6 34 298)">#</text><text x="85" y="129" font-size="14" fill="#84403e" fill-opacity="0.18" transform="rotate(14 85 129)">#</text><text x="34" y="98" font-size="46" fill="#84403e" fill-opacity="0.14" transform="rotate(-5 34 98)">#</text><text x="482" y="274" font-size="14" fill="#cbafae" fill-opacity="0.10" transform="rotate(14 482 274)">#</text><text x="83" y="231" font-size="26" fill="#84403e" fill-opacity="0.20" transform="rotate(7 83 231)">#</text><text x="506" y="331" font-size="38" fill="#cbafae" fill-opacity="0.11" transform="rotate(-10 506 331)">#</text><text x="211" y="343" font-size="46" fill="#84403e" fill-opacity="0.13" transform="rotate(3 211 343)">#</text><text x="38" y="105" font-size="38" fill="#84403e" fill-opacity="0.10" transform="rotate(2 38 105)">#</text><text x="318" y="192" font-size="38" fill="#cbafae" fill-opacity="0.10" transform="rotate(-1 318 192)">#</text><text x="228" y="303" font-size="38" fill="#84403e" fill-opacity="0.12" transform="rotate(-9 228 303)">#</text><text x="23" y="91" font-size="22" fill="#84403e" fill-opacity="0.24" transform="rotate(11 23 91)">#</text><text x="258" y="323" font-size="14" fill="#cbafae" fill-opacity="0.23" transform="rotate(15 258 323)">#</text><text x="663" y="193" font-size="18" fill="#84403e" fill-opacity="0.25" transform="rotate(-2 663 193)">#</text><text x="53" y="310" font-size="22" fill="#84403e" fill-opacity="0.31" transform="rotate(10 53 310)">#</text><text x="301" y="27" font-size="30" fill="#84403e" fill-opacity="0.10" transform="rotate(-9 301 27)">#</text><text x="137" y="217" font-size="16" fill="#cbafae" fill-opacity="0.29" transform="rotate(10 137 217)">#</text><text x="191" y="300" font-size="16" fill="#84403e" fill-opacity="0.19" transform="rotate(-16 191 300)">#</text><text x="124" y="198" font-size="18" fill="#84403e" fill-opacity="0.27" transform="rotate(-7 124 198)">#</text><text x="230" y="138" font-size="26" fill="#cbafae" fill-opacity="0.08" transform="rotate(0 230 138)">#</text><text x="159" y="223" font-size="14" fill="#84403e" fill-opacity="0.09" transform="rotate(-15 159 223)">#</text><text x="678" y="171" font-size="38" fill="#84403e" fill-opacity="0.11" transform="rotate(15 678 171)">#</text><text x="221" y="342" font-size="14" fill="#cbafae" fill-opacity="0.22" transform="rotate(-6 221 342)">#</text><text x="664" y="268" font-size="38" fill="#84403e" fill-opacity="0.11" transform="rotate(2 664 268)">#</text><text x="603" y="219" font-size="22" fill="#84403e" fill-opacity="0.31" transform="rotate(-11 603 219)">#</text><text x="615" y="343" font-size="14" fill="#84403e" fill-opacity="0.23" transform="rotate(-9 615 343)">#</text><text x="86" y="243" font-size="26" fill="#84403e" fill-opacity="0.25" transform="rotate(4 86 243)">#</text><text x="607" y="290" font-size="18" fill="#84403e" fill-opacity="0.23" transform="rotate(6 607 290)">#</text><text x="594" y="330" font-size="30" fill="#cbafae" fill-opacity="0.13" transform="rotate(1 594 330)">#</text><text x="42" y="69" font-size="18" fill="#84403e" fill-opacity="0.31" transform="rotate(8 42 69)">#</text></g></svg></template>
+                            </li>
+                            <li data-type="depp-fan" data-slot="left"><b>Depp fan</b> <span>You lean Depp&rsquo;s way. Not all the way, but you lean.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g fill="#84403e" fill-opacity=".4"><rect x="39" y="337" width="9" height="4" transform="rotate(111 43 339)"/><rect x="672" y="186" width="9" height="4" transform="rotate(169 676 188)"/><rect x="515" y="141" width="6" height="4" transform="rotate(85 518 142)"/><rect x="697" y="172" width="8" height="4" transform="rotate(135 701 174)"/><rect x="251" y="314" width="7" height="4" transform="rotate(55 255 316)"/><rect x="128" y="313" width="6" height="3" transform="rotate(29 131 315)"/><rect x="419" y="300" width="8" height="3" transform="rotate(44 423 301)"/><rect x="47" y="93" width="7" height="3" transform="rotate(31 50 95)"/><rect x="613" y="222" width="6" height="3" transform="rotate(131 616 223)"/><rect x="184" y="324" width="8" height="4" transform="rotate(5 189 326)"/><rect x="183" y="323" width="8" height="4" transform="rotate(135 187 325)"/><rect x="104" y="40" width="6" height="3" transform="rotate(80 106 41)"/><rect x="525" y="258" width="9" height="4" transform="rotate(134 529 260)"/><rect x="557" y="11" width="8" height="3" transform="rotate(138 561 13)"/><rect x="600" y="85" width="11" height="4" transform="rotate(134 605 87)"/><rect x="679" y="111" width="9" height="4" transform="rotate(101 683 112)"/><rect x="280" y="141" width="6" height="3" transform="rotate(78 283 142)"/><rect x="534" y="229" width="10" height="4" transform="rotate(123 539 230)"/><rect x="695" y="11" width="7" height="3" transform="rotate(70 699 12)"/></g><g fill="#cbafae" fill-opacity=".45"><rect x="124" y="236" width="9" height="3" transform="rotate(39 128 238)"/><rect x="569" y="178" width="8" height="3" transform="rotate(1 573 179)"/><rect x="694" y="32" width="8" height="4" transform="rotate(70 698 33)"/><rect x="649" y="301" width="7" height="3" transform="rotate(81 653 303)"/><rect x="121" y="31" width="10" height="4" transform="rotate(87 126 33)"/><rect x="633" y="129" width="6" height="3" transform="rotate(139 636 131)"/><rect x="60" y="48" width="7" height="3" transform="rotate(170 64 49)"/><rect x="349" y="198" width="8" height="3" transform="rotate(107 353 199)"/><rect x="437" y="116" width="6" height="3" transform="rotate(118 441 117)"/><rect x="86" y="33" width="5" height="4" transform="rotate(137 88 35)"/><rect x="201" y="203" width="7" height="3" transform="rotate(144 205 205)"/><rect x="276" y="168" width="9" height="4" transform="rotate(15 281 171)"/><rect x="329" y="44" width="11" height="4" transform="rotate(37 334 46)"/></g><g fill="#6f4a2e" fill-opacity=".3"><rect x="657" y="149" width="6" height="4" transform="rotate(166 659 151)"/><rect x="118" y="278" width="6" height="4" transform="rotate(82 121 280)"/><rect x="61" y="73" width="9" height="4" transform="rotate(118 66 75)"/><rect x="231" y="168" width="7" height="4" transform="rotate(29 234 170)"/><rect x="404" y="114" width="11" height="3" transform="rotate(121 409 115)"/><rect x="476" y="305" width="11" height="3" transform="rotate(178 482 307)"/><rect x="413" y="288" width="7" height="4" transform="rotate(50 416 290)"/><rect x="16" y="235" width="11" height="3" transform="rotate(107 21 236)"/><rect x="353" y="81" width="6" height="3" transform="rotate(68 356 82)"/><rect x="278" y="111" width="10" height="3" transform="rotate(91 283 112)"/><rect x="359" y="321" width="9" height="4" transform="rotate(85 363 323)"/><rect x="129" y="132" width="9" height="3" transform="rotate(81 134 133)"/><rect x="344" y="173" width="7" height="3" transform="rotate(94 347 175)"/><rect x="73" y="66" width="8" height="4" transform="rotate(68 77 68)"/></g></svg></template>
+                            </li>
+                            <li data-type="knower" data-slot="knower"><b>Court case knower</b> <span>You read the transcripts, or you might as well have.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" style="color:#6f4a2e"> <defs><clipPath id="lens7"><circle cx="560" cy="150" r="78"/></clipPath></defs> <g fill="currentColor" fill-opacity=".05"><rect x="30" y="30" width="520" height="6" rx="3"/><rect x="30" y="54" width="470" height="6" rx="3"/><rect x="30" y="78" width="540" height="6" rx="3"/><rect x="30" y="102" width="410" height="6" rx="3"/><rect x="30" y="126" width="500" height="6" rx="3"/><rect x="30" y="150" width="380" height="6" rx="3"/><rect x="30" y="174" width="530" height="6" rx="3"/><rect x="30" y="198" width="450" height="6" rx="3"/><rect x="30" y="222" width="520" height="6" rx="3"/><rect x="30" y="246" width="470" height="6" rx="3"/></g> <g clip-path="url(#lens7)" fill="currentColor" fill-opacity=".22"><circle cx="560" cy="150" r="78" fill-opacity="1" style="fill:var(--tl-card)"/><rect x="-341" y="-54" width="884" height="10" rx="5"/><rect x="-341" y="-13" width="799" height="10" rx="5"/><rect x="-341" y="28" width="918" height="10" rx="5"/><rect x="-341" y="68" width="697" height="10" rx="5"/><rect x="-341" y="109" width="850" height="10" rx="5"/><rect x="-341" y="150" width="646" height="10" rx="5"/><rect x="-341" y="191" width="901" height="10" rx="5"/><rect x="-341" y="232" width="765" height="10" rx="5"/><rect x="-341" y="272" width="884" height="10" rx="5"/><rect x="-341" y="313" width="799" height="10" rx="5"/></g> <g fill="none" stroke="currentColor" opacity=".32"><circle cx="560" cy="150" r="78" stroke-width="5"/><path d="M616 206l58 58" stroke-width="14" stroke-linecap="round"/></g></svg></template>
+                            </li>
+                            <li data-type="heard-fan" data-slot="right"><b>Heard fan</b> <span>You lean Heard&rsquo;s way. Not all the way, but you lean.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g fill="#1a4a3e" fill-opacity=".4"><rect x="675" y="54" width="5" height="4" transform="rotate(33 677 56)"/><rect x="521" y="299" width="10" height="3" transform="rotate(48 526 300)"/><rect x="623" y="199" width="5" height="3" transform="rotate(76 625 200)"/><rect x="286" y="313" width="6" height="4" transform="rotate(71 289 315)"/><rect x="306" y="39" width="8" height="3" transform="rotate(141 310 40)"/><rect x="653" y="323" width="8" height="3" transform="rotate(17 657 324)"/><rect x="129" y="189" width="7" height="3" transform="rotate(64 133 190)"/><rect x="524" y="164" width="9" height="4" transform="rotate(64 529 166)"/><rect x="54" y="40" width="9" height="4" transform="rotate(126 58 42)"/><rect x="153" y="121" width="9" height="4" transform="rotate(150 158 124)"/><rect x="274" y="256" width="9" height="3" transform="rotate(45 279 258)"/><rect x="373" y="123" width="10" height="3" transform="rotate(90 378 125)"/><rect x="10" y="115" width="10" height="3" transform="rotate(91 14 116)"/><rect x="221" y="186" width="10" height="4" transform="rotate(67 226 189)"/></g><g fill="#9fb3ae" fill-opacity=".45"><rect x="367" y="100" width="7" height="4" transform="rotate(78 371 102)"/><rect x="377" y="19" width="11" height="4" transform="rotate(93 382 21)"/><rect x="490" y="25" width="7" height="4" transform="rotate(166 494 27)"/><rect x="39" y="328" width="7" height="3" transform="rotate(39 43 329)"/><rect x="391" y="128" width="10" height="4" transform="rotate(34 396 129)"/><rect x="684" y="71" width="7" height="4" transform="rotate(137 688 73)"/><rect x="470" y="182" width="9" height="3" transform="rotate(166 475 184)"/><rect x="462" y="115" width="7" height="3" transform="rotate(10 465 116)"/><rect x="217" y="17" width="7" height="3" transform="rotate(80 220 18)"/><rect x="646" y="61" width="7" height="3" transform="rotate(25 650 63)"/><rect x="331" y="101" width="8" height="3" transform="rotate(148 335 102)"/><rect x="343" y="273" width="8" height="3" transform="rotate(61 347 274)"/><rect x="100" y="228" width="10" height="3" transform="rotate(97 105 230)"/></g><g fill="#6f4a2e" fill-opacity=".3"><rect x="230" y="206" width="11" height="4" transform="rotate(166 235 208)"/><rect x="597" y="200" width="11" height="4" transform="rotate(173 602 202)"/><rect x="53" y="116" width="7" height="3" transform="rotate(71 56 118)"/><rect x="216" y="205" width="8" height="3" transform="rotate(121 220 207)"/><rect x="318" y="29" width="6" height="4" transform="rotate(133 321 31)"/><rect x="39" y="48" width="9" height="3" transform="rotate(51 44 50)"/><rect x="576" y="210" width="11" height="3" transform="rotate(90 581 211)"/><rect x="348" y="30" width="5" height="4" transform="rotate(105 351 32)"/><rect x="174" y="286" width="9" height="3" transform="rotate(136 178 288)"/><rect x="87" y="313" width="11" height="4" transform="rotate(32 92 314)"/><rect x="232" y="18" width="6" height="3" transform="rotate(152 235 20)"/><rect x="32" y="261" width="5" height="4" transform="rotate(177 35 263)"/><rect x="173" y="185" width="6" height="3" transform="rotate(155 175 186)"/><rect x="16" y="134" width="9" height="3" transform="rotate(144 20 135)"/><rect x="172" y="179" width="11" height="3" transform="rotate(100 177 181)"/><rect x="569" y="281" width="6" height="3" transform="rotate(32 572 282)"/><rect x="219" y="111" width="10" height="4" transform="rotate(95 224 113)"/><rect x="239" y="328" width="11" height="4" transform="rotate(162 244 330)"/><rect x="396" y="155" width="7" height="3" transform="rotate(27 399 157)"/></g></svg></template>
+                            </li>
+                            <li data-type="stand-with-amber" data-slot="right-strong"><b>#IStandWithAmber</b> <span>You came in with a side, and your side had a hashtag.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" text-anchor="middle"><text x="676" y="335" font-size="14" fill="#1a4a3e" fill-opacity="0.19" transform="rotate(-11 676 335)">#</text><text x="574" y="304" font-size="26" fill="#1a4a3e" fill-opacity="0.26" transform="rotate(3 574 304)">#</text><text x="124" y="166" font-size="38" fill="#9fb3ae" fill-opacity="0.13" transform="rotate(0 124 166)">#</text><text x="271" y="331" font-size="26" fill="#9fb3ae" fill-opacity="0.31" transform="rotate(-4 271 331)">#</text><text x="659" y="322" font-size="38" fill="#1a4a3e" fill-opacity="0.13" transform="rotate(2 659 322)">#</text><text x="177" y="34" font-size="30" fill="#1a4a3e" fill-opacity="0.08" transform="rotate(-4 177 34)">#</text><text x="370" y="209" font-size="46" fill="#9fb3ae" fill-opacity="0.13" transform="rotate(13 370 209)">#</text><text x="693" y="340" font-size="18" fill="#1a4a3e" fill-opacity="0.31" transform="rotate(8 693 340)">#</text><text x="359" y="194" font-size="46" fill="#1a4a3e" fill-opacity="0.13" transform="rotate(2 359 194)">#</text><text x="651" y="262" font-size="46" fill="#9fb3ae" fill-opacity="0.12" transform="rotate(10 651 262)">#</text><text x="592" y="312" font-size="26" fill="#1a4a3e" fill-opacity="0.29" transform="rotate(-6 592 312)">#</text><text x="567" y="297" font-size="38" fill="#1a4a3e" fill-opacity="0.09" transform="rotate(0 567 297)">#</text><text x="660" y="229" font-size="16" fill="#1a4a3e" fill-opacity="0.29" transform="rotate(-16 660 229)">#</text><text x="578" y="351" font-size="16" fill="#9fb3ae" fill-opacity="0.19" transform="rotate(-7 578 351)">#</text><text x="171" y="311" font-size="16" fill="#1a4a3e" fill-opacity="0.29" transform="rotate(-7 171 311)">#</text><text x="585" y="334" font-size="14" fill="#9fb3ae" fill-opacity="0.24" transform="rotate(-15 585 334)">#</text><text x="71" y="337" font-size="14" fill="#9fb3ae" fill-opacity="0.19" transform="rotate(-4 71 337)">#</text><text x="102" y="331" font-size="18" fill="#1a4a3e" fill-opacity="0.25" transform="rotate(3 102 331)">#</text><text x="564" y="107" font-size="14" fill="#1a4a3e" fill-opacity="0.09" transform="rotate(8 564 107)">#</text><text x="92" y="136" font-size="14" fill="#1a4a3e" fill-opacity="0.22" transform="rotate(3 92 136)">#</text><text x="46" y="112" font-size="38" fill="#9fb3ae" fill-opacity="0.13" transform="rotate(-1 46 112)">#</text><text x="85" y="172" font-size="18" fill="#9fb3ae" fill-opacity="0.25" transform="rotate(-0 85 172)">#</text><text x="241" y="311" font-size="30" fill="#1a4a3e" fill-opacity="0.09" transform="rotate(-3 241 311)">#</text><text x="26" y="208" font-size="18" fill="#1a4a3e" fill-opacity="0.27" transform="rotate(-12 26 208)">#</text><text x="132" y="174" font-size="22" fill="#9fb3ae" fill-opacity="0.25" transform="rotate(14 132 174)">#</text><text x="702" y="102" font-size="46" fill="#1a4a3e" fill-opacity="0.08" transform="rotate(-9 702 102)">#</text><text x="488" y="117" font-size="18" fill="#1a4a3e" fill-opacity="0.07" transform="rotate(-12 488 117)">#</text><text x="140" y="101" font-size="22" fill="#9fb3ae" fill-opacity="0.18" transform="rotate(-1 140 101)">#</text><text x="540" y="95" font-size="38" fill="#1a4a3e" fill-opacity="0.11" transform="rotate(-14 540 95)">#</text><text x="79" y="288" font-size="30" fill="#9fb3ae" fill-opacity="0.07" transform="rotate(-12 79 288)">#</text></g></svg></template>
+                            </li>
+                            <li data-type="fence-sitter" data-slot="fence"><b>Fence sitter</b> <span>You&rsquo;d rather not say. To be fair, two courts looked at this and landed in different places.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--foot" aria-hidden="true" focusable="false" style="color:#6f4a2e"> <defs><pattern id="fa12" width="28" height="72" patternUnits="userSpaceOnUse"> <path d="M7 72V22l7-10 7 10v50" style="fill:var(--tl-card)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></pattern></defs> <g opacity=".55"><rect x="0" y="32" width="100%" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/> <rect x="0" y="54" width="100%" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/> <rect width="100%" height="100%" fill="url(#fa12)"/></g></svg></template>
+                            </li>
+                            <li data-type="made-for-you" data-slot="none"><b>Case Chronicle was made for you tbh&hellip;</b> <span>Strong opinions, no team. The <a href="/case-chronicle/depp-v-heard/flow/">TLDR View</a> has some news for you.</span>
+                                <template class="qz-art-src"><span class="qz-art qz-art--books" aria-hidden="true"></span></template>
+                            </li>
+                        </ul>
+                    </section>
+
+                </div>
+
+                <div class="sect-nav">
+                    <a class="sect-nav-b sect-nav-prev" href="/case-chronicle/depp-v-heard/" aria-label="Back to the case page for Depp v. Heard">
+                        <span class="sect-nav-a" aria-hidden="true">&larr;</span>
+                        <span class="sect-nav-l">Back to</span>
+                        <span class="sect-nav-t">the case</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             Notes
+
+             The case page's notes, copied whole with the
+             corrections form, so a reader who thinks an answer
+             here is wrong can say so from this page. It still
+             files against the case, from data-case on <body>.
+             Change the notes on the case page, its four views
+             and this page together.
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-notes" id="notes" aria-labelledby="notes-h">
+            <div class="wrap">
+                <p class="kicker">Notes</p>
+                <h2 class="section-title" id="notes-h">How this was made, and what it leaves out</h2>
+
+                <div class="notes-grid">
+                    <div class="note">
+                        <h3>Source</h3>
+                        <p>Built from the Fairfax County Circuit Court record: the complaint and counterclaim, the court&rsquo;s published letter opinions, the pre&#8209;trial orders and the verdict form.</p>
+                        <p>Two depositions are quoted: hers from the 2016 California divorce, a copy stamped as a filed exhibit, and his from Fairfax in November 2020. Both are cited by page and line.</p>
+                        <p>Trial testimony comes from pool&#8209;feed transcripts, which warn on every front page that they are professionally transcribed but <em>not</em> official; they are cited by date for that reason. What they record was still broadcast from open court &mdash; the one part of this record with no provenance problem.</p>
+                    </div>
+                    <div class="note">
+                        <h3>What is sealed</h3>
+                        <p>Some exhibits were admitted under seal, and some were unsealed only after trial, in batches. Which is which needs establishing before anything here relies on it.</p>
+                        <p>Neither deposition was unsealed by order, and his is marked <em>confidential pursuant to protective order</em> &mdash; much of it was later played in open court, but the copy does not say which parts. They reached the public by being bought from the court clerk, much of that crowdfunded by one side&rsquo;s supporters: a weaker chain than the docket archive the other cases here are built from, and worth knowing before trusting any of it.</p>
+                    </div>
+                    <div class="note">
+                        <h3>Names</h3>
+                        <p>Both parties are public figures who litigated in public and testified under their own names, so no pseudonyms are needed. The testimony includes detailed accounts of violence on both sides; this page will cite and summarize them rather than reproduce them.</p>
+                    </div>
+                    <div class="note">
+                        <h3>What this is not</h3>
+                        <p>Not legal advice, not a finding, and not a verdict. A jury verdict is what a jury found on the questions put to it, which is narrower than what this case is popularly taken to have settled. Where the record does not reach, this page says so and stops.</p>
+                    </div>
+                </div>
+
+<!-- Corrections intake. Posts to /api/suggest/case, which is the
+                     same service and the same gates as the Preside by Side
+                     form: origin allowlist, per-IP and global rate limits, and
+                     a honeypot that is hidden with CSS rather than type=hidden
+                     so naive bots still fill it. -->
+                <div class="fix">
+                    <h3 class="fix-h">Tell me what I got wrong</h3>
+                    <p class="fix-n">If something here is <strong>missed</strong>, <strong>misrepresented</strong> or
+                        <strong>unfairly portrayed</strong>, let me know. Point me at a filing or record and I will verify it
+                        on my end. I actively look to correct, improve and remain unbiased.</p>
+
+                    <form class="fix-form" id="fix-form" novalidate>
+                        <fieldset class="fix-kind">
+                            <legend>Type of issue</legend>
+                            <label><input type="radio" name="kind" value="missed" checked><span>Missed</span></label>
+                            <label><input type="radio" name="kind" value="misrepresented"><span>Misrepresented</span></label>
+                            <label><input type="radio" name="kind" value="unfairly portrayed"><span>Unfairly portrayed</span></label>
+                        </fieldset>
+
+                        <textarea class="fix-in fix-detail" name="detail" rows="4" maxlength="1500" required
+                            aria-label="What this page gets wrong"
+                            placeholder="Describe the issue. Reference publicly accessible information if you can."></textarea>
+
+                        <input type="url" class="fix-in" name="source" maxlength="500"
+                            aria-label="Link to the filing (optional)"
+                            placeholder="Link to a filing, if you have one &mdash; optional">
+
+
+                        <input type="text" class="fix-in" name="alias" maxlength="40" autocomplete="off"
+
+                            aria-label="An alias to credit you by (optional)"
+
+                            placeholder="Alias &mdash; your glory if this makes the page">
+
+                        <!-- Honeypot: real readers leave this empty, most bots fill
+                             every field they can see. -->
+                        <div class="fix-hp" aria-hidden="true">
+                            <label>Leave this field empty
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </label>
+                        </div>
+
+                        <!-- Disabled until chronicle.js turns it on. A form with no
+                             action is not inert: without the script a press, or
+                             Enter in the link field, would send everything typed
+                             here to this page's own address in the query string.
+                             Disabled, neither does anything, and the line beside
+                             the button says why. -->
+                        <div class="fix-foot">
+                            <button type="submit" class="fix-send" disabled>Send correction</button>
+                            <p class="fix-status" id="fix-status" role="status" aria-live="polite"></p>
+                            <noscript><p class="fix-status">This form needs JavaScript to send, and it is switched off here.</p></noscript>
+                        </div>
+                    </form>
+
+                    <p class="fix-p">No account and no email, and the alias can be anything or left empty. The submission stores what you typed, your
+                        address and your browser string, to make abuse traceable and for nothing else.</p>
+                </div>
+
+                <p class="notes-updated">Record reviewed through <span class="mono">September 28, 2026</span>. The case ended on December 19, 2022, and nothing has been filed in it since, so this page is complete as to the docket &mdash; which is not the same as complete.</p>
+            </div>
+        </section>
+
+        <footer class="page-foot">
+            <div class="wrap">
+                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">Depp v. Heard, No. CL-2019-0002911 (Va. Cir. Ct., Fairfax Cty.)</p>
+            </div>
+        </footer>
+
+        <!-- The glossary, the same one the TLDR View carries. -->
+        <details class="gloss">
+            <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
+                <span class="gloss-b-i" aria-hidden="true">?</span>
+                <span class="gloss-b-l">Terms</span>
+            </summary>
+            <div class="gloss-p" role="group" aria-label="Plain-English glossary">
+                <p class="gloss-h">Plain English</p>
+                <p class="gloss-n">Words this page uses because the court uses them. Nothing here is
+                    special to this case.</p>
+
+                <p class="gloss-s">The paperwork</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case.
+                        Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-ecf-no">ECF No.</dt><dd>How a filing is cited: its docket number. A number after a dash,
+                        like 42-4, is an attachment to it &mdash; usually an exhibit.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The document that starts a lawsuit and sets out what the
+                        plaintiff says happened. An <em>amended complaint</em> replaces it.</dd></div>
+                    <div><dt id="t-answer">Answer</dt><dd>The defendant&rsquo;s formal response to the complaint, admitting
+                        or denying each allegation.</dd></div>
+                    <div><dt id="t-declaration">Declaration</dt><dd>A written statement signed under penalty of perjury. It
+                        counts as evidence without the witness appearing in person.</dd></div>
+                    <div><dt id="t-exhibit">Exhibit</dt><dd>A document, screenshot or record attached to a filing as proof
+                        of something asserted in it.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The word-for-word record of a hearing or a deposition. Cited
+                        by page and line, so 55:7 means page 55, line 7.</dd></div>
+                    <div><dt id="t-errata">Errata</dt><dd>A formal correction a witness files to their own sworn testimony
+                        after reading it back.</dd></div>
+                    <div><dt id="t-under-seal">Under seal</dt><dd>Filed with the court but kept off the public record. Both
+                        sides and the judge can read it; nobody else can.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How a case moves</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion">Motion</dt><dd>A formal request that the court do something. The other side
+                        files an <em>opposition</em>; the moving side may then file a <em>reply</em>.</dd></div>
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage where each side must hand over relevant evidence to
+                        the other. It has a deadline, and missing it matters.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Sworn question-and-answer, out of court, recorded by a court
+                        reporter. Lawyers for both sides attend; there is no judge.</dd></div>
+                    <div><dt id="t-subpoena">Subpoena</dt><dd>A court order compelling someone who is not a party to hand
+                        over documents or give testimony.</dd></div>
+                    <div><dt id="t-evidentiary-hearing">Evidentiary hearing</dt><dd>A hearing where witnesses actually testify and are
+                        cross-examined, rather than lawyers simply arguing.</dd></div>
+                    <div><dt id="t-protective-order">Protective order</dt><dd>An order limiting what either side may do with the
+                        material it receives in discovery.</dd></div>
+                    <div><dt id="t-magistrate-judge">Magistrate judge</dt><dd>A judge who handles pre-trial matters. On some
+                        questions they recommend, and the district judge decides.</dd></div>
+                    <div><dt id="t-paperless-order">Paperless order</dt><dd>A short ruling typed straight onto the docket. It has no
+                        document behind it, which is why some entries here do not link.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The motions that can end things</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>Argues the case cannot proceed even if everything
+                        alleged is true &mdash; usually because the court lacks power to hear it.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>Argues the facts are not genuinely in dispute, so the
+                        judge can decide without a trial. If facts <em>are</em> disputed, it fails.</dd></div>
+                    <div><dt id="t-motion-in-limine">Motion in limine</dt><dd>Filed before trial to decide what a jury will and will
+                        not be allowed to hear.</dd></div>
+                    <div><dt id="t-spoliation">Spoliation</dt><dd>Destroying or losing evidence you were obliged to keep. The
+                        duty starts once you know a lawsuit is coming.</dd></div>
+                    <div><dt id="t-sanctions">Sanctions</dt><dd>A penalty for misconduct in the litigation itself. They can
+                        run from a fine to losing the case outright.</dd></div>
+                    <div><dt id="t-adverse-inference">Adverse inference</dt><dd>A sanction where the jury is told it may assume the
+                        destroyed evidence would have hurt the side that destroyed it.</dd></div>
+                    <div><dt id="t-rule-11">Rule 11</dt><dd>The rule requiring that filings have a factual basis. A Rule 11
+                        motion says the other side asserted something it could not support.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Tests the court applies</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-jurisdiction">Jurisdiction</dt><dd>Whether this court has the power to hear this case at all.
+                        A federal court needs a federal claim, which is why one date decides so much
+                        here.</dd></div>
+                    <div><dt id="t-burden">Burden</dt><dd>Which side has to prove a thing. If they do not, they lose that
+                        point, even if the other side proves nothing either.</dd></div>
+                    <div><dt id="t-retroactive">Retroactive</dt><dd>Whether a law reaches conduct from before it existed.
+                        Usually it does not, unless Congress clearly said so.</dd></div>
+                    <div><dt id="t-hearsay">Hearsay</dt><dd>Repeating what someone said outside court to prove it was true.
+                        Generally not allowed, with many exceptions.</dd></div>
+                    <div><dt id="t-authentication">Authentication</dt><dd>Showing a document or screenshot is genuinely what its
+                        proponent says it is. The bar is low, but it is not nothing.</dd></div>
+                    <div><dt id="t-probative">Probative</dt><dd>Actually tending to prove something. Evidence can be
+                        admissible and still carry very little weight.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Defamation and damages</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact, put out to
+                        other people, that damages someone&rsquo;s reputation.</dd></div>
+                    <div><dt id="t-counterclaim">Counterclaim</dt><dd>A claim the person being sued
+                        brings back against the person who sued them. Both are tried together as one
+                        case.</dd></div>
+                    <div><dt id="t-of-and-concerning">Of and concerning</dt><dd>About the person who is
+                        suing. The statement need not name them, as long as people who know the background
+                        would understand who it means.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Putting a statement out knowing
+                        it was false, or with serious doubts about whether it was true. It has nothing to do
+                        with spite. A public figure has to prove it.</dd></div>
+                    <div><dt id="t-clear-and-convincing">Clear and convincing</dt><dd>A standard of
+                        proof above the usual civil one of more likely than not, and below the criminal one
+                        of beyond a reasonable doubt.</dd></div>
+                    <div><dt id="t-actionable">Actionable</dt><dd>Enough to win a lawsuit over. A
+                        statement that is not actionable cannot support a claim, however much it
+                        stung.</dd></div>
+                    <div><dt id="t-damages">Damages</dt><dd>Money a court orders one side to pay the
+                        other.</dd></div>
+                    <div><dt id="t-compensatory">Compensatory damages</dt><dd>Money meant to make up for
+                        harm actually done.</dd></div>
+                    <div><dt id="t-punitive">Punitive damages</dt><dd>Money awarded as punishment, on
+                        top of what makes up for the harm. Some states cap it by law, and Virginia is
+                        one.</dd></div>
+                </dl>
+            </div>
+        </details>
+
+    </main>
+
+    <script src="/case-chronicle/chronicle.js?v=20261211c" defer></script>
+    <script src="/case-chronicle/quiz.js?v=20261213b" defer></script>
+</body>
+
+</html>
