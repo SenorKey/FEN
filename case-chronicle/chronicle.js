@@ -2331,16 +2331,20 @@
    way and there is nothing to go through to.
 
    With no JavaScript every volume is a plain link and the first tap
-   goes through. */
+   goes through.
+
+   The hub has two shelves since Dec 15, 2026, so every rail is listened
+   to, and one volume is picked across all of them: picking one on the
+   second shelf puts back the one picked on the first. */
 
 (() => {
-  const rail = document.querySelector('.shelf-rail');
-  if (!rail) return;
+  const rails = document.querySelectorAll('.shelf-rail');
+  if (!rails.length) return;
 
   const noHover = window.matchMedia('(hover: none)');
   let picked = null;
 
-  rail.addEventListener('click', (e) => {
+  for (const rail of rails) rail.addEventListener('click', (e) => {
     const bk = e.target.closest?.('.bk');
     if (!bk || bk === picked) return;
     if (e.detail === 0) return;          /* the keyboard made this click */
