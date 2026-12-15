@@ -197,13 +197,14 @@ from quizzes import QUIZZES, QUIZ_CHOICES  # noqa: E402
 
 # An optional review of quiz runs: quiz_review.py beside this file, if the
 # machine has one. It is kept out of the repository (.gitignore), so a
-# checkout without it runs every quiz unreviewed. Its judge(rows, finished)
-# gets a run's answers so far, oldest first, each a dict of received_at,
-# question, choice, click_dx and click_dy, and returns a short reason to
-# set the run aside, or None. A run set aside is answered exactly as any
-# other, with its own picks in its numbers, and left out of everyone
-# else's. Loaded after the config file, so it can read its settings from
-# the environment.
+# checkout without it runs every quiz unreviewed. Its judge(rows, finished,
+# quiz=slug) gets a run's answers so far, oldest first, each a dict of
+# received_at, question, choice, click_dx and click_dy, and the quiz they
+# belong to (an older copy without quiz= is called without it), and
+# returns a short reason to set the run aside, or None. A run set aside is
+# answered exactly as any other, with its own picks in its numbers, and
+# left out of everyone else's. Loaded after the config file, so it can read
+# its settings from the environment.
 try:
     import quiz_review as _quiz_review  # noqa: E402
 except ModuleNotFoundError:
@@ -1843,7 +1844,12 @@ def _quiz_set_aside(conn, slug, run, finished):
             (slug, run),
         )]
         try:
-            verdict = _quiz_review.judge(rows, finished)
+            try:
+                verdict = _quiz_review.judge(rows, finished, quiz=slug)
+            except TypeError:
+                # A quiz_review.py from before 2026-12-14 judges every
+                # quiz alike and takes no quiz.
+                verdict = _quiz_review.judge(rows, finished)
         except Exception as exc:  # the hook must never cost a reader the quiz
             log.warning('quiz review failed for run %s: %r', run[:8], exc)
             verdict = None
