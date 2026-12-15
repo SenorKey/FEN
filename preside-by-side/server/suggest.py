@@ -38,6 +38,11 @@ to /etc/preside-by-side/config.env). Keys:
                                  Chronicle quizzes, one for every quiz (each
                                  line names its quiz). Falls back to
                                  LOG_WEBHOOK_URL, where they went before.
+    QUIZ_WEBHOOK_URL_<QUIZ>      optional — a channel of one quiz's own, the
+                                 quiz's slug in capitals with underscores
+                                 (QUIZ_WEBHOOK_URL_DEPP_V_HEARD). That quiz's
+                                 finishes go there instead of to
+                                 QUIZ_WEBHOOK_URL's channel.
     DB_PATH                      default /var/lib/preside-by-side/suggestions.db
     LISTEN_HOST                  default 127.0.0.1
     LISTEN_PORT                  default 8787
@@ -226,8 +231,8 @@ QUIZ_IP_MAX = int(os.environ.get('QUIZ_IP_MAX', '400'))
 QUIZ_IP_WINDOW_SEC = int(os.environ.get('QUIZ_IP_WINDOW_SEC', '86400'))
 QUIZ_GLOBAL_MAX = int(os.environ.get('QUIZ_GLOBAL_MAX', '600'))
 QUIZ_GLOBAL_WINDOW_SEC = int(os.environ.get('QUIZ_GLOBAL_WINDOW_SEC', '60'))
-# Each finished quiz is a line in Discord (QUIZ_WEBHOOK_URL's channel, else
-# the alerts one), the way each rating is. Answers never are: ten lines a
+# Each finished quiz is a line in Discord (its own QUIZ_WEBHOOK_URL_<QUIZ>
+# channel, else QUIZ_WEBHOOK_URL's, else the alerts one), the way each rating is. Answers never are: ten lines a
 # reader would bury everything else. A run set aside is a line too, ending
 # in its reason, so the channel shows all the traffic, counted or not.
 QUIZ_LOG_TO_DISCORD = os.environ.get(
@@ -530,16 +535,29 @@ else:
 # else reaches that channel; it still propagates to journalctl. Without the
 # setting they go to the alerts channel, as before. Quiz warnings (a rate
 # limit tripped) stay with the alerts either way: they are about the service.
+def _quiz_channel(name, url):
+    lg = logging.getLogger(name)
+    lg.setLevel(logging.INFO)
+    lg.propagate = True
+    handler = DiscordWebhookHandler(url, username='Case Chronicle Quiz')
+    lg.addHandler(handler)
+    atexit.register(handler.close)
+    return lg
+
+
 QUIZ_WEBHOOK_URL = os.environ.get('QUIZ_WEBHOOK_URL', '').strip()
-if QUIZ_WEBHOOK_URL:
-    quiz_notify = logging.getLogger('chronicle.quiz')
-    quiz_notify.setLevel(logging.INFO)
-    quiz_notify.propagate = True
-    _quiz_discord_handler = DiscordWebhookHandler(QUIZ_WEBHOOK_URL, username='Case Chronicle Quiz')
-    quiz_notify.addHandler(_quiz_discord_handler)
-    atexit.register(_quiz_discord_handler.close)
-else:
-    quiz_notify = notify
+quiz_notify = _quiz_channel('chronicle.quiz', QUIZ_WEBHOOK_URL) if QUIZ_WEBHOOK_URL else notify
+
+# A quiz can also have a channel of its own: QUIZ_WEBHOOK_URL_ and its slug
+# in capitals, dashes as underscores (QUIZ_WEBHOOK_URL_DEPP_V_HEARD). Its
+# finishes go there and nowhere else; a quiz without one uses quiz_notify.
+# The logger is named beside chronicle.quiz, not under it, so a line for
+# one channel never travels up into the shared one.
+quiz_notify_for = {}
+for _slug in QUIZZES:
+    _url = os.environ.get('QUIZ_WEBHOOK_URL_' + _slug.upper().replace('-', '_'), '').strip()
+    if _url:
+        quiz_notify_for[_slug] = _quiz_channel('chronicle.quiz-' + _slug, _url)
 
 
 # --- Helpers ----------------------------------------------------------------
@@ -1952,7 +1970,8 @@ def quiz_result():
         msg = 'quiz: %s finished as %s (ip=%s)' % (req['slug'], label, req['ip_hash'][:8])
         if aside:
             msg += ', set aside: %s' % aside
-        (quiz_notify.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
+        channel = quiz_notify_for.get(req['slug'], quiz_notify)
+        (channel.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
     # ARTIFICIAL: result_seed made-up results per type (quizzes.py), added to
     # the reply only, never stored. With a seed there is no 100%-of-one-reader
     # to hide, so the share is sent from the first result on.

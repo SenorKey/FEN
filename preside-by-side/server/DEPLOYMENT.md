@@ -38,6 +38,11 @@ There are now **four** webhooks the service uses:
   line ending in `set aside: <reason>`. With `QUIZ_LOG_TO_DISCORD=0` every
   finish stays in journalctl only. Quiz rate-limit warnings
   stay in the alerts channel. Needs a restart to take effect.
+- `QUIZ_WEBHOOK_URL_<QUIZ>` — *optional* channel of one quiz's own, named
+  by its slug in capitals with dashes as underscores, e.g.
+  `QUIZ_WEBHOOK_URL_DEPP_V_HEARD`. That quiz's finishes go there instead of
+  `QUIZ_WEBHOOK_URL`'s channel; quizzes without one stay there. Needs a
+  restart to take effect.
 
 ---
 
