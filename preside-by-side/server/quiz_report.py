@@ -337,7 +337,7 @@ def page_names(slug):
     except OSError:
         return types, questions
     clean = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
-    for k, name in re.findall(r'<li data-type="([a-z0-9-]+)"><b>(.*?)</b>', text, re.S):
+    for k, name in re.findall(r'<li data-type="([a-z0-9-]+)"[^>]*><b>(.*?)</b>', text, re.S):
         name = clean(name)
         # A long name would be cut off in the table: use its id instead.
         types.setdefault(k, name if len(name) <= LABEL_W - 1 else k.replace('-', ' ').capitalize())
