@@ -26,21 +26,22 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, so not for search engines.
-         The shelf on the hub does not link here and the sitemap does not
-         list it. Take this comment and the line under it out, here and on
-         the four views behind the doors, when the case is written. -->
+    <!-- Not for search engines yet. The case page is written (Dec 15,
+         2026); the four views behind its doors are still skeletons, and
+         the shelf on the hub does not link here. Take this line out, here
+         and on the four views, in the same edit that adds the case to the
+         sitemap. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Google: the two federal antitrust suits against Google, one over search and one over advertising technology. This page is under construction.">
+        content="United States v. Google in plain English: the government&rsquo;s two antitrust cases against Google, over search and over ad tech, what each judge found, and where the appeals stand.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-google/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-google/">
     <meta property="og:title" content="United States v. Google &mdash; Case Chronicle">
     <meta property="og:description"
-        content="United States v. Google: the two federal antitrust suits against Google, one over search and one over advertising technology. This page is under construction.">
+        content="United States v. Google in plain English: the government&rsquo;s two antitrust cases against Google, over search and over ad tech, what each judge found, and where the appeals stand.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -96,10 +97,8 @@
 
         <!-- ═══════════════════════════════════════════════
              Masthead
-
-             Under construction. The description is a temporary one,
-             from a quick look at the record, and the four facts under
-             it are the ones that look could stand behind.
+             Written Dec 15, 2026, from a first reading of the record:
+             enough for this page, not yet for the four views.
              ═══════════════════════════════════════════════ -->
         <header class="masthead masthead-case" id="top">
             <div class="mh">
@@ -107,47 +106,67 @@
                     <p class="crumb"><a href="/case-chronicle/">&larr;&nbsp; Case Chronicle</a></p>
                     <p class="eyebrow">D.D.C. &middot; No. 1:20&#8209;cv&#8209;03010&#8209;APM &nbsp;&middot;&nbsp; E.D. Va. &middot; No. 1:23&#8209;cv&#8209;00108&#8209;LMB</p>
                     <h1 class="masthead-title">United States <em>v.</em> Google</h1>
-                    <p class="masthead-lede">The federal government and groups of states sued Google twice. The first suit is about search and was filed in Washington in 2020. The second is about the technology that sells online ads and was filed in Virginia in 2023. In each one a judge found that Google broke antitrust law to keep a monopoly. What Google has to do about it is still being fought over.</p>
+                    <p class="masthead-lede">The Justice Department and dozens of states sued Google twice. The first case, filed in 2020, said Google kept its monopoly over online search by paying Apple, Samsung and others to make it the default. The second, filed in 2023, was about the tools that sell and place the ads on other websites. Neither case had a jury, and both judges found that Google broke the law. Neither ordered it to sell any part of its business. Google has appealed the search ruling, the ad tech case is waiting on its final judgment, and both are <strong>still open</strong>.</p>
 
                     <dl class="docket-meta">
                         <div>
-                            <dt>Search suit filed</dt>
+                            <dt>Filed</dt>
                             <dd>Oct 20, 2020</dd>
                         </div>
                         <div>
-                            <dt>Ad tech suit filed</dt>
-                            <dd>Jan 24, 2023</dd>
+                            <dt>Search ruling</dt>
+                            <dd>Aug 5, 2024</dd>
+                        </div>
+                        <div>
+                            <dt>Ad tech ruling</dt>
+                            <dd>Apr 17, 2025</dd>
                         </div>
                         <div>
                             <dt>Status</dt>
-                            <dd><span class="pip pip-open"></span>Remedies and appeals</dd>
+                            <dd><span class="pip pip-open"></span>On appeal</dd>
                         </div>
                     </dl>
                 </div>
 
-                <!-- The two sides. A card each. The side that filed is
-                     first, and the wide layout sets it to the left of
-                     the title and the other to the right.
-
-                     On a written case a card opens for more: who they
-                     are, and what they were known for before the case.
-                     That part is not written here yet, so these are a
-                     name and one line. When it is, each card takes a
-                     button.party-more and a div.party-x as on the
-                     written cases, and chronicle.js does the rest. -->
+                <!-- The two sides. A card each: who they are, and what
+                     they were known for before the case. The side that
+                     filed is first, and the wide layout sets it to the
+                     left of the title and the other to the right.
+                     A card shows the name and one line, and opens for
+                     the rest. The rest ships open and the control ships
+                     hidden; the script shuts one and shows the other, so
+                     with no JavaScript both cards are written out. -->
                 <div class="mh-side mh-side-p">
                     <article class="party party-p" aria-labelledby="party-p-h">
-                        <p class="party-role">Plaintiff <span>The side that sued</span></p>
-                        <h2 class="party-name" id="party-p-h">United States</h2>
-                        <p class="party-what">Joined by groups of states in both suits</p>
+                        <p class="party-role">Plaintiffs <span>The side that sued</span></p>
+                        <h2 class="party-name" id="party-p-h">United States of America, et al.</h2>
+                        <p class="party-what">The Justice Department, with states suing alongside</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-p-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-p-x"><div class="party-x-in">
+                            <p class="party-b">The Justice Department brings both cases through its Antitrust Division. In the search case it sued with 14 states, and a separate group of 38 states and territories, led by Colorado, filed its own case in December 2020. The two were tried together.</p>
+                            <p class="party-b">In the ad tech case, filed in Virginia in January 2023, 17 states sued with it. Its filings now go out under the name of Todd Blanche, the Attorney General.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1861.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The joint notice of a proposed final judgment, Dkt. 1861, October 2, 2026, opens the document at page 2">Joint notice of Oct 2, 2026</a> p. 2</p>
+                        </div></div>
                     </article>
                 </div>
 
                 <div class="mh-side mh-side-d">
                     <article class="party party-d" aria-labelledby="party-d-h">
-                        <p class="party-role">Defendant <span>The side that was sued</span></p>
+                        <p class="party-role">Defendant <span>The company being sued</span></p>
                         <h2 class="party-name" id="party-d-h">Google LLC</h2>
-                        <p class="party-what">Search and advertising company, owned by Alphabet</p>
+                        <p class="party-what">The search and online ad company</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-d-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-d-x"><div class="party-x-in">
+                            <p class="party-b">Google makes the Google search engine, the Chrome browser and the Android phone software. It sells ads on its own search results and, through its <a class="term" href="#t-ad-tech" data-term="t-ad-tech" title="Ad tech: The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google’s exchange is called AdX.">ad tech</a> tools, on other people&rsquo;s websites. The two cases are about those two ad businesses.</p>
+                            <p class="party-b">Its brief in the appeals court is signed by lawyers from three firms, led by Donald Verrilli Jr. of Munger, Tolles &amp; Olson, with John Schmidtlein of Williams &amp; Connolly.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=30" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 30">Final judgment</a> &sect; IX &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1857.0.pdf" target="_blank" rel="noopener" aria-label="The ad tech court’s order on remedies, Dkt. 1857, September 2, 2026, opens the document">Order of Sept 2, 2026</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/05/google-dc-circuit-search-monopoly-appeal-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="Google’s opening brief in the D.C. Circuit, May 22, 2026, opens the document at its cover">Google&rsquo;s brief, No. 26-5023</a></p>
+                        </div></div>
                     </article>
                     <div class="lamp-mount"></div>
                 </div>
@@ -156,11 +175,15 @@
 
         <!-- ═══════════════════════════════════════════════
              Four ways in
-
-             The same four doorways every case has, in the same order,
-             each a link to the view it will be. Every view holds one
-             starting card for now.
-
+             The same four doorways every case has, in the same order.
+             The case page is written and the views behind the doors are
+             not, so every door here is a door-soon: it still opens on
+             the one starting card its view holds, and the line under it
+             says the rest is coming, when the door is pointed at or, on
+             a screen that cannot point, all the time. chronicle.css,
+             under "a door to a view not written yet", says how. When a
+             view is written, take door-soon off its link and the
+             door-go-soon off its line.
              A courtroom is locked until the court has sat in it: put
              data-door-lock on the Courtroom door's slot for a case with
              no day in court yet. This case has had its days in court,
@@ -171,7 +194,7 @@
                 <p class="doors-l">Four ways in</p>
                 <div class="doorway">
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-google/flow/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-google/flow/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -191,12 +214,12 @@
                             <span class="door-plate">
                                 <span class="door-t">TLDR <span class="door-t-v">View</span></span>
                                 <span class="door-s">A TLDR case flow. What has to be decided, and where each answer leads.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-google/chronology/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-google/chronology/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -214,12 +237,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Chronological <span class="door-t-v">View</span></span>
                                 <span class="door-s">Every step of the case, in the order it happened.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-google/argument/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-google/argument/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -238,12 +261,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Argument <span class="door-t-v">View</span></span>
                                 <span class="door-s">Each side&rsquo;s argument on every question, next to the other&rsquo;s.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-google/courtroom/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-google/courtroom/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -264,7 +287,7 @@
                             <span class="door-plate">
                                 <span class="door-t">Courtroom <span class="door-t-v">View</span></span>
                                 <span class="door-s">The room from above, and who sat where.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                         <button class="door-unlock" type="button" hidden>
@@ -293,24 +316,33 @@
                 <div class="notes-grid">
                     <div class="note">
                         <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <p>Only this page is written. The four views behind its doors aren&rsquo;t yet: each holds one starting card, and its door says the rest is coming.</p>
+                        <p>This page comes from a first reading of the record. The views will be built on a full one, and this page will be checked against it then.</p>
                     </div>
                     <div class="note">
                         <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the two courts&rsquo; <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Search docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">No. 1:20-cv-03010</a> &middot; Ad tech docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">No. 1:23-cv-00108</a></p>
+                        <p>Built from the two courts&rsquo; records: the <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.">complaints</a>, the search case&rsquo;s final judgment, the ad tech court&rsquo;s order on remedies and the filings since, and the <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> in the appeal. Most were read on the Justice Department&rsquo;s own page for each case, the rest through the archive of federal court records and its <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>.</p>
+                        <p>Neither court&rsquo;s opinions have been read in full for these pages yet, and no transcript has. Where things stand is as of December 15, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">Docket, No. 1:20-cv-03010</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">Docket, No. 1:23-cv-00108</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the search case, with its filings, opens in a new tab">Justice Dept., search case</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc-2023" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the ad tech case, with its filings, opens in a new tab">Justice Dept., ad tech case</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The search case</h3>
+                        <p>No. 1:20-cv-03010, in federal court in Washington, D.C., before Judge Amit Mehta, tried together with the states&rsquo; case, Colorado v. Google. After a <a class="term" href="#t-bench-trial" data-term="t-bench-trial" title="Bench trial: A trial where the judge decides the facts, with no jury.">bench trial</a> in 2023, he found on August 5, 2024, that Google had broken the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust law: The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.">antitrust law</a> by unlawfully keeping its <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn’t illegal. Getting or keeping one by shutting out competition is.">monopolies</a> in general search and in search text ads.</p>
+                        <p>He set the <a class="term" href="#t-remedy" data-term="t-remedy" title="Remedy: What a court orders to fix a violation it has found. Here, the rules Google has to follow.">remedies</a> on September 2, 2025, and entered his <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.">final judgment</a> on December 5, 2025, for six years: no exclusive deals, default deals limited to a year, and search data and results shared with qualifying rivals. He didn&rsquo;t order Google to sell Chrome. Google <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again.">appealed</a>, the government <a class="term" href="#t-cross-appeal" data-term="t-cross-appeal" title="Cross-appeal: An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.">cross-appealed</a>, and the briefs in the D.C. Circuit, No. 26-5023, were all in by October 29, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1329131/dl" target="_blank" rel="noopener" aria-label="The search case complaint, October 20, 2020, opens the document">Search complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a> pp. 1&ndash;2, <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=29" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 29">&sect; VIII</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/05/google-dc-circuit-search-monopoly-appeal-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="Google’s opening brief in the D.C. Circuit, May 22, 2026, opens the document at its cover">Google&rsquo;s brief, No. 26-5023</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1470911/dl?inline" target="_blank" rel="noopener" aria-label="The government’s response and cross-appeal brief in the D.C. Circuit, October 21, 2026, opens the document">Gov&rsquo;t brief, Oct 21, 2026</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The ad tech case</h3>
+                        <p>No. 1:23-cv-00108, in federal court in Alexandria, Virginia, before Judge Leonie Brinkema. After a trial in September 2024, she found on April 17, 2025, that Google had unlawfully monopolized two markets behind the ads on websites and tied the two together.</p>
+                        <p>On September 2, 2026, she turned down the government&rsquo;s ask for a <a class="term" href="#t-divestiture" data-term="t-divestiture" title="Divestiture: An order to sell off part of a business. Both judges were asked for one, and both said no.">divestiture</a>, a sale of AdX, and accepted most of the proposed rules on how Google runs its ad tech instead. The two sides filed a joint proposed final judgment on October 2, 2026. These pages have found no final judgment entered since.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1566706/dl" target="_blank" rel="noopener" aria-label="The ad tech case complaint, January 24, 2023, opens the document">Ad tech complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1412561/dl?inline" target="_blank" rel="noopener" aria-label="The ad tech court’s opinion on liability, April 17, 2025, opens the document">Opinion of Apr 17, 2025</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1857.0.pdf" target="_blank" rel="noopener" aria-label="The ad tech court’s order on remedies, Dkt. 1857, September 2, 2026, opens the document">Order of Sept 2, 2026</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1861.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The joint notice of a proposed final judgment, Dkt. 1861, October 2, 2026, opens the document at page 2">Joint notice of Oct 2, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. Both judges found Google broke the law. Google says the search ruling was wrong and has appealed it, and what each side argues there is reported as that side&rsquo;s argument.</p>
+                        <p>Other lawsuits against Google over the same conduct are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -371,24 +403,24 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 15, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
+                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; No. 26-5023 (D.C. Cir.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. This list is the case page's. The
+             four views still carry the skeleton's short one, and take this
+             one when they are written. A term goes in when the text first
+             uses it. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -396,12 +428,30 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. There are two cases here, in two courts, and an appeal in a third.</p>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-antitrust">Antitrust law</dt><dd>The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.</dd></div>
+                    <div><dt id="t-monopoly">Monopoly</dt><dd>Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn&rsquo;t illegal. Getting or keeping one by shutting out competition is.</dd></div>
+                    <div><dt id="t-remedy">Remedy</dt><dd>What a court orders to fix a violation it has found. Here, the rules Google has to follow.</dd></div>
+                    <div><dt id="t-divestiture">Divestiture</dt><dd>An order to sell off part of a business. Both judges were asked for one, and both said no.</dd></div>
+                    <div><dt id="t-ad-tech">Ad tech</dt><dd>The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google&rsquo;s exchange is called AdX.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.</dd></div>
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bench-trial">Bench trial</dt><dd>A trial where the judge decides the facts, with no jury.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again.</dd></div>
+                    <div><dt id="t-cross-appeal">Cross-appeal</dt><dd>An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.</dd></div>
                 </dl>
             </div>
         </details>

@@ -2363,6 +2363,38 @@ body::after {
 .door[href]:hover .door-go-a,
 .door[href]:focus-visible .door-go-a { transform: translateX(3px); }
 
+/* ── a door to a view not written yet ──
+   A case page can be written before the views behind its doors. Such a
+   door is still a door and still opens, on the one starting card its
+   view holds, but the line under it says so: door-soon on the link, and
+   a second line, door-go-soon, laid in the same place as Enter. Pointed
+   at or focused, the door swaps Enter for it. A screen that cannot point
+   would never see it, so there it is the only line shown. Both are in
+   the markup, so a screen reader reads both whatever the pointer does.
+   Since Dec 15, 2026 (Combs and Google). */
+.door-soon .door-go {
+  display: grid;
+  justify-items: center;
+}
+
+.door-soon .door-go > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s;
+}
+
+.door-soon .door-go-soon { opacity: 0; }
+
+.door-soon:hover .door-go-now,
+.door-soon:focus-visible .door-go-now { opacity: 0; }
+
+.door-soon:hover .door-go-soon,
+.door-soon:focus-visible .door-go-soon { opacity: 1; }
+
+@media (hover: none) {
+  .door-soon .door-go-now { opacity: 0; }
+  .door-soon .door-go-soon { opacity: 1; }
+}
+
 /* The whole doorway is the link, so the ring goes round all of it,
    words included. In the court's sepia, as on the hub: the page's red
    ring would hand a door to one side. */

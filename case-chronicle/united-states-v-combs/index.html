@@ -26,21 +26,22 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, so not for search engines.
-         The shelf on the hub does not link here and the sitemap does not
-         list it. Take this comment and the line under it out, here and on
-         the four views behind the doors, when the case is written. -->
+    <!-- Not for search engines yet. The case page is written (Dec 15,
+         2026); the four views behind its doors are still skeletons, and
+         the shelf on the hub does not link here. Take this line out, here
+         and on the four views, in the same edit that adds the case to the
+         sitemap. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Combs: the federal trial of Sean Combs, cleared of racketeering and sex trafficking and convicted on two lesser counts. This page is under construction.">
+        content="United States v. Combs in plain English: the federal case against Sean Combs, acquitted of racketeering and sex trafficking, convicted on two Mann Act counts, and now on appeal.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-combs/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-combs/">
     <meta property="og:title" content="United States v. Combs &mdash; Case Chronicle">
     <meta property="og:description"
-        content="United States v. Combs: the federal trial of Sean Combs, cleared of racketeering and sex trafficking and convicted on two lesser counts. This page is under construction.">
+        content="United States v. Combs in plain English: the federal case against Sean Combs, acquitted of racketeering and sex trafficking, convicted on two Mann Act counts, and now on appeal.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -96,18 +97,16 @@
 
         <!-- ═══════════════════════════════════════════════
              Masthead
-
-             Under construction. The description is a temporary one,
-             from a quick look at the record, and the four facts under
-             it are the ones that look could stand behind.
+             Written Dec 15, 2026, from a first reading of the record:
+             enough for this page, not yet for the four views.
              ═══════════════════════════════════════════════ -->
         <header class="masthead masthead-case" id="top">
             <div class="mh">
                 <div class="mh-main">
                     <p class="crumb"><a href="/case-chronicle/">&larr;&nbsp; Case Chronicle</a></p>
-                    <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS</p>
+                    <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS &nbsp;&middot;&nbsp; Second Circuit &middot; No. 25&#8209;2623</p>
                     <h1 class="masthead-title">United States <em>v.</em> Combs</h1>
-                    <p class="masthead-lede">Sean Combs, the music producer known as Diddy, was tried in federal court in New York in 2025. The jury cleared him of racketeering conspiracy and sex trafficking, and found him guilty on two counts of transporting people for prostitution. He was sentenced to 50 months in prison and has appealed.</p>
+                    <p class="masthead-lede">Sean Combs, the music producer known as Puff Daddy and later Diddy, was charged in September 2024 with racketeering conspiracy, sex trafficking and transporting people for prostitution. After an eight-week trial in 2025, the jury acquitted him of racketeering and of both sex-trafficking charges, and convicted him on the two counts of transporting people for prostitution. The judge sentenced him to 50 months in prison, and he&rsquo;s serving it. He appealed both the conviction and the sentence. The appeals court heard the case on April 9, 2026, and it&rsquo;s <strong>still open</strong>.</p>
 
                     <dl class="docket-meta">
                         <div>
@@ -115,12 +114,12 @@
                             <dd>Sept 12, 2024</dd>
                         </div>
                         <div>
-                            <dt>Before</dt>
-                            <dd>Subramanian, J.</dd>
-                        </div>
-                        <div>
                             <dt>Verdict</dt>
                             <dd>Jul 2, 2025</dd>
+                        </div>
+                        <div>
+                            <dt>Sentenced</dt>
+                            <dd>Oct 3, 2025</dd>
                         </div>
                         <div>
                             <dt>Status</dt>
@@ -129,21 +128,29 @@
                     </dl>
                 </div>
 
-                <!-- The two sides. A card each. The side that filed is
-                     first, and the wide layout sets it to the left of
-                     the title and the other to the right.
-
-                     On a written case a card opens for more: who they
-                     are, and what they were known for before the case.
-                     That part is not written here yet, so these are a
-                     name and one line. When it is, each card takes a
-                     button.party-more and a div.party-x as on the
-                     written cases, and chronicle.js does the rest. -->
+                <!-- The two sides. A card each: who they are, and what
+                     they were known for before the case. The side that
+                     filed is first, and the wide layout sets it to the
+                     left of the title and the other to the right.
+                     A card shows the name and one line, and opens for
+                     the rest. The rest ships open and the control ships
+                     hidden; the script shuts one and shows the other, so
+                     with no JavaScript both cards are written out. -->
                 <div class="mh-side mh-side-p">
                     <article class="party party-p" aria-labelledby="party-p-h">
                         <p class="party-role">Prosecution <span>The side bringing the charges</span></p>
                         <h2 class="party-name" id="party-p-h">United States</h2>
                         <p class="party-what">Through federal prosecutors in Manhattan</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-p-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-p-x"><div class="party-x-in">
+                            <p class="party-b">The case was brought by the U.S. Attorney&rsquo;s Office for the Southern District of New York, the federal prosecutors in Manhattan. Jay Clayton, the U.S. Attorney, signed its <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">brief</a> in the appeals court.</p>
+                            <p class="party-b">That brief names six assistant U.S. attorneys: Meredith Foster, Emily Johnson, Christy Slavik, Madison Reddick Smyser, Mitzi Steiner and Olga Zverovich, with Christy Slavik to argue it.</p>
+                            <p class="party-b">At trial the government called 34 witnesses, among them Casandra Ventura, who was with Combs from about 2008 to 2018, and a woman who testified as &ldquo;Jane,&rdquo; a name used to protect her privacy. It also put in hundreds of exhibits, among them texts, videos and financial records.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at its cover">Gov&rsquo;t brief</a> cover &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=16" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 3">Gov&rsquo;t brief</a> pp. 3&ndash;4</p>
+                        </div></div>
                     </article>
                 </div>
 
@@ -152,6 +159,15 @@
                         <p class="party-role">Defendant <span>The person charged</span></p>
                         <h2 class="party-name" id="party-d-h">Sean Combs</h2>
                         <p class="party-what">Music producer, known as Diddy</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-d-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-d-x"><div class="party-x-in">
+                            <p class="party-b">Combs was born in Harlem in 1969. He started out at Uptown Records, and in 1993 he founded his own label, Bad Boy Entertainment, where he worked with the Notorious B.I.G. He has recorded as Puff Daddy, P. Diddy and Diddy, won three Grammy Awards, and started the Sean John clothing line in 1998.</p>
+                            <p class="party-b">Marc Agnifilo and Teny Geragos are named as his lawyers on the <a class="term" href="#t-judgment" data-term="t-judgment" title="Judgment: The court’s final paper in a criminal case: what the defendant was convicted of, and the sentence. This one was amended once, on October 16, 2025.">judgment</a>. He&rsquo;s serving the sentence now.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://www.britannica.com/biography/Sean-Combs" target="_blank" rel="noopener" aria-label="Britannica’s biography of Sean Combs, opens in a new tab">Britannica, Sean Combs</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> p. 1 &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=15" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 2">Gov&rsquo;t brief</a> p. 2</p>
+                        </div></div>
                     </article>
                     <div class="lamp-mount"></div>
                 </div>
@@ -160,11 +176,15 @@
 
         <!-- ═══════════════════════════════════════════════
              Four ways in
-
-             The same four doorways every case has, in the same order,
-             each a link to the view it will be. Every view holds one
-             starting card for now.
-
+             The same four doorways every case has, in the same order.
+             The case page is written and the views behind the doors are
+             not, so every door here is a door-soon: it still opens on
+             the one starting card its view holds, and the line under it
+             says the rest is coming, when the door is pointed at or, on
+             a screen that cannot point, all the time. chronicle.css,
+             under "a door to a view not written yet", says how. When a
+             view is written, take door-soon off its link and the
+             door-go-soon off its line.
              A courtroom is locked until the court has sat in it: put
              data-door-lock on the Courtroom door's slot for a case with
              no day in court yet. This case has had its days in court,
@@ -175,7 +195,7 @@
                 <p class="doors-l">Four ways in</p>
                 <div class="doorway">
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-combs/flow/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-combs/flow/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -195,12 +215,12 @@
                             <span class="door-plate">
                                 <span class="door-t">TLDR <span class="door-t-v">View</span></span>
                                 <span class="door-s">A TLDR case flow. What has to be decided, and where each answer leads.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-combs/chronology/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-combs/chronology/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -218,12 +238,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Chronological <span class="door-t-v">View</span></span>
                                 <span class="door-s">Every step of the case, in the order it happened.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-combs/argument/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-combs/argument/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -242,12 +262,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Argument <span class="door-t-v">View</span></span>
                                 <span class="door-s">Each side&rsquo;s argument on every question, next to the other&rsquo;s.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door" href="/case-chronicle/united-states-v-combs/courtroom/">
+                        <a class="door door-soon" href="/case-chronicle/united-states-v-combs/courtroom/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -268,7 +288,7 @@
                             <span class="door-plate">
                                 <span class="door-t">Courtroom <span class="door-t-v">View</span></span>
                                 <span class="door-s">The room from above, and who sat where.</span>
-                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
                             </span>
                         </a>
                         <button class="door-unlock" type="button" hidden>
@@ -297,24 +317,27 @@
                 <div class="notes-grid">
                     <div class="note">
                         <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <p>Only this page is written. The four views behind its doors aren&rsquo;t yet: each holds one starting card, and its door says the rest is coming.</p>
+                        <p>This page comes from a first reading of the record. The views will be built on a full one, and this page will be checked against it then.</p>
                     </div>
                     <div class="note">
                         <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">No. 1:24-cr-00542</a></p>
+                        <p>Built from the court&rsquo;s own papers: the <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>, the amended judgment, and the government&rsquo;s brief in the appeals court, read through the archive of federal court records and the copy Courthouse News posted. The short account of who Combs was before the case comes from Britannica.</p>
+                        <p>No transcript has been read for these pages yet, and neither has Combs&rsquo;s own brief on appeal. That the appeals court hasn&rsquo;t ruled is as of December 15, 2026, from its argument date and reporting since, not from its docket.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">Docket, No. 1:24-cr-00542</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at its cover">Gov&rsquo;t brief, No. 25-2623</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Five counts, two convictions</h3>
+                        <p>The charges tried were in the third <a class="term" href="#t-superseding" data-term="t-superseding" title="Superseding indictment: A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.">superseding indictment</a>, filed April 3, 2025. It had five <a class="term" href="#t-count" data-term="t-count" title="Count: One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.">counts</a>: Count One, <a class="term" href="#t-racketeering" data-term="t-racketeering" title="Racketeering conspiracy: Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.">racketeering conspiracy</a>; Counts Two and Four, <a class="term" href="#t-sex-trafficking" data-term="t-sex-trafficking" title="Sex trafficking: Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.">sex trafficking</a> of Casandra Ventura and of the woman called Jane; and Counts Three and Five, transporting Ventura, Jane and male sex workers to engage in prostitution, under the <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a>. On July 2, 2025, the jury convicted him on Counts Three and Five and <a class="term" href="#t-acquitted" data-term="t-acquitted" title="Acquitted: Found not guilty. It means the government didn’t prove the charge beyond a reasonable doubt, not that the jury found it didn’t happen.">acquitted</a> him on One, Two and Four.</p>
+                        <p>The sentence is for the two Mann Act counts: 50 months, five years of <a class="term" href="#t-supervised-release" data-term="t-supervised-release" title="Supervised release: Time under a probation officer’s watch after prison, with conditions to follow. His is five years.">supervised release</a> and a $500,000 fine. The government had asked for at least 135 months, and the defense for no more than 14. Combs says the judge counted <a class="term" href="#t-acquitted-conduct" data-term="t-acquitted-conduct" title="Acquitted conduct: What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.">conduct the jury had acquitted him of</a>, and that&rsquo;s at the center of his <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.">appeal</a>. The government says the sentence was lawful.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=14" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 1">Gov&rsquo;t brief</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=27" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 14">Gov&rsquo;t brief</a> pp. 14&ndash;15 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> pp. 1&ndash;3, 6</p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The jury acquitted Combs of racketeering and sex trafficking, and these pages treat those as charges the jury rejected. What the government&rsquo;s brief says the evidence showed is the government&rsquo;s account.</p>
+                        <p>Lawsuits and reporting outside this case are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -375,24 +398,24 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 15, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.)</p>
+                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.) &middot; No. 25-2623 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. This list is the case page's. The
+             four views still carry the skeleton's short one, and take this
+             one when they are written. A term goes in when the text first
+             uses it. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -400,12 +423,30 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case was tried in federal court in Manhattan and is now in the appeals court there.</p>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-racketeering">Racketeering conspiracy</dt><dd>Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.</dd></div>
+                    <div><dt id="t-sex-trafficking">Sex trafficking</dt><dd>Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.</dd></div>
+                    <div><dt id="t-mann-act">Mann Act</dt><dd>A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.</dd></div>
+                    <div><dt id="t-count">Count</dt><dd>One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-superseding">Superseding indictment</dt><dd>A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.</dd></div>
+                    <div><dt id="t-judgment">Judgment</dt><dd>The court&rsquo;s final paper in a criminal case: what the defendant was convicted of, and the sentence. This one was amended once, on October 16, 2025.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-acquitted">Acquitted</dt><dd>Found not guilty. It means the government didn&rsquo;t prove the charge beyond a reasonable doubt, not that the jury found it didn&rsquo;t happen.</dd></div>
+                    <div><dt id="t-supervised-release">Supervised release</dt><dd>Time under a probation officer&rsquo;s watch after prison, with conditions to follow. His is five years.</dd></div>
+                    <div><dt id="t-acquitted-conduct">Acquitted conduct</dt><dd>What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.</dd></div>
                 </dl>
             </div>
         </details>
