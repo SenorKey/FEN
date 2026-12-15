@@ -154,6 +154,8 @@ CHRONICLE_CASES = {
     'united-states-v-combs': 'United States v. Combs',
     'united-states-v-google': 'United States v. Google',
     'tiktok-v-garland': 'TikTok v. Garland',
+    'gambia-v-myanmar': 'The Gambia v. Myanmar',
+    'state-v-murdaugh': 'State v. Murdaugh',
     'israel-palestine': 'Israel and Palestine (Restricted Section, Volume I)',
     'justinian': "Justinian's Wars (Restricted Section, Volume VI)",
 }
