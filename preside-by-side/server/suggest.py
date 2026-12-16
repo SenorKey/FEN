@@ -5,6 +5,8 @@ Preside by Side — suggestion intake service.
 POST /suggest      (JSON) -> append to SQLite queue, post Discord embed.
 POST /suggest/case (JSON) -> corrections intake for the Case Chronicle.
 POST /suggest/hire-me (JSON) -> the three questions at the foot of /hire-me/.
+POST /suggest/quiz/start (JSON) -> a ticket for one go at a Case Chronicle
+                             quiz, asked for when the reader presses Start.
 POST /suggest/quiz/answer (JSON) -> one answer on a Case Chronicle quiz;
                              replies with how every reader has answered it.
 POST /suggest/quiz/result (JSON) -> the reader type a finished quiz came to;
@@ -209,12 +211,15 @@ from quizzes import QUIZZES, QUIZ_CHOICES  # noqa: E402
 # machine has one. It is kept out of the repository (.gitignore), so a
 # checkout without it runs every quiz unreviewed. Its judge(rows, finished,
 # quiz=slug) gets a run's answers so far, oldest first, each a dict of
-# received_at, question, choice, click_dx and click_dy, and the quiz they
-# belong to (an older copy without quiz= is called without it), and
-# returns a short reason to set the run aside, or None. A run set aside is
-# answered exactly as any other, with its own picks in its numbers, and
-# left out of everyone else's. Loaded after the config file, so it can read
-# its settings from the environment.
+# received_at, question, choice, click_dx, click_dy, click_fx, click_fy,
+# click_trusted, ticket and started_at (see the quiz_answers columns
+# below), and the quiz they belong to (an older copy without quiz= is
+# called without it), and returns a short reason to set the run aside, or
+# None. The reason may carry a .note, a line saying what was seen (a str
+# subclass, so a reason with a note is still a plain reason to code that
+# reads none). A run set aside is answered exactly as any other, with its
+# own picks in its numbers, and left out of everyone else's. Loaded after
+# the config file, so it can read its settings from the environment.
 try:
     import quiz_review as _quiz_review  # noqa: E402
 except ModuleNotFoundError:
@@ -227,6 +232,13 @@ except Exception as _exc:  # a broken file must not keep the service down
 # keeps it in sessionStorage; it lets an answer sent twice (a reload, a flaky
 # connection) count once, while a reader who takes it again counts again.
 _QUIZ_RUN_RE = re.compile(r'^[0-9a-f]{16,32}$')
+# A ticket is what /suggest/quiz/start hands the page for a run when the
+# reader presses Start: the time it was given, in milliseconds since 1970,
+# and a signature over the quiz, the run and that time, made with a key
+# only this service knows. The page sends it back with every answer and
+# the result. Nothing is stored when one is given: a ticket is checked by
+# signing again and comparing, so any worker can check any other's.
+_QUIZ_TICKET_RE = re.compile(r'^(\d{13})\.([0-9a-f]{32})$')
 # The date the page's answer key is as of, kept with each answer so numbers
 # from before a ruling changed an answer can be told from those after.
 _QUIZ_KEY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -234,8 +246,8 @@ _QUIZ_KEY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 # Fewer answers than this and the reply carries the total only, not the
 # split, so the first handful of readers don't read as "100% said yes".
 QUIZ_MIN_DISPLAY = int(os.environ.get('QUIZ_MIN_DISPLAY', '25'))
-# One full quiz is eleven requests (ten answers and a result), and a reload
-# sends a run's answers again, so the per-IP ceiling leaves room for a
+# One full quiz is twelve requests (a ticket, ten answers and a result), and
+# a reload sends a run's answers again, so the per-IP ceiling leaves room for a
 # reader who reloads and retakes a good deal: a household behind one
 # address included.
 QUIZ_IP_MAX = int(os.environ.get('QUIZ_IP_MAX', '400'))
@@ -363,6 +375,10 @@ if not _RATING_IP_HASH_SECRET:
 else:
     _ip_hash_secret_ephemeral = False
 _RATING_IP_HASH_KEY = _RATING_IP_HASH_SECRET.encode('utf-8')
+# The key quiz tickets are signed with, made from the same secret so there
+# is no second one to set. Without the secret each worker makes up its own
+# key, and a ticket from one worker reads as forged on the other.
+_QUIZ_TICKET_KEY = hmac.new(_RATING_IP_HASH_KEY, b'quiz-ticket', hashlib.sha256).digest()
 
 # Format the ID backfill script writes: 10 chars from a 32-char
 # unambiguous alphabet. Used to validate inbound bar_id values so we
@@ -1157,15 +1173,28 @@ with db() as conn:
     # Review columns, added on start for an existing database. click_dx and
     # click_dy: where the pick was pressed, in CSS pixels from the middle of
     # the answer pressed, as quiz.js sends it (NULL for a key, or a page that
-    # sent none). quarantined: the run was set aside by the review hook
-    # (_quiz_review below). Its rows are kept, with the reason, but no count
-    # includes them.
+    # sent none). click_fx and click_fy: the same press as a share of the
+    # answer's width and height from its top left corner (0.5, 0.5 is dead
+    # middle), so presses on screens of every size compare. click_trusted:
+    # 1 if the browser says a person made the pick, 0 if a script on the
+    # page did (NULL: not sent). ticket: 'ok', 'none' (the page sent none)
+    # or 'bad' (one this service never gave), NULL on rows from before
+    # tickets; started_at: when an 'ok' ticket was given, which is when the
+    # reader pressed Start. quarantined: the run was set aside by the
+    # review hook (_quiz_review below). Its rows are kept, with the reason
+    # and a note on what was seen, but no count includes them.
     for table, cols in (
         ('quiz_answers', (('click_dx', 'REAL'), ('click_dy', 'REAL'),
                           ('quarantined', 'INTEGER NOT NULL DEFAULT 0'),
-                          ('quarantine_reason', 'TEXT'))),
+                          ('quarantine_reason', 'TEXT'),
+                          ('click_fx', 'REAL'), ('click_fy', 'REAL'),
+                          ('click_trusted', 'INTEGER'),
+                          ('ticket', 'TEXT'), ('started_at', 'TEXT'),
+                          ('quarantine_note', 'TEXT'))),
         ('quiz_results', (('quarantined', 'INTEGER NOT NULL DEFAULT 0'),
-                          ('quarantine_reason', 'TEXT'))),
+                          ('quarantine_reason', 'TEXT'),
+                          ('ticket', 'TEXT'), ('started_at', 'TEXT'),
+                          ('quarantine_note', 'TEXT'))),
     ):
         have = {r['name'] for r in conn.execute(f'PRAGMA table_info({table})')}
         for name, decl in cols:
@@ -1807,9 +1836,42 @@ def _quiz_request(route):
     key = clean_input(data.get('v'))
     if not _QUIZ_KEY_RE.match(key):
         key = None
+    # Like the key, a ticket is never refused: a run without a good one is
+    # answered as any other, and the review decides what it is worth.
+    ticket, started_at = _quiz_ticket_check(slug, run, data.get('t'))
 
     return {'slug': slug, 'quiz': quiz, 'run': run, 'key': key,
+            'ticket': ticket, 'started_at': started_at,
             'ip_hash': ip_hash, 'data': data}, None
+
+
+def _quiz_ticket_sign(slug, run, issued_ms):
+    msg = f'{slug}|{run}|{issued_ms}'.encode('utf-8')
+    return hmac.new(_QUIZ_TICKET_KEY, msg, hashlib.sha256).hexdigest()[:32]
+
+
+def _quiz_ticket_make(slug, run):
+    issued_ms = int(time.time() * 1000)
+    return f'{issued_ms}.{_quiz_ticket_sign(slug, run, issued_ms)}'
+
+
+def _quiz_ticket_check(slug, run, t):
+    """('ok', when it was given as UTC ISO), ('none', None) when the page
+    sent no ticket, or ('bad', None) for one this service never gave this
+    run: a wrong signature, or a time more than a minute ahead of now."""
+    t = clean_input(t)
+    if not t:
+        return 'none', None
+    m = _QUIZ_TICKET_RE.match(t)
+    if not m:
+        return 'bad', None
+    issued_ms = int(m.group(1))
+    if not hmac.compare_digest(m.group(2), _quiz_ticket_sign(slug, run, issued_ms)):
+        return 'bad', None
+    if issued_ms > (time.time() + 60) * 1000:
+        return 'bad', None
+    when = datetime.datetime.fromtimestamp(issued_ms / 1000, datetime.timezone.utc)
+    return 'ok', when.isoformat()
 
 
 def _quiz_counts(rows, keys):
@@ -1833,45 +1895,124 @@ def _click_offset(v):
     return round(float(v), 1)
 
 
+def _click_share(v):
+    """A press as a share of the answer's width or height, or None: 0 at
+    one edge, 1 at the other, rounded to a thousandth. A press is inside
+    the answer it lands on, so anything far outside that is junk."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    if not math.isfinite(v) or not -0.05 <= v <= 1.05:
+        return None
+    return round(float(v), 3)
+
+
+def _click_trusted(v):
+    """1 if quiz.js says a person made the pick, 0 if a script did, None
+    if it said nothing (a page from before 2026-12-16, or junk)."""
+    if v in (0, 1) and not isinstance(v, float):
+        return int(v)
+    return None
+
+
+def _quiz_judge(conn, slug, run, finished):
+    """What the review hook says of this run's answers so far: (reason,
+    note), or (None, None) for a run it passes or when there is no hook."""
+    if _quiz_review is None:
+        return None, None
+    rows = [dict(r) for r in conn.execute(
+        'SELECT received_at, question, choice, click_dx, click_dy, click_fx, click_fy, '
+        'click_trusted, ticket, started_at FROM quiz_answers '
+        'WHERE quiz=? AND run=? ORDER BY received_at, id',
+        (slug, run),
+    )]
+    try:
+        try:
+            verdict = _quiz_review.judge(rows, finished, quiz=slug)
+        except TypeError:
+            # A quiz_review.py from before 2026-12-14 judges every
+            # quiz alike and takes no quiz.
+            verdict = _quiz_review.judge(rows, finished)
+    except Exception as exc:  # the hook must never cost a reader the quiz
+        log.warning('quiz review failed for run %s: %r', run[:8], exc)
+        return None, None
+    if not verdict:
+        return None, None
+    note = getattr(verdict, 'note', None)
+    return str(verdict)[:40], (str(note)[:300] if note else None)
+
+
 def _quiz_set_aside(conn, slug, run, finished):
-    """The reason this run is set aside, or None. A run set aside stays set
-    aside; otherwise the review hook, if there is one, judges its answers
-    so far, and a reason from it marks every row of the run, in both
-    tables, including any added since. Called after each new row, inside
-    the same connection, so the mark lands before the counts are read."""
+    """(reason, note) if this run is set aside, else (None, None). A run set
+    aside stays set aside; otherwise the review hook, if there is one,
+    judges its answers so far, and a reason from it marks every row of the
+    run, in both tables, including any added since. The note says what the
+    review saw (how fast, how many answers, which rule), and the moment a
+    run is first set aside it goes to the journal with the reason. Called
+    after each new row, inside the same connection, so the mark lands
+    before the counts are read.
+
+    A run set aside as 'paused' (the review's pause switch) is judged again
+    on every new row all the same, and its note kept up to date, so what
+    the rules would have said of it is there when the pause comes off."""
     row = conn.execute(
-        'SELECT quarantine_reason FROM quiz_answers WHERE quiz=? AND run=? AND quarantined=1 '
+        'SELECT quarantine_reason, quarantine_note FROM quiz_answers '
+        'WHERE quiz=? AND run=? AND quarantined=1 '
         'UNION ALL '
-        'SELECT quarantine_reason FROM quiz_results WHERE quiz=? AND run=? AND quarantined=1 '
+        'SELECT quarantine_reason, quarantine_note FROM quiz_results '
+        'WHERE quiz=? AND run=? AND quarantined=1 '
         'LIMIT 1',
         (slug, run, slug, run),
     ).fetchone()
-    reason = (row['quarantine_reason'] or 'set aside') if row else None
-    if reason is None and _quiz_review is not None:
-        rows = [dict(r) for r in conn.execute(
-            'SELECT received_at, question, choice, click_dx, click_dy FROM quiz_answers '
-            'WHERE quiz=? AND run=? ORDER BY received_at, id',
-            (slug, run),
-        )]
-        try:
-            try:
-                verdict = _quiz_review.judge(rows, finished, quiz=slug)
-            except TypeError:
-                # A quiz_review.py from before 2026-12-14 judges every
-                # quiz alike and takes no quiz.
-                verdict = _quiz_review.judge(rows, finished)
-        except Exception as exc:  # the hook must never cost a reader the quiz
-            log.warning('quiz review failed for run %s: %r', run[:8], exc)
-            verdict = None
-        reason = str(verdict)[:40] if verdict else None
+    if row:
+        reason, note = (row['quarantine_reason'] or 'set aside'), row['quarantine_note']
+        if reason == 'paused':
+            again, again_note = _quiz_judge(conn, slug, run, finished)
+            if again == 'paused' and again_note and again_note != note:
+                note = again_note
+                for table in ('quiz_answers', 'quiz_results'):
+                    conn.execute(
+                        f'UPDATE {table} SET quarantine_note=? WHERE quiz=? AND run=?',
+                        (note, slug, run),
+                    )
+        # Rows added since the run was set aside are marked like the rest.
+        for table in ('quiz_answers', 'quiz_results'):
+            conn.execute(
+                f'UPDATE {table} SET quarantined=1, quarantine_reason=?, quarantine_note=? '
+                'WHERE quiz=? AND run=? AND quarantined=0',
+                (reason, note, slug, run),
+            )
+        return reason, note
+
+    reason, note = _quiz_judge(conn, slug, run, finished)
     if reason:
         for table in ('quiz_answers', 'quiz_results'):
             conn.execute(
-                f'UPDATE {table} SET quarantined=1, quarantine_reason=? '
+                f'UPDATE {table} SET quarantined=1, quarantine_reason=?, quarantine_note=? '
                 'WHERE quiz=? AND run=? AND quarantined=0',
-                (reason, slug, run),
+                (reason, note, slug, run),
             )
-    return reason
+        log.info('quiz run %s on %s set aside: %s%s', run[:8], slug, reason,
+                 f' ({note})' if note else '')
+    return reason, note
+
+
+@app.route('/suggest/quiz/start', methods=['POST'])
+def quiz_start():
+    """A ticket for one go at a quiz, asked for when the reader presses
+    Start (or Take it again).
+
+    Body: {"quiz": "<slug>", "run": "<hex>"}
+
+    Returns {"ok": true, "t": "<ticket>"}. The page sends the ticket back
+    with each answer and the result, so the review can tell a run that
+    began on the page from answers sent with no page at all, and how long
+    after Start its first answer came. Nothing is stored here.
+    """
+    req, err = _quiz_request('quiz/start')
+    if err:
+        return err
+    log.info('quiz start: %s run=%s ip=%s', req['slug'], req['run'][:8], req['ip_hash'][:8])
+    return jsonify(ok=True, t=_quiz_ticket_make(req['slug'], req['run']))
 
 
 @app.route('/suggest/quiz/answer', methods=['POST'])
@@ -1880,9 +2021,12 @@ def quiz_answer():
 
     Body: {"quiz": "<slug>", "run": "<hex>", "q": "<question id>",
            "choice": "yes"|"unsure"|"no", "v": "<YYYY-MM-DD>",
-           "dx": <px>, "dy": <px>}
+           "t": "<ticket>", "dx": <px>, "dy": <px>,
+           "fx": <0-1>, "fy": <0-1>, "tr": 1|0}
 
-    dx and dy, where the pick was pressed, are optional (see quiz.js).
+    Everything after v is optional (see quiz.js): the run's ticket, where
+    the pick was pressed in pixels from the answer's middle and as shares
+    of its size, and whether a person made it.
 
     Returns {"ok": true, "total": n} and, once n reaches QUIZ_MIN_DISPLAY,
     "counts": {"yes": a, "unsure": b, "no": c}. The reader's own answer is
@@ -1906,15 +2050,22 @@ def quiz_answer():
     dy = _click_offset(req['data'].get('dy'))
     if dx is None or dy is None:
         dx = dy = None
+    fx = _click_share(req['data'].get('fx'))
+    fy = _click_share(req['data'].get('fy'))
+    if fx is None or fy is None:
+        fx = fy = None
+    trusted = _click_trusted(req['data'].get('tr'))
 
     with db() as conn:
         cur = conn.execute(
             'INSERT OR IGNORE INTO quiz_answers '
-            '(received_at, quiz, key_version, run, question, choice, ip_hash, click_dx, click_dy) '
-            'VALUES (?,?,?,?,?,?,?,?,?)',
-            (now_utc_iso(), req['slug'], req['key'], req['run'], q, choice, req['ip_hash'], dx, dy),
+            '(received_at, quiz, key_version, run, question, choice, ip_hash, click_dx, click_dy, '
+            'click_fx, click_fy, click_trusted, ticket, started_at) '
+            'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            (now_utc_iso(), req['slug'], req['key'], req['run'], q, choice, req['ip_hash'], dx, dy,
+             fx, fy, trusted, req['ticket'], req['started_at']),
         )
-        aside = _quiz_set_aside(conn, req['slug'], req['run'], finished=False)
+        aside, _note = _quiz_set_aside(conn, req['slug'], req['run'], finished=False)
         rows = conn.execute(
             'SELECT choice AS k, COUNT(*) AS n FROM quiz_answers '
             'WHERE quiz=? AND question=? AND quarantined=0 GROUP BY choice',
@@ -1943,7 +2094,8 @@ def quiz_result():
     """Count the reader type a finished run came to, and say how every
     finished run has come out.
 
-    Body: {"quiz": "<slug>", "run": "<hex>", "label": "<type>", "v": ...}
+    Body: {"quiz": "<slug>", "run": "<hex>", "label": "<type>", "v": ...,
+           "t": "<ticket>"}
 
     The type is worked out on the page and taken as sent. It is checked
     against the quiz's own list, so the worst a forged one can do is add
@@ -1963,11 +2115,12 @@ def quiz_result():
     with db() as conn:
         cur = conn.execute(
             'INSERT OR IGNORE INTO quiz_results '
-            '(received_at, quiz, key_version, run, label, ip_hash) '
-            'VALUES (?,?,?,?,?,?)',
-            (now_utc_iso(), req['slug'], req['key'], req['run'], label, req['ip_hash']),
+            '(received_at, quiz, key_version, run, label, ip_hash, ticket, started_at) '
+            'VALUES (?,?,?,?,?,?,?,?)',
+            (now_utc_iso(), req['slug'], req['key'], req['run'], label, req['ip_hash'],
+             req['ticket'], req['started_at']),
         )
-        aside = _quiz_set_aside(conn, req['slug'], req['run'], finished=True)
+        aside, note = _quiz_set_aside(conn, req['slug'], req['run'], finished=True)
         rows = conn.execute(
             'SELECT label AS k, COUNT(*) AS n FROM quiz_results '
             'WHERE quiz=? AND quarantined=0 GROUP BY label',
@@ -1986,6 +2139,8 @@ def quiz_result():
         msg = 'quiz: %s finished as %s (ip=%s)' % (req['slug'], label, req['ip_hash'][:8])
         if aside:
             msg += ', set aside: %s' % aside
+            if note:
+                msg += ' (%s)' % note
         channel = quiz_notify_for.get(req['slug'], quiz_notify)
         (channel.info if QUIZ_LOG_TO_DISCORD else log.info)(msg)
     # ARTIFICIAL: result_seed made-up results per type (quizzes.py), added to
