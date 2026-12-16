@@ -156,6 +156,10 @@ CHRONICLE_CASES = {
     'tiktok-v-garland': 'TikTok v. Garland',
     'gambia-v-myanmar': 'The Gambia v. Myanmar',
     'state-v-murdaugh': 'State v. Murdaugh',
+    'commonwealth-v-read': 'Commonwealth v. Read',
+    'graham-v-umg': 'Graham v. UMG',
+    'lafferty-v-jones': 'Lafferty v. Jones',
+    'lively-v-wayfarer': 'Lively v. Wayfarer',
     'israel-palestine': 'Israel and Palestine (Restricted Section, Volume I)',
     'justinian': "Justinian's Wars (Restricted Section, Volume VI)",
 }
