@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <script>(function(){var r=document.documentElement;r.setAttribute('data-lamp','');try{var l=localStorage.getItem('cc-light');if(/^[1-3]$/.test(l))r.setAttribute('data-light','1')}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Standalone, for the reason given at the top of chronicle.css. Both
+         shared files are shared by every case in the Chronicle; nothing in
+         either names a case, and everything specific to this one is here. -->
+    <!-- The display face is discovered only once chronicle.css has been
+         fetched and parsed, which is two round trips after this line. The
+         masthead title is the first thing on every page here and is set in
+         it, so it is asked for now instead. Roman only: the italic sets
+         far fewer words, and preloading both would have them competing. -->
+    <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Not for search engines yet. The case page is written (Dec 16,
+         2026); the four views behind its doors are still skeletons, and
+         the shelf on the hub does not link here. Take this line out, here
+         and on the four views, in the same edit that adds the case to the
+         sitemap. -->
+    <meta name="robots" content="noindex">
+
+    <meta name="description"
+        content="Musk v. Altman in plain English: Elon Musk&rsquo;s suit over OpenAI&rsquo;s turn from a nonprofit, the jury that found he sued too late, and the claims still pending.">
+    <link rel="canonical" href="https://frontendneeded.com/case-chronicle/musk-v-altman/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://frontendneeded.com/case-chronicle/musk-v-altman/">
+    <meta property="og:title" content="Musk v. Altman &mdash; Case Chronicle">
+    <meta property="og:description"
+        content="Musk v. Altman in plain English: Elon Musk&rsquo;s suit over OpenAI&rsquo;s turn from a nonprofit, the jury that found he sued too late, and the claims still pending.">
+    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Case Chronicle, beside five bound volumes standing on a shelf.">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>Musk v. Altman &mdash; Case Chronicle</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TVD9746XT1');
+    </script>
+</head>
+
+<!-- data-case is the whole of what the corrections form needs to know. The
+     service checks the slug against its own allowlist before it believes
+     it, so adding a case here without adding it there gets a 400, not a
+     mislabelled correction. -->
+<body data-case="musk-v-altman">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- No transcript wash on this page yet. The wash runs each side's own
+         words down its own side of the page, and no transcript in this
+         case has been read for these pages. It goes in with the first one
+         that has. -->
+
+    <nav class="site-nav">
+        <a href="/" class="nav-home">FEN</a>
+        <div class="nav-dropdown">
+            <span class="nav-dropdown-toggle" tabindex="0">Projects &rsaquo;</span>
+            <div class="nav-dropdown-menu">
+                <a href="/case-chronicle" class="active">Case Chronicle</a>
+                <a href="/fresh-pull">Fresh Pull</a>
+                <a href="/match-analysis-ad">Match Analysis</a>
+                <a href="/preside-by-side-ad">Preside by Side</a>
+                <a href="/tarella-notes">Tarella Notes</a>
+                <a href="/wfpc">WF Price Checker</a>
+            </div>
+        </div>
+        <a href="/my-kings-cadence">NFL</a>
+        <a href="/todo-tensor/">To-do</a>
+        <a class="nav-mark" href="/case-chronicle/" title="Case Chronicle home"><img src="/case-chronicle/mark.svg?v=20261020a" alt="Case Chronicle" width="46" height="27"></a>
+        <a href="/hire-me">Hire Me</a>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- ═══════════════════════════════════════════════
+             Masthead
+             Written Dec 16, 2026, from a first reading of the record:
+             enough for this page, not yet for the four views.
+             ═══════════════════════════════════════════════ -->
+        <header class="masthead masthead-case" id="top">
+            <div class="mh">
+                <div class="mh-main">
+                    <p class="crumb"><a href="/case-chronicle/">&larr;&nbsp; Case Chronicle</a></p>
+                    <p class="eyebrow">N.D. Cal. &middot; No. 4:24&#8209;cv&#8209;04722&#8209;YGR</p>
+                    <h1 class="masthead-title">Musk <em>v.</em> Altman</h1>
+                    <p class="masthead-lede">Elon Musk helped found OpenAI in 2015 as a nonprofit, and gave it about $38 million. He left its board in 2018, and the next year OpenAI set up a for-profit arm, with Microsoft investing billions. In August 2024 Musk sued Sam Altman and OpenAI, and later Microsoft, saying they broke the promise his gifts were made on. After a three-week trial, a jury found in May 2026 that he had sued too late, and the judge agreed. His other claims, and OpenAI&rsquo;s claims against him, are <strong>still pending</strong>.</p>
+
+                    <dl class="docket-meta">
+                        <div>
+                            <dt>Filed</dt>
+                            <dd>Aug 5, 2024</dd>
+                        </div>
+                        <div>
+                            <dt>Trial began</dt>
+                            <dd>Apr 27, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Verdict</dt>
+                            <dd>May 18, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd><span class="pip pip-open"></span>Antitrust claims pending</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- The two sides. A card each: who they are, and what
+                     they were known for before the case. The side that
+                     filed is first, and the wide layout sets it to the
+                     left of the title and the other to the right.
+                     A card shows the name and one line, and opens for
+                     the rest. The rest ships open and the control ships
+                     hidden; the script shuts one and shows the other, so
+                     with no JavaScript both cards are written out. -->
+                <div class="mh-side mh-side-p">
+                    <article class="party party-p" aria-labelledby="party-p-h">
+                        <p class="party-role">Plaintiffs <span>The side that sued</span></p>
+                        <h2 class="party-name" id="party-p-h">Elon Musk and xAI</h2>
+                        <p class="party-what">OpenAI&rsquo;s early co-chair and donor, and his AI company</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-p-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-p-x"><div class="party-x-in">
+                            <p class="party-b">Musk, Sam Altman, Greg Brockman and Ilya Sutskever founded OpenAI, Inc. in December 2015, a nonprofit meant to develop artificial intelligence for the public good. Musk and Altman were its co-chairs. Musk gave about $38 million, $12.7 million of it for office rent, and resigned from the board on February 20, 2018.</p>
+                            <p class="party-b">His claim was that he gave on the condition that OpenAI stay a nonprofit, and that its leaders broke that promise. He told the court he wasn&rsquo;t asking for anything for himself. xAI, the AI company he started, later joined the suit. His lawyers include Marc Toberoff and Steven Molo.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 2">Jan 2026 order</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 5">Jan 2026 order</a> p. 5 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 2">Jury instructions</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.477.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The court’s Trial Order No. 4 of April 17, 2026, opens the document at page 3">Trial Order No. 4</a> p. 3 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s counterclaims, opens the document at page 2">Musk’s answer</a> p. 1</p>
+                        </div></div>
+                    </article>
+                </div>
+
+                <div class="mh-side mh-side-d">
+                    <article class="party party-d" aria-labelledby="party-d-h">
+                        <p class="party-role">Defendants <span>The side he sued</span></p>
+                        <h2 class="party-name" id="party-d-h">Sam Altman, OpenAI and Microsoft</h2>
+                        <p class="party-what">Two of OpenAI&rsquo;s founders, its companies, and its investor</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-d-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-d-x"><div class="party-x-in">
+                            <p class="party-b">Altman and Brockman were sued along with the nonprofit, now called The OpenAI Foundation, and some twenty OpenAI companies. On March 11, 2019, OpenAI announced a for-profit arm, OpenAI LP, with a cap on investors&rsquo; returns, and moved its staff and nearly all of its technology there.</p>
+                            <p class="party-b">Microsoft put $1 billion into the for-profit arm in 2019, $2 billion in 2021 and $10 billion in 2023. Their answer to Musk: his gifts came with no such conditions, the OpenAI Foundation has always been a nonprofit and still is, and Microsoft knew of no promise to him. OpenAI&rsquo;s trial lawyers included William Savitt and Jordan Eth; Microsoft&rsquo;s, Russell Cohen.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 2">Jury instructions</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 5">Jan 2026 order</a> pp. 5&ndash;6 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=7" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 7">Jan 2026 order</a> pp. 7&ndash;8 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 3">Jury instructions</a> p. 3 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.576.0.pdf" target="_blank" rel="noopener" aria-label="The court’s minutes of May 18, 2026, opens as a PDF">Minutes</a></p>
+                        </div></div>
+                    </article>
+                    <div class="lamp-mount"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+             Four ways in
+             The same four doorways every case has, in the same order.
+             The case page is written and the views behind the doors are
+             not, so every door here is a door-soon: it still opens on
+             the one starting card its view holds, and the line under it
+             says the rest is coming, when the door is pointed at or, on
+             a screen that cannot point, all the time. chronicle.css,
+             under "a door to a view not written yet", says how. When a
+             view is written, take door-soon off its link and the
+             door-go-soon off its line.
+             A courtroom is locked until the court has sat in it: put
+             data-door-lock on the Courtroom door's slot for a case with
+             no day in court yet. This case has had its days in court,
+             so its door is not locked.
+             ═══════════════════════════════════════════════ -->
+        <nav class="doors" aria-label="Four ways to see this case">
+            <div class="wrap">
+                <h2 class="doors-h">Choose your way in</h2>
+                <p class="doors-sub">Same case behind every door.</p>
+                <div class="doorway">
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/musk-v-altman/flow/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="40" y="6" width="40" height="15"/><circle cx="60" cy="13.5" r="2.4" class="door-fill"/>
+                                            <path d="M60 21v8M27 29h66M27 29v6M93 29v6"/>
+                                            <rect x="8" y="35" width="38" height="15"/><rect x="74" y="35" width="38" height="15"/>
+                                            <path d="M27 50v13M93 50v13"/>
+                                            <rect x="8" y="63" width="38" height="15"/><rect x="74" y="63" width="38" height="15"/>
+                                            <path d="M15 70.5h24M81 70.5h24"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">TLDR <span class="door-t-v">View</span></span>
+                                <span class="door-s">A TLDR case flow. What has to be decided, and where each answer leads.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/musk-v-altman/chronology/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <path d="M60 6v6M60 20v18M60 46v18M60 72v6"/>
+                                            <circle cx="60" cy="16" r="4"/><path d="M52 16H22M22 11h22M22 21h16"/>
+                                            <circle cx="60" cy="42" r="4" class="door-fill"/><path d="M68 42h30M76 37h22M82 47h16"/>
+                                            <circle cx="60" cy="68" r="4"/><path d="M52 68H22M22 63h22M22 73h16"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Chronological <span class="door-t-v">View</span></span>
+                                <span class="door-s">Every step of the case, in the order it happened.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/musk-v-altman/argument/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="8" y="6" width="47" height="72"/><rect x="65" y="6" width="47" height="72"/>
+                                            <circle cx="16" cy="15" r="2.4" class="door-fill"/><path d="M23 15h18"/>
+                                            <circle cx="73" cy="15" r="2.4" class="door-fill"/><path d="M80 15h18"/>
+                                            <path d="M15 28h33M15 36h26M15 44h33M15 52h20M15 60h33M15 68h24"/>
+                                            <path d="M72 28h33M72 36h22M72 44h33M72 52h28M72 60h33M72 68h18"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Argument <span class="door-t-v">View</span></span>
+                                <span class="door-s">Each side&rsquo;s argument on every question, next to the other&rsquo;s.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/musk-v-altman/courtroom/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="8" y="6" width="104" height="72"/>
+                                            <rect x="42" y="12" width="36" height="9"/><circle cx="60" cy="16.5" r="2.4" class="door-fill"/>
+                                            <rect x="14" y="24" width="9" height="26"/>
+                                            <rect x="34" y="36" width="22" height="7"/><rect x="64" y="36" width="22" height="7"/>
+                                            <circle cx="45" cy="48" r="2.4" class="door-fill"/><circle cx="75" cy="48" r="2.4" class="door-fill"/>
+                                            <path d="M8 56h46M66 56h46"/>
+                                            <path d="M18 63h34M18 70h34M68 63h34M68 70h34"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Courtroom <span class="door-t-v">View</span></span>
+                                <span class="door-s">The room from above, and who sat where.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                        <button class="door-unlock" type="button" hidden>
+                            <svg class="door-lock" viewBox="0 0 40 50" aria-hidden="true">
+                                <g class="door-lock-s"><path d="M11 25V15a9 9 0 0 1 18 0v10"/><path d="M11 25V15a9 9 0 0 1 18 0v10"/></g>
+                                <rect class="door-lock-b" x="4.5" y="22" width="31" height="24.5" rx="3.6"/>
+                                <path class="door-lock-d" d="M5 37h30v6a3.6 3.6 0 0 1-3.6 3.5H8.6A3.6 3.6 0 0 1 5 43z"/>
+                                <path class="door-lock-h" d="M8.5 25.4h23"/>
+                                <path class="door-lock-k" d="M20 28.6a3 3 0 0 1 1.7 5.5l.9 5.4h-5.2l.9-5.4a3 3 0 0 1 1.7-5.5z"/>
+                            </svg>
+                            <span class="door-unlock-l">Unlock</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════════════
+             Notes
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-notes" id="notes" aria-labelledby="notes-h">
+            <div class="wrap">
+                <p class="kicker">Notes</p>
+                <h2 class="section-title" id="notes-h">How this was made, and what it leaves out</h2>
+
+                <div class="notes-grid">
+                    <div class="note">
+                        <h3>Under construction</h3>
+                        <p>Only this page is written. The four views behind its doors aren&rsquo;t yet: each holds one starting card, and its door says the rest is coming.</p>
+                        <p>This page comes from a first reading of the record. The views will be built on a full one, and this page will be checked against it then.</p>
+                    </div>
+                    <div class="note">
+                        <h3>Source</h3>
+                        <p>Built so far from the court&rsquo;s docket and a first reading of its key papers: Musk&rsquo;s complaint, the judge&rsquo;s order of January 15, 2026, sending his claims to trial, the jury instructions and verdict, her order adopting the verdict, and the filings since about what&rsquo;s left. The docket these pages could see runs to September 29, 2026.</p>
+                        <p>The trial transcripts, the exhibits, the earlier rulings on the pleadings, and OpenAI&rsquo;s counterclaims themselves haven&rsquo;t been read yet. News reports say Musk plans to appeal. No appeal had been filed on the docket these pages could see.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69013420/musk-v-altman/" target="_blank" rel="noopener" aria-label="The court’s docket for Musk v. Altman, No. 4:24-cv-04722-YGR, on CourtListener, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0.pdf" target="_blank" rel="noopener" aria-label="Musk’s complaint of August 5, 2024, opens as a PDF">Complaint</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens as a PDF">Jan 2026 order</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens as a PDF">Jury instructions</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens as a PDF">Verdict form</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0.pdf" target="_blank" rel="noopener" aria-label="The court’s order of May 20, 2026, adopting the advisory verdict, opens as a PDF">Post-trial order</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What Musk claimed</h3>
+                        <p>Musk filed his <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> on August 5, 2024, in federal court in Oakland. By 2025 it ran to 26 claims, and the judge split them into <a class="term" href="#t-phases" data-term="t-phases" title="Two phases: The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.">two phases</a>. First would come the claims about OpenAI&rsquo;s turn from a nonprofit. Claims that OpenAI and Microsoft broke the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust: The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.">antitrust</a> laws would wait.</p>
+                        <p>The first phase came down to a <a class="term" href="#t-charitable-trust" data-term="t-charitable-trust" title="Charitable trust: A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.">charitable trust</a>. Musk said he gave for a stated purpose, a nonprofit developing AI for the public, and that Altman, Brockman and the nonprofit broke it. He also claimed <a class="term" href="#t-unjust-enrichment" data-term="t-unjust-enrichment" title="Unjust enrichment: A claim that someone gained at another’s expense in a way the law says is unfair to keep, so they should give it back.">unjust enrichment</a>, and that Microsoft was <a class="term" href="#t-aiding-abetting" data-term="t-aiding-abetting" title="Aiding and abetting: Knowingly helping someone else do a wrong.">aiding and abetting</a> the breach.</p>
+                        <p>In January 2026 the judge refused OpenAI&rsquo;s request for <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, which a judge can give when the key facts aren’t in dispute. Here the judge refused it, so the claims went to trial.">summary judgment</a>, so those claims went to trial. Musk dropped his fraud claims just before it began.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0.pdf" target="_blank" rel="noopener" aria-label="Musk’s complaint of August 5, 2024, opens as a PDF">Complaint</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 8">Jan 2026 order</a> pp. 8&ndash;9 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.578.0.pdf#page=2" target="_blank" rel="noopener" aria-label="OpenAI’s response of May 20, 2026, opens the document at page 2">OpenAI’s response</a> p. 1 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 2">Jury instructions</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The court’s order of January 15, 2026, on summary judgment, opens the document at page 28">Jan 2026 order</a> p. 28 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.497.0.pdf" target="_blank" rel="noopener" aria-label="The court’s order of April 24, 2026, dismissing the fraud claims, opens as a PDF">ECF No. 497</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The trial</h3>
+                        <p>The jury was picked on April 27, 2026, and the trial ran three weeks before Judge Yvonne Gonzalez Rogers. It was an <a class="term" href="#t-advisory-jury" data-term="t-advisory-jury" title="Advisory jury: A jury whose verdict doesn’t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury’s view first, then adopt it or not.">advisory jury</a>: claims like these are for the judge to decide, and she asked for the jury&rsquo;s view first.</p>
+                        <p>What decided it was the <a class="term" href="#t-statute-of-limitations" data-term="t-statute-of-limitations" title="Statute of limitations: The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn’t know, and couldn’t have found out, that they’d been harmed.">statute of limitations</a>. The judge told the jury the claims came too late if the harm happened before August 5, 2021, for the charitable trust, or August 5, 2022, for unjust enrichment, unless Musk showed he hadn&rsquo;t known of it and couldn&rsquo;t have found out.</p>
+                        <p>On May 18, 2026, the jury unanimously found both claims barred, so it never reached whether anyone broke a promise to Musk. The judge adopted the <a class="term" href="#t-verdict" data-term="t-verdict" title="Verdict: A jury’s answers to the questions the judge put to it.">verdict</a> from the bench, and on May 20 put in writing that it stood as her own <a class="term" href="#t-findings" data-term="t-findings" title="Findings of fact and conclusions of law: A judge’s written decision of what happened and what the law makes of it, after a trial with no binding jury.">findings of fact and conclusions of law</a>.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=12" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 12">Jury instructions</a> p. 12 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=13" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 13">Jury instructions</a> p. 13 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens the document at page 2">Verdict form</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.576.0.pdf" target="_blank" rel="noopener" aria-label="The court’s minutes of May 18, 2026, opens as a PDF">Minutes</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0.pdf" target="_blank" rel="noopener" aria-label="The court’s order of May 20, 2026, adopting the advisory verdict, opens as a PDF">Post-trial order</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What&rsquo;s left</h3>
+                        <p>There&rsquo;s no <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last word on every claim in a case. Usually nothing can be appealed until it comes.">final judgment</a> yet, and usually nothing can be appealed until there is. Musk asked the judge to let him appeal the trial ruling right away. OpenAI opposed, and no order allowing it appears on the docket.</p>
+                        <p>Still to be decided are Musk and xAI&rsquo;s antitrust and related claims against OpenAI and Microsoft, which the judge has said she has &ldquo;concerns&rdquo; about &ldquo;given the fierce competition in the AI field.&rdquo; So are OpenAI&rsquo;s <a class="term" href="#t-counterclaim" data-term="t-counterclaim" title="Counterclaim: A claim the side being sued brings back against the side that sued it, in the same case.">counterclaims</a>: that Musk has waged a campaign against it, through &ldquo;press attacks,&rdquo; &ldquo;harassing legal claims, and a sham bid for OpenAI&rsquo;s assets.&rdquo; Musk denies them.</p>
+                        <p>On July 1, 2026, the judge appointed a <a class="term" href="#t-mediator" data-term="t-mediator" title="Mediator: A neutral person who helps the two sides try to settle. A mediator decides nothing.">mediator</a>, R. David Proctor, to try to settle everything that&rsquo;s left. If that fails, he&rsquo;s to help manage the antitrust claims.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.577.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk’s filing of May 19, 2026, asking to appeal now, opens the document at page 2">Musk’s request</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.578.0.pdf#page=2" target="_blank" rel="noopener" aria-label="OpenAI’s response of May 20, 2026, opens the document at page 2">OpenAI’s response</a> p. 1 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.602.0.pdf" target="_blank" rel="noopener" aria-label="The court’s order of June 10, 2026, on the remaining claims, opens as a PDF">ECF No. 602</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.605.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The parties’ stipulation of June 30, 2026, listing the remaining claims, opens the document at page 3">ECF No. 605</a> p. 1 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s counterclaims, opens the document at page 3">Musk’s answer</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.606.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The court’s order of July 1, 2026, appointing a mediator, opens the document at page 1">ECF No. 606</a> pp. 1&ndash;2</p>
+                    </div>
+                    <div class="note">
+                        <h3>What this is not</h3>
+                        <p>Not legal advice. The jury and the judge decided only that Musk sued too late, not whether OpenAI broke a promise to him or did anything wrong.</p>
+                        <p>Other suits between Musk&rsquo;s companies and OpenAI, and government reviews of OpenAI&rsquo;s structure, are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
+                    </div>
+                </div>
+
+                <!-- Corrections intake. Posts to /api/suggest/case, which is the
+                     same service and the same gates as the Preside by Side
+                     form: origin allowlist, per-IP and global rate limits, and
+                     a honeypot that is hidden with CSS rather than type=hidden
+                     so naive bots still fill it. -->
+                <div class="fix">
+                    <h3 class="fix-h">Tell me what I got wrong</h3>
+                    <p class="fix-n">If something here is <strong>missed</strong>, <strong>misrepresented</strong> or
+                        <strong>unfairly portrayed</strong>, let me know. Point me at a filing or record and I will verify it
+                        on my end. I actively look to correct, improve and remain unbiased.</p>
+
+                    <form class="fix-form" id="fix-form" novalidate>
+                        <fieldset class="fix-kind">
+                            <legend>Type of issue</legend>
+                            <label><input type="radio" name="kind" value="missed" checked><span>Missed</span></label>
+                            <label><input type="radio" name="kind" value="misrepresented"><span>Misrepresented</span></label>
+                            <label><input type="radio" name="kind" value="unfairly portrayed"><span>Unfairly portrayed</span></label>
+                        </fieldset>
+
+                        <textarea class="fix-in fix-detail" name="detail" rows="4" maxlength="1500" required
+                            aria-label="What this page gets wrong"
+                            placeholder="Describe the issue. Reference publicly accessible information if you can."></textarea>
+
+                        <input type="url" class="fix-in" name="source" maxlength="500"
+                            aria-label="Link to the filing (optional)"
+                            placeholder="Link to a filing, if you have one &mdash; optional">
+
+
+                        <input type="text" class="fix-in" name="alias" maxlength="40" autocomplete="off"
+
+                            aria-label="An alias to credit you by (optional)"
+
+                            placeholder="Alias &mdash; your glory if this makes the page">
+
+                        <!-- Honeypot: real readers leave this empty, most bots fill
+                             every field they can see. -->
+                        <div class="fix-hp" aria-hidden="true">
+                            <label>Leave this field empty
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </label>
+                        </div>
+
+                        <!-- Disabled until chronicle.js turns it on. A form with no
+                             action is not inert: without the script a press, or
+                             Enter in the link field, would send everything typed
+                             here to this page's own address in the query string.
+                             Disabled, neither does anything, and the line beside
+                             the button says why. -->
+                        <div class="fix-foot">
+                            <button type="submit" class="fix-send" disabled>Send correction</button>
+                            <p class="fix-status" id="fix-status" role="status" aria-live="polite"></p>
+                            <noscript><p class="fix-status">This form needs JavaScript to send, and it is switched off here.</p></noscript>
+                        </div>
+                    </form>
+
+                    <p class="fix-p">No account and no email, and the alias can be anything or left empty. The submission stores what you typed, your
+                        address and your browser string, to make abuse traceable and for nothing else.</p>
+                </div>
+
+                <p class="notes-updated">Checked against the record on <span class="mono">December 16, 2026</span>. Nothing filed after that date is reflected here.</p>
+            </div>
+        </section>
+
+        <footer class="page-foot">
+            <div class="wrap">
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">Musk v. Altman, No. 4:24-cv-04722-YGR (N.D. Cal.)</p>
+            </div>
+        </footer>
+
+        <!-- The glossary. A <details>, so the button is a real button, the
+             keyboard works, and it opens with no JavaScript at all - the
+             reader who most needs this is the least likely to have a reason
+             to trust a script with it. This list is the case page's. The
+             four views still carry the skeleton's short one, and take this
+             one when they are written. A term goes in when the text first
+             uses it. -->
+        <details class="gloss">
+            <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
+                <span class="gloss-b-i" aria-hidden="true">?</span>
+                <span class="gloss-b-l">Terms</span>
+            </summary>
+            <div class="gloss-p" role="group" aria-label="Plain-English glossary">
+                <p class="gloss-h">Plain English</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case is in federal court in Oakland, California.</p>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-phases">Two phases</dt><dd>The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, which a judge can give when the key facts aren&rsquo;t in dispute. Here the judge refused it, so the claims went to trial.</dd></div>
+                    <div><dt id="t-counterclaim">Counterclaim</dt><dd>A claim the side being sued brings back against the side that sued it, in the same case.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The claims</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-charitable-trust">Charitable trust</dt><dd>A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.</dd></div>
+                    <div><dt id="t-unjust-enrichment">Unjust enrichment</dt><dd>A claim that someone gained at another&rsquo;s expense in a way the law says is unfair to keep, so they should give it back.</dd></div>
+                    <div><dt id="t-aiding-abetting">Aiding and abetting</dt><dd>Knowingly helping someone else do a wrong.</dd></div>
+                    <div><dt id="t-antitrust">Antitrust</dt><dd>The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-statute-of-limitations">Statute of limitations</dt><dd>The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn&rsquo;t know, and couldn&rsquo;t have found out, that they&rsquo;d been harmed.</dd></div>
+                    <div><dt id="t-advisory-jury">Advisory jury</dt><dd>A jury whose verdict doesn&rsquo;t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury&rsquo;s view first, then adopt it or not.</dd></div>
+                    <div><dt id="t-verdict">Verdict</dt><dd>A jury&rsquo;s answers to the questions the judge put to it.</dd></div>
+                    <div><dt id="t-findings">Findings of fact and conclusions of law</dt><dd>A judge&rsquo;s written decision of what happened and what the law makes of it, after a trial with no binding jury.</dd></div>
+                </dl>
+
+                <p class="gloss-s">After the trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last word on every claim in a case. Usually nothing can be appealed until it comes.</dd></div>
+                    <div><dt id="t-mediator">Mediator</dt><dd>A neutral person who helps the two sides try to settle. A mediator decides nothing.</dd></div>
+                </dl>
+            </div>
+        </details>
+
+        <a class="to-top" href="#top" aria-label="Back to top" hidden>
+            <span class="to-top-a" aria-hidden="true">&uarr;</span>
+            <span class="to-top-l">Back to top</span>
+        </a>
+
+    </main>
+
+    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/search.js?v=20261124c" defer></script>
+</body>
+
+</html>
