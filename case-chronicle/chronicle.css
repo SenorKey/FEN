@@ -1940,14 +1940,65 @@ body::after {
   }
 }
 
-.doors-l {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+/* The words over the doors, lettered across the wall the way a
+   courthouse letters its name over the way in: spaced capitals with a
+   rule running out to either side, and a line in the court's italic
+   under them. Until December 2026 this was a small label in the mono,
+   "Four ways in", the quietest words on a page whose doorways are the
+   reason for it, under a quiz card that spoke louder.
+
+   The capitals are mixed from the court's sepia and the ink rather
+   than given a colour of their own, so Midnight restates them with
+   everything else. Spacing the letters leaves the same space after the
+   last one as between the others, which would sit the words off centre
+   between their rules, so the rule before them takes that space too.
+   The rules start from nothing and grow into whatever room the words
+   leave, so the words always have their full width first and wrap
+   only once the rules are down to stubs. On a phone there is no room
+   for the rules at all; there the space goes on the left of the words
+   instead, and the band's own margin is margin enough. */
+.doors-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  padding: 0 20px;
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--court);
   text-align: center;
-  margin-bottom: 30px;
+  text-wrap: balance;
+  color: color-mix(in oklab, var(--court) 55%, var(--ink));
+}
+
+.doors-h::before,
+.doors-h::after {
+  content: '';
+  flex: 1 1 0;
+  min-width: 1.5em;
+  max-width: 220px;
+  height: 1px;
+  background: rgb(var(--ink-rgb) / 0.28);
+}
+
+.doors-h::before { margin-right: 0.2em; }
+
+.doors-sub {
+  max-width: 34em;
+  margin: 12px auto 46px;
+  padding: 0 20px;
+  font-family: var(--display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 36, 'SOFT' 14, 'WONK' 1;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--court);
 }
 
 /* A column to a doorway, and four rows that the doorways of a row
@@ -2547,7 +2598,9 @@ body::after {
 
 @media (width <= 620px) {
   .doors { padding: 54px 0 48px; }
-  .doors-l { margin-bottom: 24px; }
+  .doors-h { letter-spacing: 0.14em; padding: 0 0 0 0.14em; }
+  .doors-h::before, .doors-h::after { display: none; }
+  .doors-sub { margin-bottom: 38px; }
   .door-plate { row-gap: 7px; margin-top: 24px; }
   .door-s { font-size: 0.8rem; line-height: 1.42; }
   .door-go { font-size: 0.6rem; letter-spacing: 0.1em; }
