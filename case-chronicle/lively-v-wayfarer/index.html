@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <script>(function(){var r=document.documentElement;r.setAttribute('data-lamp','');try{var l=localStorage.getItem('cc-light');if(/^[1-3]$/.test(l))r.setAttribute('data-light','1')}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Standalone, for the reason given at the top of chronicle.css. Both
+         shared files are shared by every case in the Chronicle; nothing in
+         either names a case, and everything specific to this one is here. -->
+    <!-- The display face is discovered only once chronicle.css has been
+         fetched and parsed, which is two round trips after this line. The
+         masthead title is the first thing on every page here and is set in
+         it, so it is asked for now instead. Roman only: the italic sets
+         far fewer words, and preloading both would have them competing. -->
+    <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Not for search engines yet. The case page is written (Dec 16,
+         2026); the four views behind its doors are still skeletons, and
+         the shelf on the hub does not link here. Take this line out, here
+         and on the four views, in the same edit that adds the case to the
+         sitemap. -->
+    <meta name="robots" content="noindex">
+
+    <meta name="description"
+        content="Lively v. Wayfarer in plain English: Blake Lively&rsquo;s suit against Justin Baldoni&rsquo;s studio over It Ends With Us, their suit against her, and how both ended.">
+    <link rel="canonical" href="https://frontendneeded.com/case-chronicle/lively-v-wayfarer/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://frontendneeded.com/case-chronicle/lively-v-wayfarer/">
+    <meta property="og:title" content="Lively v. Wayfarer &mdash; Case Chronicle">
+    <meta property="og:description"
+        content="Lively v. Wayfarer in plain English: Blake Lively&rsquo;s suit against Justin Baldoni&rsquo;s studio over It Ends With Us, their suit against her, and how both ended.">
+    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Case Chronicle, beside five bound volumes standing on a shelf.">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>Lively v. Wayfarer &mdash; Case Chronicle</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TVD9746XT1');
+    </script>
+</head>
+
+<!-- data-case is the whole of what the corrections form needs to know. The
+     service checks the slug against its own allowlist before it believes
+     it, so adding a case here without adding it there gets a 400, not a
+     mislabelled correction. -->
+<body data-case="lively-v-wayfarer">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- No transcript wash on this page yet. The wash runs each side's own
+         words down its own side of the page, and no transcript in this
+         case has been read for these pages. It goes in with the first one
+         that has. -->
+
+    <nav class="site-nav">
+        <a href="/" class="nav-home">FEN</a>
+        <div class="nav-dropdown">
+            <span class="nav-dropdown-toggle" tabindex="0">Projects &rsaquo;</span>
+            <div class="nav-dropdown-menu">
+                <a href="/case-chronicle" class="active">Case Chronicle</a>
+                <a href="/fresh-pull">Fresh Pull</a>
+                <a href="/match-analysis-ad">Match Analysis</a>
+                <a href="/preside-by-side-ad">Preside by Side</a>
+                <a href="/tarella-notes">Tarella Notes</a>
+                <a href="/wfpc">WF Price Checker</a>
+            </div>
+        </div>
+        <a href="/my-kings-cadence">NFL</a>
+        <a href="/todo-tensor/">To-do</a>
+        <a class="nav-mark" href="/case-chronicle/" title="Case Chronicle home"><img src="/case-chronicle/mark.svg?v=20261020a" alt="Case Chronicle" width="46" height="27"></a>
+        <a href="/hire-me">Hire Me</a>
+    </nav>
+
+    <main id="main-content">
+
+        <!-- ═══════════════════════════════════════════════
+             Masthead
+             Written Dec 16, 2026, from a first reading of the record:
+             enough for this page, not yet for the four views.
+             ═══════════════════════════════════════════════ -->
+        <header class="masthead masthead-case" id="top">
+            <div class="mh">
+                <div class="mh-main">
+                    <p class="crumb"><a href="/case-chronicle/">&larr;&nbsp; Case Chronicle</a></p>
+                    <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cv&#8209;10049&#8209;LJL &nbsp;&middot;&nbsp; with&nbsp;No. 1:25&#8209;cv&#8209;00449&#8209;LJL</p>
+                    <h1 class="masthead-title">Lively <em>v.</em> Wayfarer</h1>
+                    <p class="masthead-lede">Blake Lively starred in <em>It Ends With Us</em>, a 2024 film made by Wayfarer Studios and directed by her co-star, Justin Baldoni, one of its founders. In December 2024 she accused him and the studio of sexual harassment on set, and of a publicity campaign to damage her reputation once she complained. They sued her, her husband, her publicist and <em>The New York Times</em> for defamation and extortion. A federal judge threw their suit out in June 2025, and most of hers in April 2026. The rest settled in May 2026, less than two weeks before trial. The judge then ordered the Wayfarer side to pay $407,451.75 of her legal fees and costs. The case is <strong>over</strong>, apart from a side dispute.</p>
+
+                    <dl class="docket-meta">
+                        <div>
+                            <dt>Filed</dt>
+                            <dd>Dec 31, 2024</dd>
+                        </div>
+                        <div>
+                            <dt>Settled</dt>
+                            <dd>May 7, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Fees awarded</dt>
+                            <dd>Aug 27, 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd><span class="pip pip-closed"></span>Settled</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- The two sides. A card each: who they are, and what
+                     they were known for before the case. The side that
+                     filed is first, and the wide layout sets it to the
+                     left of the title and the other to the right.
+                     A card shows the name and one line, and opens for
+                     the rest. The rest ships open and the control ships
+                     hidden; the script shuts one and shows the other, so
+                     with no JavaScript both cards are written out. -->
+                <div class="mh-side mh-side-p">
+                    <article class="party party-p" aria-labelledby="party-p-h">
+                        <p class="party-role">Plaintiff <span>The side that sued first</span></p>
+                        <h2 class="party-name" id="party-p-h">Blake Lively</h2>
+                        <p class="party-what">The film&rsquo;s female lead</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-p-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-p-x"><div class="party-x-in">
+                            <p class="party-b">Lively played the lead in <em>It Ends With Us</em>, a film of Colleen Hoover&rsquo;s novel, with Baldoni opposite her. Under her deal, the studio needed her approval to change the script, the director or her co-star. On December 20, 2024, she filed a <a class="term" href="#t-crd-complaint" data-term="t-crd-complaint" title="Civil Rights Department complaint: A complaint to California’s civil-rights agency. In California, it’s the usual first step before suing over harassment at work.">complaint with California&rsquo;s Civil Rights Department</a>, and <em>The New York Times</em> reported on it.</p>
+                            <p class="party-b">Eleven days later she sued for sexual harassment, <a class="term" href="#t-retaliation" data-term="t-retaliation" title="Retaliation: Punishing someone for complaining about harassment or discrimination. It’s unlawful on its own, whether or not the complaint is proved.">retaliation</a>, breach of contract and more, saying that once she complained about Baldoni&rsquo;s conduct, the studio and its publicists ran a campaign to damage her reputation. Her lawyers included Esra Hudson of Manatt, Phelps &amp; Phillips and Michael Gottlieb of Willkie Farr &amp; Gallagher.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 2">Apr 2026 opinion</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=82" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 82">Apr 2026 opinion</a> p. 82 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 1">Jun 2026 opinion</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 2">Aug 2026 opinion</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 3">Settlement</a> p. 3</p>
+                        </div></div>
+                    </article>
+                </div>
+
+                <div class="mh-side mh-side-d">
+                    <article class="party party-d" aria-labelledby="party-d-h">
+                        <p class="party-role">Defendants <span>The side she sued</span></p>
+                        <h2 class="party-name" id="party-d-h">Wayfarer Studios and Justin Baldoni</h2>
+                        <p class="party-what">The studio, its co-founder, and their publicists</p>
+                        <button class="party-more" type="button" hidden aria-expanded="true" aria-controls="party-d-x">
+                            <span class="party-more-i" aria-hidden="true"></span>
+                            <span class="party-more-l">More</span>
+                        </button>
+                        <div class="party-x" id="party-d-x"><div class="party-x-in">
+                            <p class="party-b">Baldoni co-founded Wayfarer Studios with Steve Sarowitz, its majority investor, and the two are its co-chairs. Jamey Heath is its chief executive. The court calls their side the <a class="term" href="#t-wayfarer-parties" data-term="t-wayfarer-parties" title="Wayfarer Parties: The court’s name for the eight on Baldoni’s side: Wayfarer Studios, Baldoni, Jamey Heath, Steve Sarowitz, It Ends With Us Movie LLC, Melissa Nathan, The Agency Group, and Jennifer Abel.">Wayfarer Parties</a>: with the studio and those three, the film&rsquo;s production company and three publicists, Jennifer Abel, Melissa Nathan and Nathan&rsquo;s firm, The Agency Group.</p>
+                            <p class="party-b">They disputed her account, and said she had threatened not to return to the set unless she got control of the script and the editing. Their lawyers included Bryan Freedman and Alexandra Shapiro.</p>
+                            <p class="party-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 2">Apr 2026 opinion</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 4">Apr 2026 opinion</a> p. 4 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 2">Aug 2026 opinion</a> p. 2 n.&nbsp;1 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=46" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 46">Jun 2026 opinion</a> p. 46 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 3">Settlement</a> p. 3</p>
+                        </div></div>
+                    </article>
+                    <div class="lamp-mount"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+             Four ways in
+             The same four doorways every case has, in the same order.
+             The case page is written and the views behind the doors are
+             not, so every door here is a door-soon: it still opens on
+             the one starting card its view holds, and the line under it
+             says the rest is coming, when the door is pointed at or, on
+             a screen that cannot point, all the time. chronicle.css,
+             under "a door to a view not written yet", says how. When a
+             view is written, take door-soon off its link and the
+             door-go-soon off its line.
+             A courtroom is locked until the court has sat in it: put
+             data-door-lock on the Courtroom door's slot for a case with
+             no day in court yet. This case has had its days in court,
+             so its door is not locked.
+             ═══════════════════════════════════════════════ -->
+        <nav class="doors" aria-label="Four ways to see this case">
+            <div class="wrap">
+                <h2 class="doors-h">Choose your way in</h2>
+                <p class="doors-sub">Same case behind every door.</p>
+                <div class="doorway">
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/lively-v-wayfarer/flow/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="40" y="6" width="40" height="15"/><circle cx="60" cy="13.5" r="2.4" class="door-fill"/>
+                                            <path d="M60 21v8M27 29h66M27 29v6M93 29v6"/>
+                                            <rect x="8" y="35" width="38" height="15"/><rect x="74" y="35" width="38" height="15"/>
+                                            <path d="M27 50v13M93 50v13"/>
+                                            <rect x="8" y="63" width="38" height="15"/><rect x="74" y="63" width="38" height="15"/>
+                                            <path d="M15 70.5h24M81 70.5h24"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">TLDR <span class="door-t-v">View</span></span>
+                                <span class="door-s">A TLDR case flow. What has to be decided, and where each answer leads.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/lively-v-wayfarer/chronology/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <path d="M60 6v6M60 20v18M60 46v18M60 72v6"/>
+                                            <circle cx="60" cy="16" r="4"/><path d="M52 16H22M22 11h22M22 21h16"/>
+                                            <circle cx="60" cy="42" r="4" class="door-fill"/><path d="M68 42h30M76 37h22M82 47h16"/>
+                                            <circle cx="60" cy="68" r="4"/><path d="M52 68H22M22 63h22M22 73h16"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Chronological <span class="door-t-v">View</span></span>
+                                <span class="door-s">Every step of the case, in the order it happened.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/lively-v-wayfarer/argument/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="8" y="6" width="47" height="72"/><rect x="65" y="6" width="47" height="72"/>
+                                            <circle cx="16" cy="15" r="2.4" class="door-fill"/><path d="M23 15h18"/>
+                                            <circle cx="73" cy="15" r="2.4" class="door-fill"/><path d="M80 15h18"/>
+                                            <path d="M15 28h33M15 36h26M15 44h33M15 52h20M15 60h33M15 68h24"/>
+                                            <path d="M72 28h33M72 36h22M72 44h33M72 52h28M72 60h33M72 68h18"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Argument <span class="door-t-v">View</span></span>
+                                <span class="door-s">Each side&rsquo;s argument on every question, next to the other&rsquo;s.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="door-slot">
+                        <a class="door door-soon" href="/case-chronicle/lively-v-wayfarer/courtroom/">
+                            <span class="door-case" aria-hidden="true">
+                                <span class="door-pane">
+                                    <svg viewBox="0 0 242 128">
+                                        <path class="door-rule" d="M19 13h204a6 6 0 0 0 6 6v90a6 6 0 0 0-6 6H19a6 6 0 0 0-6-6V19a6 6 0 0 0 6-6z"/>
+                                        <g class="door-sign" transform="translate(47.8 12.8) scale(1.22)">
+                                            <rect x="8" y="6" width="104" height="72"/>
+                                            <rect x="42" y="12" width="36" height="9"/><circle cx="60" cy="16.5" r="2.4" class="door-fill"/>
+                                            <rect x="14" y="24" width="9" height="26"/>
+                                            <rect x="34" y="36" width="22" height="7"/><rect x="64" y="36" width="22" height="7"/>
+                                            <circle cx="45" cy="48" r="2.4" class="door-fill"/><circle cx="75" cy="48" r="2.4" class="door-fill"/>
+                                            <path d="M8 56h46M66 56h46"/>
+                                            <path d="M18 63h34M18 70h34M68 63h34M68 70h34"/>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <span class="door-way"><span class="door-leaf"></span><span class="door-leaf"></span></span>
+                            </span>
+                            <span class="door-plate">
+                                <span class="door-t">Courtroom <span class="door-t-v">View</span></span>
+                                <span class="door-s">The room from above, and who sat where.</span>
+                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                            </span>
+                        </a>
+                        <button class="door-unlock" type="button" hidden>
+                            <svg class="door-lock" viewBox="0 0 40 50" aria-hidden="true">
+                                <g class="door-lock-s"><path d="M11 25V15a9 9 0 0 1 18 0v10"/><path d="M11 25V15a9 9 0 0 1 18 0v10"/></g>
+                                <rect class="door-lock-b" x="4.5" y="22" width="31" height="24.5" rx="3.6"/>
+                                <path class="door-lock-d" d="M5 37h30v6a3.6 3.6 0 0 1-3.6 3.5H8.6A3.6 3.6 0 0 1 5 43z"/>
+                                <path class="door-lock-h" d="M8.5 25.4h23"/>
+                                <path class="door-lock-k" d="M20 28.6a3 3 0 0 1 1.7 5.5l.9 5.4h-5.2l.9-5.4a3 3 0 0 1 1.7-5.5z"/>
+                            </svg>
+                            <span class="door-unlock-l">Unlock</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════════════
+             Notes
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-notes" id="notes" aria-labelledby="notes-h">
+            <div class="wrap">
+                <p class="kicker">Notes</p>
+                <h2 class="section-title" id="notes-h">How this was made, and what it leaves out</h2>
+
+                <div class="notes-grid">
+                    <div class="note">
+                        <h3>Under construction</h3>
+                        <p>Only this page is written. The four views behind its doors aren&rsquo;t yet: each holds one starting card, and its door says the rest is coming.</p>
+                        <p>This page comes from a first reading of the record. The views will be built on a full one, and this page will be checked against it then.</p>
+                    </div>
+                    <div class="note">
+                        <h3>Source</h3>
+                        <p>Built from the court papers: Judge Lewis Liman&rsquo;s four <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion and order: A judge’s written decision, with the reasons for it.">opinions</a>, of June 9, 2025, April 2, 2026, June 12, 2026 and August 26, 2026, the settlement the two sides filed on May 7, 2026, and the judgment of August 27, 2026, all on the public docket.</p>
+                        <p>The complaints themselves, past their first page, haven&rsquo;t been read yet, and neither has any deposition or exhibit.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 1">Jun 2025 opinion</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 1">Apr 2026 opinion</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 1">Jun 2026 opinion</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 1">Aug 2026 opinion</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens as a PDF">Settlement</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1453.0.pdf" target="_blank" rel="noopener" aria-label="The judgment for fees and costs of August 27, 2026, opens as a PDF">Judgment</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Two suits, and why theirs failed</h3>
+                        <p>Lively sued on December 31, 2024. Several weeks later, the Wayfarer side sued her, her husband Ryan Reynolds, her publicist Leslie Sloane and Sloane&rsquo;s firm, Vision PR, and soon added the <em>Times</em>, for <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that harms someone’s reputation.">defamation</a>, <a class="term" href="#t-extortion" data-term="t-extortion" title="Civil extortion: In California, a claim to get back money or property someone got from you by threats.">civil extortion</a> and more. The two suits were <a class="term" href="#t-consolidated" data-term="t-consolidated" title="Consolidated: Two cases joined so one judge hears them together. Each keeps its own number.">consolidated</a> before Judge Liman.</p>
+                        <p>On June 9, 2025, he granted the <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motions to dismiss</a> their suit. The only statements of Lively&rsquo;s they pointed to were in her complaint to the state, which were <a class="term" href="#t-privileged" data-term="t-privileged" title="Privileged: Protected by law, so it can’t be the basis of a lawsuit. Statements in a complaint to a court or agency usually are.">privileged</a>. They hadn&rsquo;t claimed that Reynolds, Sloane or the <em>Times</em> seriously doubted what they said was true, which the law required. And her demands during filming were hard bargaining, not extortion. He let them try again on two of their claims. They didn&rsquo;t.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 2">Aug 2026 opinion</a> p. 2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 37">Jun 2025 opinion</a> pp. 37&ndash;38 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=132" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 132">Jun 2025 opinion</a> p. 132</p>
+                    </div>
+                    <div class="note">
+                        <h3>Why most of her suit failed</h3>
+                        <p>On April 2, 2026, the judge ruled for the Wayfarer side on most of Lively&rsquo;s claims, partly on <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren’t in real dispute.">summary judgment</a>. Federal harassment law protects employees, and he found she was an <a class="term" href="#t-independent-contractor" data-term="t-independent-contractor" title="Independent contractor: Someone hired to do a job on her own terms, not as an employee. Federal harassment law protects employees.">independent contractor</a>: she had approval over the script, the director and her co-star, and was owed her fee even if the film was never made. Her California harassment claims failed because what she complained of happened on a set in New Jersey, without enough connection to California.</p>
+                        <p>Three claims survived: that the studio and its production company retaliated against her under California law, since the campaign she described was run from California; that The Agency Group helped them do it; and that the production company broke the agreement, signed in January 2024, that set out protections for her return to filming.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=53" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 53">Apr 2026 opinion</a> p. 53 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=82" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 82">Apr 2026 opinion</a> p. 82 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=93" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 93">Apr 2026 opinion</a> pp. 93&ndash;94 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 3">Apr 2026 opinion</a> p. 3 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=151" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 151">Apr 2026 opinion</a> p. 151</p>
+                    </div>
+                    <div class="note">
+                        <h3>The settlement and the fees</h3>
+                        <p>Trial was set for May 18, 2026. On May 7, Lively and the Wayfarer Parties filed a settlement <a class="term" href="#t-stipulation" data-term="t-stipulation" title="Stipulation: A written agreement between the sides, filed with the court.">stipulation</a> that doesn&rsquo;t give its terms. Both sides gave up any appeal, and her suit against them was dismissed. She kept one thing: her request for fees under <a class="term" href="#t-section-47-1" data-term="t-section-47-1" title="California Civil Code § 47.1: A California law: someone who sues for defamation over a report of sexual assault, harassment or discrimination, and loses, has to pay the reporter’s legal fees, unless the report was made with malice.">California Civil Code &sect; 47.1</a>.</p>
+                        <p>On June 12, 2026, the judge granted it. Lively&rsquo;s statements were the kind that law covers, she had won, and there was no evidence of malice. He turned down her request for <a class="term" href="#t-treble-punitive" data-term="t-treble-punitive" title="Treble and punitive damages: Money beyond the actual harm. Treble damages triple it; punitive damages are meant to punish.">treble and punitive damages</a>. She asked for $8,035,040.88. On August 26 he counted only the work on defending the defamation claim, and awarded $363,245.40 in fees and $44,206.35 in costs, $407,451.75 in all.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 4">Jun 2026 opinion</a> p. 4 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 1">Settlement</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=47" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 47">Jun 2026 opinion</a> p. 47 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 3">Aug 2026 opinion</a> pp. 3&ndash;4 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=18" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 18">Aug 2026 opinion</a> pp. 18&ndash;21 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1453.0.pdf" target="_blank" rel="noopener" aria-label="The judgment for fees and costs of August 27, 2026, opens as a PDF">Judgment</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What this is not</h3>
+                        <p>Not legal advice, not a finding, and not a verdict. No jury heard the case, and no court decided whether Lively was harassed or whether a campaign against her happened. The rulings were about which laws applied and what the complaints said.</p>
+                        <p>Still pending on the docket is a side dispute: Jennifer Abel&rsquo;s claim that Jonesworks, the publicity firm she worked for until August 2024, has to cover her legal costs. It&rsquo;s left out here. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1495.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Jennifer Abel’s brief of November 23, 2026, against Jonesworks’s motion, opens the document at page 7">Abel brief</a> p. 3</p>
+                    </div>
+                </div>
+
+                <!-- Corrections intake. Posts to /api/suggest/case, which is the
+                     same service and the same gates as the Preside by Side
+                     form: origin allowlist, per-IP and global rate limits, and
+                     a honeypot that is hidden with CSS rather than type=hidden
+                     so naive bots still fill it. -->
+                <div class="fix">
+                    <h3 class="fix-h">Tell me what I got wrong</h3>
+                    <p class="fix-n">If something here is <strong>missed</strong>, <strong>misrepresented</strong> or
+                        <strong>unfairly portrayed</strong>, let me know. Point me at a filing or record and I will verify it
+                        on my end. I actively look to correct, improve and remain unbiased.</p>
+
+                    <form class="fix-form" id="fix-form" novalidate>
+                        <fieldset class="fix-kind">
+                            <legend>Type of issue</legend>
+                            <label><input type="radio" name="kind" value="missed" checked><span>Missed</span></label>
+                            <label><input type="radio" name="kind" value="misrepresented"><span>Misrepresented</span></label>
+                            <label><input type="radio" name="kind" value="unfairly portrayed"><span>Unfairly portrayed</span></label>
+                        </fieldset>
+
+                        <textarea class="fix-in fix-detail" name="detail" rows="4" maxlength="1500" required
+                            aria-label="What this page gets wrong"
+                            placeholder="Describe the issue. Reference publicly accessible information if you can."></textarea>
+
+                        <input type="url" class="fix-in" name="source" maxlength="500"
+                            aria-label="Link to the filing (optional)"
+                            placeholder="Link to a filing, if you have one &mdash; optional">
+
+
+                        <input type="text" class="fix-in" name="alias" maxlength="40" autocomplete="off"
+
+                            aria-label="An alias to credit you by (optional)"
+
+                            placeholder="Alias &mdash; your glory if this makes the page">
+
+                        <!-- Honeypot: real readers leave this empty, most bots fill
+                             every field they can see. -->
+                        <div class="fix-hp" aria-hidden="true">
+                            <label>Leave this field empty
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </label>
+                        </div>
+
+                        <!-- Disabled until chronicle.js turns it on. A form with no
+                             action is not inert: without the script a press, or
+                             Enter in the link field, would send everything typed
+                             here to this page's own address in the query string.
+                             Disabled, neither does anything, and the line beside
+                             the button says why. -->
+                        <div class="fix-foot">
+                            <button type="submit" class="fix-send" disabled>Send correction</button>
+                            <p class="fix-status" id="fix-status" role="status" aria-live="polite"></p>
+                            <noscript><p class="fix-status">This form needs JavaScript to send, and it is switched off here.</p></noscript>
+                        </div>
+                    </form>
+
+                    <p class="fix-p">No account and no email, and the alias can be anything or left empty. The submission stores what you typed, your
+                        address and your browser string, to make abuse traceable and for nothing else.</p>
+                </div>
+
+                <p class="notes-updated">Checked against the record on <span class="mono">December 16, 2026</span>. Nothing filed after that date is reflected here.</p>
+            </div>
+        </section>
+
+        <footer class="page-foot">
+            <div class="wrap">
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">Lively v. Wayfarer Studios LLC, No. 1:24-cv-10049-LJL (S.D.N.Y.) &middot; Wayfarer Studios LLC v. Lively, No. 1:25-cv-00449-LJL (S.D.N.Y.)</p>
+            </div>
+        </footer>
+
+        <!-- The glossary. A <details>, so the button is a real button, the
+             keyboard works, and it opens with no JavaScript at all - the
+             reader who most needs this is the least likely to have a reason
+             to trust a script with it. This list is the case page's. The
+             four views still carry the skeleton's short one, and take this
+             one when they are written. A term goes in when the text first
+             uses it. -->
+        <details class="gloss">
+            <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
+                <span class="gloss-b-i" aria-hidden="true">?</span>
+                <span class="gloss-b-l">Terms</span>
+            </summary>
+            <div class="gloss-p" role="group" aria-label="Plain-English glossary">
+                <p class="gloss-h">Plain English</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The two suits were brought in federal court in Manhattan, mostly under California law.</p>
+
+                <p class="gloss-s">The court and the sides</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-consolidated">Consolidated</dt><dd>Two cases joined so one judge hears them together. Each keeps its own number.</dd></div>
+                    <div><dt id="t-wayfarer-parties">Wayfarer Parties</dt><dd>The court&rsquo;s name for the eight on Baldoni&rsquo;s side: Wayfarer Studios, Baldoni, Jamey Heath, Steve Sarowitz, It Ends With Us Movie LLC, Melissa Nathan, The Agency Group, and Jennifer Abel.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The paperwork</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-crd-complaint">Civil Rights Department complaint</dt><dd>A complaint to California&rsquo;s civil-rights agency. In California, it&rsquo;s the usual first step before suing over harassment at work.</dd></div>
+                    <div><dt id="t-opinion">Opinion and order</dt><dd>A judge&rsquo;s written decision, with the reasons for it.</dd></div>
+                    <div><dt id="t-stipulation">Stipulation</dt><dd>A written agreement between the sides, filed with the court.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that harms someone&rsquo;s reputation.</dd></div>
+                    <div><dt id="t-extortion">Civil extortion</dt><dd>In California, a claim to get back money or property someone got from you by threats.</dd></div>
+                    <div><dt id="t-privileged">Privileged</dt><dd>Protected by law, so it can&rsquo;t be the basis of a lawsuit. Statements in a complaint to a court or agency usually are.</dd></div>
+                    <div><dt id="t-independent-contractor">Independent contractor</dt><dd>Someone hired to do a job on her own terms, not as an employee. Federal harassment law protects employees.</dd></div>
+                    <div><dt id="t-retaliation">Retaliation</dt><dd>Punishing someone for complaining about harassment or discrimination. It&rsquo;s unlawful on its own, whether or not the complaint is proved.</dd></div>
+                    <div><dt id="t-section-47-1">California Civil Code &sect; 47.1</dt><dd>A California law: someone who sues for defamation over a report of sexual assault, harassment or discrimination, and loses, has to pay the reporter&rsquo;s legal fees, unless the report was made with malice.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw a case out at the start, because even if everything the complaint says is true, it doesn&rsquo;t add up to a claim the law allows.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren&rsquo;t in real dispute.</dd></div>
+                    <div><dt id="t-treble-punitive">Treble and punitive damages</dt><dd>Money beyond the actual harm. Treble damages triple it; punitive damages are meant to punish.</dd></div>
+                </dl>
+            </div>
+        </details>
+
+        <a class="to-top" href="#top" aria-label="Back to top" hidden>
+            <span class="to-top-a" aria-hidden="true">&uarr;</span>
+            <span class="to-top-l">Back to top</span>
+        </a>
+
+    </main>
+
+    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/search.js?v=20261124c" defer></script>
+</body>
+
+</html>
