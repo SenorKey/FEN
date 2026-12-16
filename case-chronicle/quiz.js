@@ -30,13 +30,26 @@
    was and the service can tell a reload from a second reader. Take it
    again starts a new run. Nothing is kept once the tab is closed.
 
+   Start (and Take it again) asks the service for the run's ticket,
+   kept with the run and sent back with every answer and the result:
+   the service's way to tell a reader who loaded the page and started
+   from answers sent with no page at all. Everything sent goes through
+   one line (send()), one request at a time and in the order asked, so
+   answers arrive in page order; one that fails for the network or the
+   service is tried again for about a minute while the rest wait, and
+   an answer that still did not get through is sent once more before
+   the result. With each fresh pick go
+   where it was pressed and whether a person pressed it (notePress()),
+   for the service's review of runs.
+
    ── what can be in which state ──
 
    Each of these has one function that writes it, and nothing else
    touches the parts it owns:
 
-     the run              load() from sessionStorage, newRun(), answer()
-                          and reach(). sessionStorage is the truth; the
+     the run              load() from sessionStorage, newRun(), answer(),
+                          begin() for its ticket, and reach().
+                          sessionStorage is the truth; the
                           variables below are a copy of it. "reached"
                           is the furthest step opened: -1 before Start,
                           0 for question 1, up to the number of
@@ -106,6 +119,7 @@
   const LEFT = root.dataset.left || '';
   const RIGHT = root.dataset.right || '';
 
+  const START_URL = '/api/suggest/quiz/start';
   const ANSWER_URL = '/api/suggest/quiz/answer';
   const RESULT_URL = '/api/suggest/quiz/result';
 
@@ -155,9 +169,16 @@
   };
 
   let run = '';
+  let ticket = '';
   let answers = {};
   let reached = -1;
   let mode = 'intro';
+  /* Every ticket this page has had, by run, so a request queued before
+     Take it again still goes out with its own run's. */
+  const tickets = new Map();
+  const TICKET_RE = /^\d{13}\.[0-9a-f]{32}$/;
+  /* Questions of this run whose answer never got through. */
+  const lost = new Set();
 
   const isAnswered = (q) => Boolean(answers[q.dataset.q]);
 
@@ -170,6 +191,10 @@
   function load() {
     run = store.get('run') || '';
     if (!/^[0-9a-f]{24}$/.test(run)) { newRun(); return; }
+    ticket = store.get('ticket') || '';
+    if (!TICKET_RE.test(ticket)) ticket = '';
+    if (ticket) tickets.set(run, ticket);
+    lost.clear();
     let saved = {};
     try { saved = JSON.parse(store.get('answers') || '{}') || {}; } catch { saved = {}; }
     answers = {};
@@ -187,11 +212,28 @@
     const b = new Uint8Array(12);
     crypto.getRandomValues(b);
     run = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+    ticket = '';
     answers = {};
     reached = -1;
+    lost.clear();
     store.set('run', run);
+    store.set('ticket', '');
     store.set('answers', '{}');
     store.set('reached', '-1');
+  }
+
+  /* The run's ticket, asked for once, when the reader starts. Queued
+     like everything else, so the answers after it wait for it. If it
+     never comes the quiz goes on all the same; the answers just go out
+     without one. */
+  function begin() {
+    if (ticket) return;
+    const asked = run;
+    send(START_URL, {}).then((reply) => {
+      if (!TICKET_RE.test(reply.t || '')) return;
+      tickets.set(asked, reply.t);
+      if (current(asked)) { ticket = reply.t; store.set('ticket', ticket); }
+    }).catch(() => {});
   }
 
   function answer(id, choice) {
@@ -252,14 +294,46 @@
      and sends the counts only then (QUIZ_MIN_DISPLAY in suggest.py).
      Until it does, the reply has the total alone. */
 
-  async function post(url, body) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ quiz: QUIZ, run, v: KEY, ...body }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+  /* One request at a time, in the order asked: each waits for the one
+     before it to finish, however that went. The run and its ticket are
+     the ones the request was asked for under, read when it goes out, so
+     an answer queued behind Start carries the ticket Start brought. */
+  let queue = Promise.resolve();
+
+  function send(url, body) {
+    const asked = run;
+    const job = queue.then(() => attempt(url, {
+      quiz: QUIZ, run: asked, v: KEY, t: tickets.get(asked) || '', ...body,
+    }));
+    queue = job.catch(() => {});
+    return job;
+  }
+
+  /* Tried again for about a minute, after 1, 2, 4, 8, 15 and 30
+     seconds, when there is no reply at all (the network, or ten seconds
+     with nothing) or the service itself failed (5xx). Everything queued
+     behind waits meanwhile, so the service still gets the answers in
+     page order. A refusal (4xx: too many requests, a bad request) is final: asking
+     again would only be refused again. */
+  const AGAIN_MS = [1000, 2000, 4000, 8000, 15000, 30000];
+
+  async function attempt(url, payload) {
+    for (let i = 0; ; i += 1) {
+      let res = null;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout?.(10000),
+        });
+      } catch { /* no reply */ }
+      if (res?.ok) return res.json();
+      if ((res && res.status < 500) || i >= AGAIN_MS.length) {
+        throw new Error(res ? `HTTP ${res.status}` : 'no reply');
+      }
+      await new Promise((ok) => { setTimeout(ok, AGAIN_MS[i]); });
+    }
   }
 
   /* Shares that add to a hundred. Each is rounded down, and what that
@@ -370,9 +444,9 @@
 
   const HOW = 'How readers answered';
 
-  /* `press` is where the pick was pressed (pressAt() below), sent with a
-     fresh pick only. Asking again for a pick already made, after a
-     reload, sends none. */
+  /* `press` is where the pick was pressed (pressAt() below) and whether
+     a person pressed it, sent with a fresh pick only. Asking again for a
+     pick already made, after a reload, sends none. */
   async function count(q, choice, press = null) {
     const crowd = q.querySelector('.qz-crowd');
     const asked = run;
@@ -380,13 +454,16 @@
 
     let reply;
     try {
-      reply = await post(ANSWER_URL, { q: q.dataset.q, choice, ...(press || {}) });
+      reply = await send(ANSWER_URL, { q: q.dataset.q, choice, ...(press || {}) });
     } catch {
-      /* The service is down or refused it. The explanation still
-         stands, so the numbers just are not shown. */
-      if (current(asked)) paint(crowd, 'off');
+      /* The service refused it, or was out of reach for a minute. The
+         explanation still stands, so the numbers just are not shown,
+         and the answer is sent once more before the result
+         (showResult()). */
+      if (current(asked)) { lost.add(q.dataset.q); paint(crowd, 'off'); }
       return;
     }
+    if (current(asked)) lost.delete(q.dataset.q);
     if (!current(asked)) return;
 
     const total = reply.total || 0;
@@ -405,9 +482,11 @@
 
   /* Where a pick was pressed, for the service's review of runs: the
      offset in CSS pixels from the middle of the answer pressed (its label,
-     or the radio itself), taken at pointerdown, before the page moves.
+     or the radio itself), and the same press as a share of the answer's
+     width and height from its top left corner (0.5 and 0.5 is the
+     middle, on any screen), taken at pointerdown, before the page moves.
      A key never makes a pointerdown, so a pick made from the keyboard
-     sends no offset at all, and neither does one whose press is more
+     sends no position at all, and neither does one whose press is more
      than two seconds old or was on another answer. */
   const presses = new WeakMap();
 
@@ -415,32 +494,45 @@
     const el = e.target.closest?.('.qz-opt, .qz-r');
     if (!el) return;
     const box = el.getBoundingClientRect();
+    if (!box.width || !box.height) return;
     const at = (n) => Math.round(n * 10) / 10;
+    const share = (n) => Math.round(n * 1000) / 1000;
     presses.set(q, {
       value: el.matches('.qz-r') ? el.value : document.getElementById(el.htmlFor)?.value,
       t: performance.now(),
       dx: at(e.clientX - (box.left + box.width / 2)),
       dy: at(e.clientY - (box.top + box.height / 2)),
+      fx: share((e.clientX - box.left) / box.width),
+      fy: share((e.clientY - box.top) / box.height),
     });
   }
 
   function pressAt(q, value) {
     const p = presses.get(q);
     presses.delete(q);
-    if (!p || p.value !== value || performance.now() - p.t > 2000) return null;
-    return { dx: p.dx, dy: p.dy };
+    if (!p || p.value !== value || performance.now() - p.t > 2000) return {};
+    return { dx: p.dx, dy: p.dy, fx: p.fx, fy: p.fy };
   }
+
+  /* Whether a person made the pick. The browser marks every click and
+     change a script makes (button.click(), dispatchEvent) as not
+     trusted; a click, a tap, Space or Enter is. A script that clicks the
+     label or the radio makes an untrusted click just before the change,
+     so either one untrusted within a second makes the pick a script's. */
+  const scripted = new WeakMap();
 
   for (const q of questions) {
     q.addEventListener('pointerdown', (e) => notePress(q, e));
+    q.addEventListener('click', (e) => { if (!e.isTrusted) scripted.set(q, performance.now()); }, true);
 
     q.addEventListener('change', (e) => {
       const r = e.target.closest('.qz-r');
       if (!r || !r.checked || isAnswered(q)) return;
+      const byScript = !e.isTrusted || performance.now() - (scripted.get(q) ?? -Infinity) < 1000;
       answer(q.dataset.q, r.value);
       lock(q, r.value);
       say(q, r.value);
-      count(q, r.value, pressAt(q, r.value));
+      count(q, r.value, { ...pressAt(q, r.value), tr: byScript ? 0 : 1 });
       /* Up to the top with the question, so the record's answer under
          it and Next at its foot are in view with as little scrolling
          as the screen allows. */
@@ -547,10 +639,15 @@
   }
 
   /* Worked out, drawn and sent when the end card opens; a card already
-     showing this run's type is left as it is. */
+     showing this run's type is left as it is. Any answer that never got
+     through goes again first, in page order, so the result reaches the
+     service after every answer it can. */
   function showResult() {
     const { type, tilt } = typeOf();
     if (end.dataset.type === type) return;
+    for (const q of questions) {
+      if (lost.has(q.dataset.q)) count(q, answers[q.dataset.q]);
+    }
     paintEnd('result', { type, tilt });
     distribution(type);
   }
@@ -563,7 +660,7 @@
 
     let reply;
     try {
-      reply = await post(RESULT_URL, { label: type });
+      reply = await send(RESULT_URL, { label: type });
     } catch {
       if (current(asked)) paint(resDist, 'off');
       return;
@@ -592,6 +689,7 @@
      everything they had opened, and is taken to the furthest of it. */
   go.addEventListener('click', (e) => {
     e.preventDefault();
+    begin();
     reached = Math.max(reached, 0);
     store.set('reached', String(reached));
     setMode('quiz');
@@ -603,6 +701,7 @@
 
   again.addEventListener('click', () => {
     newRun();
+    begin();
     paintEnd('empty');
     questions.forEach(unlock);
     status.textContent = '';
@@ -630,6 +729,9 @@
       paint(q.querySelector('.qz-crowd'), 'new');
     }
     paintEnd('empty');
+    /* A run begun before the page had tickets, or whose Start never got
+       one, asks now, before what is on screen asks for its numbers. */
+    if (reached >= 0 && arrivedBy !== 'navigate') begin();
     setMode(reached >= 0 && arrivedBy !== 'navigate' ? 'quiz' : 'intro');
   }
 
