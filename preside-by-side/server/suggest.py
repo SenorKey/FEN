@@ -162,6 +162,8 @@ CHRONICLE_CASES = {
     'lively-v-wayfarer': 'Lively v. Wayfarer',
     'trump-v-barbara': 'Trump v. Barbara',
     'united-states-v-abrego-garcia': 'United States v. Abrego Garcia',
+    'musk-v-altman': 'Musk v. Altman',
+    'state-v-robinson': 'State v. Robinson',
     'israel-palestine': 'Israel and Palestine (Restricted Section, Volume I)',
     'justinian': "Justinian's Wars (Restricted Section, Volume VI)",
 }
