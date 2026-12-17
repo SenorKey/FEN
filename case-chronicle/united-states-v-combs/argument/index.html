@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Not for search engines yet, like the case page this view belongs to. Take this line out in the same edit that takes it off the case page. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Combs, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="United States v. Combs, question by question: what the prosecution said, what Combs said, what the jury and the judge decided, and the five questions still open on appeal.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-combs/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-combs/argument/">
-    <meta property="og:title" content="United States v. Combs, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="United States v. Combs, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="United States v. Combs, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="United States v. Combs, question by question: what the prosecution said, what Combs said, what the jury and the judge decided, and the five questions still open on appeal.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,125 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="united-states-v-combs">
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
+    <!-- ═══════════════════════════════════════════════
+         Transcript wash
+
+         Each side's own words, run down its own side of the page
+         behind the case: the prosecutors on the left, Combs's lawyers
+         on the right. All of it is argument, and all of it is from the
+         trial transcripts, cited by page: the openings of May 12,
+         2025 (Emily Johnson for the government, Teny Geragos for
+         Combs), and the summations of June 26 and 27 (Christy Slavik
+         and Maurene Comey for the government, Marc Agnifilo for
+         Combs).
+
+         Both columns open on the first thing each side said to the
+         jury, which is the case in small: "a side that ran a criminal
+         enterprise," and "this is not a complicated case."
+
+         No witness is quoted here, and nothing from the appeal. An
+         ellipsis marks words left out.
+
+         The layer is masked to nothing before it reaches the reading
+         column, so it never sits under body text, and it is inert:
+         aria-hidden, unselectable, and invisible to find-in-page.
+         ═══════════════════════════════════════════════ -->
+    <div class="exhibits" aria-hidden="true">
+        <div class="ex-col ex-col-p">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Johnson</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This is Sean Combs. To the public, he was Puff Daddy, or Diddy, a cultural icon, a businessman, larger than life. But there was another side to him, a side that ran a criminal enterprise.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 102</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Slavik</b> <time>Jun 26, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>&hellip; these counts are totally separate from the sex trafficking counts. The law at issue here simply addresses transporting people across state lines or internationally for the purposes of prostitution &hellip;</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7696</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Johnson</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>He had an inner circle of bodyguards and high-ranking employees who helped him commit crimes and helped him cover them up.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 102</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Comey</b> <time>Jun 27, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>The only question that matters here is whether there was one. That is the only number you need to care about.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7945</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Slavik</b> <time>Jun 26, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>You heard how the defendant ran his criminal enterprise with total control and with the loyal assistance of his inner circle &hellip;</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7738</figcaption>
+                </figure>
+
+            </div>
+        </div>
+
+        <div class="ex-col ex-col-d">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Sean Combs is a complicated man, but this is not a complicated case. This case is about love, jealousy, infidelity, and money.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 123</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Domestic violence is not sex trafficking. I want to say it again. Domestic violence is not sex trafficking.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 128</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This case is about voluntary, adult choices made by capable adults and consensual relationships.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 123</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Agnifilo</b> <time>Jun 27, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This trial is a tale of two trials. It is a trial told from the mouths of witnesses. It is a trial told from the text messages.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7749</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Had he been charged with domestic violence, had he been charged with assault, we would not be here right now.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 128</figcaption>
+                </figure>
+
+            </div>
+        </div>
+    </div>
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -104,7 +210,7 @@
         <header class="masthead masthead-view masthead-books" id="top">
             <div class="wrap">
                 <p class="crumb"><a href="/case-chronicle/united-states-v-combs/">&larr;&nbsp; United States v. Combs</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS</p>
+                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS &nbsp;&middot;&nbsp; Second Circuit &middot; No. 25&#8209;2623</p>
                 <h1 class="masthead-title">United States <em>v.</em> Combs</h1>
 
                 <nav class="views" aria-label="Views of this case">
@@ -125,16 +231,19 @@
         </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
+             The ledger — side by side
 
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
+             Each side speaks in what it said in court and in its own
+             briefs: the openings and closings, the post-trial motions
+             as the judge's opinion records them, and the appeal briefs
+             of December 2025 to March 2026.
 
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             Questions 1 to 3 were the jury's, 4 to 8 are the appeal's.
+             All five appeal questions are undecided, and their rows say
+             so; the Second Circuit heard them on April 9, 2026.
+
+             A line under each question says where the two summaries at
+             its head come from.
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +251,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Prosecution: United States</span>
-                        <span class="lk lk-d">Defendant: Sean Combs</span>
+                        <span class="lk lk-p">Prosecution: the U.S. Attorney&rsquo;s Office</span>
+                        <span class="lk lk-d">Combs</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -156,14 +265,563 @@
 
                 <div class="ledger" id="ledger">
                 <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
+                    <h3 class="row-q"><span class="row-n">1</span>Was there a criminal enterprise, with Combs at the head of it?</h3>
 
                     <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendant</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. He ran his companies and the people around him as a criminal <a class="term" href="#t-enterprise" data-term="t-enterprise" title="Enterprise: In a racketeering case, the group the crimes were run through. It can be a company, or people who just work together. The government said Combs’s businesses and the people around him were one.">enterprise</a>, with &ldquo;total control and with the loyal assistance of his inner circle,&rdquo; his chief of staff, his security and his assistants, who helped him commit crimes and cover them up.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>No. His staff helped him, they didn&rsquo;t conspire with him. Nobody agreed with him to commit two <a class="term" href="#t-racketeering-act" data-term="t-racketeering-act" title="Racketeering act: One of the crimes on the law’s list, like kidnapping, arson, bribery or drug dealing. A racketeering conspiracy needs an agreement that at least two of them would be committed.">racketeering acts</a>, and the violence the jury heard about was domestic violence, which &ldquo;is not an act of racketeering.&rdquo;</p></div>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided for Combs. The jury found him not guilty on Count One on July 2, 2025, after a note the day before saying it was split.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.608.0.pdf#page=184" target="_blank" rel="noopener" aria-label="The transcript of June 26, 2025, the government’s summation, Dkt. 608, opens the document at page 7738">Tr. 7738</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=154" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7894">Tr. 7894</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.634.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of July 2, 2025, the verdict, Dkt. 634, opens the document at page 8123">Tr. 8123</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Twenty years of crimes, the government told the jury, from kidnapping and arson to drugs and bribery, all carried out with or covered up by the people who worked for him. That network was the enterprise, and his agreement with them was the conspiracy.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The testimony of his former employees and assistants, the agents who traced his travel and payments, and the summary charts.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=21" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 102">Tr. 102</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.608.0.pdf#page=184" target="_blank" rel="noopener" aria-label="The transcript of June 26, 2025, the government’s summation, Dkt. 608, opens the document at page 7738">Tr. 7738</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>The racketeering conspiracy law, 18 U.S.C. &sect; 1962(d), as the <a class="term" href="#t-jury-charge" data-term="t-jury-charge" title="Jury charge: The judge’s instructions to the jury on the law: what each charge needs, and how to decide. Read aloud, and given to the jury in writing.">jury charge</a> explained it: an agreement that at least two racketeering acts would be committed through the enterprise.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>It needed someone who agreed with him, and the defense told the jury the government couldn&rsquo;t name one.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=154" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7894">Tr. 7894</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Combs was no racketeer, the defense said. The people around him were helping him, not conspiring with him, and the government couldn&rsquo;t name anyone who agreed with him to commit crimes. The defense admitted the violence from the first day, and said violence alone isn&rsquo;t racketeering.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Cross-examination of the employees, and the messages and videos in evidence.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 128">Tr. 128</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=154" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7894">Tr. 7894</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>The same law, and the <a class="term" href="#t-verdict-form" data-term="t-verdict-form" title="Verdict form: The sheet the jury fills in, one line for each count. The foreperson signs it.">verdict form</a>&rsquo;s list of the eight kinds of acts that could count. Domestic violence isn&rsquo;t one of them.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Some of the acts on the list didn&rsquo;t depend on the relationships at all, and the jury heard testimony about them. It never said why it acquitted.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.423.0.pdf" target="_blank" rel="noopener" aria-label="The blank verdict form, June 30, 2025, Dkt. 423, opens the document">Verdict form</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Did he agree with at least one other person that two or more racketeering acts would be committed through an enterprise?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">His inner circle helped him do it and cover it up.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The enterprise</p>
+                                    <p class="arm-t">A criminal organization with him at the top.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The enterprise</p>
+                                    <p class="arm-t">A business, and some ugly relationships.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">No one agreed with him to commit crimes.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Combs.</b> Not guilty, and the government can&rsquo;t appeal an acquittal.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q2">
+                    <h3 class="row-q"><span class="row-n">2</span>Were Ventura and Jane forced or coerced into the nights with escorts?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. He used his violence, his money, drugs and threats to get them to go along, even when they didn&rsquo;t want to. And the jury only needed one night: &ldquo;The only question that matters here is whether there was one.&rdquo;</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>No. These were adult relationships, with jealousy and infidelity in them, and the nights were something both women chose, as their own messages showed. &ldquo;Domestic violence is not sex trafficking.&rdquo;</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided for Combs. The jury found him not guilty on Counts Two and Four. At sentencing the judge found coercion anyway, by a lower standard, and that is the appeal.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=205" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7945">Tr. 7945</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 128">Tr. 128</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.634.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of July 2, 2025, the verdict, Dkt. 634, opens the document at page 8123">Tr. 8123</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p><a class="term" href="#t-coercion" data-term="t-coercion" title="Force, fraud or coercion: What makes paid sex trafficking under the federal law. Coercion here includes threats of serious harm of any kind, even money or reputation, enough to make someone in that position go along.">Coercion</a> doesn&rsquo;t have to be a gun to the head. The jury was told it can be a threat of &ldquo;psychological, financial, or reputational harm.&rdquo; He used &ldquo;lies, drugs, threats, and violence&rdquo; on Ventura and later Jane, and that is how he got them &ldquo;to a yes.&rdquo;</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Ventura&rsquo;s and Jane&rsquo;s testimony, the 2016 hotel video, and testimony from people who saw the violence.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 90">Opening, A-90</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=205" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7945">Tr. 7945</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=31" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 17">Br. 17</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>The sex trafficking law, 18 U.S.C. &sect; 1591, and the <a class="term" href="#t-jury-charge" data-term="t-jury-charge" title="Jury charge: The judge’s instructions to the jury on the law: what each charge needs, and how to decide. Read aloud, and given to the jury in writing.">jury charge</a>&rsquo;s definition of coercion.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Both women sent messages over the years saying they wanted the nights, and the jury acquitted on both counts.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=24" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 10">Br. 10</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=31" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 17">17</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The violence was real and wrong, and the defense said so. But it was domestic violence, not trafficking. The women took part willingly and enthusiastically, and the messages from those years show it.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The women&rsquo;s messages to him, and their own testimony on cross-examination.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 123">Tr. 123</a>, <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 128">128</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 1">Br. 1</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>The same law: without force, fraud or coercion used to get the sex act, there&rsquo;s no trafficking, however bad the relationship.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The government didn&rsquo;t have to prove every night was coerced, only one, and both women testified to nights they didn&rsquo;t want.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=205" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7945">Tr. 7945</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Was force, fraud or coercion used to get either woman into a paid sex act, on even one night?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Years of violence, money and drugs made the yes.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The nights</p>
+                                    <p class="arm-t">Coerced, at least sometimes.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The nights</p>
+                                    <p class="arm-t">Chosen, inside a violent relationship.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">Domestic violence isn&rsquo;t trafficking.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Combs, at trial.</b> Not guilty on both. How far the judge could still weigh it is on appeal.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q3">
+                    <h3 class="row-q"><span class="row-n">3</span>Were the men he flew in paid for sex, or for their time?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>For sex. Each side worried the other was police, and he told Jane the men were safe because they were tested all the time. Nobody worries about undercover police if they&rsquo;re only paying for company.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>For their time. The agencies sold &ldquo;time and companionship,&rdquo; or dancing, not sex. One man said he was there to &ldquo;create a sexy scene,&rdquo; and the women sometimes called them entertainers.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided for the government. The jury convicted, and on September 30, 2025 the judge found &ldquo;a great deal of evidence&rdquo; that paying for sex was a dominant purpose of the travel.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=14" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 14">Opinion of Sept 30, 2025</a> pp. 14&ndash;15</p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Both sides acted as if it was prostitution. Ventura asked the men if they were police because he told her to, one man asked him the same, and the men were paid at the end of the night for what happened during it.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Ventura&rsquo;s and Jane&rsquo;s testimony and the messages the judge listed.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=14" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 14">Opinion of Sept 30, 2025</a> pp. 14&ndash;15</p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>The jury gets to choose between competing reasonable readings of the evidence, and a judge has to defer to it.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Much of that evidence is about what happened after the men traveled, not what he meant when they did.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 15">Opinion</a> p. 15</p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The law asks what he meant at the time of the travel. He was paying for their time, and if sex happened on that time it wasn&rsquo;t the point of the deal. At least one of the men had sex with Ventura without being paid at all.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Testimony that the agencies didn&rsquo;t sell sex, and the two entertainers&rsquo; own accounts.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=14" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 14">Opinion</a> p. 14 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=30" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 16">Br. 16</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>United States v. Broxmeyer (2d Cir. 2010), on what the purpose of travel has to be.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The judge said mixed motives don&rsquo;t matter if paying for sex was still a dominant purpose, and that the jury could find it was.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 15">Opinion</a> p. 15</p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Was paying for sex a significant or motivating purpose of bringing the men across state lines?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Everyone acted like it was prostitution.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The payments</p>
+                                    <p class="arm-t">For sex.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The payments</p>
+                                    <p class="arm-t">For time, a scene, a show.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">The deal was for company, not sex.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For the government.</b> The jury convicted, and the judge let it stand.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q4">
+                    <h3 class="row-q"><span class="row-n">4</span>Does &ldquo;prostitution&rdquo; cover paying someone to have sex with another person while you watch?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. Prostitution is sex for money or its equivalent, the definition Combs himself proposed and the jury used. Nothing in it asks who pays or who has sex with whom. And he&rsquo;d lose even under his own definition.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>No. The word has to be read narrowly, as a paying customer having sex with the person paid. He never touched the men he paid, so this was paying for a voyeuristic experience, not prostitution.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided against Combs on September 30, 2025, and appealed. The Second Circuit hasn&rsquo;t ruled.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 3">Opinion of Sept 30, 2025</a> pp. 3&ndash;8 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=62" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 48">Br. 48&ndash;61</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=57" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 44">Gov&rsquo;t Br. 44&ndash;59</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Combs asked for this definition at trial and the jury convicted under it. Congress rewrote the Mann Act in 1986 and kept the word, knowing the Supreme Court had read it as sex for hire. Even on Combs&rsquo;s reading, the evidence was enough.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The text of the law, its history, and the trial evidence.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=57" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 44">Gov&rsquo;t Br. 44</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=72" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 59">59</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 5">Opinion</a> p. 5</p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Cleveland v. United States (1946), reading prostitution as &ldquo;sexual relations for hire.&rdquo;</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The judge let Combs argue it even though he had proposed the definition, so the government doesn&rsquo;t win just because he asked for it.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 3">Opinion</a> pp. 3&ndash;4</p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The word isn&rsquo;t defined in the law. In 1910 it swept in conduct that&rsquo;s now protected, and its meaning still changes from state to state. To avoid <a class="term" href="#t-vagueness" data-term="t-vagueness" title="Void for vagueness: A law so unclear that ordinary people can’t tell what it forbids can’t be used to convict anyone.">vagueness</a>, due process and federalism problems, it has to be read narrowly, to sex between the one paying and the one paid.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The history of the Mann Act and the canon of constitutional avoidance.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 23">Br. 23&ndash;24</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=62" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 48">48&ndash;61</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Cases narrowing federal criminal laws to avoid constitutional doubt, like Skilling v. United States (2010) and McDonnell v. United States (2016).</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>He proposed the broader definition himself, before the jury, and the government says he&rsquo;d lose even under his own.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=72" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 59">Gov&rsquo;t Br. 59</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">What does &ldquo;prostitution&rdquo; mean in 18 U.S.C. &sect; 2421(a)?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Sex for money or its equivalent, the definition he asked for.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">Prostitution</p>
+                                    <p class="arm-t">Covers paying others to have sex while he watched.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">Prostitution</p>
+                                    <p class="arm-t">Only the one paying and the one paid.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">Read it narrowly or the law is unconstitutional.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> If Combs wins, both convictions go.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q5">
+                    <h3 class="row-q"><span class="row-n">5</span>Is what he did protected by the First Amendment?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. Taking people across state lines to have sex for money isn&rsquo;t &ldquo;inherently expressive,&rdquo; whether or not someone films it. And even if it were, the law aims at prostitution, not at any message.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>Yes. The nights were staged, directed and filmed, with costumes and lighting, for him and his girlfriends to watch later. That&rsquo;s amateur pornography, and making and watching it is protected.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided against Combs on September 30, 2025: &ldquo;illegal activity can&rsquo;t be laundered into constitutionally protected activity just by the desire to watch it.&rdquo; Appealed, and undecided.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 11">Opinion of Sept 30, 2025</a> pp. 11&ndash;13 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=75" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 61">Br. 61&ndash;69</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=73" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 60">Gov&rsquo;t Br. 60&ndash;69</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The First Amendment protects conduct only when it is inherently expressive. Paying for sex across state lines is not, and filming it doesn&rsquo;t change that. The Mann Act would pass even the test for laws that touch expression, because it serves an interest that has nothing to do with speech.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Supreme Court tests for expressive conduct.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=73" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 60">Gov&rsquo;t Br. 60&ndash;62</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Rumsfeld v. FAIR (2006), on &ldquo;inherently expressive&rdquo; conduct, and United States v. O&rsquo;Brien (1968), on laws that only incidentally burden expression.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Courts in California and New Hampshire have held that paying performers to make pornography isn&rsquo;t prostitution, and Combs says this is the same thing.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=75" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 61">Br. 61</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Ventura called the nights &ldquo;very choreographed.&rdquo; He directed them and recorded them, and watched them later with his girlfriends. That&rsquo;s both making and watching pornography, and both are protected.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>Ventura&rsquo;s and Jane&rsquo;s testimony about how the nights were staged.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=75" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 61">Br. 61&ndash;62</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>People v. Freeman (Cal. 1988), holding that paying actors to make a pornographic film isn&rsquo;t prostitution, and Stanley v. Georgia (1969), on watching it in private.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>He didn&rsquo;t film every night, and the judge said wanting to watch something can&rsquo;t make an illegal act protected.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 11">Opinion</a> pp. 11&ndash;13</p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Was the conduct inherently expressive, and if so, does the law still hold up?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Paying for sex isn&rsquo;t speech, filmed or not.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The nights</p>
+                                    <p class="arm-t">Prostitution, recorded.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The nights</p>
+                                    <p class="arm-t">Staged and filmed pornography.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">Making and watching pornography is protected.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> If Combs wins, both convictions go.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q6">
+                    <h3 class="row-q"><span class="row-n">6</span>Could the judge weigh conduct the jury acquitted him of?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. The 2024 rule keeps out acquitted conduct only when it doesn&rsquo;t also establish, in whole or in part, the crime of conviction. The judge checked that carefully, refused the biggest increase the government asked for, and was always allowed to weigh everything under <a class="term" href="#t-section-3553" data-term="t-section-3553" title="Section 3553(a): The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.">Section 3553(a)</a>.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>No. The judge read the new rule so broadly it means nothing, found him guilty of coercion the jury rejected, and sentenced him for it. &ldquo;Not guilty means not guilty.&rdquo;</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided against Combs at sentencing on October 3, 2025, and appealed. The Second Circuit hasn&rsquo;t ruled.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=14" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 778">Sentencing Tr. A-778&ndash;80</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 23">Br. 23&ndash;41</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=35" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 22">Gov&rsquo;t Br. 22&ndash;28</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=51" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 38">38&ndash;44</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Before using any conduct, the judge did the fact-by-fact inquiry the rule asks for. He turned down the threats-or-fear guideline that would have raised the range dramatically. Considering how Combs carried out his crimes, the violence, the threats, the drugs, is what judges have always done.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The sentencing transcript and the rule&rsquo;s text.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=35" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 22">Gov&rsquo;t Br. 22</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=51" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 38">38</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>United States v. Watts (1997), letting judges consider acquitted conduct found by a <a class="term" href="#t-preponderance" data-term="t-preponderance" title="Preponderance of the evidence: More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.">preponderance</a>, and the guideline&rsquo;s own words, U.S.S.G. &sect; 1B1.3(c).</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The 2024 rule was written because of the very worries Combs raises, and the judge called the guideline ambiguous himself.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=14" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 778">Sentencing Tr. A-778&ndash;79</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The rule lets a judge use acquitted conduct only when it also proves an element of the crime of conviction. The judge read &ldquo;establishes, in whole or in part&rdquo; as a relevance test, which would swallow the rule. Then he made findings that contradict the verdict and gave a sentence more than three times what these counts usually get.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The text and purpose of the 2024 amendment, and the judge&rsquo;s own words at sentencing.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 23">Br. 23&ndash;24</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=15" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 779">Sentencing Tr. A-779</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Justice Sotomayor&rsquo;s statement in McClinton v. United States (2023), that an acquittal must be treated &ldquo;as inviolate,&rdquo; and the Fifth and Sixth Amendments.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Binding Supreme Court and Second Circuit cases still allow judges to weigh acquitted conduct under Section 3553(a), which only a higher court can change.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=51" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 38">Gov&rsquo;t Br. 38</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Does the 2024 rule, or the Constitution, keep the judge from using what lay behind the acquitted counts?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">The rule was followed, and Section 3553(a) allows the rest.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The sentence</p>
+                                    <p class="arm-t">Built on what the evidence showed.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The sentence</p>
+                                    <p class="arm-t">Built on what the jury rejected.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">Not guilty means not guilty.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> If Combs wins, he is sentenced again.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q7">
+                    <h3 class="row-q"><span class="row-n">7</span>Were the three guidelines add-ons right, and does it matter if they weren&rsquo;t?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>They were right: four levels for fraud or coercion, four for leading five or more people, five for the number of victims. And any mistake was harmless, because the judge said he would give the same sentence anyway.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>All three rest on the acquitted conduct. Without them his <a class="term" href="#t-offense-level" data-term="t-offense-level" title="Offense level: The number the guidelines give a crime. Each fact that makes it worse adds levels, and the final level sets the range.">offense level</a> is 14 and his range 15 to 21 months, not 70 to 87. And people who took part willingly in prostitution aren&rsquo;t &ldquo;victims.&rdquo;</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided against Combs at sentencing, and appealed. The judge said he&rsquo;d impose the same sentence without the coercion and leadership add-ons. The Second Circuit hasn&rsquo;t ruled.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=23" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 787">Sentencing Tr. A-787&ndash;92</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=34" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 20">Br. 20</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=55" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 41">41&ndash;48</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 29">Gov&rsquo;t Br. 29&ndash;38</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The trial showed coercion by a <a class="term" href="#t-preponderance" data-term="t-preponderance" title="Preponderance of the evidence: More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.">preponderance</a> of the evidence, and Combs organized and led what happened on those nights. Under the guideline&rsquo;s notes, a person can be a victim even if they took part voluntarily. And the judge&rsquo;s same-sentence statement makes any mistake harmless.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The judge&rsquo;s findings at sentencing.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 29">Gov&rsquo;t Br. 29</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=49" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 36">36&ndash;37</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Stinson v. United States (1993), that the guidelines&rsquo; notes bind unless plainly wrong, and United States v. Jass (2d Cir. 2009), on <a class="term" href="#t-harmless" data-term="t-harmless" title="Harmless error: A mistake an appeals court finds made no difference to the result, so it lets the result stand anyway.">harmless error</a>.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The judge&rsquo;s same-sentence statement covered the coercion and leadership add-ons, not the one for the number of victims.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=26" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 790">Sentencing Tr. A-790</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 792">792</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The <a class="term" href="#t-enhancement" data-term="t-enhancement" title="Enhancement: Levels the guidelines add for something that makes a crime worse, like being the leader or using coercion.">add-ons</a> took his offense level from 14 to 27. Each depends on findings the jury rejected. The <a class="term" href="#t-grouping" data-term="t-grouping" title="Grouping: How the guidelines count separate victims. Each victim is a group, and more groups add levels.">grouping</a> add-on counts the escorts as victims, though the jury found nobody was coerced, and the plain meaning of &ldquo;victim&rdquo; is someone harmed.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The verdict, and the guidelines&rsquo; text.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=34" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 20">Br. 20</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=60" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 46">46&ndash;47</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Kisor v. Wilkie (2019), limiting how much weight an agency&rsquo;s own notes on its rules get. He keeps the argument against Stinson for a higher court.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>Stinson still binds the Second Circuit, and the judge said he would have given the same sentence on two of the three.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.66.0.pdf#page=49" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 36">Gov&rsquo;t Br. 36&ndash;37</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Were the coercion, leadership and number-of-victims add-ons supported, and would the sentence have changed without them?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Supported, and the judge said the sentence wouldn&rsquo;t change.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The range</p>
+                                    <p class="arm-t">70 to 87 months.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The range</p>
+                                    <p class="arm-t">15 to 21 months.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">All three rest on what the jury rejected.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> If Combs wins, he is sentenced again.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q8">
+                    <h3 class="row-q"><span class="row-n">8</span>Was 50 months a fair sentence for two Mann Act counts?</h3>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, and generous. It&rsquo;s well below the 70 to 87 month range, for a decade of conduct that included violence and coercion. The government asked for at least 135.</p></div>
+                        <div class="side side-d"><p class="side-tag">Combs</p><p>No. It&rsquo;s four times the median sentence for comparable Mann Act defendants, 12 months, and three times the average. By his count it&rsquo;s the highest such sentence ever imposed.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Decided at sentencing, and appealed. The judge called 50 months &ldquo;a serious sentence,&rdquo; more than the defense&rsquo;s 14 and less than half the government&rsquo;s 135. The Second Circuit hasn&rsquo;t ruled.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=150" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 914">Sentencing Tr. A-914&ndash;16</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 18">Br. 18&ndash;19</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h4>The argument</h4><p>The sentence reflects the profound harm to Ventura and Jane, the decade the crimes ran, the violence and the drugs. The data the parties gave the court show sentences all over the map, and this case is like none of them.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The trial record and the sentencing submissions.</p><p class="dp-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.516.0.pdf" target="_blank" rel="noopener" aria-label="The government’s sentencing memo, September 30, 2025, Dkt. 516, opens the document">Gov&rsquo;t sentencing memo</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=152" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 916">Sentencing Tr. A-916</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p><a class="term" href="#t-section-3553" data-term="t-section-3553" title="Section 3553(a): The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.">Section 3553(a)</a>, which lets the judge weigh the nature of the offense and the history of the defendant.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The parts of the record that make it serious are mostly the parts the jury didn&rsquo;t convict on.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 18">Br. 18</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Combs</p>
+                        <div class="dp-block"><h4>The argument</h4><p>Most comparable defendants ran prostitution businesses that exploited poor or undocumented women or minors, and still got less. He was convicted of transporting adults for voluntary prostitution, and should be sentenced for that.</p></div>
+                        <div class="dp-block"><h4>Rests on</h4><p>The sentencing data both sides gave the court.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=16" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 2">Br. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 18">18&ndash;19</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.510.0.pdf" target="_blank" rel="noopener" aria-label="Combs’s sentencing memo, September 22, 2025, Dkt. 510, opens the document">Defense sentencing memo</a></p></div>
+                        <div class="dp-block"><h4>Authority</h4><p>Section 3553(a)&rsquo;s own command to avoid unwarranted differences between similar defendants.</p></div>
+                        <div class="dp-block dp-weak"><h4>Where it is weak</h4><p>The judge said every case has to be judged on its own facts, and found this one unique.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=152" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 916">Sentencing Tr. A-916</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Is the sentence sufficient but no greater than necessary, given everything Section 3553(a) lists?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Below the range, for serious conduct.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">50 months</p>
+                                    <p class="arm-t">Fair, even lenient.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">50 months</p>
+                                    <p class="arm-t">The highest of its kind.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Combs</span>
+                            <p class="cn-t">Four times the usual sentence.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> Rises or falls with questions 6 and 7.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
                 </article>
                 </div>
 
@@ -193,25 +851,23 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court&rsquo;s own papers: the <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>, the amended judgment, and the government&rsquo;s brief in the appeals court, read through the archive of federal court records and the copy Courthouse News posted. The short account of who Combs was before the case comes from Britannica.</p>
+                        <p>The views rest on the trial transcripts, the judge&rsquo;s orders and opinions, the jury charge and verdict form, the sentencing transcript, and both sides&rsquo; briefs in the appeals court. That the appeals court hasn&rsquo;t ruled is as of December 17, 2026, from its docket.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">Docket, No. 1:24-cr-00542</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at its cover">Gov&rsquo;t brief, No. 25-2623</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">No. 1:24-cr-00542</a></p>
+                        <h3>Five counts, two convictions</h3>
+                        <p>The charges tried were in the third <a class="term" href="#t-superseding" data-term="t-superseding" title="Superseding indictment: A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.">superseding indictment</a>, filed April 3, 2025. It had five <a class="term" href="#t-count" data-term="t-count" title="Count: One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.">counts</a>: Count One, <a class="term" href="#t-racketeering" data-term="t-racketeering" title="Racketeering conspiracy: Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.">racketeering conspiracy</a>; Counts Two and Four, <a class="term" href="#t-sex-trafficking" data-term="t-sex-trafficking" title="Sex trafficking: Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.">sex trafficking</a> of Casandra Ventura and of the woman called Jane; and Counts Three and Five, transporting Ventura, Jane and male sex workers to engage in prostitution, under the <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a>. On July 2, 2025, the jury convicted him on Counts Three and Five and <a class="term" href="#t-acquitted" data-term="t-acquitted" title="Acquitted: Found not guilty. It means the government didn’t prove the charge beyond a reasonable doubt, not that the jury found it didn’t happen.">acquitted</a> him on One, Two and Four.</p>
+                        <p>The sentence is for the two Mann Act counts: 50 months, five years of <a class="term" href="#t-supervised-release" data-term="t-supervised-release" title="Supervised release: Time under a probation officer’s watch after prison, with conditions to follow. His is five years.">supervised release</a> and a $500,000 fine. The government had asked for at least 135 months, and the defense for no more than 14. Combs says the judge counted <a class="term" href="#t-acquitted-conduct" data-term="t-acquitted-conduct" title="Acquitted conduct: What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.">conduct the jury had acquitted him of</a>, and that&rsquo;s at the center of his <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.">appeal</a>. The government says the sentence was lawful.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=14" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 1">Gov&rsquo;t brief</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=27" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 14">Gov&rsquo;t brief</a> pp. 14&ndash;15 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> pp. 1&ndash;3, 6</p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The jury acquitted Combs of racketeering and sex trafficking, and these pages treat those as charges the jury rejected. What the government&rsquo;s brief says the evidence showed is the government&rsquo;s account.</p>
+                        <p>Lawsuits and reporting outside this case are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,24 +928,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.)</p>
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.) &middot; No. 25-2623 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,12 +951,96 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case was tried in federal court in Manhattan and is now in the appeals court there.</p>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-racketeering">Racketeering conspiracy</dt><dd>Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.</dd></div>
+                    <div><dt id="t-sex-trafficking">Sex trafficking</dt><dd>Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.</dd></div>
+                    <div><dt id="t-mann-act">Mann Act</dt><dd>A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.</dd></div>
+                    <div><dt id="t-count">Count</dt><dd>One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.</dd></div>
+                    <div><dt id="t-enterprise">Enterprise</dt><dd>In a racketeering case, the group the crimes were run through. It can be a company, or people who just work together. The government said Combs&rsquo;s businesses and the people around him were one.</dd></div>
+                    <div><dt id="t-racketeering-act">Racketeering act</dt><dd>One of the crimes on the law&rsquo;s list, like kidnapping, arson, bribery or drug dealing. A racketeering conspiracy needs an agreement that at least two of them would be committed.</dd></div>
+                    <div><dt id="t-coercion">Force, fraud or coercion</dt><dd>What makes paid sex trafficking under the federal law. Coercion here includes threats of serious harm of any kind, even money or reputation, enough to make someone in that position go along.</dd></div>
+                    <div><dt id="t-prostitution">Prostitution</dt><dd>The jury was told it means sex for money or its equivalent, the wording Combs asked for. Since the verdict he argues it&rsquo;s narrower than that.</dd></div>
+                    <div><dt id="t-commercial-sex-act">Commercial sex act</dt><dd>Any sex act for which anything of value is given or received by anyone. The trafficking counts needed one.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-superseding">Superseding indictment</dt><dd>A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.</dd></div>
+                    <div><dt id="t-judgment">Judgment</dt><dd>The court&rsquo;s final paper in a criminal case: what the defendant was convicted of, and the sentence. This one was amended once, on October 16, 2025.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-indictment">Indictment</dt><dd>The paper that charges someone with a federal crime, voted by a grand jury. It lists each charge as a count.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom. This trial&rsquo;s pages are numbered straight through, from jury selection to the verdict.</dd></div>
+                    <div><dt id="t-verdict-form">Verdict form</dt><dd>The sheet the jury fills in, one line for each count. The foreperson signs it.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury on the law: what each charge needs, and how to decide. Read aloud, and given to the jury in writing.</dd></div>
+                    <div><dt id="t-pseudonym">Pseudonym</dt><dd>A made-up name used in court to protect a witness. &ldquo;Jane&rdquo; and &ldquo;Mia&rdquo; are the names two women testified under.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-appendix">Appendix</dt><dd>The pages of the trial record a side gives the appeals court with its brief. A citation like A-805 is page 805 of it.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-acquitted">Acquitted</dt><dd>Found not guilty. It means the government didn&rsquo;t prove the charge beyond a reasonable doubt, not that the jury found it didn&rsquo;t happen.</dd></div>
+                    <div><dt id="t-supervised-release">Supervised release</dt><dd>Time under a probation officer&rsquo;s watch after prison, with conditions to follow. His is five years.</dd></div>
+                    <div><dt id="t-acquitted-conduct">Acquitted conduct</dt><dd>What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.</dd></div>
+                    <div><dt id="t-detention">Detention</dt><dd>Being held in jail before trial. A judge orders it when no conditions of release would keep the public safe or make sure the defendant comes back to court.</dd></div>
+                    <div><dt id="t-bail-package">Bail package</dt><dd>The conditions a defendant offers to be let out before trial: money put up, a home to stay in, passports handed over, people watching.</dd></div>
+                    <div><dt id="t-magistrate">Magistrate judge</dt><dd>A federal judge who handles the early steps of a case, like first appearances and bail, before the trial judge takes over.</dd></div>
+                    <div><dt id="t-interlocutory">Interlocutory appeal</dt><dd>An appeal taken in the middle of a case, before there&rsquo;s a judgment. Only a few kinds of orders allow one, and detention is one of them.</dd></div>
+                    <div><dt id="t-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. The highest standard in law, and the government has to meet it on every part of a charge.</dd></div>
+                    <div><dt id="t-motion-in-limine">Motion in limine</dt><dd>A request before trial to let in or keep out a piece of evidence, so the fight happens before the jury hears it.</dd></div>
+                    <div><dt id="t-suppress">Motion to suppress</dt><dd>Asking the court to keep evidence out of the trial because it was gathered in a way that broke the defendant&rsquo;s rights.</dd></div>
+                    <div><dt id="t-selective-prosecution">Selective prosecution</dt><dd>A claim that the government charged someone for a forbidden reason, like race, while letting others who did the same thing go. Very hard to win.</dd></div>
+                    <div><dt id="t-voir-dire">Jury selection</dt><dd>Questioning possible jurors to find people who can be fair. Here most of it ran on a written questionnaire.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>A juror who hears the whole trial but only votes if one of the twelve has to leave. This trial seated six.</dd></div>
+                    <div><dt id="t-anonymous-jury">Anonymous jury</dt><dd>A jury whose names are kept from the public. The lawyers and the court know them.</dd></div>
+                    <div><dt id="t-rests">Rests</dt><dd>What a side says when it&rsquo;s done presenting evidence.</dd></div>
+                    <div><dt id="t-rule-29">Rule 29</dt><dd>The rule that lets a judge acquit when no reasonable jury could convict on the evidence. Asked for at the close of the government&rsquo;s case and again after the verdict.</dd></div>
+                    <div><dt id="t-rule-33">Rule 33</dt><dd>The rule that lets a judge order a new trial if justice requires it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial ended before a verdict because something went wrong that can&rsquo;t be fixed. A new trial usually follows.</dd></div>
+                    <div><dt id="t-summation">Summation</dt><dd>Each side&rsquo;s closing argument to the jury, after the evidence is in. The government goes first and gets a rebuttal after the defense.</dd></div>
+                    <div><dt id="t-jury-note">Jury note</dt><dd>A question or message the jury sends the judge from the deliberation room, read aloud in court with both sides there.</dd></div>
+                    <div><dt id="t-allen-charge">Allen charge</dt><dd>An instruction to a jury that says it&rsquo;s stuck, asking each juror to listen to the others and keep trying, without giving up an honest view.</dd></div>
+                    <div><dt id="t-partial-verdict">Partial verdict</dt><dd>Taking the jury&rsquo;s answer on the counts it has decided while it keeps working on the rest.</dd></div>
+                    <div><dt id="t-foreperson">Foreperson</dt><dd>The juror who speaks for the jury and signs the verdict form.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The sentence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-guidelines">Sentencing Guidelines</dt><dd>A federal rulebook that turns the facts of a crime into a range of months. Judges have to work it out and consider it, but can go above or below it.</dd></div>
+                    <div><dt id="t-offense-level">Offense level</dt><dd>The number the guidelines give a crime. Each fact that makes it worse adds levels, and the final level sets the range.</dd></div>
+                    <div><dt id="t-enhancement">Enhancement</dt><dd>Levels the guidelines add for something that makes a crime worse, like being the leader or using coercion.</dd></div>
+                    <div><dt id="t-grouping">Grouping</dt><dd>How the guidelines count separate victims. Each victim is a group, and more groups add levels.</dd></div>
+                    <div><dt id="t-probation-office">Probation Office</dt><dd>The court&rsquo;s own officers, who write the presentence report on the defendant and the guidelines and recommend a sentence.</dd></div>
+                    <div><dt id="t-preponderance">Preponderance of the evidence</dt><dd>More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.</dd></div>
+                    <div><dt id="t-section-3553">Section 3553(a)</dt><dd>The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.</dd></div>
+                    <div><dt id="t-forfeiture">Forfeiture</dt><dd>Giving up property used in the crime to the government.</dd></div>
+                    <div><dt id="t-harmless">Harmless error</dt><dd>A mistake an appeals court finds made no difference to the result, so it lets the result stand anyway.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeal</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-second-circuit">Second Circuit</dt><dd>The U.S. Court of Appeals for the Second Circuit, which hears appeals from the federal courts in New York, Connecticut and Vermont. Three judges decide each case.</dd></div>
+                    <div><dt id="t-expedited">Expedited appeal</dt><dd>An appeal the court agrees to hear faster than usual. Combs asked because his sentence could run out before a normal one ended.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                    <div><dt id="t-first-amendment">First Amendment</dt><dd>The part of the Constitution that protects speech and expression, including films. Combs says what he filmed is protected.</dd></div>
+                    <div><dt id="t-vagueness">Void for vagueness</dt><dd>A law so unclear that ordinary people can&rsquo;t tell what it forbids can&rsquo;t be used to convict anyone.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-detained">Detained</dt><dd>Held in jail until trial. The card says by which judge.</dd></div>
+                    <div><dt id="t-not-guilty">Not guilty</dt><dd>The jury acquitted him on the counts the card names.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted him on the counts the card names.</dd></div>
+                    <div><dt id="t-sentenced">Sentenced</dt><dd>The judge set the punishment. The card says what it was.</dd></div>
+                    <div><dt id="t-dropped">Dropped</dt><dd>The side that started it ended it itself, before any court ruled.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The appeals court heard the argument and took the case under advisement. No ruling yet.</dd></div>
                 </dl>
             </div>
         </details>

@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Out of the index, like the courtroom of every case. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Combs as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="United States v. Combs as a courtroom seen from above: Courtroom 26A in Manhattan, the judge, the jury, the lawyers and the witnesses at each moment of the trial and the sentencing, seat by seat.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-combs/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-combs/courtroom/">
-    <meta property="og:title" content="United States v. Combs, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="United States v. Combs, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="United States v. Combs as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="United States v. Combs as a courtroom seen from above: Courtroom 26A in Manhattan, the judge, the jury, the lawyers and the witnesses at each moment of the trial and the sentencing, seat by seat.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,8 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="united-states-v-combs">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -104,7 +93,7 @@
         <header class="masthead masthead-view masthead-books" id="top">
             <div class="wrap">
                 <p class="crumb"><a href="/case-chronicle/united-states-v-combs/">&larr;&nbsp; United States v. Combs</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS</p>
+                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS &nbsp;&middot;&nbsp; Second Circuit &middot; No. 25&#8209;2623</p>
                 <h1 class="masthead-title">United States <em>v.</em> Combs</h1>
 
                 <nav class="views" aria-label="Views of this case">
@@ -127,35 +116,37 @@
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             The shared plan of a federal trial courtroom, with one
+             judge, used for Judge Subramanian's Courtroom 26A at 500
+             Pearl Street, where the trial and the sentencing were
+             held. No plan of the room was found, so it is a diagram of
+             who is in the room and not a survey of it.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
+             Only this room is drawn. Days in other rooms (the first
+             appearance, the bail appeal, two conferences, and the
+             appeal's argument) are listed as such, with nobody seated.
+
+             The jury is drawn by seat, never by juror number: seats 1
+             to 12 are the jurors and 13 to 18 the alternates, numbers
+             this page gives them, not the court.
+
+             The list of people underneath is plain markup and is the
+             whole of this page's data: who, in which seat, and
+             between which entries of the chronology. The script reads
+             that list, reads the chronology page for the moments, and
+             seats people accordingly. With no script the plan is
+             drawn empty and the list is simply a list.
 
              Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+                    Move the line along the bar, or step with Previous and Next, and the room changes with the
+                    moment: who was in it, and which parts of it stood empty.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/united-states-v-combs/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/united-states-v-combs/chronology/" data-opens="ev-a-grand-jury-charges-him" data-neither="Neither side">
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -182,12 +173,16 @@
                             <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
                             <path class="cr-door" d="M374 864v-14M434 864v-14"/>
 
+                            <!-- The bench, the witness stand to its left, the court
+                                 reporter to its right, and the jury box along the
+                                 left wall: eighteen seats, the alternates at the bench end. -->
                             <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
                             <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
                             <rect class="cr-box" x="128" y="62" width="102" height="80"/>
                             <rect class="cr-box" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-box" x="36" y="230" width="116" height="234"/>
+                            <rect class="cr-box" x="36" y="192" width="116" height="288"/>
 
+                            <!-- Counsel: the prosecution on the left, Combs on the right. -->
                             <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
                             <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
                             <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
@@ -205,45 +200,48 @@
                             <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
                             <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
                             <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
+                            <rect class="cr-zone" data-zone="jury" x="36" y="192" width="116" height="288"/>
                             <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
                             <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
                             <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
 
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
+                            <circle class="cr-seat" data-seat="judge" cx="404" cy="62" r="13"/>
                             <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
                             <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
-                            <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
+                            <circle class="cr-seat" data-seat="p1" cx="224" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="p5" cx="224" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="p2" cx="269" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="p6" cx="269" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="p3" cx="314" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="p7" cx="314" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="p4" cx="359" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="p8" cx="359" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="d1" cx="434" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="d5" cx="434" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="d2" cx="479" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="d6" cx="479" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="d3" cx="524" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="d7" cx="524" cy="534" r="13"/>
+                            <circle class="cr-seat" data-seat="d4" cx="569" cy="484" r="13"/>
+                            <circle class="cr-seat" data-seat="d8" cx="569" cy="534" r="13"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="306" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="306" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="336" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="336" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="366" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="366" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="396" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="396" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="426" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="426" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="456" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="456" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="13" cx="70" cy="212" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="14" cx="118" cy="212" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="15" cx="70" cy="240" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="16" cx="118" cy="240" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="17" cx="70" cy="268" r="11"/>
+                            <circle class="cr-seat cr-seat-j" data-juror="18" cx="118" cy="268" r="11"/>
                             <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
                             <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
                             <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
@@ -284,12 +282,13 @@
                             <span class="cr-lab" style="left:53.16%;top:14.55%">Bench</span>
                         <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
                         <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
-                        <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
+                        <span class="cr-lab" style="left:12.37%;top:20.68%">Jury box</span>
                         <span class="cr-lab" style="left:39.34%;top:45%">Prosecution</span>
                         <span class="cr-lab" style="left:66.97%;top:45%">Defense</span>
                         <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
                         <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
                             </div>
+
                             <!-- What the marks mean. Hidden until the script has
                                  drawn any, since without it there are none. -->
                             <ul class="cr-key" hidden>
@@ -312,10 +311,332 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
-                                    <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty.</p>
+                                <li class="cr-who" id="cr-p1" data-seat="judge" data-side="court" data-from="ev-judge-subramanian-takes-the-case" data-in="*">
+                                    <p class="cr-role">The judge</p>
+                                    <p class="cr-name">Arun Subramanian</p>
+                                    <p class="cr-note">The case was reassigned to him in October 2024, and he kept it through the trial, the verdict, the sentencing and everything after. The jury decided guilt. He decided the law, and the sentence.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.44.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of October 10, 2024, the first conference, Dkt. 44, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 90">Tr. 90</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="stand" data-side="p" data-at="ev-ventura-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; called by the prosecution</p>
+                                    <p class="cr-name">Casandra Ventura</p>
+                                    <p class="cr-note">Testified under her own name for four days, questioned by Emily Johnson and cross-examined by Anna Estevao.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.558.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The transcript of May 13, 2025, Dkt. 558, opens the document at page 404">Tr. 404</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.562.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The transcript of May 15, 2025, Dkt. 562, opens the document at page 897">Tr. 897</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="stand" data-side="p" data-at="ev-mia-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; called by the prosecution</p>
+                                    <p class="cr-name">&ldquo;Mia&rdquo;</p>
+                                    <p class="cr-note">Testified under a pseudonym about her years working for him. She isn&rsquo;t named in any count.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.578.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The transcript of May 29, 2025, Dkt. 578, opens the document at page 3201">Tr. 3201</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="stand" data-side="p" data-at="ev-jane-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; called by the prosecution</p>
+                                    <p class="cr-name">&ldquo;Jane&rdquo;</p>
+                                    <p class="cr-note">The woman in Counts Four and Five, testifying under a pseudonym from June 5 to June 12. Teny Geragos cross-examined her.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.626.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 5, 2025, Dkt. 626, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=27" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5280">Tr. 5280</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="p1" data-side="p" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Emily A. Johnson</p>
+                                    <p class="cr-note">Gave the government&rsquo;s opening statement, and questioned Ventura.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=21" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 102">Tr. 102</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.558.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The transcript of May 13, 2025, Dkt. 558, opens the document at page 404">Tr. 404</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="p2" data-side="p" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Christy Slavik</p>
+                                    <p class="cr-note">Gave the government&rsquo;s summation, and argued the appeal for it in the Second Circuit.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.608.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The transcript of June 26, 2025, the government’s summation, Dkt. 608, opens the document at page 7562">Tr. 7562</a> &middot; <a class="cite-doc" href="https://ww3.ca2.uscourts.gov/audio/25-2623.mp3" target="_blank" rel="noopener" aria-label="The Second Circuit’s own recording of the argument, April 9, 2026, an MP3 of 1 hour 56 minutes, opens the document">Argument recording</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p7" data-seat="p3" data-side="p" data-from="ev-jury-selection" data-in="ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Maurene R. Comey</p>
+                                    <p class="cr-note">Gave the rebuttal, the government&rsquo;s last word to the jury, and questioned many of its witnesses.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=171" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7911">Tr. 7911</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p8" data-seat="p4" data-side="p" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Madison R. Smyser</p>
+                                    <p class="cr-note">Questioned many of the government&rsquo;s witnesses, &ldquo;Mia&rdquo; among them.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.578.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The transcript of May 29, 2025, Dkt. 578, opens the document at page 3201">Tr. 3201</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p9" data-seat="p5" data-side="p" data-from="ev-bail-denied-again" data-in="ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Meredith Foster</p>
+                                    <p class="cr-note">One of the six prosecutors at every day of the trial. Questioned several of its witnesses.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 82">Tr. 82</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p10" data-seat="p6" data-side="p" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For the prosecution</p>
+                                    <p class="cr-name">Mitzi Steiner</p>
+                                    <p class="cr-note">Questioned the government&rsquo;s expert, a clinical psychologist.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.570.0.pdf#page=74" target="_blank" rel="noopener" aria-label="The transcript of May 21, 2025, Dkt. 570, opens the document at page 2068">Tr. 2068</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p11" data-seat="d1" data-side="d" data-from="ev-a-grand-jury-charges-him" data-in="*">
+                                    <p class="cr-role">The defendant</p>
+                                    <p class="cr-name">Sean Combs</p>
+                                    <p class="cr-note">In custody since September 2024. In court he sat with his lawyers, unshackled, which the judge allowed in November 2024. He chose not to testify.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=19" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 15">Order, A-15</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.604.0.pdf#page=216" target="_blank" rel="noopener" aria-label="The transcript of June 24, 2025, Dkt. 604, opens the document at page 7394">Tr. 7394</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p12" data-seat="d2" data-side="d" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Marc Agnifilo</p>
+                                    <p class="cr-note">His lead trial lawyer. Gave the defense summation.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7749">Tr. 7749</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p13" data-seat="d3" data-side="d" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Teny Geragos</p>
+                                    <p class="cr-note">Gave the defense opening, and cross-examined Jane.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 123">Tr. 123</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=27" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5280">Tr. 5280</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p14" data-seat="d4" data-side="d" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-bail-denied-again ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Alexandra Shapiro</p>
+                                    <p class="cr-note">Argued the motions before and after trial, and argued the appeal in the Second Circuit.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.518.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Subramanian’s opinion of September 30, 2025, denying acquittal or a new trial, Dkt. 518, opens the document at page 1">Opinion of Sept 30, 2025</a> p. 1 &middot; <a class="cite-doc" href="https://ww3.ca2.uscourts.gov/audio/25-2623.mp3" target="_blank" rel="noopener" aria-label="The Second Circuit’s own recording of the argument, April 9, 2026, an MP3 of 1 hour 56 minutes, opens the document">Argument recording</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p15" data-seat="d5" data-side="d" data-from="ev-judge-subramanian-takes-the-case" data-in="ev-judge-subramanian-takes-the-case ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Anna Estevao</p>
+                                    <p class="cr-note">Cross-examined Ventura.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.562.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The transcript of May 15, 2025, Dkt. 562, opens the document at page 897">Tr. 897</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p16" data-seat="d6" data-side="d" data-from="ev-jury-selection" data-in="ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Brian Steel</p>
+                                    <p class="cr-note">Cross-examined the trial&rsquo;s first witness, among others.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=134" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 215">Tr. 215</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p17" data-seat="d7" data-side="d" data-from="ev-jury-selection" data-in="ev-jury-selection ev-the-government-opens ev-the-defense-opens ev-two-paid-entertainers ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Xavier Donaldson</p>
+                                    <p class="cr-note">Cross-examined the first of the two paid entertainers.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=209" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 290">Tr. 290</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p18" data-seat="d8" data-side="d" data-from="ev-ventura-testifies" data-in="ev-ventura-testifies ev-the-racketeering-witnesses ev-mia-testifies ev-jane-testifies ev-no-mistrial ev-juror-6-replaced ev-the-government-rests ev-he-wont-testify ev-the-charge-conference ev-the-government-sums-up ev-the-defense-sums-up ev-the-rebuttal ev-the-jury-gets-the-case ev-stuck-on-count-one ev-not-guilty ev-guilty-on-two ev-held-until-sentencing ev-sentenced ev-combs-speaks">
+                                    <p class="cr-role">For Combs</p>
+                                    <p class="cr-name">Nicole Westmoreland</p>
+                                    <p class="cr-note">Cross-examined several of the government&rsquo;s witnesses.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.566.0.pdf#page=63" target="_blank" rel="noopener" aria-label="The transcript of May 19, 2025, Dkt. 566, opens the document at page 1511">Tr. 1511</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p19" data-seat="jury" data-side="n" data-from="ev-the-government-opens" data-gone="ev-juror-6-replaced" data-not="ev-no-mistrial" data-jury="1-12" data-in="*">
+                                    <p class="cr-role">The jury</p>
+                                    <p class="cr-name">Twelve jurors</p>
+                                    <p class="cr-note">Sworn on May 12, 2025. Kept anonymous to the public: the court and the lawyers knew their names, nobody else did. They are shown here by seat, not by their juror numbers.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 92">Tr. 92</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.495.0.pdf" target="_blank" rel="noopener" aria-label="Judge Subramanian’s order of August 22, 2025, about the jury, Dkt. 495, opens the document">Order of Aug 22, 2025</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p20" data-seat="jury" data-side="n" data-from="ev-the-government-opens" data-gone="ev-juror-6-replaced" data-not="ev-no-mistrial" data-jury="13-18" data-in="*">
+                                    <p class="cr-role">The alternates</p>
+                                    <p class="cr-name">Six alternates</p>
+                                    <p class="cr-note">They heard everything but would only vote if a juror had to leave. The record puts them in the top row of the jury box. The plan is flat, so they&rsquo;re drawn as a block of their own.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 92">Tr. 92</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.612.0.pdf#page=86" target="_blank" rel="noopener" aria-label="The transcript of June 30, 2025, the jury charge, Dkt. 612, opens the document at page 8046">Tr. 8046</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p21" data-seat="jury" data-side="n" data-from="ev-juror-6-replaced" data-gone="ev-held-until-sentencing" data-not="ev-the-charge-conference" data-jury="1-12" data-in="*">
+                                    <p class="cr-role">The jury</p>
+                                    <p class="cr-name">Twelve jurors, one of them new</p>
+                                    <p class="cr-note">Juror 6 was excused on June 16, and the first alternate took his place. These twelve decided the case, over two days, and were driven home after deliberations.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.592.0.pdf#page=10" target="_blank" rel="noopener" aria-label="The transcript of June 16, 2025, Dkt. 592, opens the document at page 6324">Tr. 6324</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.495.0.pdf" target="_blank" rel="noopener" aria-label="Judge Subramanian’s order of August 22, 2025, about the jury, Dkt. 495, opens the document">Order of Aug 22, 2025</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p22" data-seat="jury" data-side="n" data-from="ev-juror-6-replaced" data-gone="ev-stuck-on-count-one" data-not="ev-the-charge-conference" data-jury="14-18" data-in="*">
+                                    <p class="cr-role">The alternates</p>
+                                    <p class="cr-name">Five left</p>
+                                    <p class="cr-note">Named in court as the five in the top row when the jury went out on June 30. They didn&rsquo;t deliberate. Whether they sat in court for the notes and the verdict isn&rsquo;t recorded.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.612.0.pdf#page=86" target="_blank" rel="noopener" aria-label="The transcript of June 30, 2025, the jury charge, Dkt. 612, opens the document at page 8046">Tr. 8046</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="jury" data-at="ev-jury-selection" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Not yet a jury</p>
+                                    <p class="cr-note">Prospective jurors were questioned over three days, mostly through a written questionnaire. Twelve jurors and six alternates were sworn on May 12.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.614.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of May 5, 2025, jury selection, Dkt. 614, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 92">Tr. 92</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a2" data-zone="stand" data-at="ev-two-paid-entertainers" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">A paid entertainer</p>
+                                    <p class="cr-note">The first of two men the government called who were paid to join the nights with Ventura in New York. He isn&rsquo;t named here.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=164" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 245">Tr. 245</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.32.0.pdf#page=30" target="_blank" rel="noopener" aria-label="Combs’s brief in the Second Circuit, December 23, 2025, opens the document at page 16">Br. 16</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="stand" data-at="ev-the-racketeering-witnesses" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Thirty-one more</p>
+                                    <p class="cr-note">Former assistants and employees, federal agents, hotel staff, police and fire investigators from Los Angeles, a psychologist and Ventura&rsquo;s mother. None of them is named here.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.564.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of May 16, 2025, Dkt. 564, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.600.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 23, 2025, Dkt. 600, opens the document">Tr.</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="jury" data-at="ev-no-mistrial" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Not yet in</p>
+                                    <p class="cr-note">The judge ruled on the mistrial motion first thing, before the jury was brought in. The transcript opens &ldquo;jury not present.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5256">Tr. 5256</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a5" data-zone="jury" data-at="ev-the-charge-conference" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty for the day</p>
+                                    <p class="cr-note">The charge conference is the lawyers and the judge going through the instructions. The jury isn&rsquo;t there for it.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.606.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 25, 2025, the charge conference, Dkt. 606, opens the document">Tr.</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a6" data-zone="bench" data-at="ev-held-without-bail" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another judge, another room</p>
+                                    <p class="cr-note">His first appearance was before Magistrate Judge Robyn Tarnofsky, who ordered him held. The docket entries don&rsquo;t say which courtroom. This day was in another room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.17.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of September 17, 2024, his first appearance, Dkt. 17, opens the document">Tr.</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a7" data-zone="bench" data-at="ev-the-bail-appeal" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another judge, another room</p>
+                                    <p class="cr-note">The bail appeal was heard by Judge Andrew Carter Jr., who had the case first. This day was in another room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.19.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of September 18, 2024, the bail appeal, Dkt. 19, opens the document">Tr.</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a8" data-zone="bench" data-at="ev-the-notes-from-his-cell" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 15A</p>
+                                    <p class="cr-note">Judge Subramanian held this conference in Courtroom 15A, in the same courthouse. This day was in another room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=19" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 15">Order, A-15</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a9" data-zone="bench" data-at="ev-pseudonyms-allowed" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 26B</p>
+                                    <p class="cr-note">Judge Subramanian held this conference in Courtroom 26B, as he had the arraignment on the last indictment four days earlier. This day was in another room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=34" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 30">Order, A-30</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a10" data-zone="bench" data-at="ev-the-argument" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Three judges, another court</p>
+                                    <p class="cr-note">The Second Circuit, at 40 Foley Square: Judges William Nardini and Sarah Merriam, and Judge M. Miller Baker of the Court of International Trade. Alexandra Shapiro argued for Combs and Christy Slavik for the government. The court&rsquo;s recording is public. This day was in another room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://ww3.ca2.uscourts.gov/audio/25-2623.mp3" target="_blank" rel="noopener" aria-label="The Second Circuit’s own recording of the argument, April 9, 2026, an MP3 of 1 hour 56 minutes, opens the document">Argument recording</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/71724945/united-states-of-america-v-combs/" target="_blank" rel="noopener" aria-label="The Second Circuit docket for No. 25-2623, on CourtListener, opens the document">Docket, No. 25-2623</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a11" data-zone="bench" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 26A</p>
+                                    <p class="cr-note">Judge Subramanian&rsquo;s courtroom in the Daniel Patrick Moynihan Courthouse at 500 Pearl Street, Manhattan. The docket&rsquo;s orders put the trial and the sentencing here. No plan of the room was found, so this is a diagram of the parts of a federal trial courtroom, not a survey of it.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=41" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 37">Order, A-37</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=66" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 62">A-62</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a12" data-zone="jury" data-when="court">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">There&rsquo;s no jury at a hearing before the trial or after the verdict.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a13" data-zone="p" data-when="court" data-always>
+                                    <p class="cr-role">The prosecution&rsquo;s table</p>
+                                    <p class="cr-name">Six prosecutors</p>
+                                    <p class="cr-note">The U.S. Attorney&rsquo;s Office for the Southern District of New York. Lawyers are seated here only on days their names are on the transcript&rsquo;s list of who appeared. Which seat was whose isn&rsquo;t recorded.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 82">Tr. 82</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a14" data-zone="d" data-when="court" data-always>
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Not all named</p>
+                                    <p class="cr-note">Combs with his lawyers. More lawyers appeared for him than are named here: only those who questioned a witness or argued are. Which seat was whose isn&rsquo;t recorded.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 82">Tr. 82</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a15" data-zone="staff" data-when="court" data-always>
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Every word</p>
+                                    <p class="cr-note">Every day in court was taken down word for word. The <a class="term" href="#t-transcript" data-term="t-transcript" title="Transcript: The court reporter’s word-for-word record of what was said in the courtroom. This trial’s pages are numbered straight through, from jury selection to the verdict.">transcript</a> pages run straight through the trial, and they&rsquo;re where the quotes on these pages come from.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a16" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Seats for the public and the press. During the trial a second room got the feed for an overflow audience. Who sat here isn&rsquo;t recorded.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.594.0.pdf#page=192" target="_blank" rel="noopener" aria-label="The transcript of June 17, 2025, Dkt. 594, opens the document at page 6730">Tr. 6730</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a17" data-zone="stand" data-when="court">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. The government called 34, and the defense none. Only Ventura, &ldquo;Jane&rdquo; and &ldquo;Mia&rdquo; are named here.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.604.0.pdf#page=231" target="_blank" rel="noopener" aria-label="The transcript of June 24, 2025, Dkt. 604, opens the document at page 7409">Tr. 7409</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a18" data-zone="bench" data-when="paper">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Deciding on paper</p>
+                                    <p class="cr-note">The judge is in the case, but this was a filing or a written ruling, or it happened outside court. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a19" data-zone="stand" data-when="paper">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a20" data-zone="p" data-when="paper">
+                                    <p class="cr-role">The prosecution&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the prosecutors sit. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a21" data-zone="d" data-when="paper">
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Combs and his lawyers sit. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a22" data-zone="jury" data-when="paper">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the jury sits. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a23" data-zone="staff" data-when="paper">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the court reporter sits. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a24" data-zone="gallery" data-when="paper">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the public and the press. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a25" data-zone="stand" data-when="away">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a26" data-zone="p" data-when="away">
+                                    <p class="cr-role">The prosecution&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the prosecutors sit. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a27" data-zone="d" data-when="away">
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Combs and his lawyers sit. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a28" data-zone="jury" data-when="away">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the jury sits. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a29" data-zone="staff" data-when="away">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the court reporter sits. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a30" data-zone="gallery" data-when="away">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the public and the press. This day was in another room.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a31" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judge sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a32" data-zone="stand" data-before>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where witnesses testify. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a33" data-zone="p" data-before>
+                                    <p class="cr-role">The prosecution&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a34" data-zone="d" data-before>
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the defendant and his lawyers sit. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a35" data-zone="jury" data-before>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the jury sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a36" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the public and the press. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +645,40 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-held-without-bail" data-kind="away"><span class="cr-sit-d">Sept 17, 2024</span> <span class="cr-sit-t">His first appearance and arraignment, before Magistrate Judge Robyn Tarnofsky, who orders him held. The docket entries don&rsquo;t say which courtroom.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.17.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of September 17, 2024, his first appearance, Dkt. 17, opens the document">Tr.</a></span></li>
+                            <li data-at="ev-the-bail-appeal" data-kind="away"><span class="cr-sit-d">Sept 18, 2024</span> <span class="cr-sit-t">The bail appeal, before Judge Andrew Carter Jr.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.19.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of September 18, 2024, the bail appeal, Dkt. 19, opens the document">Tr.</a></span></li>
+                            <li data-at="ev-judge-subramanian-takes-the-case" data-kind="court"><span class="cr-sit-d">Oct 10, 2024</span> <span class="cr-sit-t">Judge Subramanian&rsquo;s first conference in the case, in Courtroom 26A.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.44.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of October 10, 2024, the first conference, Dkt. 44, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=13" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 9">Order, A-9</a></span></li>
+                            <li data-at="ev-the-notes-from-his-cell" data-kind="away"><span class="cr-sit-d">Nov 19, 2024</span> <span class="cr-sit-t">An emergency conference about his jail notes, in Courtroom 15A of the same courthouse.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.88.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of November 19, 2024, Dkt. 88, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=19" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 15">Order, A-15</a></span></li>
+                            <li data-at="ev-bail-denied-again" data-kind="court"><span class="cr-sit-d">Nov 22, 2024</span> <span class="cr-sit-t">The second bail hearing, moved to Courtroom 26A.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.111.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of November 22, 2024, the second bail hearing, Dkt. 111, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=18" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 14">Order, A-14</a></span></li>
+                            <li data-at="ev-pseudonyms-allowed" data-kind="away"><span class="cr-sit-d">Apr 18, 2025</span> <span class="cr-sit-t">A conference in Courtroom 26B, where the order on pseudonyms and subpoenas came from.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.263.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of April 18, 2025, Dkt. 263, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=34" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 30">Order, A-30</a></span></li>
+                            <li data-at="ev-jury-selection" data-kind="court"><span class="cr-sit-d">May 5 &ndash; 9, 2025</span> <span class="cr-sit-t">Jury selection in Courtroom 26A, mostly on the written questionnaire.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.614.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of May 5, 2025, jury selection, Dkt. 614, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=41" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 37">Order, A-37</a></span></li>
+                            <li data-at="ev-the-government-opens" data-kind="court"><span class="cr-sit-d">May 12, 2025</span> <span class="cr-sit-t">Twelve jurors and six alternates are sworn, and Emily Johnson opens for the government.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 92">Tr. 92</a>, <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=21" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 102">102</a></span></li>
+                            <li data-at="ev-the-defense-opens" data-kind="court"><span class="cr-sit-d">May 12, 2025</span> <span class="cr-sit-t">Teny Geragos opens for Combs.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 123">Tr. 123</a></span></li>
+                            <li data-at="ev-two-paid-entertainers" data-kind="court"><span class="cr-sit-d">May 12, 2025</span> <span class="cr-sit-t">The first witnesses, among them the first of two paid entertainers.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.556.0.pdf#page=164" target="_blank" rel="noopener" aria-label="The transcript of May 12, 2025, openings, Dkt. 556, opens the document at page 245">Tr. 245</a></span></li>
+                            <li data-at="ev-ventura-testifies" data-kind="court"><span class="cr-sit-d">May 13 &ndash; 16, 2025</span> <span class="cr-sit-t">Casandra Ventura on the stand for four days.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.558.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The transcript of May 13, 2025, Dkt. 558, opens the document at page 404">Tr. 404</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.562.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The transcript of May 15, 2025, Dkt. 562, opens the document at page 897">Tr. 897</a></span></li>
+                            <li data-at="ev-the-racketeering-witnesses" data-kind="court"><span class="cr-sit-d">May 16 &ndash; Jun 23, 2025</span> <span class="cr-sit-t">Most of the government&rsquo;s 34 witnesses. Apart from the three women, none is named here.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.564.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of May 16, 2025, Dkt. 564, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.600.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 23, 2025, Dkt. 600, opens the document">Tr.</a></span></li>
+                            <li data-at="ev-mia-testifies" data-kind="court"><span class="cr-sit-d">May 29 &ndash; Jun 2, 2025</span> <span class="cr-sit-t">&ldquo;Mia&rdquo; on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.578.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The transcript of May 29, 2025, Dkt. 578, opens the document at page 3201">Tr. 3201</a></span></li>
+                            <li data-at="ev-jane-testifies" data-kind="court"><span class="cr-sit-d">Jun 5 &ndash; 12, 2025</span> <span class="cr-sit-t">&ldquo;Jane&rdquo; on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.626.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 5, 2025, Dkt. 626, opens the document">Tr.</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=27" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5280">Tr. 5280</a></span></li>
+                            <li data-at="ev-no-mistrial" data-kind="court"><span class="cr-sit-d">Jun 10, 2025</span> <span class="cr-sit-t">Before the jury comes in, the judge denies the mistrial motion.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5254">Tr. 5254</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.582.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of June 10, 2025, Dkt. 582, opens the document at page 5257">5257&ndash;59</a></span></li>
+                            <li data-at="ev-juror-6-replaced" data-kind="court"><span class="cr-sit-d">Jun 16, 2025</span> <span class="cr-sit-t">Juror 6 is excused, and the first alternate takes his place.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.592.0.pdf#page=10" target="_blank" rel="noopener" aria-label="The transcript of June 16, 2025, Dkt. 592, opens the document at page 6324">Tr. 6324</a></span></li>
+                            <li data-at="ev-the-government-rests" data-kind="court"><span class="cr-sit-d">Jun 24, 2025</span> <span class="cr-sit-t">The government rests. The Rule 29 argument is heard with the jury out.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.604.0.pdf#page=172" target="_blank" rel="noopener" aria-label="The transcript of June 24, 2025, Dkt. 604, opens the document at page 7350">Tr. 7350&ndash;52</a></span></li>
+                            <li data-at="ev-he-wont-testify" data-kind="court"><span class="cr-sit-d">Jun 24, 2025</span> <span class="cr-sit-t">With the jury still out, Combs tells the judge he won&rsquo;t testify. With the jury back, the defense rests.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.604.0.pdf#page=216" target="_blank" rel="noopener" aria-label="The transcript of June 24, 2025, Dkt. 604, opens the document at page 7394">Tr. 7394</a>, <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.604.0.pdf#page=231" target="_blank" rel="noopener" aria-label="The transcript of June 24, 2025, Dkt. 604, opens the document at page 7409">7409</a></span></li>
+                            <li data-at="ev-the-charge-conference" data-kind="court"><span class="cr-sit-d">Jun 25, 2025</span> <span class="cr-sit-t">The charge conference, with no jury in the room.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.606.0.pdf" target="_blank" rel="noopener" aria-label="The transcript of June 25, 2025, the charge conference, Dkt. 606, opens the document">Tr.</a></span></li>
+                            <li data-at="ev-the-government-sums-up" data-kind="court"><span class="cr-sit-d">Jun 26, 2025</span> <span class="cr-sit-t">Christy Slavik&rsquo;s summation for the government.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.608.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The transcript of June 26, 2025, the government’s summation, Dkt. 608, opens the document at page 7562">Tr. 7562</a></span></li>
+                            <li data-at="ev-the-defense-sums-up" data-kind="court"><span class="cr-sit-d">Jun 27, 2025</span> <span class="cr-sit-t">Marc Agnifilo&rsquo;s summation for Combs.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7749">Tr. 7749</a></span></li>
+                            <li data-at="ev-the-rebuttal" data-kind="court"><span class="cr-sit-d">Jun 27, 2025</span> <span class="cr-sit-t">Maurene Comey&rsquo;s rebuttal for the government.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.610.0.pdf#page=171" target="_blank" rel="noopener" aria-label="The transcript of June 27, 2025, the defense summation and the rebuttal, Dkt. 610, opens the document at page 7911">Tr. 7911</a></span></li>
+                            <li data-at="ev-the-jury-gets-the-case" data-kind="court"><span class="cr-sit-d">Jun 30, 2025</span> <span class="cr-sit-t">The jury charge. The twelve go out to deliberate, and the five alternates left are named in court.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.612.0.pdf#page=86" target="_blank" rel="noopener" aria-label="The transcript of June 30, 2025, the jury charge, Dkt. 612, opens the document at page 8046">Tr. 8046</a></span></li>
+                            <li data-at="ev-stuck-on-count-one" data-kind="court"><span class="cr-sit-d">Jul 1, 2025</span> <span class="cr-sit-t">The jury&rsquo;s notes are read in court, the last of them at 4:05 p.m.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.632.0.pdf#page=37" target="_blank" rel="noopener" aria-label="The transcript of July 1, 2025, deliberations, Dkt. 632, opens the document at page 8108">Tr. 8108</a></span></li>
+                            <li data-at="ev-not-guilty" data-kind="court"><span class="cr-sit-d">Jul 2, 2025</span> <span class="cr-sit-t">The verdict, read by the foreperson, and every juror polled.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.634.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of July 2, 2025, the verdict, Dkt. 634, opens the document at page 8123">Tr. 8123&ndash;24</a></span></li>
+                            <li data-at="ev-guilty-on-two" data-kind="court"><span class="cr-sit-d">Jul 2, 2025</span> <span class="cr-sit-t">The two guilty verdicts, on the same sheet.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.634.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of July 2, 2025, the verdict, Dkt. 634, opens the document at page 8123">Tr. 8123&ndash;24</a></span></li>
+                            <li data-at="ev-held-until-sentencing" data-kind="court"><span class="cr-sit-d">Jul 2, 2025</span> <span class="cr-sit-t">With the jury gone, the bail argument and the judge&rsquo;s ruling.</span> <span class="cr-cite"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.634.0.pdf#page=20" target="_blank" rel="noopener" aria-label="The transcript of July 2, 2025, the verdict, Dkt. 634, opens the document at page 8140">Tr. 8140</a></span></li>
+                            <li data-at="ev-sentenced" data-kind="court"><span class="cr-sit-d">Oct 3, 2025</span> <span class="cr-sit-t">Sentencing in Courtroom 26A, from 10:15 a.m. into the late afternoon.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 769">Sentencing Tr. A-769</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.34.0.pdf#page=66" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 1, with the docket, the indictment and trial excerpts, opens the document at page 62">Order, A-62</a></span></li>
+                            <li data-at="ev-combs-speaks" data-kind="court"><span class="cr-sit-d">Oct 3, 2025</span> <span class="cr-sit-t">Combs speaks before the sentence.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e/gov.uscourts.ca2.caaa59cc-c57c-43d2-ba19-46e8da96a42e.37.0.pdf#page=140" target="_blank" rel="noopener" aria-label="The appendix to Combs’s brief, volume 4, the sentencing transcript of October 3, 2025, opens the document at page 904">Sentencing Tr. A-904</a></span></li>
+                            <li data-at="ev-the-argument" data-kind="away"><span class="cr-sit-d">Apr 9, 2026</span> <span class="cr-sit-t">The appeal is argued in the Second Circuit, at 40 Foley Square.</span> <span class="cr-cite"><a class="cite-doc" href="https://ww3.ca2.uscourts.gov/audio/25-2623.mp3" target="_blank" rel="noopener" aria-label="The Second Circuit’s own recording of the argument, April 9, 2026, an MP3 of 1 hour 56 minutes, opens the document">Argument recording</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/71724945/united-states-of-america-v-combs/" target="_blank" rel="noopener" aria-label="The Second Circuit docket for No. 25-2623, on CourtListener, opens the document">Docket, No. 25-2623</a></span></li>
                         </ol>
                     </div>
                 </div>
@@ -360,25 +709,23 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court&rsquo;s own papers: the <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>, the amended judgment, and the government&rsquo;s brief in the appeals court, read through the archive of federal court records and the copy Courthouse News posted. The short account of who Combs was before the case comes from Britannica.</p>
+                        <p>The views rest on the trial transcripts, the judge&rsquo;s orders and opinions, the jury charge and verdict form, the sentencing transcript, and both sides&rsquo; briefs in the appeals court. That the appeals court hasn&rsquo;t ruled is as of December 17, 2026, from its docket.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">Docket, No. 1:24-cr-00542</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at its cover">Gov&rsquo;t brief, No. 25-2623</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">No. 1:24-cr-00542</a></p>
+                        <h3>Five counts, two convictions</h3>
+                        <p>The charges tried were in the third <a class="term" href="#t-superseding" data-term="t-superseding" title="Superseding indictment: A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.">superseding indictment</a>, filed April 3, 2025. It had five <a class="term" href="#t-count" data-term="t-count" title="Count: One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.">counts</a>: Count One, <a class="term" href="#t-racketeering" data-term="t-racketeering" title="Racketeering conspiracy: Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.">racketeering conspiracy</a>; Counts Two and Four, <a class="term" href="#t-sex-trafficking" data-term="t-sex-trafficking" title="Sex trafficking: Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.">sex trafficking</a> of Casandra Ventura and of the woman called Jane; and Counts Three and Five, transporting Ventura, Jane and male sex workers to engage in prostitution, under the <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a>. On July 2, 2025, the jury convicted him on Counts Three and Five and <a class="term" href="#t-acquitted" data-term="t-acquitted" title="Acquitted: Found not guilty. It means the government didn’t prove the charge beyond a reasonable doubt, not that the jury found it didn’t happen.">acquitted</a> him on One, Two and Four.</p>
+                        <p>The sentence is for the two Mann Act counts: 50 months, five years of <a class="term" href="#t-supervised-release" data-term="t-supervised-release" title="Supervised release: Time under a probation officer’s watch after prison, with conditions to follow. His is five years.">supervised release</a> and a $500,000 fine. The government had asked for at least 135 months, and the defense for no more than 14. Combs says the judge counted <a class="term" href="#t-acquitted-conduct" data-term="t-acquitted-conduct" title="Acquitted conduct: What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.">conduct the jury had acquitted him of</a>, and that&rsquo;s at the center of his <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.">appeal</a>. The government says the sentence was lawful.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=14" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 1">Gov&rsquo;t brief</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=27" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 14">Gov&rsquo;t brief</a> pp. 14&ndash;15 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> pp. 1&ndash;3, 6</p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The jury acquitted Combs of racketeering and sex trafficking, and these pages treat those as charges the jury rejected. What the government&rsquo;s brief says the evidence showed is the government&rsquo;s account.</p>
+                        <p>Lawsuits and reporting outside this case are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -439,24 +786,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.)</p>
+                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.) &middot; No. 25-2623 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -464,12 +809,96 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case was tried in federal court in Manhattan and is now in the appeals court there.</p>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-racketeering">Racketeering conspiracy</dt><dd>Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.</dd></div>
+                    <div><dt id="t-sex-trafficking">Sex trafficking</dt><dd>Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.</dd></div>
+                    <div><dt id="t-mann-act">Mann Act</dt><dd>A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.</dd></div>
+                    <div><dt id="t-count">Count</dt><dd>One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.</dd></div>
+                    <div><dt id="t-enterprise">Enterprise</dt><dd>In a racketeering case, the group the crimes were run through. It can be a company, or people who just work together. The government said Combs&rsquo;s businesses and the people around him were one.</dd></div>
+                    <div><dt id="t-racketeering-act">Racketeering act</dt><dd>One of the crimes on the law&rsquo;s list, like kidnapping, arson, bribery or drug dealing. A racketeering conspiracy needs an agreement that at least two of them would be committed.</dd></div>
+                    <div><dt id="t-coercion">Force, fraud or coercion</dt><dd>What makes paid sex trafficking under the federal law. Coercion here includes threats of serious harm of any kind, even money or reputation, enough to make someone in that position go along.</dd></div>
+                    <div><dt id="t-prostitution">Prostitution</dt><dd>The jury was told it means sex for money or its equivalent, the wording Combs asked for. Since the verdict he argues it&rsquo;s narrower than that.</dd></div>
+                    <div><dt id="t-commercial-sex-act">Commercial sex act</dt><dd>Any sex act for which anything of value is given or received by anyone. The trafficking counts needed one.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-superseding">Superseding indictment</dt><dd>A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.</dd></div>
+                    <div><dt id="t-judgment">Judgment</dt><dd>The court&rsquo;s final paper in a criminal case: what the defendant was convicted of, and the sentence. This one was amended once, on October 16, 2025.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-indictment">Indictment</dt><dd>The paper that charges someone with a federal crime, voted by a grand jury. It lists each charge as a count.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom. This trial&rsquo;s pages are numbered straight through, from jury selection to the verdict.</dd></div>
+                    <div><dt id="t-verdict-form">Verdict form</dt><dd>The sheet the jury fills in, one line for each count. The foreperson signs it.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury on the law: what each charge needs, and how to decide. Read aloud, and given to the jury in writing.</dd></div>
+                    <div><dt id="t-pseudonym">Pseudonym</dt><dd>A made-up name used in court to protect a witness. &ldquo;Jane&rdquo; and &ldquo;Mia&rdquo; are the names two women testified under.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-appendix">Appendix</dt><dd>The pages of the trial record a side gives the appeals court with its brief. A citation like A-805 is page 805 of it.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-acquitted">Acquitted</dt><dd>Found not guilty. It means the government didn&rsquo;t prove the charge beyond a reasonable doubt, not that the jury found it didn&rsquo;t happen.</dd></div>
+                    <div><dt id="t-supervised-release">Supervised release</dt><dd>Time under a probation officer&rsquo;s watch after prison, with conditions to follow. His is five years.</dd></div>
+                    <div><dt id="t-acquitted-conduct">Acquitted conduct</dt><dd>What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.</dd></div>
+                    <div><dt id="t-detention">Detention</dt><dd>Being held in jail before trial. A judge orders it when no conditions of release would keep the public safe or make sure the defendant comes back to court.</dd></div>
+                    <div><dt id="t-bail-package">Bail package</dt><dd>The conditions a defendant offers to be let out before trial: money put up, a home to stay in, passports handed over, people watching.</dd></div>
+                    <div><dt id="t-magistrate">Magistrate judge</dt><dd>A federal judge who handles the early steps of a case, like first appearances and bail, before the trial judge takes over.</dd></div>
+                    <div><dt id="t-interlocutory">Interlocutory appeal</dt><dd>An appeal taken in the middle of a case, before there&rsquo;s a judgment. Only a few kinds of orders allow one, and detention is one of them.</dd></div>
+                    <div><dt id="t-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. The highest standard in law, and the government has to meet it on every part of a charge.</dd></div>
+                    <div><dt id="t-motion-in-limine">Motion in limine</dt><dd>A request before trial to let in or keep out a piece of evidence, so the fight happens before the jury hears it.</dd></div>
+                    <div><dt id="t-suppress">Motion to suppress</dt><dd>Asking the court to keep evidence out of the trial because it was gathered in a way that broke the defendant&rsquo;s rights.</dd></div>
+                    <div><dt id="t-selective-prosecution">Selective prosecution</dt><dd>A claim that the government charged someone for a forbidden reason, like race, while letting others who did the same thing go. Very hard to win.</dd></div>
+                    <div><dt id="t-voir-dire">Jury selection</dt><dd>Questioning possible jurors to find people who can be fair. Here most of it ran on a written questionnaire.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>A juror who hears the whole trial but only votes if one of the twelve has to leave. This trial seated six.</dd></div>
+                    <div><dt id="t-anonymous-jury">Anonymous jury</dt><dd>A jury whose names are kept from the public. The lawyers and the court know them.</dd></div>
+                    <div><dt id="t-rests">Rests</dt><dd>What a side says when it&rsquo;s done presenting evidence.</dd></div>
+                    <div><dt id="t-rule-29">Rule 29</dt><dd>The rule that lets a judge acquit when no reasonable jury could convict on the evidence. Asked for at the close of the government&rsquo;s case and again after the verdict.</dd></div>
+                    <div><dt id="t-rule-33">Rule 33</dt><dd>The rule that lets a judge order a new trial if justice requires it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial ended before a verdict because something went wrong that can&rsquo;t be fixed. A new trial usually follows.</dd></div>
+                    <div><dt id="t-summation">Summation</dt><dd>Each side&rsquo;s closing argument to the jury, after the evidence is in. The government goes first and gets a rebuttal after the defense.</dd></div>
+                    <div><dt id="t-jury-note">Jury note</dt><dd>A question or message the jury sends the judge from the deliberation room, read aloud in court with both sides there.</dd></div>
+                    <div><dt id="t-allen-charge">Allen charge</dt><dd>An instruction to a jury that says it&rsquo;s stuck, asking each juror to listen to the others and keep trying, without giving up an honest view.</dd></div>
+                    <div><dt id="t-partial-verdict">Partial verdict</dt><dd>Taking the jury&rsquo;s answer on the counts it has decided while it keeps working on the rest.</dd></div>
+                    <div><dt id="t-foreperson">Foreperson</dt><dd>The juror who speaks for the jury and signs the verdict form.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The sentence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-guidelines">Sentencing Guidelines</dt><dd>A federal rulebook that turns the facts of a crime into a range of months. Judges have to work it out and consider it, but can go above or below it.</dd></div>
+                    <div><dt id="t-offense-level">Offense level</dt><dd>The number the guidelines give a crime. Each fact that makes it worse adds levels, and the final level sets the range.</dd></div>
+                    <div><dt id="t-enhancement">Enhancement</dt><dd>Levels the guidelines add for something that makes a crime worse, like being the leader or using coercion.</dd></div>
+                    <div><dt id="t-grouping">Grouping</dt><dd>How the guidelines count separate victims. Each victim is a group, and more groups add levels.</dd></div>
+                    <div><dt id="t-probation-office">Probation Office</dt><dd>The court&rsquo;s own officers, who write the presentence report on the defendant and the guidelines and recommend a sentence.</dd></div>
+                    <div><dt id="t-preponderance">Preponderance of the evidence</dt><dd>More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.</dd></div>
+                    <div><dt id="t-section-3553">Section 3553(a)</dt><dd>The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.</dd></div>
+                    <div><dt id="t-forfeiture">Forfeiture</dt><dd>Giving up property used in the crime to the government.</dd></div>
+                    <div><dt id="t-harmless">Harmless error</dt><dd>A mistake an appeals court finds made no difference to the result, so it lets the result stand anyway.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeal</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-second-circuit">Second Circuit</dt><dd>The U.S. Court of Appeals for the Second Circuit, which hears appeals from the federal courts in New York, Connecticut and Vermont. Three judges decide each case.</dd></div>
+                    <div><dt id="t-expedited">Expedited appeal</dt><dd>An appeal the court agrees to hear faster than usual. Combs asked because his sentence could run out before a normal one ended.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                    <div><dt id="t-first-amendment">First Amendment</dt><dd>The part of the Constitution that protects speech and expression, including films. Combs says what he filmed is protected.</dd></div>
+                    <div><dt id="t-vagueness">Void for vagueness</dt><dd>A law so unclear that ordinary people can&rsquo;t tell what it forbids can&rsquo;t be used to convict anyone.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-detained">Detained</dt><dd>Held in jail until trial. The card says by which judge.</dd></div>
+                    <div><dt id="t-not-guilty">Not guilty</dt><dd>The jury acquitted him on the counts the card names.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted him on the counts the card names.</dd></div>
+                    <div><dt id="t-sentenced">Sentenced</dt><dd>The judge set the punishment. The card says what it was.</dd></div>
+                    <div><dt id="t-dropped">Dropped</dt><dd>The side that started it ended it itself, before any court ruled.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The appeals court heard the argument and took the case under advisement. No ruling yet.</dd></div>
                 </dl>
             </div>
         </details>

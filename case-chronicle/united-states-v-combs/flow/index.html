@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Not for search engines yet, like the case page this view belongs to. Take this line out in the same edit that takes it off the case page. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Combs as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="United States v. Combs as a TLDR case flow: what the jury had to decide on each of the five counts, where each answer led, and the three questions still open on appeal.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-combs/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-combs/flow/">
-    <meta property="og:title" content="United States v. Combs, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="United States v. Combs, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="United States v. Combs as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="United States v. Combs as a TLDR case flow: what the jury had to decide on each of the five counts, where each answer led, and the three questions still open on appeal.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,125 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="united-states-v-combs">
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
+    <!-- ═══════════════════════════════════════════════
+         Transcript wash
+
+         Each side's own words, run down its own side of the page
+         behind the case: the prosecutors on the left, Combs's lawyers
+         on the right. All of it is argument, and all of it is from the
+         trial transcripts, cited by page: the openings of May 12,
+         2025 (Emily Johnson for the government, Teny Geragos for
+         Combs), and the summations of June 26 and 27 (Christy Slavik
+         and Maurene Comey for the government, Marc Agnifilo for
+         Combs).
+
+         Both columns open on the first thing each side said to the
+         jury, which is the case in small: "a side that ran a criminal
+         enterprise," and "this is not a complicated case."
+
+         No witness is quoted here, and nothing from the appeal. An
+         ellipsis marks words left out.
+
+         The layer is masked to nothing before it reaches the reading
+         column, so it never sits under body text, and it is inert:
+         aria-hidden, unselectable, and invisible to find-in-page.
+         ═══════════════════════════════════════════════ -->
+    <div class="exhibits" aria-hidden="true">
+        <div class="ex-col ex-col-p">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Johnson</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This is Sean Combs. To the public, he was Puff Daddy, or Diddy, a cultural icon, a businessman, larger than life. But there was another side to him, a side that ran a criminal enterprise.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 102</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Slavik</b> <time>Jun 26, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>&hellip; these counts are totally separate from the sex trafficking counts. The law at issue here simply addresses transporting people across state lines or internationally for the purposes of prostitution &hellip;</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7696</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Johnson</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>He had an inner circle of bodyguards and high-ranking employees who helped him commit crimes and helped him cover them up.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 102</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Comey</b> <time>Jun 27, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>The only question that matters here is whether there was one. That is the only number you need to care about.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7945</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Slavik</b> <time>Jun 26, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>You heard how the defendant ran his criminal enterprise with total control and with the loyal assistance of his inner circle &hellip;</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7738</figcaption>
+                </figure>
+
+            </div>
+        </div>
+
+        <div class="ex-col ex-col-d">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Sean Combs is a complicated man, but this is not a complicated case. This case is about love, jealousy, infidelity, and money.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 123</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Domestic violence is not sex trafficking. I want to say it again. Domestic violence is not sex trafficking.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 128</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This case is about voluntary, adult choices made by capable adults and consensual relationships.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 123</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Agnifilo</b> <time>Jun 27, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>This trial is a tale of two trials. It is a trial told from the mouths of witnesses. It is a trial told from the text messages.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 7749</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Geragos</b> <time>May 12, 2025</time></p>
+                    <dl class="ex-qa">
+                    <dd>Had he been charged with domestic violence, had he been charged with assault, we would not be here right now.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 128</figcaption>
+                </figure>
+
+            </div>
+        </div>
+    </div>
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -104,7 +210,7 @@
         <header class="masthead masthead-view masthead-books" id="top">
             <div class="wrap">
                 <p class="crumb"><a href="/case-chronicle/united-states-v-combs/">&larr;&nbsp; United States v. Combs</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS</p>
+                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cr&#8209;00542&#8209;AS &nbsp;&middot;&nbsp; Second Circuit &middot; No. 25&#8209;2623</p>
                 <h1 class="masthead-title">United States <em>v.</em> Combs</h1>
 
                 <nav class="views" aria-label="Views of this case">
@@ -127,16 +233,27 @@
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
+             The logic of the case as a map: what has to be answered,
+             in what order, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the
+             head of its own block what each class is for.
 
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
-             its own block what each class is for.
+             Every card in the chain is a question, and every way out
+             of it is an answer, written on the line. A thing that is
+             not a question has no card of its own: it is the strip
+             across the head of the question it leads to.
+
+             Two chains, each its own ol.cf-flow: the trial, five
+             counts asked as three questions and joined by "Either
+             way", since the jury answered each count on its own; then
+             under div.cf-chain the appeal, three questions in the
+             order Combs's brief puts them.
+
+             Where the case stands is said in three places here, and
+             they are kept in step by hand: the line at the top,
+             is-done on every step and every way the case has been
+             along, and is-here with its flag on the step the appeal
+             is waiting at.
 
              Every card ships open. The script shuts them and shows the
              controls, so with no JavaScript the whole map is written
@@ -147,7 +264,7 @@
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Convicted on two counts and sentenced to 50 months. His appeal was argued in the Second Circuit on April 9, 2026, and as of December 17, 2026 the court hasn&rsquo;t ruled.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
                             <li class="cf-key-p">Prosecution</li>
@@ -164,20 +281,363 @@
                             <span class="da-l">Open every card</span>
                         </button>
                     </div>
+                    <div class="cf-chain">
+                        <h3 class="cf-chain-h">The trial</h3>
+                        <p class="cf-chain-n">Five counts in federal court in Manhattan, tried to a jury from May to July 2025. The jury answered each one on its own.</p>
+                    </div>
                     <ol class="cf-flow cf-sides">
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Five counts &middot; Tried May 12 to July 2, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Count One &middot; The charge that tied it together</p>
+                                </div></div>
+                                <h3 class="cf-h">Did he agree with others to run his businesses through crimes?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he agree with others to run his businesses through crimes?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty, Jul 2, 2025</span></p>
+                                    <p class="cf-b">This was the government&rsquo;s biggest charge, the one that turned a lot of separate accusations into one story. A <a class="term" href="#t-racketeering" data-term="t-racketeering" title="Racketeering conspiracy: Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.">racketeering conspiracy</a> doesn&rsquo;t need him to have done every crime himself. The government had to prove an <a class="term" href="#t-enterprise" data-term="t-enterprise" title="Enterprise: In a racketeering case, the group the crimes were run through. It can be a company, or people who just work together. The government said Combs’s businesses and the people around him were one.">enterprise</a>, here his companies and the people who worked for him, and that he agreed with at least one other person that two or more <a class="term" href="#t-racketeering-act" data-term="t-racketeering-act" title="Racketeering act: One of the crimes on the law’s list, like kidnapping, arson, bribery or drug dealing. A racketeering conspiracy needs an agreement that at least two of them would be committed.">racketeering acts</a> would be committed through it.</p>
+                                    <p class="cf-b">The <a class="term" href="#t-verdict-form" data-term="t-verdict-form" title="Verdict form: The sheet the jury fills in, one line for each count. The foreperson signs it.">verdict form</a> listed eight kinds the jury could find: kidnapping, arson, bribery, witness tampering, forced labor, sex trafficking, transporting people for prostitution and drug distribution. The jury never got to that list. On its second afternoon it sent the judge a <a class="term" href="#t-jury-note" data-term="t-jury-note" title="Jury note: A question or message the jury sends the judge from the deliberation room, read aloud in court with both sides there.">note</a> saying it had agreed on the other four counts but had &ldquo;jurors with unpersuadable opinions on both sides&rdquo; on this one. He had them keep going, and the next morning they found him not guilty.</p>
+                                    <p class="cf-who"><span class="cf-l">What each side said</span>The government: he ran &ldquo;his criminal enterprise with total control and with the loyal assistance of his inner circle.&rdquo; The defense: there was nobody who agreed with him to commit those crimes, and &ldquo;domestic violence is not an act of racketeering.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty of racketeering</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty of racketeering"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Every accusation becomes part of one crime</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A conviction here would have folded the violence, the drugs and everything else the government accused him of into one crime, with a much longer sentence than the Mann Act counts carry.</p>
+                                            <p class="cf-b">The jury said no. Whether the judge sentenced him as if it had said yes is his appeal.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Counts Two and Four &middot; One for each woman</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Where most of the trial went</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did he use force, threats, fraud or coercion to get Ventura or Jane into paid sex?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he use force, threats, fraud or coercion to get Ventura or Jane into paid sex?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty on both, Jul 2, 2025</span></p>
+                                        <p class="cf-b">This is what most of the eight weeks were about. <a class="term" href="#t-sex-trafficking" data-term="t-sex-trafficking" title="Sex trafficking: Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.">Sex trafficking</a> under federal law isn&rsquo;t only about selling someone. It&rsquo;s using <a class="term" href="#t-coercion" data-term="t-coercion" title="Force, fraud or coercion: What makes paid sex trafficking under the federal law. Coercion here includes threats of serious harm of any kind, even money or reputation, enough to make someone in that position go along.">force, threats, fraud or coercion</a> to get someone into a <a class="term" href="#t-commercial-sex-act" data-term="t-commercial-sex-act" title="Commercial sex act: Any sex act for which anything of value is given or received by anyone. The trafficking counts needed one.">commercial sex act</a>, sex where something of value changes hands. Here that meant the nights he paid male escorts to have sex with his girlfriend while he watched, which the trial called freak-offs and, later, hotel nights.</p>
+                                        <p class="cf-b">Each woman was her own <a class="term" href="#t-count" data-term="t-count" title="Count: One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.">count</a>, so they&rsquo;re the two cards inside this one. The jury was told coercion can be a threat of &ldquo;psychological, financial, or reputational harm,&rdquo; not only violence. And the government told the jury that one night would be enough: &ldquo;The only question that matters here is whether there was one.&rdquo; The jury found him not guilty on both.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on either one is a conviction</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count Two &middot; 2009 to 2018</p>
+                                        <h4 class="cf-h">Was Casandra Ventura coerced?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was Casandra Ventura coerced?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty</span></p>
+                                            <p class="cf-b">Ventura testified under her own name for four days, about a relationship that ran most of a decade and included his violence toward her, some of it on a 2016 hotel video the jury saw. The government said the violence and his control over her career and money are what kept her going along.</p>
+                                            <p class="cf-b">The defense didn&rsquo;t deny the violence. It said it was domestic violence, not trafficking, and that the nights were something two adults chose, and showed the jury her messages from those years.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count Four &middot; 2021 to 2024</p>
+                                        <h4 class="cf-h">Was &ldquo;Jane&rdquo; coerced?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was “Jane” coerced?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty</span></p>
+                                            <p class="cf-b">&ldquo;Jane&rdquo; is a <a class="term" href="#t-pseudonym" data-term="t-pseudonym" title="Pseudonym: A made-up name used in court to protect a witness. “Jane” and “Mia” are the names two women testified under.">pseudonym</a> the court let her testify under. She was with him from 2021 to 2024 and testified from June 5 to June 12, 2025. The government said he used the house he paid for to keep her saying yes, that &ldquo;threatening to take away her home could turn a no into a yes.&rdquo;</p>
+                                            <p class="cf-b">The defense said she took part willingly and cross-examined her for three of those days.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty of sex trafficking</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty of sex trafficking"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">At least 15 years</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Sex trafficking by force, fraud or coercion carries a mandatory minimum of 15 years in prison, on each count.</p>
+                                            <p class="cf-b">The jury said no on both women.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Counts Three and Five &middot; The Mann Act</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">No force needed</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did he bring people across state lines so they would have sex for pay?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he bring people across state lines so they would have sex for pay?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; guilty on both, Jul 2, 2025</span></p>
+                                        <p class="cf-b">This charge is a lot narrower. The <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a> makes it a crime to take someone across state lines or out of the country so they&rsquo;ll engage in <a class="term" href="#t-prostitution" data-term="t-prostitution" title="Prostitution: The jury was told it means sex for money or its equivalent, the wording Combs asked for. Since the verdict he argues it’s narrower than that.">prostitution</a>. Force doesn&rsquo;t matter and neither does consent. The government&rsquo;s lawyer said it plainly in her closing: &ldquo;even if all the participants enthusiastically consented here &hellip; it doesn&rsquo;t matter. It&rsquo;s still a crime.&rdquo;</p>
+                                        <p class="cf-b">The jury was told prostitution means sex &ldquo;for money or its equivalent,&rdquo; the wording Combs himself had asked for. Most of the proof was travel, hotel and payment records the government lined up in charts. The jury found him guilty on both counts.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">Each is its own count</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count Three &middot; 2009 to 2018</p>
+                                        <h4 class="cf-h">Ventura and the men flown in for her</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Ventura and the men flown in for her"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; guilty</span></p>
+                                            <p class="cf-b">The count covered Ventura and the male escorts brought to the nights with her, across state lines or from abroad.</p>
+                                            <p class="cf-b">Combs points out that neither of the two paid entertainers who testified had traveled for it, and both said they were paid to &ldquo;create a sexy scene,&rdquo; not for sex. The jury convicted on the records and on Ventura&rsquo;s testimony.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count Five &middot; 2021 to 2024</p>
+                                        <h4 class="cf-h">Jane and the men flown in for her</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Jane and the men flown in for her"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; guilty</span></p>
+                                            <p class="cf-b">The same charge for the years with Jane, on the same kind of proof: flights, hotel rooms and payments, and her testimony.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l is-done">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty on two counts</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty on two counts"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Sentenced to 50 months</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Each count carries up to 10 years, 20 in all. The government asked for at least 135 months, Combs asked for no more than 14, and the government told the judge the <a class="term" href="#t-probation-office" data-term="t-probation-office" title="Probation Office: The court’s own officers, who write the presentence report on the defendant and the guidelines and recommend a sentence.">Probation Office</a> recommended 60. The <a class="term" href="#t-guidelines" data-term="t-guidelines" title="Sentencing Guidelines: A federal rulebook that turns the facts of a crime into a range of months. Judges have to work it out and consider it, but can go above or below it.">guidelines</a> range the judge worked out was 70 to 87 months.</p>
+                                            <p class="cf-b">On October 3, 2025, Judge Subramanian gave him 50 months, five years of <a class="term" href="#t-supervised-release" data-term="t-supervised-release" title="Supervised release: Time under a probation officer’s watch after prison, with conditions to follow. His is five years.">supervised release</a> and a $500,000 fine. Combs appealed, and that&rsquo;s the second map below.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Acquitted on every count</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Acquitted on every count"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">He walks out of court</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A no here too would have ended the case, and the government can&rsquo;t appeal an acquittal.</p>
+                                            <p class="cf-b">The jury split it instead: not guilty on the three biggest counts, guilty on the two Mann Act counts.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="cf-chain">
+                        <h3 class="cf-chain-h">The appeal</h3>
+                        <p class="cf-chain-n">Three questions in the Second Circuit, argued April 9, 2026. They&rsquo;re in the order Combs&rsquo;s brief puts them, the sentence first, though a win on either of the other two would end the case.</p>
+                    </div>
+                    <ol class="cf-flow cf-sides">
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Second Circuit &middot; Argued April 9, 2026</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">His main argument</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Could the judge weigh what the jury acquitted him of?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Could the judge weigh what the jury acquitted him of?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                        <p class="cf-b">This is the heart of his appeal, and it&rsquo;s why the case matters past him. The jury acquitted him of coercing anyone. At sentencing the judge still said the sentence had to account for &ldquo;the violence, the drugs, the coercion, and the devastation that it caused.&rdquo; Combs says 50 months is about four times the usual sentence for these counts, and that he got it for the charges the jury rejected.</p>
+                                        <p class="cf-b">For the sentence to stand, the judge had to be allowed to weigh that <a class="term" href="#t-acquitted-conduct" data-term="t-acquitted-conduct" title="Acquitted conduct: What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.">acquitted conduct</a> both ways inside this card. The government also says it wouldn&rsquo;t matter, because the judge said he&rsquo;d give the same sentence without the disputed add-ons. That&rsquo;s an argument for <a class="term" href="#t-harmless" data-term="t-harmless" title="Harmless error: A mistake an appeals court finds made no difference to the result, so it lets the result stand anyway.">harmless error</a>.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">Both are needed for the sentence to stand</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The guidelines &middot; The 2024 rule</p>
+                                        <h4 class="cf-h">Did the guidelines&rsquo; new rule let him count it?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the guidelines’ new rule let him count it?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-set">Yes, said the trial judge</span></p>
+                                            <p class="cf-b">In 2024 the <a class="term" href="#t-guidelines" data-term="t-guidelines" title="Sentencing Guidelines: A federal rulebook that turns the facts of a crime into a range of months. Judges have to work it out and consider it, but can go above or below it.">Sentencing Guidelines</a> changed so acquitted conduct doesn&rsquo;t count when working out the range, unless it also &ldquo;establishes, in whole or in part&rdquo; the crime he was convicted of. The judge read that as a relevance test and called the question &ldquo;narrow and, in this case, inconsequential,&rdquo; since he&rsquo;d weigh everything anyway.</p>
+                                            <p class="cf-b">Combs says the rule means what the Sentencing Commission&rsquo;s chair said when it passed: &ldquo;Not guilty means not guilty.&rdquo; Without the <a class="term" href="#t-enhancement" data-term="t-enhancement" title="Enhancement: Levels the guidelines add for something that makes a crime worse, like being the leader or using coercion.">add-ons</a> built on it, his brief says, the range would have been 15 to 21 months, not 70 to 87.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Beyond the guidelines &middot; The sentence itself</p>
+                                        <h4 class="cf-h">Could he weigh it in choosing the sentence anyway?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Could he weigh it in choosing the sentence anyway?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-set">Yes, said the trial judge</span></p>
+                                            <p class="cf-b">Once the range is worked out, a judge picks the sentence by weighing everything listed in <a class="term" href="#t-section-3553" data-term="t-section-3553" title="Section 3553(a): The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.">Section 3553(a)</a>, and the government says judges have always been allowed to consider conduct they find by a <a class="term" href="#t-preponderance" data-term="t-preponderance" title="Preponderance of the evidence: More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.">preponderance of the evidence</a>, acquitted or not.</p>
+                                            <p class="cf-b">Combs says doing it here broke his right to a jury trial and to due process.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">A new sentence</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: A new sentence"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">For the two counts alone</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The appeals court would send the case back for Judge Subramanian to sentence him again, leaving out what the jury rejected.</p>
+                                            <p class="cf-b">He has been in custody since September 2024.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
                         <li class="cf-step">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">His second argument &middot; One word</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">A win here ends the case</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Does &ldquo;prostitution&rdquo; cover paying men to have sex with his girlfriend while he watched?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does “prostitution” cover paying men to have sex with his girlfriend while he watched?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                    <p class="cf-b">This one goes to the convictions themselves, not just the sentence. The jury was told <a class="term" href="#t-prostitution" data-term="t-prostitution" title="Prostitution: The jury was told it means sex for money or its equivalent, the wording Combs asked for. Since the verdict he argues it’s narrower than that.">prostitution</a> means sex &ldquo;for money or its equivalent,&rdquo; which is what Combs asked for. After the verdict he argued that was wrong. He never had sex with the men he paid and made no money from anyone, so in his view it was never prostitution at all.</p>
+                                    <p class="cf-b">Judge Subramanian let him make the argument even though he&rsquo;d proposed the definition, then rejected it on September 30, 2025. Prostitution is sex for sale, he wrote, and the law doesn&rsquo;t ask who profits or who has sex with whom. On appeal Combs says the word has to be read narrowly or the <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a> would be <a class="term" href="#t-vagueness" data-term="t-vagueness" title="Void for vagueness: A law so unclear that ordinary people can’t tell what it forbids can’t be used to convict anyone.">too vague</a>. The government says he&rsquo;d lose even under his own definition.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Acquitted</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Acquitted"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Both convictions thrown out</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The appeals court would order a judgment of acquittal on Counts Three and Five, and the sentence would go with them.</p>
+                                            <p class="cf-b">There would be nothing left to try him on.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">His third argument &middot; Free speech</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Filmed, so protected?</p>
+                                </div></div>
+                                <h3 class="cf-h">Is what he did protected by the First Amendment?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is what he did protected by the First Amendment?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                    <p class="cf-b">Combs says the nights were staged and filmed, with costumes and lighting, and that &ldquo;producing and viewing amateur pornography is protected by the <a class="term" href="#t-first-amendment" data-term="t-first-amendment" title="First Amendment: The part of the Constitution that protects speech and expression, including films. Combs says what he filmed is protected.">First Amendment</a>.&rdquo; Pornography made by paying actors is legal, so he says this has to be too.</p>
+                                    <p class="cf-b">The government says taking people across state lines to have sex for money &ldquo;is not inherently expressive,&rdquo; whether or not someone films it. Judge Subramanian agreed: &ldquo;illegal activity can&rsquo;t be laundered into constitutionally protected activity just by the desire to watch it.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Conviction and sentence stand</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Conviction and sentence stand"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">He serves out the 50 months</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If the appeals court rules for the government on all three questions, the convictions and the sentence stay as they are.</p>
+                                            <p class="cf-b">He could still ask the full Second Circuit to hear it again, or the Supreme Court to take it.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Acquitted</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Acquitted"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Both convictions thrown out</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The same result as a win on the word &ldquo;prostitution&rdquo;: a judgment of acquittal on both counts.</p>
+                                            <p class="cf-b">Neither question has been decided.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -208,25 +668,23 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court&rsquo;s own papers: the <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>, the amended judgment, and the government&rsquo;s brief in the appeals court, read through the archive of federal court records and the copy Courthouse News posted. The short account of who Combs was before the case comes from Britannica.</p>
+                        <p>The views rest on the trial transcripts, the judge&rsquo;s orders and opinions, the jury charge and verdict form, the sentencing transcript, and both sides&rsquo; briefs in the appeals court. That the appeals court hasn&rsquo;t ruled is as of December 17, 2026, from its docket.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">Docket, No. 1:24-cr-00542</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at its cover">Gov&rsquo;t brief, No. 25-2623</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">docket</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/69167625/united-states-v-combs/" target="_blank" rel="noopener" aria-label="United States v. Combs, the docket, opens on CourtListener">No. 1:24-cr-00542</a></p>
+                        <h3>Five counts, two convictions</h3>
+                        <p>The charges tried were in the third <a class="term" href="#t-superseding" data-term="t-superseding" title="Superseding indictment: A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.">superseding indictment</a>, filed April 3, 2025. It had five <a class="term" href="#t-count" data-term="t-count" title="Count: One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.">counts</a>: Count One, <a class="term" href="#t-racketeering" data-term="t-racketeering" title="Racketeering conspiracy: Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.">racketeering conspiracy</a>; Counts Two and Four, <a class="term" href="#t-sex-trafficking" data-term="t-sex-trafficking" title="Sex trafficking: Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.">sex trafficking</a> of Casandra Ventura and of the woman called Jane; and Counts Three and Five, transporting Ventura, Jane and male sex workers to engage in prostitution, under the <a class="term" href="#t-mann-act" data-term="t-mann-act" title="Mann Act: A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.">Mann Act</a>. On July 2, 2025, the jury convicted him on Counts Three and Five and <a class="term" href="#t-acquitted" data-term="t-acquitted" title="Acquitted: Found not guilty. It means the government didn’t prove the charge beyond a reasonable doubt, not that the jury found it didn’t happen.">acquitted</a> him on One, Two and Four.</p>
+                        <p>The sentence is for the two Mann Act counts: 50 months, five years of <a class="term" href="#t-supervised-release" data-term="t-supervised-release" title="Supervised release: Time under a probation officer’s watch after prison, with conditions to follow. His is five years.">supervised release</a> and a $500,000 fine. The government had asked for at least 135 months, and the defense for no more than 14. Combs says the judge counted <a class="term" href="#t-acquitted-conduct" data-term="t-acquitted-conduct" title="Acquitted conduct: What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.">conduct the jury had acquitted him of</a>, and that&rsquo;s at the center of his <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.">appeal</a>. The government says the sentence was lawful.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=14" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 1">Gov&rsquo;t brief</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/04/sean-combs-second-circuit-appellee-brief.pdf#page=27" target="_blank" rel="noopener" aria-label="The government’s brief in the Second Circuit, February 20, 2026, opens the document at page 14">Gov&rsquo;t brief</a> pp. 14&ndash;15 &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.628425/gov.uscourts.nysd.628425.539.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The amended judgment, Dkt. 539, October 16, 2025, opens the document at page 1">Amended judgment</a> pp. 1&ndash;3, 6</p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The jury acquitted Combs of racketeering and sex trafficking, and these pages treat those as charges the jury rejected. What the government&rsquo;s brief says the evidence showed is the government&rsquo;s account.</p>
+                        <p>Lawsuits and reporting outside this case are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,24 +745,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.)</p>
+                <p class="foot-cite">United States v. Combs, No. 1:24-cr-00542 (S.D.N.Y.) &middot; No. 25-2623 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,12 +768,96 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case was tried in federal court in Manhattan and is now in the appeals court there.</p>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-racketeering">Racketeering conspiracy</dt><dd>Agreeing with others to run a business or group through a pattern of serious crimes. The law behind it is called RICO. The jury acquitted him of it.</dd></div>
+                    <div><dt id="t-sex-trafficking">Sex trafficking</dt><dd>Using force, threats, fraud or coercion to make someone take part in a paid sex act. He was charged with two counts of it, one for each woman, and acquitted of both.</dd></div>
+                    <div><dt id="t-mann-act">Mann Act</dt><dd>A federal law from 1910 that makes it a crime to take someone across state lines or national borders to engage in prostitution. The two counts he was convicted on are under it.</dd></div>
+                    <div><dt id="t-count">Count</dt><dd>One charge in an indictment. A jury decides each count on its own, which is how one verdict can convict on some and acquit on others.</dd></div>
+                    <div><dt id="t-enterprise">Enterprise</dt><dd>In a racketeering case, the group the crimes were run through. It can be a company, or people who just work together. The government said Combs&rsquo;s businesses and the people around him were one.</dd></div>
+                    <div><dt id="t-racketeering-act">Racketeering act</dt><dd>One of the crimes on the law&rsquo;s list, like kidnapping, arson, bribery or drug dealing. A racketeering conspiracy needs an agreement that at least two of them would be committed.</dd></div>
+                    <div><dt id="t-coercion">Force, fraud or coercion</dt><dd>What makes paid sex trafficking under the federal law. Coercion here includes threats of serious harm of any kind, even money or reputation, enough to make someone in that position go along.</dd></div>
+                    <div><dt id="t-prostitution">Prostitution</dt><dd>The jury was told it means sex for money or its equivalent, the wording Combs asked for. Since the verdict he argues it&rsquo;s narrower than that.</dd></div>
+                    <div><dt id="t-commercial-sex-act">Commercial sex act</dt><dd>Any sex act for which anything of value is given or received by anyone. The trafficking counts needed one.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-superseding">Superseding indictment</dt><dd>A new set of charges that replaces an earlier one. The one tried here was the third, filed April 3, 2025.</dd></div>
+                    <div><dt id="t-judgment">Judgment</dt><dd>The court&rsquo;s final paper in a criminal case: what the defendant was convicted of, and the sentence. This one was amended once, on October 16, 2025.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-indictment">Indictment</dt><dd>The paper that charges someone with a federal crime, voted by a grand jury. It lists each charge as a count.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom. This trial&rsquo;s pages are numbered straight through, from jury selection to the verdict.</dd></div>
+                    <div><dt id="t-verdict-form">Verdict form</dt><dd>The sheet the jury fills in, one line for each count. The foreperson signs it.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury on the law: what each charge needs, and how to decide. Read aloud, and given to the jury in writing.</dd></div>
+                    <div><dt id="t-pseudonym">Pseudonym</dt><dd>A made-up name used in court to protect a witness. &ldquo;Jane&rdquo; and &ldquo;Mia&rdquo; are the names two women testified under.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-appendix">Appendix</dt><dd>The pages of the trial record a side gives the appeals court with its brief. A citation like A-805 is page 805 of it.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-acquitted">Acquitted</dt><dd>Found not guilty. It means the government didn&rsquo;t prove the charge beyond a reasonable doubt, not that the jury found it didn&rsquo;t happen.</dd></div>
+                    <div><dt id="t-supervised-release">Supervised release</dt><dd>Time under a probation officer&rsquo;s watch after prison, with conditions to follow. His is five years.</dd></div>
+                    <div><dt id="t-acquitted-conduct">Acquitted conduct</dt><dd>What lay behind a charge the jury acquitted on. Whether a judge may weigh it in setting the sentence on the other counts is at the center of his appeal.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again. Here, the U.S. Court of Appeals for the Second Circuit, in Manhattan.</dd></div>
+                    <div><dt id="t-detention">Detention</dt><dd>Being held in jail before trial. A judge orders it when no conditions of release would keep the public safe or make sure the defendant comes back to court.</dd></div>
+                    <div><dt id="t-bail-package">Bail package</dt><dd>The conditions a defendant offers to be let out before trial: money put up, a home to stay in, passports handed over, people watching.</dd></div>
+                    <div><dt id="t-magistrate">Magistrate judge</dt><dd>A federal judge who handles the early steps of a case, like first appearances and bail, before the trial judge takes over.</dd></div>
+                    <div><dt id="t-interlocutory">Interlocutory appeal</dt><dd>An appeal taken in the middle of a case, before there&rsquo;s a judgment. Only a few kinds of orders allow one, and detention is one of them.</dd></div>
+                    <div><dt id="t-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. The highest standard in law, and the government has to meet it on every part of a charge.</dd></div>
+                    <div><dt id="t-motion-in-limine">Motion in limine</dt><dd>A request before trial to let in or keep out a piece of evidence, so the fight happens before the jury hears it.</dd></div>
+                    <div><dt id="t-suppress">Motion to suppress</dt><dd>Asking the court to keep evidence out of the trial because it was gathered in a way that broke the defendant&rsquo;s rights.</dd></div>
+                    <div><dt id="t-selective-prosecution">Selective prosecution</dt><dd>A claim that the government charged someone for a forbidden reason, like race, while letting others who did the same thing go. Very hard to win.</dd></div>
+                    <div><dt id="t-voir-dire">Jury selection</dt><dd>Questioning possible jurors to find people who can be fair. Here most of it ran on a written questionnaire.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>A juror who hears the whole trial but only votes if one of the twelve has to leave. This trial seated six.</dd></div>
+                    <div><dt id="t-anonymous-jury">Anonymous jury</dt><dd>A jury whose names are kept from the public. The lawyers and the court know them.</dd></div>
+                    <div><dt id="t-rests">Rests</dt><dd>What a side says when it&rsquo;s done presenting evidence.</dd></div>
+                    <div><dt id="t-rule-29">Rule 29</dt><dd>The rule that lets a judge acquit when no reasonable jury could convict on the evidence. Asked for at the close of the government&rsquo;s case and again after the verdict.</dd></div>
+                    <div><dt id="t-rule-33">Rule 33</dt><dd>The rule that lets a judge order a new trial if justice requires it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial ended before a verdict because something went wrong that can&rsquo;t be fixed. A new trial usually follows.</dd></div>
+                    <div><dt id="t-summation">Summation</dt><dd>Each side&rsquo;s closing argument to the jury, after the evidence is in. The government goes first and gets a rebuttal after the defense.</dd></div>
+                    <div><dt id="t-jury-note">Jury note</dt><dd>A question or message the jury sends the judge from the deliberation room, read aloud in court with both sides there.</dd></div>
+                    <div><dt id="t-allen-charge">Allen charge</dt><dd>An instruction to a jury that says it&rsquo;s stuck, asking each juror to listen to the others and keep trying, without giving up an honest view.</dd></div>
+                    <div><dt id="t-partial-verdict">Partial verdict</dt><dd>Taking the jury&rsquo;s answer on the counts it has decided while it keeps working on the rest.</dd></div>
+                    <div><dt id="t-foreperson">Foreperson</dt><dd>The juror who speaks for the jury and signs the verdict form.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The sentence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-guidelines">Sentencing Guidelines</dt><dd>A federal rulebook that turns the facts of a crime into a range of months. Judges have to work it out and consider it, but can go above or below it.</dd></div>
+                    <div><dt id="t-offense-level">Offense level</dt><dd>The number the guidelines give a crime. Each fact that makes it worse adds levels, and the final level sets the range.</dd></div>
+                    <div><dt id="t-enhancement">Enhancement</dt><dd>Levels the guidelines add for something that makes a crime worse, like being the leader or using coercion.</dd></div>
+                    <div><dt id="t-grouping">Grouping</dt><dd>How the guidelines count separate victims. Each victim is a group, and more groups add levels.</dd></div>
+                    <div><dt id="t-probation-office">Probation Office</dt><dd>The court&rsquo;s own officers, who write the presentence report on the defendant and the guidelines and recommend a sentence.</dd></div>
+                    <div><dt id="t-preponderance">Preponderance of the evidence</dt><dd>More likely than not. The standard a judge uses to find facts for sentencing, much lower than beyond a reasonable doubt.</dd></div>
+                    <div><dt id="t-section-3553">Section 3553(a)</dt><dd>The federal law that lists what a judge has to weigh in every sentence: what happened, who the defendant is, and what punishment is enough but no more than needed.</dd></div>
+                    <div><dt id="t-forfeiture">Forfeiture</dt><dd>Giving up property used in the crime to the government.</dd></div>
+                    <div><dt id="t-harmless">Harmless error</dt><dd>A mistake an appeals court finds made no difference to the result, so it lets the result stand anyway.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeal</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-second-circuit">Second Circuit</dt><dd>The U.S. Court of Appeals for the Second Circuit, which hears appeals from the federal courts in New York, Connecticut and Vermont. Three judges decide each case.</dd></div>
+                    <div><dt id="t-expedited">Expedited appeal</dt><dd>An appeal the court agrees to hear faster than usual. Combs asked because his sentence could run out before a normal one ended.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                    <div><dt id="t-first-amendment">First Amendment</dt><dd>The part of the Constitution that protects speech and expression, including films. Combs says what he filmed is protected.</dd></div>
+                    <div><dt id="t-vagueness">Void for vagueness</dt><dd>A law so unclear that ordinary people can&rsquo;t tell what it forbids can&rsquo;t be used to convict anyone.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-detained">Detained</dt><dd>Held in jail until trial. The card says by which judge.</dd></div>
+                    <div><dt id="t-not-guilty">Not guilty</dt><dd>The jury acquitted him on the counts the card names.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted him on the counts the card names.</dd></div>
+                    <div><dt id="t-sentenced">Sentenced</dt><dd>The judge set the punishment. The card says what it was.</dd></div>
+                    <div><dt id="t-dropped">Dropped</dt><dd>The side that started it ended it itself, before any court ruled.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The appeals court heard the argument and took the case under advisement. No ruling yet.</dd></div>
                 </dl>
             </div>
         </details>
