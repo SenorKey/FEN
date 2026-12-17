@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Out of the index, like the courtroom of every case. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Google as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="United States v. Google as a courtroom seen from above: Judge Mehta’s Courtroom 10 in Washington, the lawyers and the witnesses at each moment of the search trial, seat by seat, with the ad tech case’s days in court in Virginia listed too.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-google/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-google/courtroom/">
-    <meta property="og:title" content="United States v. Google, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="United States v. Google, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="United States v. Google as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="United States v. Google as a courtroom seen from above: Judge Mehta’s Courtroom 10 in Washington, the lawyers and the witnesses at each moment of the search trial, seat by seat, with the ad tech case’s days in court in Virginia listed too.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,8 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="united-states-v-google">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -127,35 +116,33 @@
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             The shared plan of a federal trial courtroom, with one
+             judge, used for Judge Mehta's Courtroom 10 in Washington,
+             where the search case was tried without a jury. No plan
+             of the room was found, so it is a diagram of who is in the
+             room and not a survey of it.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
+             Only this room is drawn. The ad tech case's days in court,
+             in Alexandria, Virginia, are listed as days in another
+             room, with nobody seated.
+
+             The list of people underneath is plain markup and is the
+             whole of this page's data: who, in which seat, and
+             between which entries of the chronology. The script reads
+             that list, reads the chronology page for the moments, and
+             seats people accordingly. With no script the plan is
+             drawn empty and the list is simply a list.
 
              Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+                    Move the line along the bar, or step with Previous and Next, and the room changes with the
+                    moment: who was in it, and which parts of it stood empty.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/united-states-v-google/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/united-states-v-google/chronology/" data-opens="ev-the-search-case-is-filed" data-neither="Neither side">
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -182,12 +169,16 @@
                             <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
                             <path class="cr-door" d="M374 864v-14M434 864v-14"/>
 
+                            <!-- The bench, the witness stand to its left, the court
+                                 reporter to its right, and the jury box along the
+                                 left wall, empty for a bench trial. -->
                             <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
                             <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
                             <rect class="cr-box" x="128" y="62" width="102" height="80"/>
                             <rect class="cr-box" x="590" y="70" width="76" height="64"/>
                             <rect class="cr-box" x="36" y="230" width="116" height="234"/>
 
+                            <!-- Counsel: the plaintiffs on the left, Google on the right. -->
                             <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
                             <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
                             <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
@@ -210,13 +201,8 @@
                             <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
                             <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
 
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
+                            <circle class="cr-seat" data-seat="judge" cx="404" cy="62" r="13"/>
                             <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
                             <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
                             <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
                             <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
@@ -230,8 +216,6 @@
                             <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
                             <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
                             <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
                             <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
                             <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
                             <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
@@ -285,11 +269,12 @@
                         <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
                         <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
                         <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
-                        <span class="cr-lab" style="left:39.34%;top:45%">Plaintiff</span>
-                        <span class="cr-lab" style="left:66.97%;top:45%">Defendant</span>
+                        <span class="cr-lab" style="left:39.34%;top:45%">Plaintiffs</span>
+                        <span class="cr-lab" style="left:66.97%;top:45%">Google</span>
                         <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
                         <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
                             </div>
+
                             <!-- What the marks mean. Hidden until the script has
                                  drawn any, since without it there are none. -->
                             <ul class="cr-key" hidden>
@@ -312,10 +297,219 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
+                                <li class="cr-who" id="cr-p1" data-seat="judge" data-side="court" data-from="ev-the-search-case-is-filed" data-in="ev-the-government-opens ev-google-answers ev-apples-eddy-cue-testifies ev-microsofts-satya-nadella-testifies ev-sundar-pichai-testifies ev-the-evidence-closes ev-closing-arguments-in-washington ev-the-search-remedies-hearing ev-search-remedies-closings ev-the-final-judgment-hearing">
+                                    <p class="cr-role">The judge</p>
+                                    <p class="cr-name">Amit P. Mehta</p>
+                                    <p class="cr-note">The judge in the search case from start to finish: the trial, the ruling, the remedies and the final judgment, which he oversees now. There was no jury, so he decided the facts as well as the law.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 3">Liability opinion</a> p. 3 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1461.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion of December 5, 2025, on the final judgment’s terms, Dkt. 1461, opens the document at page 1">Opinion of Dec 5, 2025</a> p. 1</p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="stand" data-side="n" data-at="ev-apples-eddy-cue-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; Apple</p>
+                                    <p class="cr-name">Eddy Cue</p>
+                                    <p class="cr-note">Apple&rsquo;s head of services. Told the court Apple uses Google because &ldquo;Google still has the best search engine by far.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=50" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 46">Liability opinion</a> p. 46</p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="stand" data-side="n" data-at="ev-microsofts-satya-nadella-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; Microsoft</p>
+                                    <p class="cr-name">Satya Nadella</p>
+                                    <p class="cr-note">Microsoft&rsquo;s chief executive, the head of Bing&rsquo;s parent company. Said that besides the open web &ldquo;there is really the Google web,&rdquo; and called search the biggest &ldquo;no-fly zone&rdquo; for investors.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.954.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The transcript of October 2, 2023, with Satya Nadella’s testimony, Dkt. 954, opens the document at page 3507">Tr. Oct 2, 2023</a> pp. 3507, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.954.0.pdf#page=43" target="_blank" rel="noopener" aria-label="The transcript of October 2, 2023, with Satya Nadella’s testimony, Dkt. 954, opens the document at page 3512">3512</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="stand" data-side="d" data-at="ev-sundar-pichai-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; Google</p>
+                                    <p class="cr-name">Sundar Pichai</p>
+                                    <p class="cr-note">Google&rsquo;s chief executive, called by Google. Asked whether Google pays for defaults because they help distribute its search engine, he said, &ldquo;Partly, yes.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai’s testimony, Dkt. 985, opens the document at page 7661">Tr. Oct 30, 2023</a> pp. 7661, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=33" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai’s testimony, Dkt. 985, opens the document at page 7666">7666&ndash;7667</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="p1" data-side="p" data-at="ev-the-government-opens ev-google-answers ev-microsofts-satya-nadella-testifies ev-sundar-pichai-testifies ev-closing-arguments-in-washington" data-in="*">
+                                    <p class="cr-role">For the Justice Department</p>
+                                    <p class="cr-name">Kenneth M. Dintzer</p>
+                                    <p class="cr-note">Of the Antitrust Division. Gave the government&rsquo;s opening statement, and its closing argument on the search markets on May 2, 2024. Seated here only on the days a transcript lists him.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 4">Tr. Sept 12, 2023</a> pp. 4&ndash;42 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1012.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the first day of closing arguments, May 2, 2024, Dkt. 1012, opens the document at page 1">Tr. May 2, 2024</a> p. 1</p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="p2" data-side="p" data-at="ev-sundar-pichai-testifies ev-closing-arguments-in-washington" data-in="*">
+                                    <p class="cr-role">For the Justice Department</p>
+                                    <p class="cr-name">David Dahlquist</p>
+                                    <p class="cr-note">Gave the government&rsquo;s closing argument on the ads markets, the second day of closings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai’s testimony, Dkt. 985, opens the document at page 7634">Tr. Oct 30, 2023</a> p. 7634 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1014.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the second day of closing arguments, May 3, 2024, Dkt. 1014, opens the document at page 339">Tr. May 3, 2024</a> p. 339</p>
+                                </li>
+                                <li class="cr-who" id="cr-p7" data-seat="p4" data-side="p" data-at="ev-the-government-opens ev-google-answers ev-closing-arguments-in-washington" data-in="*">
+                                    <p class="cr-role">For the states</p>
+                                    <p class="cr-name">Jonathan Bruce Sallet</p>
+                                    <p class="cr-note">Of the Colorado attorney general&rsquo;s office, for the states led by Colorado, which brought their own case. It was tried together with the government&rsquo;s.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 4">Tr. Sept 12, 2023</a> p. 4 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1012.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the first day of closing arguments, May 2, 2024, Dkt. 1012, opens the document at page 1">Tr. May 2, 2024</a> p. 1</p>
+                                </li>
+                                <li class="cr-who" id="cr-p8" data-seat="p5" data-side="p" data-at="ev-the-government-opens ev-google-answers ev-microsofts-satya-nadella-testifies ev-sundar-pichai-testifies ev-closing-arguments-in-washington" data-in="*">
+                                    <p class="cr-role">For the states</p>
+                                    <p class="cr-name">William F. Cavanaugh, Jr.</p>
+                                    <p class="cr-note">Of Patterson Belknap. Gave the states&rsquo; opening statement after Dintzer, and argued for them at the closings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 42">Tr. Sept 12, 2023</a> p. 42 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1014.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the second day of closing arguments, May 3, 2024, Dkt. 1014, opens the document at page 339">Tr. May 3, 2024</a> p. 339</p>
+                                </li>
+                                <li class="cr-who" id="cr-p9" data-seat="d1" data-side="d" data-at="ev-the-government-opens ev-google-answers ev-microsofts-satya-nadella-testifies ev-sundar-pichai-testifies ev-closing-arguments-in-washington" data-in="*">
+                                    <p class="cr-role">For Google</p>
+                                    <p class="cr-name">John E. Schmidtlein</p>
+                                    <p class="cr-note">Of Williams & Connolly. Gave Google&rsquo;s opening statement, saying people use Google because it&rsquo;s better, &ldquo;not because they have to,&rdquo; and argued its side at the closings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=66" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 66">Tr. Sept 12, 2023</a> pp. 66&ndash;67 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1012.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the first day of closing arguments, May 2, 2024, Dkt. 1012, opens the document at page 1">Tr. May 2, 2024</a> p. 1</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="gallery" data-at="ev-the-government-opens" data-always>
                                     <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty. The plan drawn here is the Chronicle&rsquo;s stock courtroom. Both suits were tried to a judge with no jury, so the jury box will come out when the plan is redrawn.</p>
+                                    <p class="cr-name">&ldquo;Blue suits&rdquo;</p>
+                                    <p class="cr-note">Opening the trial, the judge looked around and said: &ldquo;Even for D.C., I think we have the highest concentration of blue suits in any one location here today.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 4">Tr. Sept 12, 2023</a> p. 4</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a2" data-zone="d" data-at="ev-google-answers" data-always>
+                                    <p class="cr-role">Google&rsquo;s table</p>
+                                    <p class="cr-name">Three from the company</p>
+                                    <p class="cr-note">Opening for Google, its lawyer introduced three people from the company sitting with its legal team. Only the lawyers who spoke are named here.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=66" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 66">Tr. Sept 12, 2023</a> pp. 66&ndash;68</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="stand" data-at="ev-the-search-remedies-hearing" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Nearly 50 witnesses</p>
+                                    <p class="cr-note">The remedies hearing heard from nearly 50 witnesses, live or by deposition. The very first one put AI chatbots front and center. None of them is named here.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 1">Remedies opinion</a> pp. 1&ndash;2, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 12">12</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="bench" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 10</p>
+                                    <p class="cr-note">Judge Mehta&rsquo;s courtroom in Washington. Both orders setting closing arguments put them here, and assume the lawyers already know the room&rsquo;s screens from the trial. No plan of the room was found, so this is a diagram of the parts of a federal trial courtroom, not a survey of it.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.890.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the closing arguments, Dkt. 890, opens the document">Order on closings</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1362.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the remedies closing arguments, Dkt. 1362, opens the document">Order on remedies closings</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a5" data-zone="jury" data-when="court" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: a bench trial</p>
+                                    <p class="cr-note">Nobody sat here. It was a <a class="term" href="#t-bench-trial" data-term="t-bench-trial" title="Bench trial: A trial where the judge decides the facts, with no jury.">bench trial</a>, so the judge alone decided the facts as well as the law.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 3">Liability opinion</a> p. 3</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a6" data-zone="p" data-when="court" data-always>
+                                    <p class="cr-role">The plaintiffs&rsquo; tables</p>
+                                    <p class="cr-name">Two sets of plaintiffs</p>
+                                    <p class="cr-note">The Justice Department, with the states that joined its suit, and the states led by Colorado, which brought their own case. The two were tried together. No source found says who sat where, so the plaintiffs are drawn on the left, as on every page here, and only the lawyers who spoke are named.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=9" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 5">Liability opinion</a> pp. 5&ndash;6 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 4">Tr. Sept 12, 2023</a> p. 4</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a7" data-zone="d" data-when="court">
+                                    <p class="cr-role">Google&rsquo;s table</p>
+                                    <p class="cr-name">Not all named</p>
+                                    <p class="cr-note">Google&rsquo;s lawyers. Only the one who argued is named here.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a8" data-zone="staff" data-when="court" data-always>
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Every word</p>
+                                    <p class="cr-note">Every day in court was taken down word for word. Those <a class="term" href="#t-transcript" data-term="t-transcript" title="Transcript: The court reporter’s word-for-word record of what was said in the courtroom.">transcripts</a> are where the quotes on these pages come from.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a9" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Seats for the public and the press. For the closings the court also opened a public phone line and overflow rooms. Who sat here isn&rsquo;t recorded in any source found.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.890.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the closing arguments, Dkt. 890, opens the document">Order on closings</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1362.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the remedies closing arguments, Dkt. 1362, opens the document">Order on remedies closings</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a10" data-zone="stand" data-when="court">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Dozens did at the trial, and only three are named here: Apple&rsquo;s Eddy Cue, Microsoft&rsquo;s Satya Nadella and Google&rsquo;s Sundar Pichai.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 3">Liability opinion</a> p. 3</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a11" data-zone="bench" data-when="paper">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Deciding on paper</p>
+                                    <p class="cr-note">The judge is in the case, but this was a filing or a written ruling, or it happened outside court. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a12" data-zone="stand" data-when="paper">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a13" data-zone="p" data-when="paper">
+                                    <p class="cr-role">The plaintiffs&rsquo; tables</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the government&rsquo;s and the states&rsquo; lawyers sit. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a14" data-zone="d" data-when="paper">
+                                    <p class="cr-role">Google&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Google&rsquo;s lawyers sit. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a15" data-zone="jury" data-when="paper">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">There&rsquo;s no jury in this case. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a16" data-zone="staff" data-when="paper">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the court reporter sits. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a17" data-zone="gallery" data-when="paper">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the public and the press. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a18" data-zone="bench" data-when="away">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another courtroom</p>
+                                    <p class="cr-note">This happened in the ad tech case, in Alexandria, Virginia, before Judge Leonie Brinkema in her Courtroom 700. The room drawn here is Judge Mehta&rsquo;s, in Washington.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, on CourtListener, opens the document">Docket, No. 1:23-cv-00108</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a19" data-zone="stand" data-when="away">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. This day was in another court.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a20" data-zone="p" data-when="away">
+                                    <p class="cr-role">The plaintiffs&rsquo; tables</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the plaintiffs&rsquo; lawyers sit. This day was in another court.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a21" data-zone="d" data-when="away">
+                                    <p class="cr-role">Google&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Google&rsquo;s lawyers sit. This day was in another court.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a22" data-zone="jury" data-when="away">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">There was no jury in Alexandria either. Google paid the government&rsquo;s damages claim, and with it went the jury. This day was in another court.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1410.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Brinkema’s opinion on liability, April 17, 2025, Dkt. 1410, opens the document at page 3">Ad tech liability opinion</a> p. 3</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a23" data-zone="staff" data-when="away">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the court reporter sits. This day was in another court.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a24" data-zone="gallery" data-when="away">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the public and the press. This day was in another court.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a25" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judge sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a26" data-zone="stand" data-before>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where witnesses testify. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a27" data-zone="p" data-before>
+                                    <p class="cr-role">The plaintiffs&rsquo; tables</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a28" data-zone="d" data-before>
+                                    <p class="cr-role">Google&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side answering the case sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a29" data-zone="jury" data-before>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where a jury would sit. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a30" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the public and the press. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +518,25 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-the-ad-tech-case-goes-on" data-kind="away"><span class="cr-sit-d">Apr 28, 2023</span> <span class="cr-sit-t">In Alexandria, Virginia, Judge Brinkema hears Google&rsquo;s motion to dismiss the ad tech case and turns it down from the bench.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.163.0.pdf" target="_blank" rel="noopener" aria-label="Judge Brinkema’s order of April 28, 2023, on Google’s motion to dismiss, Dkt. 163, opens the document">Order of Apr 28, 2023</a></span></li>
+                            <li data-at="ev-the-government-opens ev-google-answers" data-kind="court"><span class="cr-sit-d">Sept 12, 2023</span> <span class="cr-sit-t">The search trial opens before Judge Mehta. Kenneth Dintzer opens for the Justice Department, William Cavanaugh for the states, and John Schmidtlein for Google.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 4">Tr.</a> pp. 4&ndash;5, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 42">42</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.914.0.pdf#page=66" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the search trial, September 12, 2023, Dkt. 914, opens the document at page 66">66</a></span></li>
+                            <li data-at="ev-apples-eddy-cue-testifies" data-kind="court"><span class="cr-sit-d">Sept 26, 2023</span> <span class="cr-sit-t">Eddy Cue of Apple on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=50" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 46">Liability opinion</a> p. 46</span></li>
+                            <li data-at="ev-microsofts-satya-nadella-testifies" data-kind="court"><span class="cr-sit-d">Oct 2, 2023</span> <span class="cr-sit-t">Satya Nadella of Microsoft on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.954.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The transcript of October 2, 2023, with Satya Nadella’s testimony, Dkt. 954, opens the document at page 3507">Tr.</a> p. 3507</span></li>
+                            <li data-at="ev-sundar-pichai-testifies" data-kind="court"><span class="cr-sit-d">Oct 30, 2023</span> <span class="cr-sit-t">Sundar Pichai on the stand, called by Google.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai’s testimony, Dkt. 985, opens the document at page 7661">Tr.</a> pp. 7661, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=33" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai’s testimony, Dkt. 985, opens the document at page 7666">7666&ndash;7667</a></span></li>
+                            <li data-at="ev-the-evidence-closes" data-kind="court"><span class="cr-sit-d">Nov 16, 2023</span> <span class="cr-sit-t">The last day of evidence, after nine weeks.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 3">Liability opinion</a> p. 3 &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, on CourtListener, opens the document">Docket, No. 1:20-cv-03010</a></span></li>
+                            <li data-at="ev-closing-arguments-in-washington" data-kind="court"><span class="cr-sit-d">May 2 &ndash; 3, 2024</span> <span class="cr-sit-t">Closing arguments in Courtroom 10, starting at 9 a.m. each day: the search markets on the first day, the ads markets on the second. A public phone line ran throughout, with overflow rooms for the audience and the press.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.890.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the closing arguments, Dkt. 890, opens the document">Order on closings</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1014.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the second day of closing arguments, May 3, 2024, Dkt. 1014, opens the document at page 339">Tr. May 3, 2024</a> p. 339</span></li>
+                            <li data-at="ev-the-ad-tech-trial-opens" data-kind="away"><span class="cr-sit-d">Sept 9, 2024</span> <span class="cr-sit-t">The ad tech trial opens in Alexandria, in Judge Brinkema&rsquo;s Courtroom 700. Julia Tarver Wood opens for the plaintiffs and Karen Dunn for Google.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1335.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the ad tech trial, September 9, 2024, Dkt. 1335, opens the document at page 9">Tr.</a> pp. 9, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1335.0.pdf#page=26" target="_blank" rel="noopener" aria-label="The transcript of the first morning of the ad tech trial, September 9, 2024, Dkt. 1335, opens the document at page 26">26</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, on CourtListener, opens the document">Docket, No. 1:23-cv-00108</a></span></li>
+                            <li data-at="ev-ad-tech-closings" data-kind="away"><span class="cr-sit-d">Nov 25, 2024</span> <span class="cr-sit-t">Ad tech closings in Alexandria: Aaron Teitelbaum and Julia Tarver Wood for the plaintiffs, Karen Dunn for Google.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1389.0.pdf" target="_blank" rel="noopener" aria-label="The minutes of the closing arguments, November 25, 2024, Dkt. 1389, opens the document">Minutes, Nov 25, 2024</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1390.0.pdf#page=6" target="_blank" rel="noopener" aria-label="The transcript of the ad tech closing arguments, November 25, 2024, Dkt. 1390, opens the document at page 6">Tr.</a> pp. 6, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1390.0.pdf#page=55" target="_blank" rel="noopener" aria-label="The transcript of the ad tech closing arguments, November 25, 2024, Dkt. 1390, opens the document at page 55">55</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1390.0.pdf#page=115" target="_blank" rel="noopener" aria-label="The transcript of the ad tech closing arguments, November 25, 2024, Dkt. 1390, opens the document at page 115">115</a></span></li>
+                            <li data-at="ev-the-search-remedies-hearing" data-kind="court"><span class="cr-sit-d">Apr 21 &ndash; May 9, 2025</span> <span class="cr-sit-t">The search remedies hearing. Over three weeks the court heard from nearly 50 witnesses, live or by deposition.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 12">Remedies opinion</a> p. 12 &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, on CourtListener, opens the document">Docket, No. 1:20-cv-03010</a></span></li>
+                            <li data-at="ev-search-remedies-closings" data-kind="court"><span class="cr-sit-d">May 30, 2025</span> <span class="cr-sit-t">Remedies closings in Courtroom 10 at 9 a.m., with a public phone line and overflow rooms again.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1362.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta’s order setting the remedies closing arguments, Dkt. 1362, opens the document">Order on remedies closings</a></span></li>
+                            <li data-at="ev-the-ad-tech-remedies-trial" data-kind="away"><span class="cr-sit-d">Sept 22 &ndash; Oct 6, 2025</span> <span class="cr-sit-t">The ad tech remedies trial, in Alexandria.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Brinkema’s opinion on remedies, September 2, 2026, Dkt. 1858, opens the document at page 1">Ad tech remedies opinion</a> p. 1</span></li>
+                            <li data-at="ev-the-final-judgment-hearing" data-kind="court"><span class="cr-sit-d">Oct 8, 2025</span> <span class="cr-sit-t">A hearing on the wording of the search final judgment.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1461.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Mehta’s opinion of December 5, 2025, on the final judgment’s terms, Dkt. 1461, opens the document at page 2">Opinion of Dec 5, 2025</a> p. 2</span></li>
+                            <li data-at="ev-ad-tech-remedies-closings" data-kind="away"><span class="cr-sit-d">Nov 21, 2025</span> <span class="cr-sit-t">Ad tech remedies closings, in Alexandria.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0.pdf#page=45" target="_blank" rel="noopener" aria-label="Judge Brinkema’s opinion on remedies, September 2, 2026, Dkt. 1858, opens the document at page 45">Ad tech remedies opinion</a> p. 45 &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, on CourtListener, opens the document">Docket, No. 1:23-cv-00108</a></span></li>
+                            <li data-at="ev-a-hearing-on-ai" data-kind="court"><span class="cr-sit-d">Oct 30, 2026</span> <span class="cr-sit-t">A status conference before Judge Mehta, on the record, about AI and what syndication should cost. Whether it was held in the courtroom isn&rsquo;t in any source found.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1576.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The plaintiffs’ supplemental status report of November 13, 2026, with the Technical Committee’s statement, Dkt. 1576, opens the document at page 1">Status report, Nov 13, 2026</a> p. 1</span></li>
                         </ol>
                     </div>
                 </div>
@@ -360,25 +567,29 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the two courts&rsquo; records: the <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.">complaints</a>, the search case&rsquo;s final judgment, the ad tech court&rsquo;s order on remedies and the filings since, and the <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> in the appeal. Most were read on the Justice Department&rsquo;s own page for each case, the rest through the archive of federal court records and its <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>.</p>
+                        <p>The four views are built on both judges&rsquo; opinions, on liability and on remedies, the trial transcripts they quote, and the briefs in the appeal, each cited to its page. Words spoken in court are quoted from the courts&rsquo; own transcripts. Where things stand is as of December 17, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">Docket, No. 1:20-cv-03010</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">Docket, No. 1:23-cv-00108</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the search case, with its filings, opens in a new tab">Justice Dept., search case</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc-2023" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the ad tech case, with its filings, opens in a new tab">Justice Dept., ad tech case</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the two courts&rsquo; <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Search docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">No. 1:20-cv-03010</a> &middot; Ad tech docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">No. 1:23-cv-00108</a></p>
+                        <h3>The search case</h3>
+                        <p>No. 1:20-cv-03010, in federal court in Washington, D.C., before Judge Amit Mehta, tried together with the states&rsquo; case, Colorado v. Google. After a <a class="term" href="#t-bench-trial" data-term="t-bench-trial" title="Bench trial: A trial where the judge decides the facts, with no jury.">bench trial</a> in 2023, he found on August 5, 2024, that Google had broken the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust law: The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.">antitrust law</a> by unlawfully keeping its <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn’t illegal. Getting or keeping one by shutting out competition is.">monopolies</a> in general search and in search text ads.</p>
+                        <p>He set the <a class="term" href="#t-remedy" data-term="t-remedy" title="Remedy: What a court orders to fix a violation it has found. Here, the rules Google has to follow.">remedies</a> on September 2, 2025, and entered his <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.">final judgment</a> on December 5, 2025, for six years: no exclusive deals, default deals limited to a year, and search data and results shared with qualifying rivals. He didn&rsquo;t order Google to sell Chrome. Google <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again.">appealed</a>, the government <a class="term" href="#t-cross-appeal" data-term="t-cross-appeal" title="Cross-appeal: An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.">cross-appealed</a>, and the briefs in the D.C. Circuit, No. 26-5023, were all in by October 29, 2026. The court hears the appeal on January 28, 2027.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1329131/dl" target="_blank" rel="noopener" aria-label="The search case complaint, October 20, 2020, opens the document">Search complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a> pp. 1&ndash;2, <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=29" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 29">&sect; VIII</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/05/google-dc-circuit-search-monopoly-appeal-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="Google’s opening brief in the D.C. Circuit, May 22, 2026, opens the document at its cover">Google&rsquo;s brief, No. 26-5023</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1470911/dl?inline" target="_blank" rel="noopener" aria-label="The government’s response and cross-appeal brief in the D.C. Circuit, October 21, 2026, opens the document">Gov&rsquo;t brief, Oct 21, 2026</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The ad tech case</h3>
+                        <p>No. 1:23-cv-00108, in federal court in Alexandria, Virginia, before Judge Leonie Brinkema. After a trial in September 2024, she found on April 17, 2025, that Google had unlawfully monopolized two markets behind the ads on websites and tied the two together.</p>
+                        <p>On September 2, 2026, she turned down the government&rsquo;s ask for a <a class="term" href="#t-divestiture" data-term="t-divestiture" title="Divestiture: An order to sell off part of a business. Both judges were asked for one, and both said no.">divestiture</a>, a sale of AdX, and accepted most of the proposed rules on how Google runs its ad tech instead. The two sides filed a joint proposed final judgment on October 2, 2026. These pages have found no final judgment entered since.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1566706/dl" target="_blank" rel="noopener" aria-label="The ad tech case complaint, January 24, 2023, opens the document">Ad tech complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1412561/dl?inline" target="_blank" rel="noopener" aria-label="The ad tech court’s opinion on liability, April 17, 2025, opens the document">Opinion of Apr 17, 2025</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1857.0.pdf" target="_blank" rel="noopener" aria-label="The ad tech court’s order on remedies, Dkt. 1857, September 2, 2026, opens the document">Order of Sept 2, 2026</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1861.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The joint notice of a proposed final judgment, Dkt. 1861, October 2, 2026, opens the document at page 2">Joint notice of Oct 2, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. Both judges found Google broke the law. Google says the search ruling was wrong and has appealed it, and what each side argues there is reported as that side&rsquo;s argument.</p>
+                        <p>Other lawsuits against Google over the same conduct are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -439,24 +650,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
+                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; No. 26-5023 (D.C. Cir.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -464,12 +673,87 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. There are two cases here, in two courts, and an appeal in a third.</p>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-antitrust">Antitrust law</dt><dd>The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.</dd></div>
+                    <div><dt id="t-monopoly">Monopoly</dt><dd>Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn&rsquo;t illegal. Getting or keeping one by shutting out competition is.</dd></div>
+                    <div><dt id="t-remedy">Remedy</dt><dd>What a court orders to fix a violation it has found. Here, the rules Google has to follow.</dd></div>
+                    <div><dt id="t-divestiture">Divestiture</dt><dd>An order to sell off part of a business. Both judges were asked for one, and both said no.</dd></div>
+                    <div><dt id="t-ad-tech">Ad tech</dt><dd>The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google&rsquo;s exchange is called AdX.</dd></div>
+                    <div><dt id="t-section-2">Section 2</dt><dd>The part of the Sherman Act that makes it illegal to monopolize, or to keep a monopoly by shutting competitors out rather than by being better.</dd></div>
+                    <div><dt id="t-market">Market</dt><dd>In an antitrust case, the set of products buyers treat as substitutes for each other. A company can only have monopoly power in a market the court finds is real, so the first fight is always over where its edges are.</dd></div>
+                    <div><dt id="t-monopoly-power">Monopoly power</dt><dd>The power to raise prices or lower quality without losing customers to rivals. Courts usually infer it from a big, lasting share of a market that&rsquo;s hard to break into.</dd></div>
+                    <div><dt id="t-exclusive-dealing">Exclusive dealing</dt><dd>A deal that keeps a customer or partner from using a rival. Judged by how much of the market it shuts off, and for how long.</dd></div>
+                    <div><dt id="t-tying">Tying</dt><dd>Selling one product only on the condition that the buyer takes another. Here, making publishers who wanted AdX&rsquo;s advertisers use Google&rsquo;s ad server too.</dd></div>
+                    <div><dt id="t-structural">Structural remedy</dt><dd>A remedy that changes what a company owns, usually by making it sell part of the business.</dd></div>
+                    <div><dt id="t-behavioral">Behavioral remedy</dt><dd>A remedy that leaves the company whole and sets rules for what it can and can&rsquo;t do.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Search</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-gse">General search engine</dt><dd>A search engine that answers any question by searching the whole web, like Google, Bing or DuckDuckGo. The court found these are a market of their own.</dd></div>
+                    <div><dt id="t-default">Default</dt><dd>The search engine a phone or browser uses out of the box. Users can change it, but few do.</dd></div>
+                    <div><dt id="t-revenue-share">Revenue share</dt><dd>Google paying a browser or phone maker a cut of the ad money from searches that come through its default. More than $26 billion in 2021.</dd></div>
+                    <div><dt id="t-scale">Scale</dt><dd>The sheer number of searches a search engine handles, and the data on what people clicked. The court found more of it makes a search engine better.</dd></div>
+                    <div><dt id="t-text-ads">Search text ads</dt><dd>The ads that look like results at the top of a search page, marked as sponsored. The court found these are a market of their own too.</dd></div>
+                    <div><dt id="t-svp">Specialized vertical provider</dt><dd>A site that searches one subject, like Amazon for products or Expedia for travel. Google says they compete with it, and the court said they don&rsquo;t belong in its market.</dd></div>
+                    <div><dt id="t-genai">Generative AI</dt><dd>Chatbots like ChatGPT, Gemini and Claude that write answers instead of listing links. They arrived between the two search trials.</dd></div>
+                    <div><dt id="t-syndication">Syndication</dt><dd>Selling search results or search ads for another company to show as its own. The judgment makes Google offer both to qualifying rivals.</dd></div>
+                    <div><dt id="t-qualified-competitor">Qualified Competitor</dt><dd>A rival search or AI company the plaintiffs, with the Technical Committee, approve to receive Google&rsquo;s shared data and syndication.</dd></div>
+                    <div><dt id="t-payment-ban">Payment ban</dt><dd>A rule against Google paying anyone at all to be their default. The government asked for one, the judge said no, and the government has appealed that.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ad tech</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-publisher-ad-server">Publisher ad server</dt><dd>The software a website uses to manage its ad space and decide which ad to show. Google&rsquo;s is DFP, short for DoubleClick for Publishers.</dd></div>
+                    <div><dt id="t-ad-exchange">Ad exchange</dt><dd>The marketplace that runs an instant auction for each ad space as a page loads. Google&rsquo;s is AdX.</dd></div>
+                    <div><dt id="t-ad-network">Advertiser ad network</dt><dd>A tool that buys ad space for many advertisers at once. The judge found no market for these, so Google won that claim.</dd></div>
+                    <div><dt id="t-take-rate">Take rate</dt><dd>The cut of each sale an exchange keeps. AdX kept about 20% for more than a decade.</dd></div>
+                    <div><dt id="t-open-web">Open-web display ads</dt><dd>Picture and banner ads on ordinary websites that buy them through outside ad tech, not ads inside an app or on a site like Facebook that sells its own.</dd></div>
+                    <div><dt id="t-two-sided">Two-sided platform</dt><dd>A business serving two groups at once, like buyers and sellers. Google argued its ad tech is one, which would have changed the whole case. The judge disagreed.</dd></div>
+                    <div><dt id="t-refusal-to-deal">Refusal to deal</dt><dd>A company declining to do business with rivals. The law almost always allows it, and Google said that&rsquo;s all this case was.</dd></div>
+                    <div><dt id="t-interoperability">Interoperability</dt><dd>Making products work with rivals&rsquo; products. The ad tech remedies make Google&rsquo;s ad server work with rival exchanges.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.</dd></div>
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-proposed-judgment">Proposed final judgment</dt><dd>Each side&rsquo;s draft of the judgment it wants, line by line. The judge picks, changes or rejects each part.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-sanctions">Sanctions</dt><dd>Penalties a court can impose for breaking its rules, like failing to keep evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bench-trial">Bench trial</dt><dd>A trial where the judge decides the facts, with no jury.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again.</dd></div>
+                    <div><dt id="t-cross-appeal">Cross-appeal</dt><dd>An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.</dd></div>
+                    <div><dt id="t-consolidated">Consolidated</dt><dd>Separate cases joined so they&rsquo;re handled, and here tried, together.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>Deciding a claim before trial, because the facts that matter aren&rsquo;t really in dispute.</dd></div>
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>Asking a court to end a case at the start, because even if everything the complaint says is true, it isn&rsquo;t illegal.</dd></div>
+                    <div><dt id="t-liability">Liability</dt><dd>Whether a side broke the law. These cases were split in two: liability first, then the remedy.</dd></div>
+                    <div><dt id="t-remedies-phase">Remedies phase</dt><dd>The second half of each case, with its own evidence and its own trial, about what Google has to do now.</dd></div>
+                    <div><dt id="t-closing">Closing argument</dt><dd>Each side&rsquo;s last summing-up to the judge after the evidence is in.</dd></div>
+                    <div><dt id="t-intervene">Intervene</dt><dd>Joining a case you weren&rsquo;t part of, as a party. Apple asked to, for the remedies phase.</dd></div>
+                    <div><dt id="t-stay">Stay pending appeal</dt><dd>Putting a court&rsquo;s order on hold while the appeal is decided.</dd></div>
+                    <div><dt id="t-technical-committee">Technical Committee</dt><dd>Experts appointed under the search judgment to help the plaintiffs and the court make Google follow it.</dd></div>
+                    <div><dt id="t-dc-circuit">D.C. Circuit</dt><dd>The U.S. Court of Appeals for the District of Columbia Circuit, which hears appeals from the federal court in Washington.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-in-part">In part</dt><dd>The court gave each side some of what it asked for.</dd></div>
+                    <div><dt id="t-liable">Liable</dt><dd>The court found Google broke the antitrust law, on the claims the card names.</dd></div>
+                    <div><dt id="t-ordered">Ordered</dt><dd>The court set what Google has to do. The card says what it left out.</dd></div>
                 </dl>
             </div>
         </details>

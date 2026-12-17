@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Not for search engines yet, like the case page this view belongs to. Take this line out in the same edit that takes it off the case page. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="United States v. Google as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="United States v. Google as a TLDR case flow: what the courts had to decide in the search case and the ad tech case, in what order, where each answer led, and what is still open on appeal.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-google/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-google/flow/">
-    <meta property="og:title" content="United States v. Google, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="United States v. Google, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="United States v. Google as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="United States v. Google as a TLDR case flow: what the courts had to decide in the search case and the ad tech case, in what order, where each answer led, and what is still open on appeal.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,130 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="united-states-v-google">
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
+    <!-- ═══════════════════════════════════════════════
+         Transcript wash
+
+         Each side's own words, run down its own side of the page
+         behind the case: the government's lawyers on the left,
+         Google's on the right. All of it is argument, and all of it
+         is from the courts' own transcripts, cited by page: the
+         search trial's first morning in Washington, September 12,
+         2023 (Kenneth Dintzer for the Justice Department, John
+         Schmidtlein for Google), and in Alexandria the ad tech
+         trial's first morning, September 9, 2024, and its closing
+         arguments, November 25, 2024 (Julia Tarver Wood and Aaron
+         Teitelbaum for the United States, Karen Dunn for Google).
+
+         Both columns open on the first thing each side said at the
+         first trial: "the future of the Internet," and "the
+         gatekeeper of the Internet." That pair is the search case in
+         small, which is why the two cards sit level at the head of
+         the page.
+
+         No witness is quoted here, and no line from the appeal,
+         which has not been argued. An ellipsis marks words left out.
+
+         The layer is masked to nothing before it reaches the reading
+         column, so it never sits under body text, and it is inert:
+         aria-hidden, unselectable, and invisible to find-in-page.
+         ═══════════════════════════════════════════════ -->
+    <div class="exhibits" aria-hidden="true">
+        <div class="ex-col ex-col-p">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Dintzer</b> <time>Sept 12, 2023</time></p>
+                    <dl class="ex-qa">
+                    <dd>Your Honor, this case is about the future of the Internet and whether Google&rsquo;s search engine will ever face meaningful competition.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 5</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Wood</b> <time>Sept 9, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>This industry may be modern, but the defendant&rsquo;s anticompetitive schemes are as old as monopolies themselves, and, like all monopoly cases, this one comes down to one word, control.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 9</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Dintzer</b> <time>Sept 12, 2023</time></p>
+                    <dl class="ex-qa">
+                    <dd>&hellip; Google protects this money machine with a wall built from defaults in scale.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 6</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Teitelbaum</b> <time>Nov 25, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>Google is once, twice, three times a monopolist in the markets for publisher ad servers, ad exchanges and advertiser ad networks for open-web display advertising &hellip;</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 6</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Wood</b> <time>Sept 9, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>And Google isn&rsquo;t here because it&rsquo;s the best; it&rsquo;s here because it refuses to allow its customers the freedom of choice to work with Google&rsquo;s rivals.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 26</figcaption>
+                </figure>
+
+            </div>
+        </div>
+
+        <div class="ex-col ex-col-d">
+            <div class="ex-strip">
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Schmidtlein</b> <time>Sept 12, 2023</time></p>
+                    <dl class="ex-qa">
+                    <dd>The DOJ plaintiffs claimed that Google was the gatekeeper of the Internet. But it turns out there are lots of ways users access the web other than through default search engines, and people use them all the time.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 66</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Dunn</b> <time>Sept 9, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>This is a case about a transformative innovation that has helped many businesses and millions of people, especially small businesses.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 26</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Schmidtlein</b> <time>Sept 12, 2023</time></p>
+                    <dl class="ex-qa">
+                    <dd>Consumers use Google when it&rsquo;s preloaded or the default search engine on popular Apple and Android devices because it delivers value to them, not because they have to.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 67</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Dunn</b> <time>Sept 9, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>Real-time bidding was in 2009 what AI is today; it was a game changer.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 27</figcaption>
+                </figure>
+
+                <figure class="ex-c ex-depo">
+                    <p class="ex-h"><b>Dunn</b> <time>Nov 25, 2024</time></p>
+                    <dl class="ex-qa">
+                    <dd>Well, you have to ask, what happens when prices go down? Innovation goes up, and the industry as a whole benefits, because that&rsquo;s certainly what happened here.</dd>
+                    </dl>
+                    <figcaption class="ex-cite">Tr. 55&ndash;56</figcaption>
+                </figure>
+
+            </div>
+        </div>
+    </div>
+
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -127,16 +238,27 @@
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
+             The logic of the case as a map: what has to be answered,
+             in what order, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the
+             head of its own block what each class is for.
 
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
-             its own block what each class is for.
+             Every card in the chain is a question, and every way out
+             of it is an answer, written on the line. A thing that is
+             not a question has no card of its own: it is the strip
+             across the head of the question it leads to.
+
+             Two chains, each its own ol.cf-flow: the search case, from
+             the market to the appeal, then under div.cf-chain the ad
+             tech case, from the markets to its final judgment. They are
+             two lawsuits, not one case in two parts, so neither leads
+             into the other.
+
+             Where the case stands is said in three places here, and
+             they are kept in step by hand: the line at the top,
+             is-done on every step and every way the case has been
+             along, and is-here with its flag on the step each chain is
+             waiting at.
 
              Every card ships open. The script shuts them and shows the
              controls, so with no JavaScript the whole map is written
@@ -147,11 +269,11 @@
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>The search judgment has been in force since February 3, 2026, and Google&rsquo;s appeal is argued in the D.C. Circuit on January 28, 2027. The ad tech case is waiting for its final judgment.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
-                            <li class="cf-key-p">Plaintiff</li>
-                            <li class="cf-key-d">Defendant</li>
+                            <li class="cf-key-p">Plaintiffs</li>
+                            <li class="cf-key-d">Google</li>
                             <li class="cf-key-done">Settled or decided</li>
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
@@ -164,20 +286,630 @@
                             <span class="da-l">Open every card</span>
                         </button>
                     </div>
+                    <div class="cf-chain">
+                        <h3 class="cf-chain-h">The search case</h3>
+                        <p class="cf-chain-n">The Justice Department and the states against Google, in federal court in Washington and now the D.C. Circuit. Did Google keep its search monopoly illegally, and what does it have to do about it?</p>
+                    </div>
                     <ol class="cf-flow cf-sides">
-                        <li class="cf-step">
+                        <li class="cf-step is-done">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The first fight &middot; Where the market ends</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">Before anyone can be a monopoly</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Is general search a market of its own?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is general search a market of its own?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                    <p class="cf-b">This one matters because you can only have a <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn’t illegal. Getting or keeping one by shutting out competition is.">monopoly</a> over something. If the &ldquo;thing&rdquo; is all the ways people find stuff online, Google is one player among Amazon, TikTok, Expedia and everybody else. If it&rsquo;s <a class="term" href="#t-gse" data-term="t-gse" title="General search engine: A search engine that answers any question by searching the whole web, like Google, Bing or DuckDuckGo. The court found these are a market of their own.">general search engines</a> like Google, Bing and DuckDuckGo, Google is basically the whole thing.</p>
+                                    <p class="cf-b">So the first fight is over where the <a class="term" href="#t-market" data-term="t-market" title="Market: In an antitrust case, the set of products buyers treat as substitutes for each other. A company can only have monopoly power in a market the court finds is real, so the first fight is always over where its edges are.">market</a> ends. Google said sites that search one subject, like Amazon for products, compete with it for the same searches. The government said nobody treats Amazon as a replacement for a search engine that can answer anything. Judge Mehta agreed with the government. He found search text ads are a market of their own too.</p>
+                                    <p class="cf-who"><span class="cf-l">What each side said</span>The government: most people use general search as their &ldquo;onramp to the Internet,&rdquo; and Google has more than 89 percent of it. Google: people go straight to Amazon, Expedia and others all the time, and Google competes with them for those searches.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No monopoly</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No monopoly"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The case is over</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If Google is only one of many places people search, it can&rsquo;t have a monopoly, and there&rsquo;s nothing for it to have kept illegally.</p>
+                                            <p class="cf-b">That&rsquo;s still Google&rsquo;s argument on appeal. It says the judge was wrong to leave out sites like Amazon and Expedia.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Monopoly power &middot; How big, and how lasting</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Being big isn&rsquo;t enough</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Does Google have monopoly power in those markets?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does Google have monopoly power in those markets?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Yes, in two &middot; Aug 5, 2024</span></p>
+                                        <p class="cf-b">Here&rsquo;s the thing about antitrust law: having a monopoly is legal. What&rsquo;s illegal is keeping one by shutting competitors out instead of just being better. But first the court has to find <a class="term" href="#t-monopoly-power" data-term="t-monopoly-power" title="Monopoly power: The power to raise prices or lower quality without losing customers to rivals. Courts usually infer it from a big, lasting share of a market that’s hard to break into.">monopoly power</a>, the power to raise prices or let quality slip without losing customers.</p>
+                                        <p class="cf-b">The government claimed three markets, and the judge looked at each one on its own. One yes was enough to go on, and he found two.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on either one is enough</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Market one &middot; Search</p>
+                                        <h4 class="cf-h">Does Google dominate general search?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does Google dominate general search?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                            <p class="cf-b">Google had 89.2% of all general searches in the United States by 2020, and 94.9% on phones. Its share had been rising for a decade, up from 80% in 2009.</p>
+                                            <p class="cf-b">The judge also pointed to how hard it is to start a search engine. You need a giant index of the web, and you need the <a class="term" href="#t-scale" data-term="t-scale" title="Scale: The sheer number of searches a search engine handles, and the data on what people clicked. The court found more of it makes a search engine better.">scale</a> of billions of searches to learn what people actually want.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Market two &middot; The ads</p>
+                                        <h4 class="cf-h">Does Google dominate search text ads?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does Google dominate search text ads?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                            <p class="cf-b"><a class="term" href="#t-text-ads" data-term="t-text-ads" title="Search text ads: The ads that look like results at the top of a search page, marked as sponsored. The court found these are a market of their own too.">Search text ads</a> are the sponsored results that look like regular results. The judge found Google had monopoly power here too, and used it, raising prices without losing advertisers.</p>
+                                            <p class="cf-b">He said no to the broader market of all search advertising. Google&rsquo;s share there wasn&rsquo;t big enough, so that claim went nowhere.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No monopoly power</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No monopoly power"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google wins</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Without monopoly power there&rsquo;s nothing to maintain, whatever the deals say.</p>
+                                            <p class="cf-b">Google lost this on both markets, and argues on appeal that the first one was drawn wrong to begin with.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The deals &middot; How Google stays the default</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Where the case really is</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did Google&rsquo;s default deals shut its rivals out?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did Google’s default deals shut its rivals out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                        <p class="cf-b">This is the heart of the whole case. Google pays Apple, Mozilla, phone makers and carriers a cut of its ad money, its <a class="term" href="#t-revenue-share" data-term="t-revenue-share" title="Revenue share: Google paying a browser or phone maker a cut of the ad money from searches that come through its default. More than $26 billion in 2021.">revenue share</a>, to be the <a class="term" href="#t-default" data-term="t-default" title="Default: The search engine a phone or browser uses out of the box. Users can change it, but few do.">default</a> search engine, the one that&rsquo;s already set when you open a new phone or browser. In 2021 that came to more than $26 billion. Most people never change the default, so whoever owns it gets the searches.</p>
+                                        <p class="cf-b">For that to be illegal, the government needed a yes on both cards inside this one. The deals had to work as <a class="term" href="#t-exclusive-dealing" data-term="t-exclusive-dealing" title="Exclusive dealing: A deal that keeps a customer or partner from using a rival. Judged by how much of the market it shuts off, and for how long.">exclusive deals</a>, and they had to actually hurt competition.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">A yes to both is needed</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Part one &middot; Exclusive?</p>
+                                        <h4 class="cf-h">Did the deals lock rivals out of the default spots?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the deals lock rivals out of the default spots?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                            <p class="cf-b">Google said no. Apple and Mozilla could still promote Bing or anyone else, and they chose Google as the default because it was the best and paid the most.</p>
+                                            <p class="cf-b">The judge said the deals made Google the default on almost every phone and browser in the country, for years at a time, and that&rsquo;s what counts. It&rsquo;s still Google&rsquo;s main argument on appeal.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Part two &middot; Harm?</p>
+                                        <h4 class="cf-h">Did that keep rivals from competing?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did that keep rivals from competing?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Aug 5, 2024</span></p>
+                                            <p class="cf-b">The government said search engines get better by seeing what people search and click, and the defaults kept that data flowing to Google and away from everyone else. Google gets 16 times the fresh data Bing gets, the government&rsquo;s lawyer said in his opening.</p>
+                                            <p class="cf-b">The judge agreed. The deals kept rivals from the scale they&rsquo;d need to catch up, and kept new ones from even trying.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No violation</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No violation"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google keeps its deals</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If the deals weren&rsquo;t exclusive, or didn&rsquo;t hurt anyone, being the default would just be the reward for being the best.</p>
+                                            <p class="cf-b">That&rsquo;s the ruling Google is asking the appeals court for.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Google&rsquo;s defense &middot; A good reason</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Harm can still be allowed</p>
+                                </div></div>
+                                <h3 class="cf-h">Did Google have a good enough reason for the deals?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did Google have a good enough reason for the deals?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Aug 5, 2024</span></p>
+                                    <p class="cf-b">Even a deal that hurts competition can be legal if it does more good than harm, like making a product better or cheaper for people. So Google got its chance to say why the deals were good for everyone.</p>
+                                    <p class="cf-b">Google said the deals were good for users and for its partners, who got the best search engine and a lot of money. The judge found none of its reasons good enough, and on August 5, 2024 found Google <a class="term" href="#t-liability" data-term="t-liability" title="Liability: Whether a side broke the law. These cases were split in two: liability first, then the remedy.">liable</a>: &ldquo;Google is a monopolist, and it has acted as one to maintain its monopoly.&rdquo;</p>
+                                    <p class="cf-who"><span class="cf-l">Where this landed</span>Google won on everything else: no monopoly in search advertising as a whole, nothing wrong with SA360, and no <a class="term" href="#t-sanctions" data-term="t-sanctions" title="Sanctions: Penalties a court can impose for breaking its rules, like failing to keep evidence.">sanctions</a> for deleted chats, though the judge warned &ldquo;It may not be so lucky in the next one.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The deals are justified</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The deals are justified"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google wins</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A good enough reason would have made the deals legal, monopoly or not.</p>
+                                            <p class="cf-b">The judge rejected every reason Google gave.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Remedies &middot; April 2025 hearing &middot; Ruling Sept 2, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Now, what to do about it</p>
+                                </div></div>
+                                <h3 class="cf-h">Is banning the exclusive deals enough?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is banning the exclusive deals enough?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Sept 2, 2025</span></p>
+                                    <p class="cf-b">Once a court finds a violation it has to fix it, with a <a class="term" href="#t-remedy" data-term="t-remedy" title="Remedy: What a court orders to fix a violation it has found. Here, the rules Google has to follow.">remedy</a>. Google&rsquo;s position was simple. Ban exclusive deals, which it said it had already stopped doing, and that&rsquo;s it, for three years.</p>
+                                    <p class="cf-b">The plaintiffs wanted a lot more, and the judge said a ban alone would just keep things the way they are. So he added more. Google has to share parts of its search index and its data on what users click with qualifying rivals, and offer them its results and ads through <a class="term" href="#t-syndication" data-term="t-syndication" title="Syndication: Selling search results or search ads for another company to show as its own. The judgment makes Google offer both to qualifying rivals.">syndication</a>, so they can catch up. This is the part Google fights hardest on appeal.</p>
+                                    <p class="cf-who"><span class="cf-l">One big change since the trial</span><a class="term" href="#t-genai" data-term="t-genai" title="Generative AI: Chatbots like ChatGPT, Gemini and Claude that write answers instead of listing links. They arrived between the two search trials.">Generative AI</a> showed up between the trials. The judge wrote that &ldquo;no witness at the liability trial&rdquo; thought AI was a near-term threat to search, and that this time the very first witness did.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Just a ban</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Just a ban"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Exclusive deals end, and that&rsquo;s it</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">That was Google&rsquo;s proposal: no exclusive deals, three years, nothing shared.</p>
+                                            <p class="cf-b">The judge called that not enough, and Google is asking the appeals court to bring it back to roughly this.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The big ask &middot; Selling Chrome</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The headline remedy</p>
+                                </div></div>
+                                <h3 class="cf-h">Does Google have to sell Chrome?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does Google have to sell Chrome?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Sept 2, 2025</span></p>
+                                    <p class="cf-b">This was the one that made the news. The plaintiffs asked the court to make Google sell its Chrome browser, which is where a huge share of searches start, and to keep selling Android on the table if the rest didn&rsquo;t work. That&rsquo;s a <a class="term" href="#t-divestiture" data-term="t-divestiture" title="Divestiture: An order to sell off part of a business. Both judges were asked for one, and both said no.">divestiture</a>, the biggest kind of remedy there is.</p>
+                                    <p class="cf-b">The judge said no. &ldquo;Plaintiffs overreached,&rdquo; he wrote, because Google didn&rsquo;t use Chrome or Android to do anything illegal. The deals were the problem, not the products.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Chrome is sold</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Chrome is sold"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google loses its browser</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">That&rsquo;s what the plaintiffs asked for in November 2024.</p>
+                                            <p class="cf-b">It didn&rsquo;t happen, and the government didn&rsquo;t appeal this part.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The money &middot; The $26 billion</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">What the government still wants</p>
+                                </div></div>
+                                <h3 class="cf-h">Can Google keep paying to be the default?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can Google keep paying to be the default?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes, with limits &middot; Sept 2, 2025</span></p>
+                                    <p class="cf-b">The payments are what bought the defaults, so the plaintiffs asked for a <a class="term" href="#t-payment-ban" data-term="t-payment-ban" title="Payment ban: A rule against Google paying anyone at all to be their default. The government asked for one, the judge said no, and the government has appealed that.">payment ban</a>. No more paying anyone to be their default, period.</p>
+                                    <p class="cf-b">The judge said Google can keep paying, as long as it&rsquo;s not for exclusivity and no deal locks in a default for more than a year. Cutting the money off, he said, would hit the companies that depend on it, like Mozilla and phone makers, and their customers. The government thinks that was a mistake, and it&rsquo;s appealing this part.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">A payment ban</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: A payment ban"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The money stops</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">No more paying for defaults at all. Browser and phone makers would pick a search engine without Google&rsquo;s money in the deal.</p>
+                                            <p class="cf-b">This is what the United States and the states ask for in their <a class="term" href="#t-cross-appeal" data-term="t-cross-appeal" title="Cross-appeal: An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.">cross-appeal</a>, which will be argued with Google&rsquo;s appeal.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">D.C. Circuit &middot; No. 26-5023 &middot; Argued Jan 28, 2027</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Where the search case is now</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Does the ruling survive Google&rsquo;s appeal?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does the ruling survive Google’s appeal?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                        <p class="cf-b">Google <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again.">appealed</a> everything, both the ruling that it broke the law and the remedies. The <a class="term" href="#t-dc-circuit" data-term="t-dc-circuit" title="D.C. Circuit: The U.S. Court of Appeals for the District of Columbia Circuit, which hears appeals from the federal court in Washington.">D.C. Circuit</a> doesn&rsquo;t hear the evidence again. It decides whether Judge Mehta got the law right.</p>
+                                        <p class="cf-b">For the judgment to stand as it is, Google has to lose on all three cards inside this one. Google says this &ldquo;is truly the case of a successful competitor being turned upon because it has won.&rdquo; The court hears <a class="term" href="#t-oral-argument" data-term="t-oral-argument" title="Oral argument: The time the lawyers spend answering the appeals judges’ questions in court. No witnesses and no new evidence.">oral argument</a> on January 28, 2027. The judgment has been in force since February 3, 2026 in the meantime.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">A yes to all three is needed</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Part one &middot; The test</p>
+                                        <h4 class="cf-h">Did the judge use the right test for shutting rivals out?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the judge use the right test for shutting rivals out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                            <p class="cf-b">Google says offering the best product at the best price is never illegal, and that Apple and Mozilla picked Google on their own. It says the judge asked whether the deals could help keep a monopoly, which any good deal can.</p>
+                                            <p class="cf-b">The government says this is exactly the kind of exclusive dealing the D.C. Circuit condemned in the Microsoft case, and that the deals &ldquo;foreclosed roughly half the search market.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Part two &middot; The market</p>
+                                        <h4 class="cf-h">Was the market drawn right?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was the market drawn right?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                            <p class="cf-b">Google says sites like Amazon and Expedia belong in it, and that leaving them out is how the judge got a monopoly at all.</p>
+                                            <p class="cf-b">The government says the judge&rsquo;s findings on this are detailed and the appeals court should leave them alone.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Part three &middot; The remedies</p>
+                                        <h4 class="cf-h">Do the data sharing and syndication fit what Google did?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Do the data sharing and syndication fit what Google did?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                            <p class="cf-b">Google says the judge never found rivals would have done any better without the deals, so making it hand over data is punishment, not a fix. And it says AI products, which didn&rsquo;t exist back then, shouldn&rsquo;t get its data at all.</p>
+                                            <p class="cf-b">The government says the deals built Google a &ldquo;data moat,&rdquo; and sharing the data is how you drain it.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The judgment stands</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The judgment stands"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Six years of rules, and maybe more</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Google stays bound by the judgment until 2032: no exclusive deals, data sharing, syndication and the Technical Committee.</p>
+                                            <p class="cf-b">If the government also wins its cross-appeal, the case could go back to Judge Mehta to consider a payment ban.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Ruling or remedies thrown out</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Ruling or remedies thrown out"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google gets its way, in part or all</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Losing on the test or the market would undo the ruling that Google broke the law. Losing on the remedies would send them back to be cut down.</p>
+                                            <p class="cf-b">Either way, the case would likely go back to Judge Mehta.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="cf-chain">
+                        <h3 class="cf-chain-h">The ad tech case</h3>
+                        <p class="cf-chain-n">A second lawsuit, in federal court in Alexandria, Virginia, about the software that runs the ads on websites. Did Google monopolize it, and does it have to sell part of it?</p>
+                    </div>
+                    <ol class="cf-flow cf-sides">
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">E.D. Va. &middot; Tried Sept 2024 &middot; The markets</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">The same first fight, different products</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Are there ad tech markets Google could monopolize?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Are there ad tech markets Google could monopolize?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Yes, two of three &middot; Apr 17, 2025</span></p>
+                                        <p class="cf-b">Every time a web page loads, an auction runs in a split second to decide which ad fills each slot. <a class="term" href="#t-ad-tech" data-term="t-ad-tech" title="Ad tech: The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google’s exchange is called AdX.">Ad tech</a> is the software that runs that. The case is about three pieces of it, and like the search case it starts with where each market ends.</p>
+                                        <p class="cf-b">Google&rsquo;s big defense was that ad tech is one <a class="term" href="#t-two-sided" data-term="t-two-sided" title="Two-sided platform: A business serving two groups at once, like buyers and sellers. Google argued its ad tech is one, which would have changed the whole case. The judge disagreed.">two-sided platform</a>, buyers and sellers together, and has to be judged as a whole, which would have changed everything. Judge Brinkema said no. She found two markets, and one yes was enough to go on.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on any one is enough</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Market one &middot; For websites</p>
+                                        <h4 class="cf-h">Is there a market for publisher ad servers?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there a market for publisher ad servers?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Apr 17, 2025</span></p>
+                                            <p class="cf-b">A <a class="term" href="#t-publisher-ad-server" data-term="t-publisher-ad-server" title="Publisher ad server: The software a website uses to manage its ad space and decide which ad to show. Google’s is DFP, short for DoubleClick for Publishers.">publisher ad server</a> is what a website uses to manage its ad space. Google&rsquo;s is DFP, which it got when it bought DoubleClick in 2008.</p>
+                                            <p class="cf-b">She found a worldwide market for <a class="term" href="#t-open-web" data-term="t-open-web" title="Open-web display ads: Picture and banner ads on ordinary websites that buy them through outside ad tech, not ads inside an app or on a site like Facebook that sells its own.">open-web display ads</a>, and that DFP had 91% of it in 2022.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Market two &middot; The auction</p>
+                                        <h4 class="cf-h">Is there a market for ad exchanges?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there a market for ad exchanges?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Apr 17, 2025</span></p>
+                                            <p class="cf-b">An <a class="term" href="#t-ad-exchange" data-term="t-ad-exchange" title="Ad exchange: The marketplace that runs an instant auction for each ad space as a page loads. Google’s is AdX.">ad exchange</a> runs the auction itself. Google&rsquo;s is AdX.</p>
+                                            <p class="cf-b">She found AdX kept a 20% <a class="term" href="#t-take-rate" data-term="t-take-rate" title="Take rate: The cut of each sale an exchange keeps. AdX kept about 20% for more than a decade.">take rate</a> for more than a decade, far more than rivals, which is what having monopoly power looks like.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Market three &middot; For advertisers</p>
+                                        <h4 class="cf-h">Is there a market for advertiser ad networks?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there a market for advertiser ad networks?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Apr 17, 2025</span></p>
+                                            <p class="cf-b">These are tools that buy ad space for lots of advertisers at once.</p>
+                                            <p class="cf-b">She found no separate market for them, so Google won this claim.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No markets</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No markets"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google wins</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Without a market there&rsquo;s no monopoly. Treating it all as one two-sided platform would have done the same.</p>
+                                            <p class="cf-b">Google lost both of those arguments.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The conduct &middot; How Google got there</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Being big still isn&rsquo;t enough</p>
+                                </div></div>
+                                <h3 class="cf-h">Did Google keep its power by shutting rivals out?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did Google keep its power by shutting rivals out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Apr 17, 2025</span></p>
+                                    <p class="cf-b">Same rule as the search case. Big is fine. Getting or keeping it by rigging the game isn&rsquo;t.</p>
+                                    <p class="cf-b">The judge found Google <a class="term" href="#t-tying" data-term="t-tying" title="Tying: Selling one product only on the condition that the buyer takes another. Here, making publishers who wanted AdX’s advertisers use Google’s ad server too.">tied</a> its exchange to its ad server, so websites that wanted the advertisers on AdX had to use DFP too. Then it used rules like First Look, which let AdX bid before rival exchanges, and Last Look, which let it see their bids first, to keep rivals from competing. Google said it had no duty to help rivals at all, a <a class="term" href="#t-refusal-to-deal" data-term="t-refusal-to-deal" title="Refusal to deal: A company declining to do business with rivals. The law almost always allows it, and Google said that’s all this case was.">refusal to deal</a>. The judge said this was different, because Google was setting the terms for its own customers.</p>
+                                    <p class="cf-who"><span class="cf-l">What each side said</span>The government&rsquo;s closing: Google is &ldquo;once, twice, three times a monopolist.&rdquo; Google&rsquo;s: prices went down and &ldquo;the industry as a whole benefits.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Legal success</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Legal success"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google wins</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If Google just built better products and declined to share them, there&rsquo;s no violation.</p>
+                                            <p class="cf-b">The judge found more than that.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Remedies &middot; Tried Sept 2025 &middot; Ruling Sept 2, 2026</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The headline remedy, again</p>
+                                </div></div>
+                                <h3 class="cf-h">Does Google have to sell AdX?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does Google have to sell AdX?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Sept 2, 2026</span></p>
+                                    <p class="cf-b">Here the plaintiffs went big again. Sell AdX, open up the code that runs DFP&rsquo;s auctions to everyone, and sell the rest of DFP if that didn&rsquo;t work. Those are <a class="term" href="#t-structural" data-term="t-structural" title="Structural remedy: A remedy that changes what a company owns, usually by making it sell part of the business.">structural remedies</a>, and they&rsquo;re what the plaintiffs asked for from the very first complaint.</p>
+                                    <p class="cf-b">Judge Brinkema said no to all three. A sale would take years and might not work, she found, while <a class="term" href="#t-behavioral" data-term="t-behavioral" title="Behavioral remedy: A remedy that leaves the company whole and sets rules for what it can and can’t do.">rules</a> both sides mostly agreed on could start sooner: <a class="term" href="#t-interoperability" data-term="t-interoperability" title="Interoperability: Making products work with rivals’ products. The ad tech remedies make Google’s ad server work with rival exchanges.">making DFP work with rival exchanges</a>, and banning First Look and Last Look for good. They&rsquo;ll apply worldwide, for six years.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">AdX is sold</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: AdX is sold"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Google&rsquo;s exchange goes to a new owner</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">That&rsquo;s what the plaintiffs asked for, calling it &ldquo;a simple and elegant&rdquo; fix.</p>
+                                            <p class="cf-b">The judge called it &ldquo;neither realistic nor needed.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Proposed Oct 2, 2026 &middot; Waiting on the judge</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Where the ad tech case is now</p>
+                                </div></div>
+                                <h3 class="cf-h">Has the judge signed the final judgment?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Has the judge signed the final judgment?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not yet</span></p>
+                                    <p class="cf-b">Nothing in this case can be appealed until there&rsquo;s a <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.">final judgment</a>, the last order that ends it in this court. The two sides filed one proposed version on October 2, 2026, with both wordings written in wherever they still disagree, like how fast one of the changes has to happen.</p>
+                                    <p class="cf-b">As of December 17, 2026, Judge Brinkema hasn&rsquo;t signed it.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">When she does</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Rules, not a sale</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Rules, not a sale"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Then either side can appeal</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The judgment will hold the rules from the remedies ruling: Google&rsquo;s ad server working with rival exchanges, no First Look or Last Look, and someone watching, worldwide, for six years.</p>
+                                            <p class="cf-b">Once it&rsquo;s signed, either side can appeal to the Fourth Circuit, the appeals court for Virginia.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -208,25 +940,29 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the two courts&rsquo; records: the <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.">complaints</a>, the search case&rsquo;s final judgment, the ad tech court&rsquo;s order on remedies and the filings since, and the <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> in the appeal. Most were read on the Justice Department&rsquo;s own page for each case, the rest through the archive of federal court records and its <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>.</p>
+                        <p>The four views are built on both judges&rsquo; opinions, on liability and on remedies, the trial transcripts they quote, and the briefs in the appeal, each cited to its page. Words spoken in court are quoted from the courts&rsquo; own transcripts. Where things stand is as of December 17, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">Docket, No. 1:20-cv-03010</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">Docket, No. 1:23-cv-00108</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the search case, with its filings, opens in a new tab">Justice Dept., search case</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc-2023" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the ad tech case, with its filings, opens in a new tab">Justice Dept., ad tech case</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the two courts&rsquo; <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src">Search docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">No. 1:20-cv-03010</a> &middot; Ad tech docket: <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">No. 1:23-cv-00108</a></p>
+                        <h3>The search case</h3>
+                        <p>No. 1:20-cv-03010, in federal court in Washington, D.C., before Judge Amit Mehta, tried together with the states&rsquo; case, Colorado v. Google. After a <a class="term" href="#t-bench-trial" data-term="t-bench-trial" title="Bench trial: A trial where the judge decides the facts, with no jury.">bench trial</a> in 2023, he found on August 5, 2024, that Google had broken the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust law: The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.">antitrust law</a> by unlawfully keeping its <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn’t illegal. Getting or keeping one by shutting out competition is.">monopolies</a> in general search and in search text ads.</p>
+                        <p>He set the <a class="term" href="#t-remedy" data-term="t-remedy" title="Remedy: What a court orders to fix a violation it has found. Here, the rules Google has to follow.">remedies</a> on September 2, 2025, and entered his <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.">final judgment</a> on December 5, 2025, for six years: no exclusive deals, default deals limited to a year, and search data and results shared with qualifying rivals. He didn&rsquo;t order Google to sell Chrome. Google <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again.">appealed</a>, the government <a class="term" href="#t-cross-appeal" data-term="t-cross-appeal" title="Cross-appeal: An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.">cross-appealed</a>, and the briefs in the D.C. Circuit, No. 26-5023, were all in by October 29, 2026. The court hears the appeal on January 28, 2027.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1329131/dl" target="_blank" rel="noopener" aria-label="The search case complaint, October 20, 2020, opens the document">Search complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a> pp. 1&ndash;2, <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=29" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 29">&sect; VIII</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/05/google-dc-circuit-search-monopoly-appeal-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="Google’s opening brief in the D.C. Circuit, May 22, 2026, opens the document at its cover">Google&rsquo;s brief, No. 26-5023</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1470911/dl?inline" target="_blank" rel="noopener" aria-label="The government’s response and cross-appeal brief in the D.C. Circuit, October 21, 2026, opens the document">Gov&rsquo;t brief, Oct 21, 2026</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The ad tech case</h3>
+                        <p>No. 1:23-cv-00108, in federal court in Alexandria, Virginia, before Judge Leonie Brinkema. After a trial in September 2024, she found on April 17, 2025, that Google had unlawfully monopolized two markets behind the ads on websites and tied the two together.</p>
+                        <p>On September 2, 2026, she turned down the government&rsquo;s ask for a <a class="term" href="#t-divestiture" data-term="t-divestiture" title="Divestiture: An order to sell off part of a business. Both judges were asked for one, and both said no.">divestiture</a>, a sale of AdX, and accepted most of the proposed rules on how Google runs its ad tech instead. The two sides filed a joint proposed final judgment on October 2, 2026. These pages have found no final judgment entered since.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1566706/dl" target="_blank" rel="noopener" aria-label="The ad tech case complaint, January 24, 2023, opens the document">Ad tech complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1412561/dl?inline" target="_blank" rel="noopener" aria-label="The ad tech court’s opinion on liability, April 17, 2025, opens the document">Opinion of Apr 17, 2025</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1857.0.pdf" target="_blank" rel="noopener" aria-label="The ad tech court’s order on remedies, Dkt. 1857, September 2, 2026, opens the document">Order of Sept 2, 2026</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1861.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The joint notice of a proposed final judgment, Dkt. 1861, October 2, 2026, opens the document at page 2">Joint notice of Oct 2, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. Both judges found Google broke the law. Google says the search ruling was wrong and has appealed it, and what each side argues there is reported as that side&rsquo;s argument.</p>
+                        <p>Other lawsuits against Google over the same conduct are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,24 +1023,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">October 13, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
+                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; No. 26-5023 (D.C. Cir.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,12 +1046,87 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. There are two cases here, in two courts, and an appeal in a third.</p>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-antitrust">Antitrust law</dt><dd>The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.</dd></div>
+                    <div><dt id="t-monopoly">Monopoly</dt><dd>Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn&rsquo;t illegal. Getting or keeping one by shutting out competition is.</dd></div>
+                    <div><dt id="t-remedy">Remedy</dt><dd>What a court orders to fix a violation it has found. Here, the rules Google has to follow.</dd></div>
+                    <div><dt id="t-divestiture">Divestiture</dt><dd>An order to sell off part of a business. Both judges were asked for one, and both said no.</dd></div>
+                    <div><dt id="t-ad-tech">Ad tech</dt><dd>The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google&rsquo;s exchange is called AdX.</dd></div>
+                    <div><dt id="t-section-2">Section 2</dt><dd>The part of the Sherman Act that makes it illegal to monopolize, or to keep a monopoly by shutting competitors out rather than by being better.</dd></div>
+                    <div><dt id="t-market">Market</dt><dd>In an antitrust case, the set of products buyers treat as substitutes for each other. A company can only have monopoly power in a market the court finds is real, so the first fight is always over where its edges are.</dd></div>
+                    <div><dt id="t-monopoly-power">Monopoly power</dt><dd>The power to raise prices or lower quality without losing customers to rivals. Courts usually infer it from a big, lasting share of a market that&rsquo;s hard to break into.</dd></div>
+                    <div><dt id="t-exclusive-dealing">Exclusive dealing</dt><dd>A deal that keeps a customer or partner from using a rival. Judged by how much of the market it shuts off, and for how long.</dd></div>
+                    <div><dt id="t-tying">Tying</dt><dd>Selling one product only on the condition that the buyer takes another. Here, making publishers who wanted AdX&rsquo;s advertisers use Google&rsquo;s ad server too.</dd></div>
+                    <div><dt id="t-structural">Structural remedy</dt><dd>A remedy that changes what a company owns, usually by making it sell part of the business.</dd></div>
+                    <div><dt id="t-behavioral">Behavioral remedy</dt><dd>A remedy that leaves the company whole and sets rules for what it can and can&rsquo;t do.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Search</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-gse">General search engine</dt><dd>A search engine that answers any question by searching the whole web, like Google, Bing or DuckDuckGo. The court found these are a market of their own.</dd></div>
+                    <div><dt id="t-default">Default</dt><dd>The search engine a phone or browser uses out of the box. Users can change it, but few do.</dd></div>
+                    <div><dt id="t-revenue-share">Revenue share</dt><dd>Google paying a browser or phone maker a cut of the ad money from searches that come through its default. More than $26 billion in 2021.</dd></div>
+                    <div><dt id="t-scale">Scale</dt><dd>The sheer number of searches a search engine handles, and the data on what people clicked. The court found more of it makes a search engine better.</dd></div>
+                    <div><dt id="t-text-ads">Search text ads</dt><dd>The ads that look like results at the top of a search page, marked as sponsored. The court found these are a market of their own too.</dd></div>
+                    <div><dt id="t-svp">Specialized vertical provider</dt><dd>A site that searches one subject, like Amazon for products or Expedia for travel. Google says they compete with it, and the court said they don&rsquo;t belong in its market.</dd></div>
+                    <div><dt id="t-genai">Generative AI</dt><dd>Chatbots like ChatGPT, Gemini and Claude that write answers instead of listing links. They arrived between the two search trials.</dd></div>
+                    <div><dt id="t-syndication">Syndication</dt><dd>Selling search results or search ads for another company to show as its own. The judgment makes Google offer both to qualifying rivals.</dd></div>
+                    <div><dt id="t-qualified-competitor">Qualified Competitor</dt><dd>A rival search or AI company the plaintiffs, with the Technical Committee, approve to receive Google&rsquo;s shared data and syndication.</dd></div>
+                    <div><dt id="t-payment-ban">Payment ban</dt><dd>A rule against Google paying anyone at all to be their default. The government asked for one, the judge said no, and the government has appealed that.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ad tech</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-publisher-ad-server">Publisher ad server</dt><dd>The software a website uses to manage its ad space and decide which ad to show. Google&rsquo;s is DFP, short for DoubleClick for Publishers.</dd></div>
+                    <div><dt id="t-ad-exchange">Ad exchange</dt><dd>The marketplace that runs an instant auction for each ad space as a page loads. Google&rsquo;s is AdX.</dd></div>
+                    <div><dt id="t-ad-network">Advertiser ad network</dt><dd>A tool that buys ad space for many advertisers at once. The judge found no market for these, so Google won that claim.</dd></div>
+                    <div><dt id="t-take-rate">Take rate</dt><dd>The cut of each sale an exchange keeps. AdX kept about 20% for more than a decade.</dd></div>
+                    <div><dt id="t-open-web">Open-web display ads</dt><dd>Picture and banner ads on ordinary websites that buy them through outside ad tech, not ads inside an app or on a site like Facebook that sells its own.</dd></div>
+                    <div><dt id="t-two-sided">Two-sided platform</dt><dd>A business serving two groups at once, like buyers and sellers. Google argued its ad tech is one, which would have changed the whole case. The judge disagreed.</dd></div>
+                    <div><dt id="t-refusal-to-deal">Refusal to deal</dt><dd>A company declining to do business with rivals. The law almost always allows it, and Google said that&rsquo;s all this case was.</dd></div>
+                    <div><dt id="t-interoperability">Interoperability</dt><dd>Making products work with rivals&rsquo; products. The ad tech remedies make Google&rsquo;s ad server work with rival exchanges.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.</dd></div>
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-proposed-judgment">Proposed final judgment</dt><dd>Each side&rsquo;s draft of the judgment it wants, line by line. The judge picks, changes or rejects each part.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-sanctions">Sanctions</dt><dd>Penalties a court can impose for breaking its rules, like failing to keep evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bench-trial">Bench trial</dt><dd>A trial where the judge decides the facts, with no jury.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again.</dd></div>
+                    <div><dt id="t-cross-appeal">Cross-appeal</dt><dd>An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.</dd></div>
+                    <div><dt id="t-consolidated">Consolidated</dt><dd>Separate cases joined so they&rsquo;re handled, and here tried, together.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>Deciding a claim before trial, because the facts that matter aren&rsquo;t really in dispute.</dd></div>
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>Asking a court to end a case at the start, because even if everything the complaint says is true, it isn&rsquo;t illegal.</dd></div>
+                    <div><dt id="t-liability">Liability</dt><dd>Whether a side broke the law. These cases were split in two: liability first, then the remedy.</dd></div>
+                    <div><dt id="t-remedies-phase">Remedies phase</dt><dd>The second half of each case, with its own evidence and its own trial, about what Google has to do now.</dd></div>
+                    <div><dt id="t-closing">Closing argument</dt><dd>Each side&rsquo;s last summing-up to the judge after the evidence is in.</dd></div>
+                    <div><dt id="t-intervene">Intervene</dt><dd>Joining a case you weren&rsquo;t part of, as a party. Apple asked to, for the remedies phase.</dd></div>
+                    <div><dt id="t-stay">Stay pending appeal</dt><dd>Putting a court&rsquo;s order on hold while the appeal is decided.</dd></div>
+                    <div><dt id="t-technical-committee">Technical Committee</dt><dd>Experts appointed under the search judgment to help the plaintiffs and the court make Google follow it.</dd></div>
+                    <div><dt id="t-dc-circuit">D.C. Circuit</dt><dd>The U.S. Court of Appeals for the District of Columbia Circuit, which hears appeals from the federal court in Washington.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-in-part">In part</dt><dd>The court gave each side some of what it asked for.</dd></div>
+                    <div><dt id="t-liable">Liable</dt><dd>The court found Google broke the antitrust law, on the claims the card names.</dd></div>
+                    <div><dt id="t-ordered">Ordered</dt><dd>The court set what Google has to do. The card says what it left out.</dd></div>
                 </dl>
             </div>
         </details>
