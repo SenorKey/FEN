@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Out of the index, like the courtroom of every case. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="The Gambia v. Myanmar as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="The Gambia v. Myanmar as a courtroom seen from above: the judges, the two delegations and the witnesses at each of the case’s sittings from 2019 to 2026, seat by seat.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/gambia-v-myanmar/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/gambia-v-myanmar/courtroom/">
-    <meta property="og:title" content="The Gambia v. Myanmar, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="The Gambia v. Myanmar, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="The Gambia v. Myanmar as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="The Gambia v. Myanmar as a courtroom seen from above: the judges, the two delegations and the witnesses at each of the case’s sittings from 2019 to 2026, seat by seat.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -60,17 +58,8 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
 <body data-case="gambia-v-myanmar">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -127,35 +116,31 @@
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             Drawn for this court and not the shared plan: the Great
+             Hall of Justice at the Peace Palace, with up to seventeen
+             judges on one bench, the Registrar at its end, a lectern
+             facing it, the two delegations, and the public at the
+             back. No jury and no accused. Witnesses in 2026 answered
+             from the lectern. It is a diagram
+             of who is in the room and not a survey of the hall.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
+             The list of people underneath is plain markup and is the
+             whole of this page's data: who, in which seat, and
+             between which entries of the chronology. The script reads
+             that list, reads the chronology page for the moments, and
+             seats people accordingly. With no script the plan is
+             drawn empty and the list is simply a list.
 
              Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+                    Move the line along the bar, or step with Previous and Next, and the room changes with the
+                    moment: who was in it, and which parts of it stood empty.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/gambia-v-myanmar/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/gambia-v-myanmar/chronology/" data-opens="ev-the-gambia-sues" data-neither="Neither side">
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -179,117 +164,145 @@
                         <div class="cr-fig">
                             <div class="cr-plan">
                             <svg class="cr-svg" viewBox="0 0 760 880" aria-hidden="true">
-                            <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
-                            <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                            <path class="cr-wall" d="M350 864H16V16h728v848H410"/>
+                            <path class="cr-door" d="M350 864v-14M410 864v-14"/>
 
-                            <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
-                            <rect class="cr-box" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-box" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-box" x="36" y="230" width="116" height="234"/>
+                            <!-- The bench: one long table, the judges behind it. -->
+                            <rect class="cr-area" data-area="court" x="30" y="28" width="700" height="104"/>
+                            <rect class="cr-desk" x="40" y="112" width="680" height="16"/>
 
-                            <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
-                            <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
+                            <!-- The Registrar, at the end of the bench. -->
+                            <rect class="cr-box" x="642" y="148" width="76" height="52"/>
 
-                            <path class="cr-bar" d="M16 596H364M444 596H744"/>
-                            <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
+                            <!-- The lectern, facing the bench. No witness box at this court. -->
+                            <rect class="cr-box" x="346" y="168" width="68" height="44"/>
 
-                            <rect class="cr-pew" x="70" y="634" width="294" height="24"/><rect class="cr-pew" x="444" y="634" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="692" width="294" height="24"/><rect class="cr-pew" x="444" y="692" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="750" width="294" height="24"/><rect class="cr-pew" x="444" y="750" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="808" width="294" height="24"/><rect class="cr-pew" x="444" y="808" width="246" height="24"/>
+                            <rect class="cr-area" data-area="p" x="40" y="262" width="320" height="300"/>
+                            <rect class="cr-area" data-area="d" x="400" y="262" width="320" height="300"/>
+                            <rect class="cr-desk" x="50" y="274" width="300" height="20"/>
+                            <rect class="cr-desk" x="410" y="274" width="300" height="20"/>
+
+                            <!-- A rail, not glass: the public sits at the back of the hall. -->
+                            <path class="cr-bar" d="M16 596H744"/>
+
+                            <rect class="cr-pew" x="60" y="634" width="280" height="24"/><rect class="cr-pew" x="420" y="634" width="280" height="24"/>
+                            <rect class="cr-pew" x="60" y="692" width="280" height="24"/><rect class="cr-pew" x="420" y="692" width="280" height="24"/>
+                            <rect class="cr-pew" x="60" y="750" width="280" height="24"/><rect class="cr-pew" x="420" y="750" width="280" height="24"/>
+                            <rect class="cr-pew" x="60" y="808" width="280" height="24"/><rect class="cr-pew" x="420" y="808" width="280" height="24"/>
 
                             <!-- The parts of the room, for the script to measure. Never drawn. -->
-                            <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
-                            <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
+                            <rect class="cr-zone" data-zone="bench" x="30" y="28" width="700" height="104"/>
+                            <rect class="cr-zone" data-zone="r" x="642" y="148" width="76" height="52"/>
+                            <rect class="cr-zone" data-zone="stand" x="346" y="168" width="68" height="44"/>
+                            <rect class="cr-zone" data-zone="p" x="40" y="262" width="320" height="300"/>
+                            <rect class="cr-zone" data-zone="d" x="400" y="262" width="320" height="300"/>
                             <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
 
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
-                            <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
-                            <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
-                            <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
+                            <circle class="cr-seat" data-seat="judge-0" cx="380" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-1" cx="340" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-2" cx="420" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-3" cx="300" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-4" cx="460" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-5" cx="260" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-6" cx="500" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-7" cx="220" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-8" cx="540" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-9" cx="180" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-10" cx="580" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-11" cx="140" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-12" cx="620" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-13" cx="100" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-14" cx="660" cy="92" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-15" cx="60" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="judge-16" cx="700" cy="52" r="13"/>
+                            <circle class="cr-seat" data-seat="r1" cx="680" cy="174" r="13"/>
+                            <circle class="cr-seat" data-seat="w1" cx="380" cy="190" r="13"/>
+                            <circle class="cr-seat" data-seat="p1" cx="80" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="p2" cx="140" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="p3" cx="200" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="p4" cx="260" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="p5" cx="320" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="p6" cx="80" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="p7" cx="140" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="p8" cx="200" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="p9" cx="260" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="p10" cx="320" cy="376" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p11" cx="80" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p12" cx="140" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p13" cx="200" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p14" cx="260" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p15" cx="320" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p16" cx="80" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p17" cx="140" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p18" cx="200" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p19" cx="260" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="p20" cx="320" cy="492" r="13"/>
+                            <circle class="cr-seat" data-seat="d1" cx="440" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="d2" cx="500" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="d3" cx="560" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="d4" cx="620" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="d5" cx="680" cy="318" r="13"/>
+                            <circle class="cr-seat" data-seat="d6" cx="440" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="d7" cx="500" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="d8" cx="560" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="d9" cx="620" cy="376" r="13"/>
+                            <circle class="cr-seat" data-seat="d10" cx="680" cy="376" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d11" cx="440" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d12" cx="500" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d13" cx="560" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d14" cx="620" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d15" cx="680" cy="434" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d16" cx="440" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d17" cx="500" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d18" cx="560" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d19" cx="620" cy="492" r="13"/>
+                            <circle class="cr-seat cr-seat-bench" data-seat="d20" cx="680" cy="492" r="13"/>
+                            <circle class="cr-pub" data-pub="1" cx="88" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="2" cx="132" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="3" cx="177" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="4" cx="222" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="5" cx="267" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="6" cx="312" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="7" cx="448" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="8" cx="492" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="9" cx="537" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="10" cx="582" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="11" cx="627" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="12" cx="672" cy="704" r="8"/>
+                            <circle class="cr-pub" data-pub="13" cx="88" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="14" cx="132" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="15" cx="177" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="16" cx="222" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="17" cx="267" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="18" cx="312" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="19" cx="448" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="20" cx="492" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="21" cx="537" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="22" cx="582" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="23" cx="627" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="24" cx="672" cy="762" r="8"/>
+                            <circle class="cr-pub" data-pub="25" cx="88" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="26" cx="132" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="27" cx="177" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="28" cx="222" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="29" cx="267" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="30" cx="312" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="31" cx="448" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="32" cx="492" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="33" cx="537" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="34" cx="582" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="35" cx="627" cy="820" r="8"/>
+                            <circle class="cr-pub" data-pub="36" cx="672" cy="820" r="8"/>
                         </svg>
-                            <span class="cr-lab" style="left:53.16%;top:14.55%">Bench</span>
-                        <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
-                        <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
-                        <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
-                        <span class="cr-lab" style="left:39.34%;top:45%">The Gambia</span>
-                        <span class="cr-lab" style="left:66.97%;top:45%">Myanmar</span>
-                        <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
-                        <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
+                            <span class="cr-lab" style="left:50%;top:16.59%">Bench</span>
+                        <span class="cr-lab" style="left:89.47%;top:24.32%">Registrar</span>
+                        <span class="cr-lab" style="left:50%;top:25.68%">Lectern</span>
+                        <span class="cr-lab" style="left:26.32%;top:28.41%">The Gambia</span>
+                        <span class="cr-lab" style="left:73.68%;top:28.41%">Myanmar</span>
+                        <span class="cr-lab" style="left:92.63%;top:66.14%">Rail</span>
+                        <span class="cr-lab" style="left:26.32%;top:70.23%">Public</span>
                             </div>
+
                             <!-- What the marks mean. Hidden until the script has
                                  drawn any, since without it there are none. -->
                             <ul class="cr-key" hidden>
@@ -312,10 +325,607 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
-                                    <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty. The plan drawn here is the Chronicle&rsquo;s stock courtroom. This court has no jury and a much longer bench, so the plan will be redrawn for it.</p>
+                                <li class="cr-who" id="cr-p1" data-seat="judge-0" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">President of the court</p>
+                                    <p class="cr-name">Abdulqawi Ahmed Yusuf</p>
+                                    <p class="cr-note">Somalia. President of the court in 2019 and 2020. He presided over the December 2019 hearings and the emergency order.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="judge-1" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Vice-president</p>
+                                    <p class="cr-name">Xue Hanqin</p>
+                                    <p class="cr-note">China. Vice-president in 2019. She voted for every emergency measure, dissented on The Gambia&rsquo;s standing in 2022, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="judge-2" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Peter Tomka</p>
+                                    <p class="cr-note">Slovakia. A former president of the court. In 2026 he voted against the genocide finding but for restitution, compensation and the reserved procedure.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="judge-3" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Ronny Abraham</p>
+                                    <p class="cr-note">France. A former president of the court. One of the six against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="judge-4" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Mohamed Bennouna</p>
+                                    <p class="cr-note">Morocco. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="judge-5" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Antônio Augusto Can&ccedil;ado Trindade</p>
+                                    <p class="cr-note">Brazil. He added a separate opinion to the 2020 order. He isn&rsquo;t on the list of judges for the 2022 judgment.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p7" data-seat="judge-6" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Joan E. Donoghue</p>
+                                    <p class="cr-note">United States. On the bench in 2019, and president of the court when it heard and decided Myanmar&rsquo;s objections in 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p8" data-seat="judge-7" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Giorgio Gaja</p>
+                                    <p class="cr-note">Italy. On the bench in 2019.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p9" data-seat="judge-8" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Julia Sebutinde</p>
+                                    <p class="cr-note">Uganda. Vice-president of the court in 2026. She voted against the genocide finding and most of the rest in 2026, and wrote that the majority &ldquo;practically lowered the threshold.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p10" data-seat="judge-9" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Dalveer Bhandari</p>
+                                    <p class="cr-note">India. On the bench in 2019 and 2022. He isn&rsquo;t on the list of judges for the 2026 judgment, which gives no reason.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p11" data-seat="judge-10" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Patrick Robinson</p>
+                                    <p class="cr-note">Jamaica. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p12" data-seat="judge-11" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">James Crawford</p>
+                                    <p class="cr-note">Australia. On the bench in 2019.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p13" data-seat="judge-12" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Kirill Gevorgian</p>
+                                    <p class="cr-note">Russia. Vice-president when the court decided the objections in 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p14" data-seat="judge-13" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Nawaf Salam</p>
+                                    <p class="cr-note">Lebanon. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p15" data-seat="judge-14" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Yuji Iwasawa</p>
+                                    <p class="cr-note">Japan. On the bench for the whole case, and president of the court at the 2026 hearings and the judgment, which he read. He voted for genocide, and against the part leaving compensation to a later phase this way.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p16" data-seat="judge-15" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Navanethem Pillay</p>
+                                    <p class="cr-note">Judge ad hoc chosen by The Gambia. She sat through the whole case and voted for every finding against Myanmar.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p17" data-seat="judge-16" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Claus Kress</p>
+                                    <p class="cr-note">Judge ad hoc chosen by Myanmar. He sat through the whole case, voted for the emergency order and for rejecting the objections, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p18" data-seat="judge-0" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">President of the court</p>
+                                    <p class="cr-name">Joan E. Donoghue</p>
+                                    <p class="cr-note">United States. On the bench in 2019, and president of the court when it heard and decided Myanmar&rsquo;s objections in 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p19" data-seat="judge-1" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Vice-president</p>
+                                    <p class="cr-name">Kirill Gevorgian</p>
+                                    <p class="cr-note">Russia. Vice-president when the court decided the objections in 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p20" data-seat="judge-2" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Peter Tomka</p>
+                                    <p class="cr-note">Slovakia. A former president of the court. In 2026 he voted against the genocide finding but for restitution, compensation and the reserved procedure.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p21" data-seat="judge-3" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Ronny Abraham</p>
+                                    <p class="cr-note">France. A former president of the court. One of the six against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p22" data-seat="judge-4" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Mohamed Bennouna</p>
+                                    <p class="cr-note">Morocco. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p23" data-seat="judge-5" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Abdulqawi Ahmed Yusuf</p>
+                                    <p class="cr-note">Somalia. President of the court in 2019 and 2020. He presided over the December 2019 hearings and the emergency order.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p24" data-seat="judge-6" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Xue Hanqin</p>
+                                    <p class="cr-note">China. Vice-president in 2019. She voted for every emergency measure, dissented on The Gambia&rsquo;s standing in 2022, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p25" data-seat="judge-7" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Julia Sebutinde</p>
+                                    <p class="cr-note">Uganda. Vice-president of the court in 2026. She voted against the genocide finding and most of the rest in 2026, and wrote that the majority &ldquo;practically lowered the threshold.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p26" data-seat="judge-8" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Dalveer Bhandari</p>
+                                    <p class="cr-note">India. On the bench in 2019 and 2022. He isn&rsquo;t on the list of judges for the 2026 judgment, which gives no reason.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p27" data-seat="judge-9" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Patrick Robinson</p>
+                                    <p class="cr-note">Jamaica. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p28" data-seat="judge-10" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Nawaf Salam</p>
+                                    <p class="cr-note">Lebanon. On the bench in 2019 and 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p29" data-seat="judge-11" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Yuji Iwasawa</p>
+                                    <p class="cr-note">Japan. On the bench for the whole case, and president of the court at the 2026 hearings and the judgment, which he read. He voted for genocide, and against the part leaving compensation to a later phase this way.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p30" data-seat="judge-12" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Georg Nolte</p>
+                                    <p class="cr-note">Germany. On the bench from 2022. One of the six against the genocide finding in 2026, and one of the six judges who questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p31" data-seat="judge-13" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Hilary Charlesworth</p>
+                                    <p class="cr-note">Australia. On the bench from 2022. Voted for every finding against Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p32" data-seat="judge-14" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Navanethem Pillay</p>
+                                    <p class="cr-note">Judge ad hoc chosen by The Gambia. She sat through the whole case and voted for every finding against Myanmar.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p33" data-seat="judge-15" data-side="court" data-from="ev-a-genocide-law" data-gone="ev-the-reply" data-in="ev-the-objections-fail">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Claus Kress</p>
+                                    <p class="cr-note">Judge ad hoc chosen by Myanmar. He sat through the whole case, voted for the emergency order and for rejecting the objections, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p34" data-seat="judge-0" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">President of the court</p>
+                                    <p class="cr-name">Yuji Iwasawa</p>
+                                    <p class="cr-note">Japan. On the bench for the whole case, and president of the court at the 2026 hearings and the judgment, which he read. He voted for genocide, and against the part leaving compensation to a later phase this way.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p35" data-seat="judge-1" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Vice-president</p>
+                                    <p class="cr-name">Julia Sebutinde</p>
+                                    <p class="cr-note">Uganda. Vice-president of the court in 2026. She voted against the genocide finding and most of the rest in 2026, and wrote that the majority &ldquo;practically lowered the threshold.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p36" data-seat="judge-2" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Peter Tomka</p>
+                                    <p class="cr-note">Slovakia. A former president of the court. In 2026 he voted against the genocide finding but for restitution, compensation and the reserved procedure.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p37" data-seat="judge-3" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Ronny Abraham</p>
+                                    <p class="cr-note">France. A former president of the court. One of the six against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p38" data-seat="judge-4" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Xue Hanqin</p>
+                                    <p class="cr-note">China. Vice-president in 2019. She voted for every emergency measure, dissented on The Gambia&rsquo;s standing in 2022, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p39" data-seat="judge-5" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Georg Nolte</p>
+                                    <p class="cr-note">Germany. On the bench from 2022. One of the six against the genocide finding in 2026, and one of the six judges who questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p40" data-seat="judge-6" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Hilary Charlesworth</p>
+                                    <p class="cr-note">Australia. On the bench from 2022. Voted for every finding against Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p41" data-seat="judge-7" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Leonardo Nemer Caldeira Brant</p>
+                                    <p class="cr-note">Brazil. Voted with the majority in 2026, and questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p42" data-seat="judge-8" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Juan Manuel G&oacute;mez Robledo</p>
+                                    <p class="cr-note">Mexico. Voted with the majority in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p43" data-seat="judge-9" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Sarah H. Cleveland</p>
+                                    <p class="cr-note">United States. Voted with the majority in 2026, and questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p44" data-seat="judge-10" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Bogdan Aurescu</p>
+                                    <p class="cr-note">Romania. Voted for the genocide finding, and against the part leaving compensation to a later phase this way.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p45" data-seat="judge-11" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Dire Tladi</p>
+                                    <p class="cr-note">South Africa. Voted with the majority in 2026, and questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p46" data-seat="judge-12" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge</p>
+                                    <p class="cr-name">Mahmoud Daifallah Hmoud</p>
+                                    <p class="cr-note">Jordan. The only judge who would have found that Myanmar incited genocide. He questioned the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p47" data-seat="judge-13" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Navanethem Pillay</p>
+                                    <p class="cr-note">Judge ad hoc chosen by The Gambia. She sat through the whole case and voted for every finding against Myanmar.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p48" data-seat="judge-14" data-side="court" data-from="ev-the-gambia-opens-2026" data-in="ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes ev-the-judgment">
+                                    <p class="cr-role">Judge ad hoc</p>
+                                    <p class="cr-name">Claus Kress</p>
+                                    <p class="cr-note">Judge ad hoc chosen by Myanmar. He sat through the whole case, voted for the emergency order and for rejecting the objections, and voted against the genocide finding in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p49" data-seat="r1" data-side="court" data-from="ev-the-gambia-sues" data-gone="ev-the-judgment" data-in="ev-aung-san-suu-kyi-answers ev-the-gambia-opens-2026 ev-myanmar-answers-2026 ev-witnesses-behind-closed-doors ev-an-expert-in-public ev-myanmars-witness ev-the-gambia-closes ev-myanmar-closes">
+                                    <p class="cr-role">Registrar</p>
+                                    <p class="cr-name">Philippe Gautier</p>
+                                    <p class="cr-note">The head of the court&rsquo;s staff from the 2019 hearings until after the 2026 hearings. He sits beside the bench and keeps the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206037" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the hearings of January 12 to 29, 2026, opens the document">ICJ photographs, Jan 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p50" data-seat="r1" data-side="court" data-from="ev-the-judgment" data-in="ev-the-judgment">
+                                    <p class="cr-role">Registrar</p>
+                                    <p class="cr-name">Santiago Villalpando</p>
+                                    <p class="cr-note">Registrar by the time of the judgment, which he read aloud in French after the president read it in English.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206571" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the reading of the judgment, November 19, 2026, opens the document">ICJ photographs, Nov 19, 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p51" data-seat="p1" data-side="p" data-from="ev-the-gambia-sues" data-gone="ev-the-memorial" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Agent</p>
+                                    <p class="cr-name">Abubacarr Marie Tambadou</p>
+                                    <p class="cr-note">The Gambia&rsquo;s attorney general when it filed, and its agent until July 2020. He opened its case in December 2019.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=6" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 11">Order of 2020 &para; 11</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=9" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 7">Judgment of 2022 &para; 7</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p52" data-seat="p1" data-side="p" data-from="ev-the-memorial" data-in="ev-the-judgment">
+                                    <p class="cr-role">Agent</p>
+                                    <p class="cr-name">Dawda Jallow</p>
+                                    <p class="cr-note">Attorney General and Minister of Justice, The Gambia&rsquo;s agent from July 2020. He spoke at the 2022 and 2026 hearings, and the court photographed him at the reading of the judgment.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206571" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the reading of the judgment, November 19, 2026, opens the document">ICJ photographs, Nov 19, 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p53" data-seat="p2" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-the-gambia-opens ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Philippe Sands</p>
+                                    <p class="cr-note">A professor of international law in London. He argued for The Gambia at every round of hearings, from 2019 to 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p54" data-seat="p3" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Paul S. Reichler</p>
+                                    <p class="cr-note">An American lawyer who argued for The Gambia at every round of hearings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p55" data-seat="p4" data-side="p" data-from="ev-the-gambia-sues" data-gone="ev-the-memorial" data-in="ev-the-gambia-opens ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Payam Akhavan</p>
+                                    <p class="cr-note">A professor of international law in Montreal. He argued in December 2019 and isn&rsquo;t on the later lists.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=6" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 11">Order of 2020 &para; 11</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p56" data-seat="p5" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-the-gambia-opens ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Pierre d&rsquo;Argent</p>
+                                    <p class="cr-note">A professor at the University of Louvain, who argued at every round of hearings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p57" data-seat="p6" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Andrew Loewenstein</p>
+                                    <p class="cr-note">Argued for The Gambia at every round of hearings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p58" data-seat="p7" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Tafadzwa Pasipanodya</p>
+                                    <p class="cr-note">Argued for The Gambia at every round of hearings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p59" data-seat="p8" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Arsalan Suleman</p>
+                                    <p class="cr-note">Argued for The Gambia at every round of hearings.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p60" data-seat="p9" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Yasmin Al Ameen</p>
+                                    <p class="cr-note">On The Gambia&rsquo;s team since 2019, and among those who spoke in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p61" data-seat="p10" data-side="p" data-from="ev-the-gambia-sues" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Jessica Jones</p>
+                                    <p class="cr-note">On The Gambia&rsquo;s team since 2019, and among those who spoke in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p62" data-seat="p11" data-side="p" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Diem Huong Ho</p>
+                                    <p class="cr-note">Spoke for The Gambia in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p63" data-seat="p12" data-side="p" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Mariama Ngum</p>
+                                    <p class="cr-note">State counsel in The Gambia&rsquo;s Ministry of Justice. Spoke in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p64" data-seat="p13" data-side="p" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Chalis Combeh Njai</p>
+                                    <p class="cr-note">Principal state counsel in The Gambia&rsquo;s Ministry of Justice. Spoke in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p65" data-seat="d1" data-side="d" data-from="ev-aung-san-suu-kyi-is-named-agent" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Agent</p>
+                                    <p class="cr-name">Aung San Suu Kyi</p>
+                                    <p class="cr-note">Myanmar&rsquo;s foreign minister, its agent until April 2021, after the military took power. She spoke first for Myanmar on December 11, 2019: &ldquo;Surely, under the circumstances, genocidal intent cannot be the only hypothesis.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=12" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 12">CR 2019/19</a> pp. 12&ndash;20 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=10" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 8">Judgment of 2022 &para; 8</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p66" data-seat="d1" data-side="d" data-from="ev-a-genocide-law" data-in="ev-the-judgment">
+                                    <p class="cr-role">Agent</p>
+                                    <p class="cr-name">Ko Ko Hlaing</p>
+                                    <p class="cr-note">A minister in the military government, Myanmar&rsquo;s agent from April 2021. He spoke at the 2022 and 2026 hearings, and the court photographed him at the reading of the judgment.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=10" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 8">Judgment of 2022 &para; 8</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206571" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the reading of the judgment, November 19, 2026, opens the document">ICJ photographs, Nov 19, 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p67" data-seat="d2" data-side="d" data-from="ev-aung-san-suu-kyi-is-named-agent" data-gone="ev-a-genocide-law" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Alternate agent</p>
+                                    <p class="cr-name">Kyaw Tint Swe</p>
+                                    <p class="cr-note">A minister in Aung San Suu Kyi&rsquo;s office, and her alternate.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8</p>
+                                </li>
+                                <li class="cr-who" id="cr-p68" data-seat="d2" data-side="d" data-from="ev-a-genocide-law">
+                                    <p class="cr-role">Alternate agent</p>
+                                    <p class="cr-name">Thi Da Oo</p>
+                                    <p class="cr-note">Myanmar&rsquo;s attorney general under the military government, the alternate agent from April 2021.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=10" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 8">Judgment of 2022 &para; 8</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p69" data-seat="d3" data-side="d" data-from="ev-aung-san-suu-kyi-is-named-agent" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Christopher Staker</p>
+                                    <p class="cr-note">A London barrister, the one lawyer who argued for Myanmar at every round, and its lead counsel in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p70" data-seat="d4" data-side="d" data-from="ev-aung-san-suu-kyi-is-named-agent" data-gone="ev-hearings-postponed" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">William Schabas</p>
+                                    <p class="cr-note">A professor of international law who argued in 2019 that the court&rsquo;s own cases separate ethnic cleansing from genocide.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=21" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 21">CR 2019/19</a> pp. 21&ndash;23</p>
+                                </li>
+                                <li class="cr-who" id="cr-p71" data-seat="d5" data-side="d" data-from="ev-aung-san-suu-kyi-is-named-agent" data-gone="ev-hearings-postponed" data-in="ev-aung-san-suu-kyi-answers">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Phoebe Okowa</p>
+                                    <p class="cr-note">A professor of international law who argued in 2019 that there was no urgent risk to justify emergency orders. She later became a member of the court, and isn&rsquo;t on the bench that decided this case.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=63" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 63">CR 2019/19</a> p. 63 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p72" data-seat="d4" data-side="d" data-from="ev-hearings-postponed">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Stefan Talmon</p>
+                                    <p class="cr-note">A professor of international law in Bonn who argued for Myanmar in 2022 and 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p73" data-seat="d5" data-side="d" data-from="ev-hearings-postponed" data-gone="ev-the-counter-memorial">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Robert Kolb</p>
+                                    <p class="cr-note">A professor of international law who argued for Myanmar in 2022.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 22">Judgment of 2022 &para; 22</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p74" data-seat="d6" data-side="d" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Alina Miron</p>
+                                    <p class="cr-note">Argued for Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p75" data-seat="d7" data-side="d" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Chiara Cordone</p>
+                                    <p class="cr-note">Argued for Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p76" data-seat="d8" data-side="d" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Leigh Lawrie</p>
+                                    <p class="cr-note">Argued for Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p77" data-seat="d9" data-side="d" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">Sam Blom-Cooper</p>
+                                    <p class="cr-note">Argued for Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p78" data-seat="d10" data-side="d" data-from="ev-the-gambia-opens-2026">
+                                    <p class="cr-role">Counsel</p>
+                                    <p class="cr-name">David Hooper</p>
+                                    <p class="cr-note">Argued for Myanmar in 2026.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p79" data-seat="w1" data-side="p" data-at="ev-an-expert-in-public" data-in="ev-an-expert-in-public">
+                                    <p class="cr-role">Expert witness</p>
+                                    <p class="cr-name">Michael Newton</p>
+                                    <p class="cr-note">A professor called by The Gambia as an expert, heard in public. His written reports stood as his evidence. Myanmar cross-examined him, and six judges questioned him.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206037" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the hearings of January 12 to 29, 2026, opens the document">ICJ photographs, Jan 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="stand" data-at="ev-witnesses-behind-closed-doors" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Witnesses MN and NJ</p>
+                                    <p class="cr-note">Called by The Gambia: MN, from Maung Nu, in the morning, and NJ, from Chut Pyin, in the afternoon, both cross-examined by Myanmar. A closed sitting: only the judges, the court&rsquo;s staff, the interpreters, the technicians and the two delegations were in the room. The witness waited outside the Great Hall before and after, and is named here only by the pseudonym the court gave.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=22" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 50">Judgment &para; 50</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=22" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 51">Judgment &para; 51</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a2" data-zone="stand" data-at="ev-an-expert-in-public" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Witness MS, then the expert</p>
+                                    <p class="cr-note">Witness MS, from Min Gyi, called by The Gambia, in the morning, in closed session. In the afternoon, in public, Professor Michael Newton.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="stand" data-at="ev-myanmars-witness" data-always>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Witness M1</p>
+                                    <p class="cr-note">Called by Myanmar, testifying in Burmese about ARSA&rsquo;s attack at Kha Maung Seik. A closed sitting: only the judges, the court&rsquo;s staff, the interpreters, the technicians and the two delegations were in the room. The witness waited outside the Great Hall before and after, and is named here only by the pseudonym the court gave.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=21" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 48">Judgment &para; 48</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 88">Judgment &para; 88</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="gallery" data-at="ev-witnesses-behind-closed-doors ev-myanmars-witness" data-always>
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Shut out</p>
+                                    <p class="cr-note">These were closed sittings, held to protect the witnesses. The public and the press weren&rsquo;t allowed in. The records of them were made public afterward, with anything that could identify a witness kept out.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=22" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 50">Judgment &para; 50</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=23" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 57">Judgment &para; 57</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a5" data-zone="gallery" data-at="ev-an-expert-in-public" data-always>
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Shut out, then let in</p>
+                                    <p class="cr-note">Closed in the morning for Witness MS, open in the afternoon for the expert.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a6" data-zone="p" data-at="ev-aung-san-suu-kyi-answers" data-always>
+                                    <p class="cr-role">The Gambia&rsquo;s table</p>
+                                    <p class="cr-name">Also on its list</p>
+                                    <p class="cr-note">The Gambia&rsquo;s delegation on December 11, 2019 also listed officials of the Organisation of Islamic Cooperation, among them an Assistant Secretary General, as well as Rohingya advisers. Myanmar later argued the OIC was the real party bringing the case.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=2" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 2">CR 2019/19</a> pp. 2&ndash;8 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=19" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 36">Judgment of 2022 &para; 36</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a7" data-zone="bench" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">In order of precedence</p>
+                                    <p class="cr-note">Judges are drawn in the court&rsquo;s order of precedence: the president in the middle, the vice-president beside, the others by seniority alternating outward, and the judges ad hoc at the end. That is the rule, not a chart of where each judge sat on the day. There is no jury at this court. The judges decide everything, by majority, each finding by its own vote.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a8" data-zone="bench" data-at="ev-objections-heard" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Some here, some on screen</p>
+                                    <p class="cr-note">The 2022 hearings were hybrid: some judges sat in the Great Hall and others joined by video link. The record read for these pages doesn&rsquo;t say which, so no judge is marked either way.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 21">Judgment of 2022 &para; 21</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a9" data-zone="bench" data-at="ev-the-emergency-order" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">The emergency order</p>
+                                    <p class="cr-note">All seventeen judges voted for every measure. Whether the order was read out at a public sitting isn&rsquo;t in the papers read for these pages.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20200123-ORD-01-00-EN.pdf#page=27" target="_blank" rel="noopener" aria-label="The court’s order of January 23, 2020, on provisional measures, opens the document at paragraph 86">Order of 2020 &para; 86</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a10" data-zone="bench" data-when="paper">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Deciding on paper</p>
+                                    <p class="cr-note">The judges are in the case, but this step was taken in writing, or happened outside the court. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a11" data-zone="bench" data-at="ev-the-reply" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Between benches</p>
+                                    <p class="cr-note">The court&rsquo;s membership changed in February 2024 and again in 2025. This page draws the bench only as it sat in this case: in 2019 and 2020, in 2022, and from the 2026 hearings on.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a12" data-zone="r" data-when="paper">
+                                    <p class="cr-role">The Registrar</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the Registrar sits at a public sitting, beside the bench. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a13" data-zone="stand" data-when="court">
+                                    <p class="cr-role">The lectern</p>
+                                    <p class="cr-name">For the lawyers</p>
+                                    <p class="cr-note">Where each side&rsquo;s agent and lawyers stand to speak, facing the bench, and in 2026 where witnesses and the expert answered questions.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a14" data-zone="stand" data-when="paper">
+                                    <p class="cr-role">The lectern</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Where the lawyers speak at a hearing. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a15" data-zone="p" data-when="paper">
+                                    <p class="cr-role">The Gambia&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where The Gambia&rsquo;s delegation sits at a hearing. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a16" data-zone="d" data-when="paper">
+                                    <p class="cr-role">Myanmar&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Myanmar&rsquo;s delegation sits at a hearing. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a17" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">The <a class="term" href="#t-verbatim-record" data-term="t-verbatim-record" title="Verbatim record: The court’s word-for-word transcript of a sitting, numbered CR for compte rendu. A sitting held in English and French has both on the page.">verbatim records</a> list the bench and the two delegations and say nothing about who watched, so these seats are drawn empty. The court streams its public sittings.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a18" data-zone="gallery" data-when="paper">
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Not in use</p>
+                                    <p class="cr-note">Seats for the public, the press and diplomats at a public sitting. Nothing was heard in court on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a19" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judges sit, along one long bench. Fifteen judges sit on every case here, joined by a judge ad hoc for each country that has none of its own. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a20" data-zone="r" data-before>
+                                    <p class="cr-role">The Registrar</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the head of the court&rsquo;s staff sits at a public sitting. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a21" data-zone="stand" data-before>
+                                    <p class="cr-role">The lectern</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the lawyers stand to speak. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a22" data-zone="p" data-before>
+                                    <p class="cr-role">The Gambia&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the country that brings the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a23" data-zone="d" data-before>
+                                    <p class="cr-role">Myanmar&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the country answering the case sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a24" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the public and the press. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +934,23 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-the-gambia-opens" data-kind="court"><span class="cr-sit-d">Dec 10, 2019</span> <span class="cr-sit-t">The Gambia&rsquo;s first round, from 10 a.m., President Yusuf presiding.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191210-ORA-01-00-BI.pdf" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 10, 2019, CR 2019/18, opens the document">CR 2019/18</a></span></li>
+                            <li data-at="ev-aung-san-suu-kyi-answers" data-kind="court"><span class="cr-sit-d">Dec 11, 2019</span> <span class="cr-sit-t">Myanmar&rsquo;s first round, from 10 a.m. Aung San Suu Kyi spoke first, then William Schabas, Christopher Staker and Phoebe Okowa.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=12" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 12">CR 2019/19</a> pp. 12, <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=21" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 21">21</a>, <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=40" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 40">40</a>, <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191211-ORA-01-00-BI.pdf#page=63" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 11, 2019, CR 2019/19, opens the document at page 63">63</a></span></li>
+                            <li data-at="ev-the-second-round-2019" data-kind="court"><span class="cr-sit-d">Dec 12, 2019</span> <span class="cr-sit-t">Two sittings: The Gambia&rsquo;s second round at 10 a.m., Myanmar&rsquo;s at 4:30 p.m.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191212-ORA-01-00-BI.pdf" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 12, 2019, morning, CR 2019/20, opens the document">CR 2019/20</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20191212-ORA-02-00-BI.pdf" target="_blank" rel="noopener" aria-label="The verbatim record of the public sitting of December 12, 2019, afternoon, CR 2019/21, opens the document">CR 2019/21</a></span></li>
+                            <li data-at="ev-objections-heard" data-kind="court"><span class="cr-sit-d">Feb 21&ndash;28, 2022</span> <span class="cr-sit-t">Four sittings on Myanmar&rsquo;s objections, Feb 21 and 23 at 1:30 p.m., Feb 25 and 28 at 3 p.m., President Donoghue presiding, some judges in the hall and others by video.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=12" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 21">Judgment of 2022 &para; 21</a></span></li>
+                            <li data-at="ev-the-objections-fail" data-kind="court"><span class="cr-sit-d">Jul 22, 2022</span> <span class="cr-sit-t">The judgment on the objections, read in open court as every judgment is.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20220722-JUD-01-00-EN.pdf#page=40" target="_blank" rel="noopener" aria-label="The court’s judgment of July 22, 2022, on Myanmar’s objections, opens the document at paragraph 115">Judgment of 2022 &para; 115</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/statute" target="_blank" rel="noopener" aria-label="The Statute of the International Court of Justice, whose Article 58 says a judgment is read in open court, opens in a new tab">ICJ Statute, Art. 58</a></span></li>
+                            <li data-at="ev-the-gambia-opens-2026" data-kind="court"><span class="cr-sit-d">Jan 12&ndash;15, 2026</span> <span class="cr-sit-t">The Gambia&rsquo;s first round, six sittings, President Iwasawa presiding.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></span></li>
+                            <li data-at="ev-myanmar-answers-2026" data-kind="court"><span class="cr-sit-d">Jan 16&ndash;20, 2026</span> <span class="cr-sit-t">Myanmar&rsquo;s first round, six sittings.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 58">Judgment &para; 58</a></span></li>
+                            <li data-at="ev-witnesses-behind-closed-doors" data-kind="court"><span class="cr-sit-d">Jan 21, 2026</span> <span class="cr-sit-t">Two closed sittings: Witness MN in the morning, Witness NJ in the afternoon.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=22" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 50">Judgment &para; 50</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a></span></li>
+                            <li data-at="ev-an-expert-in-public" data-kind="court"><span class="cr-sit-d">Jan 22, 2026</span> <span class="cr-sit-t">Witness MS in a closed sitting at 10 a.m., then Professor Michael Newton in public from 3 to 4:15 p.m.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/multimedia/206037" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the hearings of January 12 to 29, 2026, opens the document">ICJ photographs, Jan 2026</a></span></li>
+                            <li data-at="ev-myanmars-witness" data-kind="court"><span class="cr-sit-d">Jan 23, 2026</span> <span class="cr-sit-t">Witness M1, called by Myanmar, in a closed sitting at 10 a.m.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=24" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 60">Judgment &para; 60</a></span></li>
+                            <li data-at="ev-the-gambia-closes" data-kind="court"><span class="cr-sit-d">Jan 26&ndash;27, 2026</span> <span class="cr-sit-t">The Gambia&rsquo;s second round, three sittings, ending with its final submissions.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=31" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 63">Judgment &para; 63</a></span></li>
+                            <li data-at="ev-myanmar-closes" data-kind="court"><span class="cr-sit-d">Jan 28&ndash;29, 2026</span> <span class="cr-sit-t">Three more sittings, ending with Myanmar&rsquo;s final submissions on the afternoon of the 29th.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/case/178/oral-proceedings" target="_blank" rel="noopener" aria-label="The court’s list of every sitting in the case, with its verbatim record, opens the document">ICJ, list of sittings</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=31" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 63">Judgment &para; 63</a></span></li>
+                            <li data-at="ev-the-judgment" data-kind="court"><span class="cr-sit-d">Nov 19, 2026</span> <span class="cr-sit-t">The judgment read at a public sitting: the operative clause by President Iwasawa in English and by the Registrar in French.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.icj-cij.org/multimedia/206571" target="_blank" rel="noopener" aria-label="The court’s photographs and video of the reading of the judgment, November 19, 2026, opens the document">ICJ photographs, Nov 19, 2026</a></span></li>
                         </ol>
                     </div>
                 </div>
@@ -360,25 +981,25 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court&rsquo;s own papers: its page for the case, which is No. 178 on its <a class="term" href="#t-general-list" data-term="t-general-list" title="General List: The court’s numbered list of its cases. This one is No. 178.">General List</a>; its <a class="term" href="#t-judgment" data-term="t-judgment" title="Judgment: The court’s decision on the case, with its reasons. Each finding in it is voted on separately.">judgment</a> of November 19, 2026, read in full through Courthouse News&rsquo;s copy; its judgment of July 22, 2022 and its order of January 23, 2020; the <a class="term" href="#t-verbatim-record" data-term="t-verbatim-record" title="Verbatim record: The court’s word-for-word transcript of a sitting, numbered CR for compte rendu. A sitting held in English and French has both on the page.">record</a> of the sitting of December 11, 2019; and Vice-President Sebutinde&rsquo;s <a class="term" href="#t-dissent" data-term="t-dissent" title="Dissenting opinion: A judge’s written reasons for voting against what the majority decided.">dissenting opinion</a>. Where the views give each side&rsquo;s argument, it&rsquo;s as the court&rsquo;s judgments record it.</p>
+                        <p>The other fifteen <a class="term" href="#t-separate-opinion" data-term="t-separate-opinion" title="Separate opinion: A judge’s own written reasons, added to a decision. A judge who voted with the majority can write one to explain or to disagree in part.">opinions</a> and <a class="term" href="#t-declaration" data-term="t-declaration" title="Declaration: A short note a judge adds to a decision, usually on a single point.">declarations</a>, among them the joint dissent of the six judges who voted against the genocide finding, haven&rsquo;t been read yet, and neither have the written pleadings or the records of the 2026 hearings. The court&rsquo;s site keeps them from being fetched from here.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.icj-cij.org/case/178" target="_blank" rel="noopener" aria-label="The court’s own page for the case, with every document it has published, opens the document">ICJ, case 178</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646">Judgment &para; 646</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-02-en.pdf" target="_blank" rel="noopener" aria-label="The dissenting opinion of Vice-President Sebutinde, November 19, 2026, opens the document">Sebutinde dissent</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s own page for the case, which is No. 178 on its <a class="term" href="#t-general-list" data-term="t-general-list" title="General List: The court’s numbered list of its cases. This one is No. 178.">General List</a>, and from its judgment of November 19, 2026. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.icj-cij.org/case/178" target="_blank" rel="noopener" aria-label="International Court of Justice, the page for case 178, opens in a new tab">ICJ, case 178</a></p>
+                        <h3>Thirteen findings, by different votes</h3>
+                        <p>Fifteen judges of the <a class="term" href="#t-icj" data-term="t-icj" title="International Court of Justice: The United Nations’ highest court, in The Hague. It hears cases between countries, not people.">International Court of Justice</a> sat: thirteen of its own members and one <a class="term" href="#t-judge-ad-hoc" data-term="t-judge-ad-hoc" title="Judge ad hoc: A judge a country picks to sit on its own case when no judge from it is on the court. Each side here picked one.">judge ad hoc</a> for each side, Navanethem Pillay for The Gambia and Claus Kress for Myanmar. Each finding was voted on by itself.</p>
+                        <p>Nine to six, Myanmar committed genocide against the Rohingya in northern Rakhine State, and failed to prevent genocide by people acting alongside its forces. Fourteen to one, it did not directly and publicly incite genocide. Eleven to four, it failed to punish genocide, and broke the <a class="term" href="#t-provisional-measures" data-term="t-provisional-measures" title="Provisional measures: Emergency orders the court can give while a case goes on. It gave Myanmar some on January 23, 2020.">provisional measures</a> of 2020 by not keeping the evidence safe. Thirteen to two, it must investigate and prosecute those suspected.</p>
+                        <p>Ten to five, Myanmar owes <a class="term" href="#t-reparation" data-term="t-reparation" title="Reparation: Making good the harm a country has done: putting things back where it can, and paying compensation where it can’t.">reparation</a> to the Rohingya. The court will set how much itself, after a report Myanmar must send within two years.</p>
+                        <p>It&rsquo;s the first time the court has found that a country committed genocide. In 2007 it found that Serbia hadn&rsquo;t committed genocide in Bosnia, and in 2015 it rejected the genocide claims Croatia and Serbia brought against each other. Those were the only two genocide cases brought here in the treaty&rsquo;s first sixty years.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=187" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 646, the operative part">Judgment</a> para. 646 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-00-en.pdf#page=14" target="_blank" rel="noopener" aria-label="The court’s judgment of November 19, 2026, opens the document at paragraph 7">Judgment</a> para. 7 &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/91/091-20070226-JUD-01-00-EN.pdf#page=198" target="_blank" rel="noopener" aria-label="The court’s judgment of February 26, 2007 in Bosnia and Herzegovina v. Serbia and Montenegro, its first genocide case, opens the document at paragraph 471">Bosnia v. Serbia, 2007, &para; 471</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/118/118-20150203-JUD-01-00-EN.pdf#page=154" target="_blank" rel="noopener" aria-label="The court’s judgment of February 3, 2015 in Croatia v. Serbia, its second genocide case, opens the document at page 154">Croatia v. Serbia, 2015, &para; 524</a> &middot; <a class="cite-doc" href="https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-jud-01-02-en.pdf#page=25" target="_blank" rel="noopener" aria-label="The dissenting opinion of Vice-President Sebutinde, November 19, 2026, opens the document at paragraph 84">Sebutinde dissent &para; 84</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The court found Myanmar, the country, responsible. That isn&rsquo;t a criminal conviction of any person, and cases against people, in other courts, are left out.</p>
+                        <p>Six judges voted against the genocide finding. The views set out their reasons beside the majority&rsquo;s, from Vice-President Sebutinde&rsquo;s opinion, which describes the joint dissent of all six. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -439,24 +1060,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 15, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Application of the Convention on the Prevention and Punishment of the Crime of Genocide (The Gambia v. Myanmar), General List No. 178 (I.C.J.)</p>
+                <p class="foot-cite">Application of the Convention on the Prevention and Punishment of the Crime of Genocide (The Gambia v. Myanmar: 11 States intervening), Judgment of November 19, 2026, General List No. 178 (I.C.J.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -464,12 +1083,89 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. This is a court between countries, so a few of its words are its own.</p>
+
+                <p class="gloss-s">The court</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-icj">International Court of Justice</dt><dd>The United Nations&rsquo; highest court, in The Hague. It hears cases between countries, not people.</dd></div>
+                    <div><dt id="t-agent">Agent</dt><dd>The official who represents a country before the court and speaks for it.</dd></div>
+                    <div><dt id="t-judge-ad-hoc">Judge ad hoc</dt><dd>A judge a country picks to sit on its own case when no judge from it is on the court. Each side here picked one.</dd></div>
+                    <div><dt id="t-dissent">Dissenting opinion</dt><dd>A judge&rsquo;s written reasons for voting against what the majority decided.</dd></div>
+                    <div><dt id="t-separate-opinion">Separate opinion</dt><dd>A judge&rsquo;s own written reasons, added to a decision. A judge who voted with the majority can write one to explain or to disagree in part.</dd></div>
+                    <div><dt id="t-declaration">Declaration</dt><dd>A short note a judge adds to a decision, usually on a single point.</dd></div>
+                    <div><dt id="t-registrar">Registrar</dt><dd>The head of the court&rsquo;s staff. Sits with the judges at a hearing, keeps the record, and reads the court&rsquo;s decisions aloud in French after the president reads them in English.</dd></div>
+                    <div><dt id="t-counsel">Counsel</dt><dd>The lawyers who argue for a country, under its agent. Many are professors of international law from other countries.</dd></div>
+                    <div><dt id="t-verbatim-record">Verbatim record</dt><dd>The court&rsquo;s word-for-word transcript of a sitting, numbered CR for compte rendu. A sitting held in English and French has both on the page.</dd></div>
+                    <div><dt id="t-closed-sitting">Closed sitting</dt><dd>A sitting with the public and press kept out. Here the court held four, to hear witnesses whose names it kept secret.</dd></div>
+                    <div><dt id="t-pseudonym">Pseudonym</dt><dd>A name the court gives a witness to protect them. Here letters: MN, NJ, MS and M1.</dd></div>
+                    <div><dt id="t-expert-witness">Expert witness</dt><dd>Someone called for what they know about a subject, not for what they saw. Their written reports stand as their evidence, and the other side can question them on it.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions put to a witness by the side that didn&rsquo;t call them.</dd></div>
+                    <div><dt id="t-video-link">Hybrid hearing</dt><dd>A hearing with some judges and lawyers in the room and the rest joining by video, as the court did during the pandemic.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-general-list">General List</dt><dd>The court&rsquo;s numbered list of its cases. This one is No. 178.</dd></div>
+                    <div><dt id="t-application">Application</dt><dd>The paper a country files to start a case at this court.</dd></div>
+                    <div><dt id="t-genocide-convention">Genocide Convention</dt><dd>The 1948 treaty that defines genocide as acts meant to destroy, in whole or in part, a national, ethnic, racial or religious group, and binds the countries that join it to prevent and punish it.</dd></div>
+                    <div><dt id="t-judgment">Judgment</dt><dd>The court&rsquo;s decision on the case, with its reasons. Each finding in it is voted on separately.</dd></div>
+                    <div><dt id="t-memorial">Memorial</dt><dd>The first full written case of the country that sued: its facts, its law and its evidence.</dd></div>
+                    <div><dt id="t-counter-memorial">Counter-Memorial</dt><dd>The other country&rsquo;s full written answer to the memorial.</dd></div>
+                    <div><dt id="t-reply-rejoinder">Reply and Rejoinder</dt><dd>A second round of written pleadings, one each, when the court allows it: the country that sued answers the counter-memorial, then the other country has the last word in writing.</dd></div>
+                    <div><dt id="t-preliminary-objection">Preliminary objection</dt><dd>An argument that the court can&rsquo;t or shouldn&rsquo;t hear a case at all, decided before anything else. While it is pending the rest of the case waits.</dd></div>
+                    <div><dt id="t-reservation">Reservation</dt><dd>A country&rsquo;s statement, when it joins a treaty, that one part of the treaty won&rsquo;t bind it.</dd></div>
+                    <div><dt id="t-note-verbale">Note verbale</dt><dd>A formal, unsigned letter from one government to another.</dd></div>
+                    <div><dt id="t-operative-clause">Operative clause</dt><dd>The numbered findings at the end of a judgment, the part that binds. Each has its own vote, and the president reads it aloud.</dd></div>
+                    <div><dt id="t-report">Report to the court</dt><dd>Here, the account Myanmar had to send every six months of what it was doing to obey the 2020 order. It sent thirteen.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-provisional-measures">Provisional measures</dt><dd>Emergency orders the court can give while a case goes on. It gave Myanmar some on January 23, 2020.</dd></div>
+                    <div><dt id="t-intervention">Intervention</dt><dd>Another country joining a case to give its view on what a treaty means. Eleven did here.</dd></div>
+                    <div><dt id="t-reparation">Reparation</dt><dd>Making good the harm a country has done: putting things back where it can, and paying compensation where it can&rsquo;t.</dd></div>
+                    <div><dt id="t-jurisdiction">Jurisdiction</dt><dd>The court&rsquo;s power to decide a case. Here it comes from Article IX of the Genocide Convention, which sends disputes between its parties to this court.</dd></div>
+                    <div><dt id="t-admissible">Admissible</dt><dd>Fit to be heard. A court can have jurisdiction and still find a case inadmissible, for example because the wrong country brought it.</dd></div>
+                    <div><dt id="t-standing">Standing</dt><dd>A country&rsquo;s right to bring a particular case. Myanmar said The Gambia had none, because the harm wasn&rsquo;t done to The Gambia.</dd></div>
+                    <div><dt id="t-erga-omnes">Owed to every party</dt><dd>A treaty duty every country that joined is owed by every other, so any of them can ask the court to enforce it. The court&rsquo;s Latin for it is erga omnes partes.</dd></div>
+                    <div><dt id="t-plausible">Plausible</dt><dd>The low bar for an emergency order: are the rights a country claims ones it could have under the treaty? It isn&rsquo;t a finding that anything happened.</dd></div>
+                    <div><dt id="t-time-limit">Time-limit</dt><dd>The date the court sets for a written pleading. Either side can ask for more time.</dd></div>
+                    <div><dt id="t-res-judicata">Res judicata</dt><dd>A matter decided for good. Neither side can argue it again in the same case, so the coming phase on compensation starts from this judgment.</dd></div>
+                </dl>
+
+                <p class="gloss-s">What genocide takes</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-protected-group">Protected group</dt><dd>A national, ethnic, racial or religious group, the only kinds the Genocide Convention covers. The court found the Rohingya are an ethnic group.</dd></div>
+                    <div><dt id="t-acts-of-genocide">The acts</dt><dd>The five things the treaty lists, from (a) to (e): killing members of the group; causing them serious bodily or mental harm; inflicting conditions of life meant to destroy it; measures to stop births in it; and taking its children. Lawyers call this part actus reus.</dd></div>
+                    <div><dt id="t-genocidal-intent">Genocidal intent</dt><dd>The intent to destroy the group, in whole or in part, as such. It is what separates genocide from other mass crimes, and it is the hardest part to prove. Lawyers call it dolus specialis.</dd></div>
+                    <div><dt id="t-substantial-part">Substantial part</dt><dd>When the intent is to destroy part of a group, the part has to be big enough to matter to the group as a whole. Here the court took the roughly 815,000 Rohingya of northern Rakhine State.</dd></div>
+                    <div><dt id="t-only-reasonable-inference">Only reasonable inference</dt><dd>The test when intent is shown by what was done rather than by an order or a plan: genocide has to be the only reasonable way to explain the evidence. If another explanation is reasonable, intent isn&rsquo;t proved.</dd></div>
+                    <div><dt id="t-fully-conclusive">Fully conclusive</dt><dd>How sure the court has to be before it finds genocide. It must be &ldquo;fully convinced,&rdquo; a higher bar than for most claims between countries.</dd></div>
+                    <div><dt id="t-burden-of-proof">Burden of proof</dt><dd>Which side has to prove a fact. Here it was on The Gambia, as the country making the claim.</dd></div>
+                    <div><dt id="t-incitement">Direct and public incitement</dt><dd>Openly urging people to commit genocide. It is a crime under the treaty even if nobody acts on it.</dd></div>
+                    <div><dt id="t-duty-to-prevent">Duty to prevent</dt><dd>A country&rsquo;s duty to use the means it has to stop genocide once it knows, or should know, there is a serious risk of it. It is breached by failing to try, not by failing to succeed.</dd></div>
+                    <div><dt id="t-duty-to-punish">Duty to punish</dt><dd>A country&rsquo;s duty to investigate genocide and the related crimes, try the people responsible, and punish them.</dd></div>
+                    <div><dt id="t-clearance-operations">Clearance operations</dt><dd>Myanmar&rsquo;s term for the military&rsquo;s operations in northern Rakhine State in 2016 and 2017, which it said were against insurgents.</dd></div>
+                    <div><dt id="t-ffm">Fact-Finding Mission</dt><dd>The Independent International Fact-Finding Mission on Myanmar, set up by the UN Human Rights Council in 2017. Its reports were the backbone of The Gambia&rsquo;s evidence.</dd></div>
+                    <div><dt id="t-iimm">Investigative Mechanism</dt><dd>The Independent Investigative Mechanism for Myanmar, set up by the UN in 2018 to gather evidence for criminal cases.</dd></div>
+                </dl>
+
+                <p class="gloss-s">What Myanmar owes</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-cessation">Cessation</dt><dd>Stopping a breach that is still going on. Here: passing a full genocide law, and investigating and prosecuting.</dd></div>
+                    <div><dt id="t-non-repetition">Guarantees of non-repetition</dt><dd>Steps that make it less likely to happen again, like reform of the security forces.</dd></div>
+                    <div><dt id="t-restitution">Restitution</dt><dd>Putting things back as they were where that is possible: letting people return home, returning property.</dd></div>
+                    <div><dt id="t-compensation">Compensation</dt><dd>Money for harm that can&rsquo;t be undone. The court will set how much in a later phase.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-ordered">Ordered</dt><dd>The court ordered what the card describes.</dd></div>
+                    <div><dt id="t-rejected">Rejected</dt><dd>The court said no to the request or objection on this card.</dd></div>
+                    <div><dt id="t-admitted">Admitted</dt><dd>The court let the countries on this card join the case.</dd></div>
+                    <div><dt id="t-extended">Extended</dt><dd>The court moved a deadline later, at a side&rsquo;s request.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The court heard the two sides in public, and the case went on.</dd></div>
+                    <div><dt id="t-found">Found</dt><dd>The court found in The Gambia&rsquo;s favor on what the card describes.</dd></div>
                 </dl>
             </div>
         </details>
