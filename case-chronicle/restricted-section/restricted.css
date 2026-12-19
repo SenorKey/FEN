@@ -395,6 +395,14 @@ body::after {
    leather has, and it falls to the left: the lantern is on the right. */
 
 .bk-old .sp {
+  /* The hub sets a spine in three panels. These keep the single column
+     they were drawn in, because the damage was drawn round the
+     lettering where that column puts it. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 0 14px;
   background: none;
   box-shadow: none;
   isolation: isolate;
@@ -521,6 +529,11 @@ body::after {
      it: one of these has lost the leather its number was on. */
   margin-top: auto;
   margin-bottom: auto;
+  max-inline-size: 56%;
+  /* The size the damage was drawn round, which is smaller than the
+     hub's. */
+  font-size: calc(17.6px * var(--bk-scale, 1));
+  line-height: inherit;
   color: var(--gilt);
   letter-spacing: 0.035em;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
@@ -547,7 +560,9 @@ body::after {
   font-variation-settings: 'opsz' 14, 'SOFT' 0, 'WONK' 0;
   font-weight: 600;
   font-size: calc(0.8rem * var(--bk-scale, 1));
+  line-height: inherit;
   letter-spacing: 0.12em;
+  margin-right: 0;
   color: var(--gilt-dim);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
 }
@@ -587,7 +602,6 @@ body::after {
   top: 31%;
   max-inline-size: none;
   writing-mode: horizontal-tb;
-  transform: none;
   font-variation-settings: 'opsz' 14, 'SOFT' 0, 'WONK' 0;
   /* Not below nine pixels, whatever the rail is scaled to: this is the
      one line on the shelf a phone cannot make bigger by turning. */

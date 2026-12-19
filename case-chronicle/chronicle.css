@@ -1420,14 +1420,19 @@ body::after {
   color: inherit;
 }
 
+/* Three panels, divided where the raised bands divide the cloth: the
+   mark in the head one, the name in the long one, the number in the
+   tail one. Each is set in the dead middle of its own panel, so what is
+   in one cannot push what is in another off it. The bands are drawn
+   from the same measure. */
 .sp {
+  --panel: 15%;
+
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template: var(--panel) minmax(0, 1fr) var(--panel) / minmax(0, 1fr);
+  place-items: center;
   height: 100%;
-  padding: 17px 0 14px;
   background-color: var(--bind);
   /* The round of the spine. A flat rectangle reads as a card; the same
      rectangle with the light falling away at both edges reads as a
@@ -1454,8 +1459,8 @@ body::after {
   position: absolute;
   left: 0;
   right: 0;
-  top: 15%;
-  height: 70%;
+  top: var(--panel);
+  bottom: var(--panel);
   pointer-events: none;
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0 1px,
@@ -1484,36 +1489,51 @@ body::after {
 .sp-name {
   position: relative;
   z-index: 2;
-  writing-mode: sideways-lr;
+  /* Down the spine, head to tail: the American way round, and the one
+     that leaves a title right way up when the book is laid flat. */
+  writing-mode: vertical-rl;
+  /* Every mark turned with the letters. Left to itself an apostrophe
+     stands upright here, and comes away from its word. */
+  text-orientation: sideways;
   font-family: var(--display);
   font-weight: 600;
   font-variation-settings: 'opsz' 36, 'SOFT' 0, 'WONK' 0;
   /* Stamped at the size the volume is actually printed at, so a rail
-     shrunk to fit a phone keeps its proportions. */
-  font-size: calc(1.1rem * var(--bk-scale, 1));
+     shrunk to fit a phone keeps its proportions. In px, as the volume
+     is: set in rem, a reader's larger default text grew the name and
+     not the book, and the longest ran off the cloth. The plate says
+     the name again at whatever size the reader asked for.
+     One size for the whole shelf, or it stops being a set, and this is
+     about as large as the longest name on one line can take before it
+     crowds the bands. */
+  font-size: calc(21px * var(--bk-scale, 1));
+  /* Its own, or it takes the body's, which is for paragraphs: two lines
+     that far apart read as two names and reach for both edges. */
+  line-height: 1.2;
   letter-spacing: 0.01em;
   /* A name too long for one line takes two, which is what a binder
-     does with it. In sideways-lr the inline axis is the height of the
+     does with it. In vertical-rl the inline axis is the height of the
      spine and lines stack across its width, so shrinking lets it wrap
      and min-height: 0 is what allows a flex item to be shrunk below
      its own content in the first place. Read with the head tilted
-     left, the leftmost line is the upper one — the right way round.
+     right, the rightmost line is the upper one — the right way round.
      Lines are balanced rather than filled: two even lines read better
-     on a spine than a full one above a single word. */
+     on a spine than a full one above a single word. The markup ties
+     "v." to the party after it, so every name turns at the same place. */
   white-space: normal;
   text-align: center;
   text-wrap: balance;
   flex: 0 1 auto;
   min-height: 0;
   /* The binder's rule, and the thing that actually decides it: no stamp
-     runs more than this much of the spine it is on. Without a ceiling a
-     long name only wraps once it has run out of spine, which is far too
+     runs more than this much of the panel it is in. Without a ceiling a
+     long name only wraps once it has run out of panel, which is far too
      late — it reads as a thin stripe of lettering beside names half its
      length. With one, anything long enough to look wrong takes two
      lines and the rail stamps evenly. A proportion rather than a
      measurement, so it holds on any volume and names no case. */
   max-block-size: 100%;
-  max-inline-size: 56%;
+  max-inline-size: 87%;
   color: var(--stamp);
   /* Blind-stamped rather than foiled: pressed into the cloth, so the
      light catches below the stroke and the shadow sits above it. Gold
@@ -1527,23 +1547,25 @@ body::after {
   font-variation-settings: 'opsz' 36, 'SOFT' 0, 'WONK' 1;
 }
 
-/* Safari only learned sideways-lr in 18.4. The fallback is the same
-   letters turned the same way round, by the long road. */
-@supports not (writing-mode: sideways-lr) {
-  .sp-name {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-  }
-}
-
 .sp-vol {
   font-family: var(--mono);
-  font-size: calc(0.64rem * var(--bk-scale, 1));
+  font-size: calc(10.24px * var(--bk-scale, 1));
+  line-height: 1;
   letter-spacing: 0.14em;
+  /* The space is added after every letter, the last one too, and would
+     be centred along with them. */
+  margin-right: -0.14em;
   color: var(--stamp-dim);
 }
 
-/* The pips are drawn for ink on stock. On cloth they have to invert. */
+/* The pips are drawn for ink on stock. On cloth they have to invert.
+   They are also drawn to stand before a line of words, and the space
+   they keep for it is what used to push them off the middle here. */
+.sp .pip {
+  display: block;
+  margin: 0;
+}
+
 .sp .pip-open {
   background: rgba(239, 233, 220, 0.8);
   box-shadow: 0 0 0 3px rgba(239, 233, 220, 0.2);
