@@ -145,12 +145,12 @@
   --d-edge: rgba(70, 95, 117, 0.4);
 
   /* ── The bindings ──
-     A fourth family, and the only one here with no argument to carry.
-     The two side inks and the court's sepia are spoken for, so the
-     volumes on the hub are bound in cloth instead: the stock itself,
-     driven down towards the ink. They tell one case from another on a
-     shelf and they mean nothing else, which is why they are numbered
-     rather than named, and the next case written takes the next one.
+     A fourth family, and the only one here with no argument to carry:
+     the stock itself, driven down towards the ink. The volumes on the
+     hub were bound in these until Dec 21, 2026, when each written one
+     was given a cover of its own (see "the covers", by the shelf). Two
+     are still worn elsewhere, the second by the old door's unlock label
+     and the sixth by the cloth of a TLDR's inner strips, so they stay.
 
      Plain boards for a volume nobody has written yet. */
   --bind-1: #574531;
@@ -1610,6 +1610,466 @@ body::after {
 .bk-unbound .sp .pip-open {
   background: rgb(var(--ink-rgb) / 0.46);
   box-shadow: 0 0 0 3px rgb(var(--shade-rgb) / 0.1);
+}
+
+/* ── the made book ──
+
+   Since Dec 21, 2026 every volume on the hub's shelves, written or
+   not, is drawn with the four things that say "bound book" at a
+   glance (Key picked them from sketches the same day):
+
+     the joints   the groove down each side where the spine meets a
+                  board, a dark line with the lit wall of the groove
+                  beside it, pressed into the spine's own light;
+     the bands    a pair of raised ridges at head and at tail, lit on
+                  top and shadowed under, a hair proud of both sides;
+     the corners  rounded, as cloth over board rounds, the head a
+                  little more than the foot that stands on the board;
+     the wear     a little, and more the longer ago the case began:
+                  rubbed head and foot, rubbed corners, scuffs.
+
+   Only the hub's shelves: the Restricted Section's volumes are drawn
+   another way and carry wear of their own. Everything is measured in
+   px at the volume's own scale, so a narrow screen shrinks it with
+   the volume. */
+
+.shelf-tiers .sp {
+  --u: var(--bk-scale, 1);
+  --H: calc(var(--bk-h) * var(--u));
+  /* The end panels, as a length: what --panel is to the grid. */
+  --end: calc(var(--H) * 0.15);
+  /* The round of the spine with the joints in it: from each edge, a
+     strip of board, the dark line of the groove and its lit wall, then
+     the light across the spine as a plain volume always had it. Laid
+     over anything drawn on the cloth, so every cover takes the joints
+     without its drawing knowing. */
+  --round: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.4) 0,
+      rgba(0, 0, 0, 0.2) calc(2.8px * var(--u)),
+      rgba(0, 0, 0, 0.55) calc(2.8px * var(--u)) calc(4px * var(--u)),
+      rgba(255, 255, 255, 0.17) calc(4px * var(--u)) calc(5.2px * var(--u)),
+      rgba(0, 0, 0, 0.04) calc(7px * var(--u)),
+      rgba(255, 255, 255, 0.085) 33%,
+      rgba(255, 255, 255, 0.05) 58%,
+      rgba(0, 0, 0, 0.09) 84%,
+      rgba(255, 255, 255, 0.07) calc(100% - 5.2px * var(--u)) calc(100% - 4px * var(--u)),
+      rgba(0, 0, 0, 0.55) calc(100% - 4px * var(--u)) calc(100% - 2.8px * var(--u)),
+      rgba(0, 0, 0, 0.24) calc(100% - 2.8px * var(--u)),
+      rgba(0, 0, 0, 0.42) 100%);
+  border-radius: calc(4.5px * var(--u)) calc(4.5px * var(--u))
+                 calc(2px * var(--u)) calc(2px * var(--u));
+}
+
+/* Plain boards are pale, so the same groove is pressed in more
+   lightly there. */
+.shelf-tiers .bk-unbound .sp {
+  --round: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.22) 0,
+      rgba(0, 0, 0, 0.1) calc(2.8px * var(--u)),
+      rgba(0, 0, 0, 0.3) calc(2.8px * var(--u)) calc(4px * var(--u)),
+      rgba(255, 255, 255, 0.3) calc(4px * var(--u)) calc(5.2px * var(--u)),
+      rgba(0, 0, 0, 0.02) calc(7px * var(--u)),
+      rgba(255, 255, 255, 0.085) 33%,
+      rgba(255, 255, 255, 0.05) 58%,
+      rgba(0, 0, 0, 0.06) 84%,
+      rgba(255, 255, 255, 0.2) calc(100% - 5.2px * var(--u)) calc(100% - 4px * var(--u)),
+      rgba(0, 0, 0, 0.3) calc(100% - 4px * var(--u)) calc(100% - 2.8px * var(--u)),
+      rgba(0, 0, 0, 0.12) calc(100% - 2.8px * var(--u)),
+      rgba(0, 0, 0, 0.26) 100%);
+  background-image: var(--round);
+}
+
+/* A phone, not a book: rounder at every corner. */
+.shelf-tiers .cover-tiktok .sp {
+  border-radius: calc(10px * var(--u)) calc(10px * var(--u))
+                 calc(6px * var(--u)) calc(6px * var(--u));
+}
+
+/* The bands. Two ridges a pair, each lit on top and shadowed under,
+   and a soft shadow cast below the pair onto the cloth. The light falls
+   from above on both pairs, so the lower pair is the upper one again,
+   not its mirror, and the box is let down a little at the foot to give
+   its shadow room. The round of the spine is laid on the ridges too,
+   since they sit above the cloth's own light. TikTok's phone has a
+   screen where a book has bands. */
+.shelf-tiers .bk:not(.cover-tiktok) .sp::before {
+  --ridge: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.45) 0 calc(1px * var(--u)),
+      rgba(255, 255, 255, 0.3) calc(1px * var(--u)) calc(2.4px * var(--u)),
+      rgba(255, 255, 255, 0.09) calc(2.4px * var(--u)) calc(3.4px * var(--u)),
+      rgba(0, 0, 0, 0.42) calc(3.4px * var(--u)) calc(4.6px * var(--u)),
+      rgba(0, 0, 0, 0.16) calc(4.6px * var(--u)) calc(6px * var(--u)),
+      rgba(0, 0, 0, 0.45) calc(6px * var(--u)) calc(7px * var(--u)),
+      rgba(255, 255, 255, 0.3) calc(7px * var(--u)) calc(8.4px * var(--u)),
+      rgba(255, 255, 255, 0.09) calc(8.4px * var(--u)) calc(9.4px * var(--u)),
+      rgba(0, 0, 0, 0.46) calc(9.4px * var(--u)) calc(10.6px * var(--u)),
+      rgba(0, 0, 0, 0.2) calc(10.6px * var(--u)),
+      rgba(0, 0, 0, 0) calc(14px * var(--u)));
+  --ridge-light: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0) 14%,
+      rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 0.38));
+  left: calc(-1px * var(--u));
+  right: calc(-1px * var(--u));
+  top: calc(var(--panel) - 2px * var(--u));
+  bottom: calc(var(--panel) - 5.4px * var(--u));
+  border-radius: calc(1.5px * var(--u));
+  background:
+    var(--ridge-light) top / 100% calc(10.6px * var(--u)) no-repeat,
+    var(--ridge-light) left 0 bottom calc(3.4px * var(--u)) / 100% calc(10.6px * var(--u)) no-repeat,
+    var(--ridge) top / 100% calc(14px * var(--u)) no-repeat,
+    var(--ridge) bottom / 100% calc(14px * var(--u)) no-repeat;
+}
+
+/* The wear, laid into the layer that carries the tooth of the cloth,
+   so it lightens and darkens the way the cloth does. How much is one
+   number per volume, --wear, from 0 for a case begun this year to 1
+   for one begun seven or more years ago; where it falls is the
+   volume's own: which corners are rubbed and how far (--rub-1 to
+   --rub-4, head left, head right, foot left, foot right, in px), and
+   which patch of the scuff sheet shows (--wear-x, --wear-y). All of it
+   is written into each volume's style by
+   ~/fen-chronicle-shelf/wear.py; a volume with none shows only a
+   little rubbing at head and foot. The whole layer also shows more as
+   a volume ages, the tooth with it: older cloth is rougher too. */
+.shelf-tiers .sp::after {
+  --rub: 255 246 228;
+  --rub-a: calc(0.2 + 0.45 * var(--wear, 0));
+  border-radius: inherit;
+  opacity: calc(0.5 + 0.3 * var(--wear, 0));
+  background-image:
+    /* the head and the foot, where a finger pulls a book from a shelf
+       and where it stands on one */
+    linear-gradient(180deg, rgb(var(--rub) / calc(0.12 + 0.4 * var(--wear, 0))) 0,
+      rgb(var(--rub) / 0) calc(3.5px * var(--u))),
+    linear-gradient(0deg, rgb(var(--rub) / calc(0.08 + 0.32 * var(--wear, 0))) 0,
+      rgb(var(--rub) / 0) calc(3px * var(--u))),
+    /* the corners */
+    radial-gradient(calc(var(--rub-1, 0) * 1px * var(--u)) calc(var(--rub-1, 0) * 1.3px * var(--u)) at 0 0,
+      rgb(var(--rub) / var(--rub-a)), rgb(var(--rub) / 0)),
+    radial-gradient(calc(var(--rub-2, 0) * 1px * var(--u)) calc(var(--rub-2, 0) * 1.3px * var(--u)) at 100% 0,
+      rgb(var(--rub) / var(--rub-a)), rgb(var(--rub) / 0)),
+    radial-gradient(calc(var(--rub-3, 0) * 1px * var(--u)) calc(var(--rub-3, 0) * 1px * var(--u)) at 0 100%,
+      rgb(var(--rub) / var(--rub-a)), rgb(var(--rub) / 0)),
+    radial-gradient(calc(var(--rub-4, 0) * 1px * var(--u)) calc(var(--rub-4, 0) * 1px * var(--u)) at 100% 100%,
+      rgb(var(--rub) / var(--rub-a)), rgb(var(--rub) / 0)),
+    /* the joints, where the book bends every time it is opened */
+    linear-gradient(90deg, rgb(var(--rub) / calc(0.06 + 0.12 * var(--wear, 0))) 0,
+      rgb(var(--rub) / 0) calc(6px * var(--u)),
+      rgb(var(--rub) / 0) calc(100% - 6px * var(--u)),
+      rgb(var(--rub) / calc(0.06 + 0.12 * var(--wear, 0))) 100%),
+    /* scuffs and rubbed patches */
+    url("/case-chronicle/covers/wear.svg?v=20261221a"),
+    /* the tooth, as before */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    calc(220px * var(--u)) calc(700px * var(--u)), auto;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+    calc(var(--wear-x, 0) * 1px * var(--u)) calc(var(--wear-y, 0) * 1px * var(--u)), 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    repeat, repeat;
+}
+
+/* ── the covers ──
+
+   Since Dec 21, 2026 a written volume is not plain cloth but a cover
+   of its own, drawn from the parties and from what the case is about,
+   the way a publisher binds each title in a clothbound series
+   differently. What makes them one series is what every cover keeps:
+   the name at one size down the middle, the status mark in the head,
+   the number in the tail, the bands and the round of the spine. What
+   each one changes is its cloth, the colour of its lettering, a
+   drawing over the cloth, and an ornament round the status mark.
+
+   A cover is a class on the volume, cover-<case>, and nothing in it
+   names a measurement of that volume: the drawings are laid from the
+   spine's own height and width, so shelf.py can still resize a volume
+   and a narrow screen can still shrink the rail. The drawings are in
+   covers/, written by ~/fen-chronicle-shelf/covers.py.
+
+   The rule the drawings keep: the name runs down a column in the
+   middle, a little over a quarter of the spine wide for one line and
+   about half for two, so anything loud goes at the edges and in the
+   two end panels, and anything behind the name stays quiet. A cover
+   lays its drawings under var(--round), which "the made book", above,
+   defines with the joints in it, and works out its places from --u,
+   --H and --end, defined there too. */
+
+/* The ornament round the status mark: centred on it, under it, above
+   the cloth and its bands, the way a stamped or inlaid piece sits on a
+   real binding. */
+.bk[class*="cover-"] .sp-head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--orn-w, 38px) * var(--u));
+  aspect-ratio: var(--orn-ratio, 1);
+  translate: -50% -50%;
+  background: var(--orn, none) center / contain no-repeat;
+}
+
+/* I. Doe v. Bonnell. A civil suit over a video: blue cloth, film
+   running down both edges in pink, a camera lens round the mark. */
+.cover-doe { --bind: #2f4468; }
+
+.cover-doe .sp {
+  --stamp: rgba(251, 228, 235, 0.9);
+  --stamp-dim: rgba(251, 228, 235, 0.62);
+  --orn: url("/case-chronicle/covers/doe-lens.svg?v=20261221a");
+  --orn-w: 40px;
+  background-image: var(--round),
+    url("/case-chronicle/covers/doe-film.svg?v=20261221a"),
+    url("/case-chronicle/covers/doe-film.svg?v=20261221a");
+  background-size: 100% 100%,
+    calc(12px * var(--u)) calc(16px * var(--u)),
+    calc(12px * var(--u)) calc(16px * var(--u));
+  background-position: 0 0,
+    left calc(5px * var(--u)) top 0,
+    right calc(5px * var(--u)) top 0;
+  background-repeat: no-repeat, no-repeat round, no-repeat round;
+}
+
+/* II. Depp v. Heard. Each said the other cost them a part: a pirate
+   captain's, and a part in a film set under the sea. So: ship's
+   planking, kelp rising from the foot, and a brass porthole. */
+.cover-depp { --bind: #6b4529; }
+
+.cover-depp .sp {
+  --stamp: rgba(246, 230, 196, 0.9);
+  --orn: url("/case-chronicle/covers/depp-port.svg?v=20261221a");
+  --orn-w: 40px;
+  background-image: var(--round),
+    url("/case-chronicle/covers/depp-kelp.svg?v=20261221a"),
+    linear-gradient(90deg,
+      transparent calc(33.33% - 1px),
+      rgba(30, 16, 6, 0.62) calc(33.33% - 1px) calc(33.33% + 0.5px),
+      rgba(255, 220, 170, 0.13) calc(33.33% + 0.5px) calc(33.33% + 1.5px),
+      transparent calc(33.33% + 1.5px) calc(66.67% - 1px),
+      rgba(30, 16, 6, 0.62) calc(66.67% - 1px) calc(66.67% + 0.5px),
+      rgba(255, 220, 170, 0.13) calc(66.67% + 0.5px) calc(66.67% + 1.5px),
+      transparent calc(66.67% + 1.5px)),
+    url("/case-chronicle/covers/depp-grain.svg?v=20261221a");
+  background-size: 100% 100%, 100% 100%, 100% 100%,
+    calc(30px * var(--u)) calc(140px * var(--u));
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* III. Commonwealth v. Clancy. The defense contested only her state of
+   mind, so the cover is the test a psychologist might show: an ink
+   blot, black on dark cloth, whatever the reader makes of it. Over it,
+   at the head, a demon's eye (Key's, Dec 21, 2026). */
+.cover-clancy { --bind: #2c2431; }
+
+.cover-clancy .sp {
+  --orn: url("/case-chronicle/covers/clancy-eye.svg?v=20261221a");
+  --orn-w: 50px;
+  --orn-ratio: 48 / 26;
+  background-image: var(--round),
+    url("/case-chronicle/covers/clancy-blot.svg?v=20261221a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* The eye has no pupil of its own: the status mark is it, drawn as a
+   slit. Filled while the case is open, hollow once it is not, as the
+   round mark is everywhere else. */
+.cover-clancy .sp .pip {
+  width: calc(3.2px * var(--u));
+  height: calc(11px * var(--u));
+  border-radius: 50%;
+}
+
+.cover-clancy .sp .pip-open {
+  background: #0e0305;
+  box-shadow: 0 0 calc(2px * var(--u)) rgba(255, 128, 48, 0.55);
+}
+
+.cover-clancy .sp .pip-closed {
+  box-shadow: inset 0 0 0 1px #0e0305,
+              0 0 calc(2px * var(--u)) rgba(255, 128, 48, 0.55);
+}
+
+/* IV. People v. Mangione. A killing over health insurance: hospital
+   green, a scatter of medical crosses, and one of them in the sights. */
+.cover-mangione { --bind: #2a5653; }
+
+.cover-mangione .sp {
+  --orn: url("/case-chronicle/covers/mangione-reticle.svg?v=20261221a");
+  --orn-w: 40px;
+  background-image: var(--round),
+    url("/case-chronicle/covers/mangione-cross.svg?v=20261221a");
+  background-size: 100% 100%, calc(22px * var(--u)) calc(22px * var(--u));
+  background-position: 0 0, center top;
+  background-repeat: no-repeat, repeat;
+}
+
+/* V. State v. Chauvin. A police officer, tried twice: uniform navy, a
+   shield, and the two stripes of a uniform trouser down the edges. */
+.cover-chauvin { --bind: #1e2b48; }
+
+.cover-chauvin .sp {
+  --stamp: rgba(226, 231, 239, 0.88);
+  --stamp-dim: rgba(226, 231, 239, 0.56);
+  --orn: url("/case-chronicle/covers/chauvin-badge.svg?v=20261221a");
+  --orn-w: 34px;
+  --orn-ratio: 40 / 44;
+  background-image: var(--round),
+    linear-gradient(#aeb6c3, #aeb6c3),
+    linear-gradient(#aeb6c3, #aeb6c3);
+  background-size: 100% 100%,
+    calc(1.5px * var(--u)) calc(var(--H) * 0.7),
+    calc(1.5px * var(--u)) calc(var(--H) * 0.7);
+  background-position: 0 0,
+    left calc(8px * var(--u)) top var(--end),
+    right calc(8px * var(--u)) top var(--end);
+  background-repeat: no-repeat;
+}
+
+/* VI. Prosecutor v. Duterte. The Philippine flag, hung down the spine
+   the way the flag law (R.A. 8491, sec. 10) hangs it in time of war:
+   sun and stars at the head, red on the viewer's left. In peace the
+   blue is there. The war here is the one he declared on drugs. */
+.cover-duterte { --bind: #263d79; }
+
+.cover-duterte .sp {
+  --orn: url("/case-chronicle/covers/duterte-sun.svg?v=20261221a");
+  --orn-w: 31px;
+  background-image: var(--round),
+    url("/case-chronicle/covers/duterte-triangle.svg?v=20261221a"),
+    linear-gradient(90deg, #9b2a2e 50%, #263d79 50%);
+  background-size: 100% 100%, 100% var(--end), 100% 100%;
+  background-position: 0 0, center top, 0 0;
+  background-repeat: no-repeat;
+}
+
+.cover-duterte .sp .pip-open {
+  background: #9b2a2e;
+  box-shadow: 0 0 0 2px rgba(155, 42, 46, 0.25);
+}
+
+/* VII. South Africa v. Israel. Israel's flag at the head, Palestine's
+   at the foot, both torn; olive drab between them, which is also the
+   colour of an olive branch. The Star of David holds the mark, and
+   the number stands on the white of the Palestinian flag. */
+.cover-gaza { --bind: #4b4a32; }
+
+.cover-gaza .sp {
+  background-image: var(--round),
+    url("/case-chronicle/covers/gaza-israel.svg?v=20261221a"),
+    url("/case-chronicle/covers/gaza-palestine.svg?v=20261221a");
+  background-size: 100% 100%, 100% var(--end), 100% var(--end);
+  background-position: 0 0, center top, center bottom;
+  background-repeat: no-repeat;
+}
+
+.cover-gaza .sp .pip-open {
+  background: #2f5597;
+  box-shadow: 0 0 0 2px rgba(47, 85, 151, 0.22);
+}
+
+.cover-gaza .sp-vol { color: rgba(29, 27, 25, 0.8); }
+
+/* VIII. United States v. Combs. Black cloth, gold lettering, and oil
+   run down from the head: the agents who searched his homes counted
+   more than a thousand bottles of it. */
+.cover-combs { --bind: #1a1512; }
+
+.cover-combs .sp {
+  --stamp: #d3b46c;
+  --stamp-dim: rgba(211, 180, 108, 0.72);
+  background-image: var(--round),
+    url("/case-chronicle/covers/combs-oil.svg?v=20261221a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Foil, not blind-stamped: the light catches the top of the letter. */
+.cover-combs .sp-name {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.65),
+               0 -1px 0 rgba(255, 238, 196, 0.18);
+}
+
+.cover-combs .sp .pip-open {
+  background: #d3b46c;
+  box-shadow: 0 0 0 3px rgba(211, 180, 108, 0.2);
+}
+
+/* IX. United States v. Google. A monopoly case, so the edge of a
+   property-trading board: pale board green, a run of squares, each
+   with its colour bar, and the bars in the order of the company's own
+   letters: blue, red, yellow, blue, green, red. The only pale cloth
+   on the shelf that is written, so it is lettered in ink. */
+.cover-google { --bind: #d5e4cf; }
+
+.cover-google .sp {
+  --stamp: rgba(30, 33, 28, 0.88);
+  --stamp-dim: rgba(30, 33, 28, 0.58);
+  background-image: var(--round),
+    url("/case-chronicle/covers/google-board.svg?v=20261221a");
+  background-size: 100% 100%, 100% calc(var(--H) * 0.7);
+  background-position: 0 0, left top var(--end);
+  background-repeat: no-repeat;
+}
+
+.cover-google .sp-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
+
+.cover-google .sp .pip-open {
+  background: #1e211c;
+  box-shadow: 0 0 0 3px rgba(30, 33, 28, 0.14);
+}
+
+/* X. TikTok v. Garland. A ban on an app, so the volume is the phone it
+   runs on: black, its screen in place of the bands, the mark in the
+   camera's cut-out, a home bar at the foot, and the name split into
+   the app's two colours the way its logo is. */
+.cover-tiktok { --bind: #121214; }
+
+.cover-tiktok .sp::before {
+  inset: calc(4px * var(--u));
+  border-radius: calc(11px * var(--u));
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55))
+      center bottom calc(6px * var(--u)) / calc(22px * var(--u)) calc(2.5px * var(--u)) no-repeat,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0 30%, transparent 30.5%),
+    #1c1f25;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+              0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.cover-tiktok .sp-head::before {
+  width: calc(26px * var(--u));
+  height: calc(10px * var(--u));
+  aspect-ratio: auto;
+  border-radius: 99px;
+  background: #060607;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.cover-tiktok .sp-name {
+  color: #f6f6f6;
+  text-shadow: calc(-1.4px * var(--u)) 0 rgba(37, 244, 238, 0.9),
+               calc(1.4px * var(--u)) 0 rgba(254, 44, 85, 0.9);
+}
+
+/* XI. The Gambia v. Myanmar. Myanmar's flag at the head, its star
+   holding the mark, and The Gambia's at the foot, the number on its
+   blue; slate between them. Laid out as South Africa v. Israel is,
+   the other genocide case before the same court. */
+.cover-gambia { --bind: #2f3a48; }
+
+.cover-gambia .sp {
+  background-image: var(--round),
+    url("/case-chronicle/covers/gambia-myanmar.svg?v=20261221a"),
+    url("/case-chronicle/covers/gambia-gambia.svg?v=20261221a");
+  background-size: 100% 100%, 100% var(--end), 100% var(--end);
+  background-position: 0 0, center top, center bottom;
+  background-repeat: no-repeat;
+}
+
+.cover-gambia .sp .pip-open {
+  background: #b3352d;
+  box-shadow: 0 0 0 2px rgba(179, 53, 45, 0.22);
 }
 
 /* ── the plate, once there is room beside the shelf ──
