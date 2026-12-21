@@ -389,7 +389,7 @@
     <div class="shell">
         <header class="mast">
             <h1>Java <span>cheat sheet</span></h1>
-            <p class="updated">Last updated <time datetime="2026-12-08">Dec 8, 2026</time></p>
+            <p class="updated">Last updated <time datetime="2026-12-21">Dec 21, 2026</time></p>
         </header>
 
         <aside class="side">
@@ -569,6 +569,20 @@ Math.max(3, 8)      // 8   int args → int
 Math.min(3, 2.5)    // 2.5 mixed → double
 Math.sqrt(-1)       // NaN</code></pre>
                             <p class="desc">Static methods of <code>java.lang.Math</code>; no import needed.</p>
+                        </article>
+                    </div>
+
+                    <div class="group" id="u1-logic" data-title="Comparisons &amp; logic">
+                        <h3>Comparisons &amp; logic</h3>
+                        <article class="entry" data-lesson="1.7" data-tags="boolean true false comparison relational equality == != &lt; &gt; &lt;= &gt;= &amp;&amp; || ! and or not short-circuit">
+                            <h4>boolean and logical operators</h4>
+                            <pre><code class="language-java">boolean ok = n % 2 == 0 &amp;&amp; 10 &lt;= n &amp;&amp; n &lt;= 99;
+a == b   a != b   a &lt; b   a &lt;= b   // → boolean
+x &amp;&amp; y   x || y   !x                // and, or, not
+b != 0 &amp;&amp; a / b &gt; 1   // right side skipped if left is false
+10 &lt;= n &lt;= 99          // error: write 10 &lt;= n &amp;&amp; n &lt;= 99
+"even: " + (n % 2 == 0) // parentheses needed with +</code></pre>
+                            <p class="desc">Precedence: <code>!</code> → arithmetic → comparisons → <code>==</code> <code>!=</code> → <code>&amp;&amp;</code> → <code>||</code>.</p>
                         </article>
                     </div>
                 </div>
