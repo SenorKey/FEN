@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261223b">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Commonwealth v. Read, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Commonwealth v. Read, question by question: what the prosecution said, what Karen Read’s lawyers said, what the courts decided, what the second jury was left to decide, and the arguments people still make outside court.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/commonwealth-v-read/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/commonwealth-v-read/argument/">
-    <meta property="og:title" content="Commonwealth v. Read, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="Commonwealth v. Read, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="Commonwealth v. Read, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Commonwealth v. Read, question by question: what the prosecution said, what Karen Read’s lawyers said, what the courts decided, what the second jury was left to decide, and the arguments people still make outside court.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Commonwealth v. Read, the arguments &mdash; Case Chronicle</title>
+    <title>Commonwealth v. Read, the arguments — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="commonwealth-v-read">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,45 +89,36 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/commonwealth-v-read/">&larr;&nbsp; Commonwealth v. Read</a></p>
-                <p class="eyebrow">Norfolk Superior Ct., Mass. &nbsp;&middot;&nbsp; Mass. Supreme Judicial Ct. &middot; SJC-13663</p>
-                <h1 class="masthead-title">Commonwealth <em>v.</em> Read</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/commonwealth-v-read/">&larr;&nbsp; Commonwealth v. Read</a></p>
+                        <p class="eyebrow">Norfolk Superior Ct., Mass. &nbsp;&middot;&nbsp; Mass. Supreme Judicial Ct. &middot; SJC-13663</p>
+                        <h1 class="masthead-title">Commonwealth <em>v.</em> Read</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/commonwealth-v-read/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/commonwealth-v-read/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
-
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
-
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             The ledger: each side's argument on every question, side by side
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +126,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Prosecution: Commonwealth of Massachusetts</span>
-                        <span class="lk lk-d">Defendant: Karen Read</span>
+                        <span class="lk lk-p">Prosecution: the Norfolk District Attorney</span>
+                        <span class="lk lk-d">Defense</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -155,16 +139,988 @@
                 </div>
 
                 <div class="ledger" id="ledger">
-                <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
-
-                    <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendant</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                    <div class="ledger-part" id="part-what-happened-to-him">
+                        <p class="lp-k">What happened to him</p>
+                        <h3 class="lp-h">The evidence both juries had to weigh, mostly as it stood at the second trial</h3>
+                        <p class="lp-n">Almost none of these were ever ruled on. They were the jury&rsquo;s to decide, and a verdict of not guilty doesn&rsquo;t say which answer the jury picked.</p>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
-                </article>
+                    <article class="row" id="q1">
+                        <h4 class="row-q"><span class="row-n">1</span>Did the SUV hit him?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, a glancing hit as she backed up at around 24 miles an hour. It broke her taillight and sent him backward onto frozen ground.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. &ldquo;There was no collision with John O&rsquo;Keefe.&rdquo; A hit that hard would&rsquo;ve broken his arm, and it doesn&rsquo;t break a taillight that way.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury. The judge let the prosecution&rsquo;s expert say everything was &ldquo;consistent with&rdquo; a collision. She didn&rsquo;t let him say there was one.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210522" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/1/opening-defense/#u-295696" target="_blank" rel="noopener" aria-label="Day 1 of the second trial, defense’s opening, opens the transcript at the line">Trial 2, day 1, defense&rsquo;s opening</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228515" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">Trial 2, day 22, Judson Welcher</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228516" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The SUV went backward for more than 80 feet with the gas about three-quarters down, right in front of the house where he was found. Pieces of its taillight were around him and tiny bits were in his clothes. A glancing hit, Dr. Judson Welcher said, can be fast and still do little damage.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p><a class="term" href="#t-event-data" data-term="t-event-data" title="The car’s own log: Records a car’s computer keeps of things like speed, gear and the gas pedal when something sets it off.">The SUV&rsquo;s own computer</a>, the plastic on the lawn, and Welcher&rsquo;s opinion that the injuries fit being hit by that SUV and then landing on something hard.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210521" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210522" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228557" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">Trial 2, day 22, Judson Welcher</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228563" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228570" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">and here</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-expert-witness" data-term="t-expert-witness" title="Expert witness: Someone allowed to give the jury an opinion because of what they know, not what they saw.">Expert opinion</a> has to rest on a reliable method. Welcher could say what the evidence fits, and the jury could take the last step.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>O&rsquo;Keefe had no broken bones in that arm. The medical examiner told the first jury that these weren&rsquo;t &ldquo;the classic pedestrian injuries,&rdquo; and she never called his death a homicide.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/31/andrew-rentschler-direct-part-2/#u-209706" target="_blank" rel="noopener" aria-label="Andrew Rentschler on day 31 of the second trial, opens the transcript at the line">Trial 2, day 31, Andrew Rentschler</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/irini-scordi-bello-direct-cross-redirect/#u-116530" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Irini Scordi-Bello</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230153" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Two engineers from ARCCA tested it and said it doesn&rsquo;t fit. A taillight that hit a dummy&rsquo;s arm at 15 miles an hour broke much worse than hers did. The marks on his arm, they said, didn&rsquo;t come from a taillight.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Dr. Daniel Wolfe&rsquo;s crash tests, Dr. Andrew Rentschler on the injuries, and Dr. Elizabeth Laposata.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/28/daniel-wolfe-direct/#u-208770" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 28 of the second trial, opens the transcript at the line">Trial 2, day 28, Daniel Wolfe</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/28/daniel-wolfe-direct/#u-208772" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 28 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/31/andrew-rentschler-direct-part-2/#u-209529" target="_blank" rel="noopener" aria-label="Andrew Rentschler on day 31 of the second trial, opens the transcript at the line">Trial 2, day 31, Andrew Rentschler</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210421" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The prosecution has to prove a collision <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">beyond a reasonable doubt</a>. The defense doesn&rsquo;t have to prove anything.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The dummy&rsquo;s arm weighed about 10 pounds, and O&rsquo;Keefe&rsquo;s was closer to 12. Nobody can test the exact hit, because nobody knows exactly how he was standing.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/28/daniel-wolfe-cross/#u-254761" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 28 of the second trial, opens the transcript at the line">Trial 2, day 28, Daniel Wolfe</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/28/daniel-wolfe-cross/#u-254782" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 28 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210524" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is there any reasonable explanation for the taillight and his injuries other than her SUV hitting him?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">The SUV sped backward and left pieces of itself around him.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">His arm</p>
+                                        <p class="arm-t">Clipped, and he spun away.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">His arm</p>
+                                        <p class="arm-t">Not one broken bone.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Nobody hit that hard walks away with only scrapes on his arm.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> It found her not guilty. One juror said afterward that the evidence didn&rsquo;t show a collision.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q2">
+                        <h4 class="row-q"><span class="row-n">2</span>What do the clocks say?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>The SUV finished backing up between 12:32:04 and 12:32:12. His phone was last locked at 12:32:09. That&rsquo;s the same moment.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>However you line up the two clocks, he locked his phone after the SUV had stopped. So he was fine.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury. The judge let the prosecution&rsquo;s data expert testify, late report and all.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/18/shanon-burgess-direct/#u-234856" target="_blank" rel="noopener" aria-label="Shanon Burgess on day 18 of the second trial, opens the transcript at the line">Trial 2, day 18, Shanon Burgess</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/ian-whiffin-cross-part-2/#u-264320" target="_blank" rel="noopener" aria-label="Ian Whiffin on day 6 of the second trial, opens the transcript at the line">Trial 2, day 6, Ian Whiffin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/24/matthew-disogra-direct/#u-206876" target="_blank" rel="noopener" aria-label="Matthew DiSogra on day 24 of the second trial, opens the transcript at the line">Trial 2, day 24, Matthew DiSogra</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/17/procedural-ruling-welcher/#u-249764" target="_blank" rel="noopener" aria-label="Day 17 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 17, before the judge</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The car&rsquo;s clock ran 21 to 29 seconds behind the phone&rsquo;s, Shanon Burgess said, and once you fix that the two events land on top of each other. After that, the phone never takes another step.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>A three-point turn that both the SUV and the phone recorded, which let him match the clocks.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/18/shanon-burgess-direct/#u-234827" target="_blank" rel="noopener" aria-label="Shanon Burgess on day 18 of the second trial, opens the transcript at the line">Trial 2, day 18, Shanon Burgess</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/18/shanon-burgess-direct/#u-234856" target="_blank" rel="noopener" aria-label="Shanon Burgess on day 18 of the second trial, opens the transcript at the line">Trial 2, day 18, Shanon Burgess</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210507" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Judges can let in an expert&rsquo;s updated report if the other side gets a fair chance to answer it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Burgess changed his numbers in the middle of the trial. He was also asked about r&eacute;sum&eacute;s suggesting a bachelor&rsquo;s degree he hadn&rsquo;t finished.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/17/procedural-ruling-welcher/#u-249764" target="_blank" rel="noopener" aria-label="Day 17 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 17, before the judge</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/18/shanon-burgess-cross-part-1/#u-235046" target="_blank" rel="noopener" aria-label="Shanon Burgess on day 18 of the second trial, opens the transcript at the line">Trial 2, day 18, Shanon Burgess</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/18/shanon-burgess-cross-part-1/#u-235050" target="_blank" rel="noopener" aria-label="Shanon Burgess on day 18 of the second trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Matthew DiSogra ran every pairing of the two clocks that the prosecution&rsquo;s own reports used. In all of them, he said, the phone was locked after the backing up ended.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>DiSogra&rsquo;s comparison, and the fact that somebody has to press a button to lock a phone.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/24/matthew-disogra-direct/#u-206876" target="_blank" rel="noopener" aria-label="Matthew DiSogra on day 24 of the second trial, opens the transcript at the line">Trial 2, day 24, Matthew DiSogra</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210401" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>If two readings of the same data are both reasonable, that can be a <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">reasonable doubt</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He never tested the SUV or the phone himself. His point covers only the ten seconds the SUV recorded, and the gap is a few seconds at most.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/24/matthew-disogra-cross-part-1/#u-207268" target="_blank" rel="noopener" aria-label="Matthew DiSogra on day 24 of the second trial, opens the transcript at the line">Trial 2, day 24, Matthew DiSogra</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/24/matthew-disogra-cross-part-1/#u-207274" target="_blank" rel="noopener" aria-label="Matthew DiSogra on day 24 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210507" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did O&rsquo;Keefe use his phone after the SUV stopped?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">The two clocks can only be matched to within a few seconds.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">12:32:09</p>
+                                        <p class="arm-t">The moment of the hit.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">12:32:09</p>
+                                        <p class="arm-t">A man putting his phone away.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Every way of matching them puts the lock last.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> No court weighed in on who had it right.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q3">
+                        <h4 class="row-q"><span class="row-n">3</span>Did she say &ldquo;I hit him,&rdquo; or &ldquo;Did I hit him?&rdquo;</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>&ldquo;I hit him.&rdquo; Two rescuers heard it, more than once, and so did Jennifer McCabe.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>She was asking. &ldquo;Could I have hit him? Did I hit him?&rdquo; It got turned into a confession later.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury. The judge told jurors to use her statements only if they found she&rsquo;d made them freely.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/1/tim-nuttall-direct/#u-215358" target="_blank" rel="noopener" aria-label="Tim Nuttall on day 1 of the second trial, opens the transcript at the line">Trial 2, day 1, Tim Nuttall</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/9/katie-mclaughlin-direct/#u-213200" target="_blank" rel="noopener" aria-label="Katie McLaughlin on day 9 of the second trial, opens the transcript at the line">Trial 2, day 9, Katie McLaughlin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/7/jennifer-mccabe-direct-part-2/#u-262945" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 7 of the second trial, opens the transcript at the line">Trial 2, day 7, Jennifer McCabe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210467" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/35/deliberation-day-2/#u-219299" target="_blank" rel="noopener" aria-label="Day 35 of the second trial, deliberations, opens the transcript at the line">Trial 2, day 35, deliberations</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/35/deliberation-day-2/#u-219300" target="_blank" rel="noopener" aria-label="Day 35 of the second trial, deliberations, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>These were people with no reason to lie, there to save him. And Read said much the same in interviews: &ldquo;I&rsquo;ve always said I hit him.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The paramedic Timothy Nuttall, the firefighter Katie McLaughlin, McCabe, and clips from Read&rsquo;s own interviews.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/1/tim-nuttall-direct/#u-215358" target="_blank" rel="noopener" aria-label="Tim Nuttall on day 1 of the second trial, opens the transcript at the line">Trial 2, day 1, Tim Nuttall</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/9/katie-mclaughlin-direct/#u-213200" target="_blank" rel="noopener" aria-label="Katie McLaughlin on day 9 of the second trial, opens the transcript at the line">Trial 2, day 9, Katie McLaughlin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210551" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>What a defendant says can be used against her, even when she doesn&rsquo;t testify.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The number changed. Nuttall said twice at the first trial and three times at the second. When McCabe said three times on the stand, Jackson had her look for it in what she&rsquo;d told the <a class="term" href="#t-grand-jury" data-term="t-grand-jury" title="Grand jury: A group of citizens who hear the prosecution’s evidence in private and decide whether there’s enough to charge someone. The defense isn’t there.">grand jury</a>. She wasn&rsquo;t sure it was there.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/1/tim-nuttall-cross/#u-215590" target="_blank" rel="noopener" aria-label="Tim Nuttall on day 1 of the second trial, opens the transcript at the line">Trial 2, day 1, Tim Nuttall</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/1/tim-nuttall-cross/#u-215591" target="_blank" rel="noopener" aria-label="Tim Nuttall on day 1 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/14/jennifer-mccabe-direct/#u-139436" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 14 of the first trial, opens the transcript at the line">Trial 1, day 14, Jennifer McCabe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/15/jennifer-mccabe-cross-part-1/#u-162233" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 15 of the first trial, opens the transcript at the line">Trial 1, day 15, Jennifer McCabe</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/15/jennifer-mccabe-cross-part-1/#u-162234" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 15 of the first trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>No police officer who was there testified to hearing it, and it isn&rsquo;t on any recording or in any police or medical report, Jackson said. A woman who&rsquo;s just found her boyfriend in the snow asks herself terrible questions.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>McCabe&rsquo;s own first account, and Sergeant Bukhenik, who said what first responders told him was &ldquo;Could I have hit him? Did I hit him?&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210467" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210468" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The jury decides how much a witness&rsquo;s memory is worth, and changes in the story count.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The full clip goes on, &ldquo;but did I really say this many times.&rdquo; It&rsquo;s Read questioning the count, so each side can use it. McLaughlin has said &ldquo;I hit him&rdquo; since the first trial.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210551" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/3/katie-mclaughlin-direct-part-1/#u-4254" target="_blank" rel="noopener" aria-label="Katie McLaughlin on day 3 of the first trial, opens the transcript at the line">Trial 1, day 3, Katie McLaughlin</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did she admit it, or was she asking herself?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">She said it over and over, to people who didn&rsquo;t know her.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">Three words</p>
+                                        <p class="arm-t">I hit him.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">Four words</p>
+                                        <p class="arm-t">Did I hit him?</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Nobody wrote it down that morning.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> It asked about her interviews during deliberations, but nobody knows what it made of them.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q4">
+                        <h4 class="row-q"><span class="row-n">4</span>Did he ever go in the house?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. His phone took its last steps by the flagpole, and it was found under him in the same spot.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>He may well have. His phone counted three flights of stairs, it stayed too warm for a night in the snow, and nobody ever searched the house.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury. The defense could say police didn&rsquo;t look inside. It couldn&rsquo;t tell this jury that a named person had killed him.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210505" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210529" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210432" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210433" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210457" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/32/procedural-motions/#u-223201" target="_blank" rel="noopener" aria-label="Day 32 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 32, before the judge</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/32/procedural-motions/#u-223208" target="_blank" rel="noopener" aria-label="Day 32 of the second trial, before the judge, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Nobody who was in the house says he came in. Brian Albert swore that O&rsquo;Keefe and Read &ldquo;never entered my house.&rdquo; And the steps and floors on his phone were logged while he was still riding in the SUV.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The people at the party, who testified at the first trial, and Ian Whiffin&rsquo;s work on the phone.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/9/brian-albert-direct/#u-154206" target="_blank" rel="noopener" aria-label="Brian Albert on day 9 of the first trial, opens the transcript at the line">Trial 1, day 9, Brian Albert</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/10/brian-albert-redirect-recross/#u-135016" target="_blank" rel="noopener" aria-label="Brian Albert on day 10 of the first trial, opens the transcript at the line">Trial 1, day 10, Brian Albert</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/28/nicholas-guarino-direct-part-2/#u-136240" target="_blank" rel="noopener" aria-label="Nicholas Guarino on day 28 of the first trial, opens the transcript at the line">Trial 1, day 28, Nicholas Guarino</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210529" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A jury can decide a case on <a class="term" href="#t-circumstantial-evidence" data-term="t-circumstantial-evidence" title="Circumstantial evidence: Evidence that points to a fact without showing it directly, like a footprint in the snow.">circumstantial evidence</a>, like where a phone was.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Police never went past the family room and kitchen area, and never asked to look at the rest. If there was something to find, nobody will know.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/10/paul-gallagher-cross-part-2/#u-244940" target="_blank" rel="noopener" aria-label="Paul Gallagher on day 10 of the second trial, opens the transcript at the line">Trial 2, day 10, Paul Gallagher</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210457" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>His phone battery never got below 50 degrees that night. Whiffin&rsquo;s own test had a phone in the cold drop from 81 to 21 in fifteen minutes. So he was somewhere warmer, Jackson argued, &ldquo;like a basement or a garage.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The phone&rsquo;s temperature log, the health app, and the search that never happened.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210432" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210433" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/28/nicholas-guarino-direct-part-2/#u-136258" target="_blank" rel="noopener" aria-label="Nicholas Guarino on day 28 of the first trial, opens the transcript at the line">Trial 1, day 28, Nicholas Guarino</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The jury can <a class="term" href="#t-bowden" data-term="t-bowden" title="Weighing police failures: In Massachusetts a jury may count what the police didn’t do, or did badly, as a reason to doubt the case. It’s named for a 1980 case, Commonwealth v. Bowden.">hold sloppy police work against the prosecution</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nobody testified to seeing him inside. The phone was under his body, which the prosecution said kept it warm, and it shows no more steps after 12:32.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210529" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210553" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is there real evidence he went inside, or only an open question?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">His phone stopped moving on the lawn.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">A phone at 50 degrees</p>
+                                        <p class="arm-t">Kept warm by his body.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">A phone at 50 degrees</p>
+                                        <p class="arm-t">Not outside in a blizzard.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">The one place that could settle it was never searched.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> The people in the house denied it under oath, and nobody has been charged.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q5">
+                        <h4 class="row-q"><span class="row-n">5</span>What made the marks on his arm?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>The hit from the SUV. The holes in his sleeve had no dog DNA on them.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>A dog. An emergency doctor looked at the pattern and saw &ldquo;the teeth and claws of a dog.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Dr. Marie Russell could say it was a dog. The judge let Dr. Laposata go only as far as an animal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/22/judson-welcher-direct-part-2/#u-228563" target="_blank" rel="noopener" aria-label="Judson Welcher on day 22 of the second trial, opens the transcript at the line">Trial 2, day 22, Judson Welcher</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-cross-part-2/#u-238297" target="_blank" rel="noopener" aria-label="Marie Russell on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/25/marie-russell-direct/#u-261291" target="_blank" rel="noopener" aria-label="Marie Russell on day 25 of the second trial, opens the transcript at the line">Trial 2, day 25, Marie Russell</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/procedural-motions/#u-259476" target="_blank" rel="noopener" aria-label="Day 30 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 30, before the judge</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/procedural-motions/#u-259480" target="_blank" rel="noopener" aria-label="Day 30 of the second trial, before the judge, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The defense&rsquo;s dog story has no dog in it. Swabs from the sleeve were tested and came up with pig DNA and no dog. And Russell changed her mind about whether it was teeth or claws.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The DNA test, and Russell&rsquo;s own answers on <a class="term" href="#t-cross-examination" data-term="t-cross-examination" title="Cross-examination: Questions from the other side’s lawyer, meant to test what a witness just said.">cross-examination</a>.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-cross-part-2/#u-238294" target="_blank" rel="noopener" aria-label="Marie Russell on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-cross-part-2/#u-238296" target="_blank" rel="noopener" aria-label="Marie Russell on day 26 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210566" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A lawyer can ask an expert about a test that cuts against her opinion.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The prosecution never called a doctor to say the marks weren&rsquo;t from a dog. The medical examiner said they had nothing to do with how he died.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210435" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/irini-scordi-bello-direct-cross-redirect/#u-116498" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Irini Scordi-Bello</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The marks come in groups, running the same way, on the back of one arm. That&rsquo;s what a dog does, Russell said. The Alberts had a big one, and they gave her away that May.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Russell at both trials, Dr. Frank Sheridan at the first, Laposata at the second.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/25/marie-russell-direct/#u-261291" target="_blank" rel="noopener" aria-label="Marie Russell on day 25 of the second trial, opens the transcript at the line">Trial 2, day 25, Marie Russell</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/25/marie-russell-direct/#u-218727" target="_blank" rel="noopener" aria-label="Marie Russell on day 25 of the second trial, opens the transcript at the line">Trial 2, day 25, Marie Russell</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210435" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>An expert can give an opinion from training and experience if the judge finds the method reliable.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Russell had never identified a dog bite for a court case before this one, Brennan said. Brian Albert said the dog was given away after she fought with another dog, and the judge struck the question tying it to this case.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210567" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/10/brian-albert-cross/#u-133949" target="_blank" rel="noopener" aria-label="Brian Albert on day 10 of the first trial, opens the transcript at the line">Trial 1, day 10, Brian Albert</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/10/brian-albert-cross/#u-133956" target="_blank" rel="noopener" aria-label="Brian Albert on day 10 of the first trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/10/brian-albert-cross/#u-133945" target="_blank" rel="noopener" aria-label="Brian Albert on day 10 of the first trial, opens the transcript at the line">Trial 1, day 10, Brian Albert</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/10/brian-albert-cross/#u-133947" target="_blank" rel="noopener" aria-label="Brian Albert on day 10 of the first trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What would leave rows of scrapes and small holes on the back of one arm?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">A taillight breaking against it.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">No dog DNA</p>
+                                        <p class="arm-t">Then it wasn&rsquo;t a dog.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">No dog DNA</p>
+                                        <p class="arm-t">A swab of a sleeve isn&rsquo;t a swab of him.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">A dog grabbing it.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> No court found that it was a dog, or that it wasn&rsquo;t.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q6">
+                        <h4 class="row-q"><span class="row-n">6</span>How did her taillight break?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>On him. Pieces of it were on the lawn, his DNA was on it, and bits of plastic were in his clothes.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>In his driveway at 5:07 that morning, just a crack. The rest happened after the police had it.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210524" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/24/andre-porto-direct/#u-156388" target="_blank" rel="noopener" aria-label="Andre Porto on day 24 of the first trial, opens the transcript at the line">Trial 1, day 24, Andre Porto</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210534" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210475" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You could see it was already broken before any State Police trooper got near it. A Canton cruiser&rsquo;s camera caught the back of the SUV that morning, Brennan said, with the taillight packed with snow and a piece missing.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The dashcam, the DNA, and the crime lab matching pieces from the lawn to the housing.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210562" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/20/ashley-vallier-direct-part-2/#u-200912" target="_blank" rel="noopener" aria-label="Ashley Vallier on day 20 of the first trial, opens the transcript at the line">Trial 1, day 20, Ashley Vallier</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/24/andre-porto-direct/#u-156388" target="_blank" rel="noopener" aria-label="Andre Porto on day 24 of the first trial, opens the transcript at the line">Trial 1, day 24, Andre Porto</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The defense can say evidence was planted, but the jury needs something to base that on.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The first search that morning found no plastic at all. The pieces started turning up that evening, after the SUV had been towed.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/19/kevin-ohara-direct/#u-140953" target="_blank" rel="noopener" aria-label="Kevin O’Hara on day 19 of the first trial, opens the transcript at the line">Trial 1, day 19, Kevin O&rsquo;Hara</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/19/kevin-ohara-direct/#u-140997" target="_blank" rel="noopener" aria-label="Kevin O’Hara on day 19 of the first trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210476" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Nicholas Barros, the officer who was there when the SUV was picked up, said the taillight was &ldquo;not completely damaged&rdquo; then. In the police photo from later, he said, it was &ldquo;completely smashed out.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Barros, the driveway video, and video from the police garage that the defense said was missing or flipped.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/nicholas-barros-direct/#u-238877" target="_blank" rel="noopener" aria-label="Nicholas Barros on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Nicholas Barros</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/nicholas-barros-direct/#u-238895" target="_blank" rel="noopener" aria-label="Nicholas Barros on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Nicholas Barros</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210474" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The jury can <a class="term" href="#t-bowden" data-term="t-bowden" title="Weighing police failures: In Massachusetts a jury may count what the police didn’t do, or did badly, as a reason to doubt the case. It’s named for a 1980 case, Commonwealth v. Bowden.">weigh how police handled evidence</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Barros also agreed a piece was already missing, and that something he&rsquo;d told the jury about an earlier look at that photo wasn&rsquo;t accurate. No court has found that anybody planted anything.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/nicholas-barros-cross/#u-239193" target="_blank" rel="noopener" aria-label="Nicholas Barros on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Nicholas Barros</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/nicholas-barros-cross/#u-239194" target="_blank" rel="noopener" aria-label="Nicholas Barros on day 26 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/nicholas-barros-direct/#u-238877" target="_blank" rel="noopener" aria-label="Nicholas Barros on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Nicholas Barros</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">How broken was the taillight before police took the SUV?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Broken enough for a camera to see that morning.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The driveway, 5:07 a.m.</p>
+                                        <p class="arm-t">A nudge. No pieces there.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The driveway, 5:07 a.m.</p>
+                                        <p class="arm-t">The crack.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Not nearly as broken as in the police photo.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q7">
+                        <h4 class="row-q"><span class="row-n">7</span>When did McCabe search &ldquo;hos long to die in cold&rdquo;?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>At 6:23 a.m., at the scene, because Read asked her to.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>At 2:27 a.m., hours before anyone was supposed to know he was out there.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury. At the second trial, the expert who backed 2:27 didn&rsquo;t testify.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/26/ian-whiffin-direct/#u-150566" target="_blank" rel="noopener" aria-label="Ian Whiffin on day 26 of the first trial, opens the transcript at the line">Trial 1, day 26, Ian Whiffin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/11/jessica-hyde-direct/#u-248658" target="_blank" rel="noopener" aria-label="Jessica Hyde on day 11 of the second trial, opens the transcript at the line">Trial 2, day 11, Jessica Hyde</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/7/jennifer-mccabe-direct-part-2/#u-262906" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 7 of the second trial, opens the transcript at the line">Trial 2, day 7, Jennifer McCabe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/richard-green/#u-117425" target="_blank" rel="noopener" aria-label="Richard Green on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Richard Green</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>2:27 is when that browser tab was opened. The words were typed into the same tab at 6:23 and 6:24. Two experts from two different companies said so.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Ian Whiffin and Jessica Hyde, at both trials, and McCabe: &ldquo;I never made that search at 2:27.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/26/ian-whiffin-direct/#u-150566" target="_blank" rel="noopener" aria-label="Ian Whiffin on day 26 of the first trial, opens the transcript at the line">Trial 1, day 26, Ian Whiffin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/5/ian-whiffin-direct/#u-223508" target="_blank" rel="noopener" aria-label="Ian Whiffin on day 5 of the second trial, opens the transcript at the line">Trial 2, day 5, Ian Whiffin</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/11/jessica-hyde-direct/#u-248658" target="_blank" rel="noopener" aria-label="Jessica Hyde on day 11 of the second trial, opens the transcript at the line">Trial 2, day 11, Jessica Hyde</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/16/jennifer-mccabe-cross-part-2/#u-169548" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 16 of the first trial, opens the transcript at the line">Trial 1, day 16, Jennifer McCabe</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>When experts disagree, the jury decides which one to believe.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The phone did tie 2:27 to those words, and the defense&rsquo;s expert found that record in a deleted state. That&rsquo;s a fair thing to ask about.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/richard-green/#u-117364" target="_blank" rel="noopener" aria-label="Richard Green on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Richard Green</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/richard-green/#u-117428" target="_blank" rel="noopener" aria-label="Richard Green on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Richard Green</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Richard Green, for the defense, told the first jury the search was made at or before 2:27:40 and then deleted. If that&rsquo;s right, she knew he was dying on her sister&rsquo;s lawn.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Green&rsquo;s reading of the phone&rsquo;s records, at the first trial only.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/richard-green/#u-117425" target="_blank" rel="noopener" aria-label="Richard Green on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Richard Green</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/29/richard-green/#u-117428" target="_blank" rel="noopener" aria-label="Richard Green on day 29 of the first trial, opens the transcript at the line">Trial 1, day 29, Richard Green</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The defense can attack a witness by showing she had something to hide.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>McCabe denied it under oath, and Green wasn&rsquo;t called the second time. In its second closing the defense still pointed to 2:27, but without an expert who agreed.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/16/jennifer-mccabe-cross-part-2/#u-169535" target="_blank" rel="noopener" aria-label="Jennifer McCabe on day 16 of the first trial, opens the transcript at the line">Trial 1, day 16, Jennifer McCabe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210463" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210464" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Does 2:27 mark the search, or only the tab it was typed in?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Phones keep the time a tab was opened.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">2:27 a.m.</p>
+                                        <p class="arm-t">A tab about something else.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">2:27 a.m.</p>
+                                        <p class="arm-t">A woman who knew.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">The phone tied that time to those words.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> Neither jury said what it made of it.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q8">
+                        <h4 class="row-q"><span class="row-n">8</span>Did he freeze to death?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>The cold was part of it. He was knocked down and left in the snow, and she drove off.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. There was no sign of hypothermia, because he wasn&rsquo;t out there that long.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>For the jury.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-direct/#u-262731" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230199" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/elizabeth-laposata-direct-part-2/#u-259636" target="_blank" rel="noopener" aria-label="Elizabeth Laposata on day 30 of the second trial, opens the transcript at the line">Trial 2, day 30, Elizabeth Laposata</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210433" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Dr. Irini Scordi-Bello put hypothermia on the death certificate as a contributing cause. She saw changes at the autopsy that fit it, and his body temperature was 80 degrees.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The autopsy, and where he was found.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230198" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230199" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230211" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-direct/#u-262731" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The jury can accept a medical examiner&rsquo;s opinion on the cause of death and still have to decide who&rsquo;s responsible.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>She said the head injury was the main cause. She also said she&rsquo;d relied partly on being told he was found in the snow.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-direct/#u-262731" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230199" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">Trial 2, day 16, Irini Scordi-Bello</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/16/irini-scordi-bello-cross/#u-230211" target="_blank" rel="noopener" aria-label="Irini Scordi-Bello on day 16 of the second trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Dr. Laposata saw no frostbite and none of the spots in the stomach that cold deaths usually leave. She also thought he hit something with a ridge on it, not a flat lawn.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Laposata&rsquo;s review of the autopsy photos and records.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/elizabeth-laposata-direct-part-2/#u-259636" target="_blank" rel="noopener" aria-label="Elizabeth Laposata on day 30 of the second trial, opens the transcript at the line">Trial 2, day 30, Elizabeth Laposata</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/elizabeth-laposata-direct-part-2/#u-259588" target="_blank" rel="noopener" aria-label="Elizabeth Laposata on day 30 of the second trial, opens the transcript at the line">Trial 2, day 30, Elizabeth Laposata</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210433" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A defense expert can disagree with the medical examiner. The jury picks.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>She didn&rsquo;t do the autopsy, and she worked from photos. The brain surgeon the prosecution called said falling backward onto frozen ground was enough.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/30/elizabeth-laposata-direct-part-2/#u-259785" target="_blank" rel="noopener" aria-label="Elizabeth Laposata on day 30 of the second trial, opens the transcript at the line">Trial 2, day 30, Elizabeth Laposata</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/20/dr-aizik-l-wolf/#u-217169" target="_blank" rel="noopener" aria-label="Dr. Aizik L. Wolf on day 20 of the second trial, opens the transcript at the line">Trial 2, day 20, Dr. Aizik L. Wolf</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/20/dr-aizik-l-wolf/#u-217174" target="_blank" rel="noopener" aria-label="Dr. Aizik L. Wolf on day 20 of the second trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Was he lying in the snow from half past midnight until six?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">His body was 80 degrees when they got to him.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">Hypothermia</p>
+                                        <p class="arm-t">A contributing cause.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">Hypothermia</p>
+                                        <p class="arm-t">No sign of it.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Then somebody put him there later.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the jury.</b> No witness said they saw anybody put him there.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-was-it-a-fair-fight">
+                        <p class="lp-k">Was it a fair fight?</p>
+                        <h3 class="lp-h">Rulings on the police, the lawyers and what each jury could hear</h3>
+                    </div>
+
+                    <article class="row" id="q9">
+                        <h4 class="row-q"><span class="row-n">9</span>Was the investigation too tainted to trust?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>The texts were disgusting, and Proctor got fired for them. They don&rsquo;t change what the SUV, the phone and the lab say.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes. The man in charge had made up his mind on the first night, and everything went through him.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Not bad enough to throw the case out, Judge Cannone ruled. But the second jury could count what police failed to do against the prosecution.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210558" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210560" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210561" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210442" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-motion-to-dismiss-ruling/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of March 25, 2025, on the ruling not to dismiss the case, opens in a new tab">CBS Boston, Mar 25, 2025</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/jury-instructions/#u-259380" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, judge’s instructions, opens the transcript at the line">Trial 2, day 33, judge&rsquo;s instructions</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/jury-instructions/#u-259381" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, judge’s instructions, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;We don&rsquo;t need Proctor to prove this case,&rdquo; Brennan told the second jury, and he never called him. The data comes from machines and the lab work from scientists, he said, and nothing shows it was tampered with.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The SUV, the phones, and the experts who weren&rsquo;t part of the State Police investigation.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210560" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210561" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">and here</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Throwing out a case for government misconduct is saved for &ldquo;the most egregious and truly harmful conduct.&rdquo;</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Leaving Proctor off the list meant the jury heard about him from everyone but him. He&rsquo;d worked on the search, the SUV and many of the interviews.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210442" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/13/yuriy-bukhenik-cross-part-2/#u-219363" target="_blank" rel="noopener" aria-label="Yuriy Bukhenik on day 13 of the second trial, opens the transcript at the line">Trial 2, day 13, Yuriy Bukhenik</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Within a day he&rsquo;d told friends she&rsquo;d face &ldquo;some serious charges&rdquo; and that the homeowner wouldn&rsquo;t have trouble because he&rsquo;s &ldquo;a Boston cop, too.&rdquo; Police used a leaf blower and party cups, and never searched the house.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Proctor&rsquo;s own texts, read at both trials, and the officers&rsquo; testimony.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/22/michael-proctor-direct/#u-186294" target="_blank" rel="noopener" aria-label="Michael Proctor on day 22 of the first trial, opens the transcript at the line">Trial 1, day 22, Michael Proctor</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/22/michael-proctor-direct/#u-186343" target="_blank" rel="noopener" aria-label="Michael Proctor on day 22 of the first trial, opens the transcript at the line">Trial 1, day 22, Michael Proctor</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/22/michael-proctor-direct/#u-186352" target="_blank" rel="noopener" aria-label="Michael Proctor on day 22 of the first trial, opens the transcript at the line">Trial 1, day 22, Michael Proctor</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/9/paul-gallagher-direct/#u-214239" target="_blank" rel="noopener" aria-label="Paul Gallagher on day 9 of the second trial, opens the transcript at the line">Trial 2, day 9, Paul Gallagher</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/10/paul-gallagher-cross-part-2/#u-244930" target="_blank" rel="noopener" aria-label="Paul Gallagher on day 10 of the second trial, opens the transcript at the line">Trial 2, day 10, Paul Gallagher</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Under <a class="term" href="#t-bowden" data-term="t-bowden" title="Weighing police failures: In Massachusetts a jury may count what the police didn’t do, or did badly, as a reason to doubt the case. It’s named for a 1980 case, Commonwealth v. Bowden.">a 1980 Massachusetts case</a>, jurors can ask why police skipped a step and hold it against the case.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Biased isn&rsquo;t the same as faked. Proctor said the texts had &ldquo;zero impact&rdquo; on the evidence, and no court has found that he planted or changed any.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/22/michael-proctor-direct/#u-186373" target="_blank" rel="noopener" aria-label="Michael Proctor on day 22 of the first trial, opens the transcript at the line">Trial 1, day 22, Michael Proctor</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-motion-to-dismiss-ruling/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of March 25, 2025, on the ruling not to dismiss the case, opens in a new tab">CBS Boston, Mar 25, 2025</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did the bias change the evidence, or only show an ugly side of the man collecting it?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Machines don&rsquo;t have opinions.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The texts</p>
+                                        <p class="arm-t">A reason to fire him.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The texts</p>
+                                        <p class="arm-t">A reason to doubt all of it.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">He decided what got looked at and what didn&rsquo;t.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the prosecution, as to ending the case.</b> How much it hurt was for the jury.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q10">
+                        <h4 class="row-q"><span class="row-n">10</span>Could her lawyers say who did it?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. They had no real evidence against anybody, and it&rsquo;s not fair to accuse someone on a hunch.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>The jury should hear about the men police never looked at.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>They could try with Brian Albert and Brian Higgins, not with Colin Albert. By the end, the judge said they hadn&rsquo;t shown enough for the first two either.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-colin-albert-brian-albert-brian-higgins-ruling/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of March 31, 2025, on who the defense could blame, opens in a new tab">CBS Boston, Mar 31, 2025</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/32/procedural-motions/#u-223201" target="_blank" rel="noopener" aria-label="Day 32 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 32, before the judge</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/32/procedural-motions/#u-223203" target="_blank" rel="noopener" aria-label="Day 32 of the second trial, before the judge, opens the transcript at the line">and here</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Nothing ties any of them to O&rsquo;Keefe&rsquo;s death. All three swore he was never in the house, or that they never saw him there.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Their testimony at the first trial. Brian Albert: O&rsquo;Keefe &ldquo;never entered my house.&rdquo; Higgins never saw him after the bar. Colin Albert left at 12:10.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/9/brian-albert-direct/#u-154206" target="_blank" rel="noopener" aria-label="Brian Albert on day 9 of the first trial, opens the transcript at the line">Trial 1, day 9, Brian Albert</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/17/brian-higgins-direct/#u-114530" target="_blank" rel="noopener" aria-label="Brian Higgins on day 17 of the first trial, opens the transcript at the line">Trial 1, day 17, Brian Higgins</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/12/colin-albert-direct/#u-145935" target="_blank" rel="noopener" aria-label="Colin Albert on day 12 of the first trial, opens the transcript at the line">Trial 1, day 12, Colin Albert</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-third-party-culprit" data-term="t-third-party-culprit" title="Blaming someone else: A defense that says a particular other person did it. The judge has to find enough real evidence of it first. Lawyers call it a third-party culprit defense.">Blaming someone else</a> takes evidence of motive, intent and a chance to do it, more than suspicion.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The prosecution didn&rsquo;t call Brian Albert or Higgins at the second trial, and the defense asked the jury to wonder why.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210471" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210473" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Higgins had been texting with Read, the defense argued, and later threw away his phone and its broken SIM card. That&rsquo;s at least as suspicious as anything about her.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The texts, the phone, and video from the bar of Higgins with O&rsquo;Keefe.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/17/brian-higgins-direct/#u-114436" target="_blank" rel="noopener" aria-label="Brian Higgins on day 17 of the first trial, opens the transcript at the line">Trial 1, day 17, Brian Higgins</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/18/brian-higgins-cross-redirect-recross/#u-182402" target="_blank" rel="noopener" aria-label="Brian Higgins on day 18 of the first trial, opens the transcript at the line">Trial 1, day 18, Brian Higgins</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/18/brian-higgins-cross-redirect-recross/#u-182403" target="_blank" rel="noopener" aria-label="Brian Higgins on day 18 of the first trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-defense/#u-210411" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, defense’s closing, opens the transcript at the line">Trial 2, day 33, defense&rsquo;s closing</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to present a defense, which includes pointing to someone else when there&rsquo;s enough to back it up.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge called it &ldquo;barely sufficient&rdquo; before trial. In the end her lawyers dropped it and argued only that police should&rsquo;ve looked.</p><p class="dp-cite"><a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-colin-albert-brian-albert-brian-higgins-ruling/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of March 31, 2025, on who the defense could blame, opens in a new tab">CBS Boston, Mar 31, 2025</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/32/procedural-motions/#u-223208" target="_blank" rel="noopener" aria-label="Day 32 of the second trial, before the judge, opens the transcript at the line">Trial 2, day 32, before the judge</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is there real evidence that a particular person did it?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Suspicion isn&rsquo;t evidence.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The phone in a dumpster</p>
+                                        <p class="arm-t">Odd, but it proves nothing.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The phone in a dumpster</p>
+                                        <p class="arm-t">Why wasn&rsquo;t he looked at?</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Police never checked.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the prosecution, mostly.</b> The jury could blame the police for not looking. It couldn&rsquo;t be told that a named man did it.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q11">
+                        <h4 class="row-q"><span class="row-n">11</span>Should her crash experts have been kept out?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. The defense hid how closely it was working with them, and paid them, while telling the court they were independent.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. They&rsquo;re the best evidence that there was no crash, and losing them would punish Read for her lawyers&rsquo; mistakes.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>The rules were broken, &ldquo;repeated and deliberate,&rdquo; the judge found. She let them testify anyway.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231645" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">Trial 2, day 6, ruling on the crash experts</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231646" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/5/wolfe-rentschler-voir-dires/#u-252218" target="_blank" rel="noopener" aria-label="Wolfe and Rentschler with the jury out on day 5 of the second trial, opens the transcript at the line">Trial 2, day 5, Wolfe and Rentschler, no jury</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The judge said she understood the complaint about &ldquo;the ambush that has been set.&rdquo; The defense had to turn over what its experts would say and what it had paid them, and it dragged that out until the trial was already going.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Emails, bills and texts between ARCCA and Read&rsquo;s lawyers.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231645" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">Trial 2, day 6, ruling on the crash experts</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/5/wolfe-rentschler-voir-dires/#u-252218" target="_blank" rel="noopener" aria-label="Wolfe and Rentschler with the jury out on day 5 of the second trial, opens the transcript at the line">Trial 2, day 5, Wolfe and Rentschler, no jury</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/5/wolfe-rentschler-voir-dires/#u-252228" target="_blank" rel="noopener" aria-label="Wolfe and Rentschler with the jury out on day 5 of the second trial, opens the transcript at the line">and here</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rule on <a class="term" href="#t-reciprocal-discovery" data-term="t-reciprocal-discovery" title="Sharing evidence before trial: Each side has to show the other certain evidence ahead of time, including what its experts will say. In Massachusetts the rule is Rule 14.">sharing evidence</a> cuts both ways. A judge can keep a witness out for breaking it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He&rsquo;d known about the experts themselves for over a year, since the federal government is who first hired them.</p><p class="dp-cite"><a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Her right to put on a defense shouldn&rsquo;t depend on her lawyers&rsquo; paperwork. The other side got the reports, and got to question both men <a class="term" href="#t-voir-dire-hearing" data-term="t-voir-dire-hearing" title="With the jury out: Questioning a witness in front of the judge only, so she can decide what the jury may hear. Lawyers call it a voir dire.">with the jury out</a> first.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The hearings where Wolfe and Rentschler were questioned before trial.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231645" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">Trial 2, day 6, ruling on the crash experts</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231646" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">and here</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to present a defense. The judge said &ldquo;a defendant&rsquo;s right to a fair trial is paramount to everything.&rdquo;</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge had already found &ldquo;repeated misrepresentations&rdquo; to the court that March. She warned them again here: &ldquo;No more nonsense.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/6/arcca-motion/#u-231646" target="_blank" rel="noopener" aria-label="Day 6 of the second trial, ruling on the crash experts, opens the transcript at the line">Trial 2, day 6, ruling on the crash experts</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Who pays when the defense&rsquo;s lawyers break the rules?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Rules mean nothing if there&rsquo;s no price for breaking them.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">Late reports</p>
+                                        <p class="arm-t">An ambush.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">Late reports</p>
+                                        <p class="arm-t">Something more time can fix.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Not the person facing life in prison.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For Read.</b> Both experts testified.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q12">
+                        <h4 class="row-q"><span class="row-n">12</span>Should the second trial have been stopped over dog DNA and a sweatshirt?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. One was a fair question, and the other was a mistake that the judge fixed on the spot.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes, for good. Both times the prosecutor put something false or unproven in front of the jury on purpose.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>No, twice. For the sweatshirt, the judge told the jury what really made the holes.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238168" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell, no jury</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238173" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238188" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261753" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261826" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-266180" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>If the defense tells the jury a dog did it, Brennan said, he has to be able to ask why there was no dog DNA. On the sweatshirt, he told the judge, &ldquo;it appears that I made a mistake.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The lab report on the swabs, and the correction the judge read to the jury.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238173" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell, no jury</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261820" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-266180" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a> is a last resort. If telling the jury the truth fixes the problem, the trial goes on.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The holes in the back of the sweatshirt were made by the crime lab in 2023. Alessi said the prosecution&rsquo;s own paperwork showed that.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-266180" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261792" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261813" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">and here</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Robert Alessi asked for a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a> <a class="term" href="#t-with-prejudice" data-term="t-with-prejudice" title="With prejudice: For good. A mistrial or dismissal with prejudice means the case can’t be brought again.">with prejudice</a>, so there couldn&rsquo;t be a third trial. He said the prosecution chose not to call its DNA witness, then slipped the result in through a question.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The questions themselves, in front of the jury.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238168" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell, no jury</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-voir-dire/#u-238181" target="_blank" rel="noopener" aria-label="Marie Russell with the jury out on day 26 of the second trial, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-261753" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>If a prosecutor wrecks a trial on purpose, <a class="term" href="#t-double-jeopardy" data-term="t-double-jeopardy" title="Double jeopardy: The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.">double jeopardy</a> can bar another one.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The jury ended up hearing both things straight: what the test showed, and who cut the holes.</p><p class="dp-cite"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/26/marie-russell-cross-part-2/#u-238297" target="_blank" rel="noopener" aria-label="Marie Russell on day 26 of the second trial, opens the transcript at the line">Trial 2, day 26, Marie Russell</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/29/daniel-wolfe-re-redirectre-recross/#u-266180" target="_blank" rel="noopener" aria-label="Daniel Wolfe on day 29 of the second trial, opens the transcript at the line">Trial 2, day 29, Daniel Wolfe</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Could the jury still be fair?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Tell them what&rsquo;s true and carry on.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">Holes in a sweatshirt</p>
+                                        <p class="arm-t">An error, corrected.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">Holes in a sweatshirt</p>
+                                        <p class="arm-t">A false picture they&rsquo;d already seen.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">You can&rsquo;t make a jury forget.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the prosecution.</b> The verdict made an appeal pointless.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-could-she-be-tried-twice">
+                        <p class="lp-k">Could she be tried twice?</p>
+                        <h3 class="lp-h">The question that went to five courts</h3>
+                    </div>
+
+                    <article class="row" id="q13">
+                        <h4 class="row-q"><span class="row-n">13</span>Had the first jury already found her not guilty?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. A verdict is what a jury announces in court, and this one announced it was stuck.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes, of two of the three charges. All twelve had agreed, and nobody asked them.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>No, said the trial judge, the state&rsquo;s top court and two federal courts. The U.S. Supreme Court wouldn&rsquo;t take the case.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=3" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 3">SJC opinion p. 3</a>, <a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=35" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 35">35</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24A955/354543/20250401150448061_readmotionstayapp%20Final.pdf#page=4" target="_blank" rel="noopener" aria-label="Read’s application to the U.S. Supreme Court to pause the second trial, April 2025, opens the document at page 1">Stay application pp. 1&ndash;4</a> &middot; <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf#page=22" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document at page 22">1st Cir. opinion p. 22</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-1048.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 24-1048, Read v. Superior Court of Massachusetts, opens in a new tab">U.S. Sup. Ct. No. 24-1048</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>What jurors tell each other in private can change up to the last minute. If lawyers could go back afterward and collect votes, no verdict would ever be safe.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The jury&rsquo;s three notes, which said it was deadlocked and never mentioned agreeing on anything.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=5" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 5">SJC opinion pp. 5&ndash;7</a>, <a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=35" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 35">35</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Blueford v. Arkansas (2012). That jury&rsquo;s foreperson said in open court that it had voted against murder, and the U.S. Supreme Court still said it wasn&rsquo;t an <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A not-guilty verdict. It’s final, and the government can’t appeal it.">acquittal</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The state&rsquo;s top court thought &ldquo;the more prudent course might have been&rdquo; to show the lawyers the last note before ending the trial.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=24" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 24">SJC opinion p. 24</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Five or so jurors, one after another, said all twelve agreed she wasn&rsquo;t guilty of murder or of leaving the scene. At the least, her lawyers said, the judge should&rsquo;ve called them in and asked.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What those jurors told the lawyers, and voicemails a juror left for the prosecutor.</p><p class="dp-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24A955/354543/20250401150448061_readmotionstayapp%20Final.pdf#page=4" target="_blank" rel="noopener" aria-label="Read’s application to the U.S. Supreme Court to pause the second trial, April 2025, opens the document at page 1">Stay application pp. 1&ndash;4</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-double-jeopardy" data-term="t-double-jeopardy" title="Double jeopardy: The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.">Double jeopardy</a>, which protects anyone who&rsquo;s been found not guilty from being tried again for the same thing.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The jurors never said it in court. And when the judge read their last note aloud, the defense didn&rsquo;t object to ending the trial or ask if they agreed on any charge.</p><p class="dp-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24-1048/354548/20250401151332095_No.%2024-__%20Cert%20Petition_Final.pdf#page=135" target="_blank" rel="noopener" aria-label="Judge Cannone’s ruling of August 23, 2024, in the appendix to Read’s Supreme Court petition, opens the document at page 100">Aug 2024 ruling App. 100</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24-1048/354548/20250401151332095_No.%2024-__%20Cert%20Petition_Final.pdf#page=137" target="_blank" rel="noopener" aria-label="Judge Cannone’s ruling of August 23, 2024, in the appendix to Read’s Supreme Court petition, opens the document at page 102">102&ndash;106</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Can a jury find someone not guilty without saying so in court?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">No. Until it&rsquo;s announced, it isn&rsquo;t a verdict.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The third note</p>
+                                        <p class="arm-t">&ldquo;Starkly divided,&rdquo; on everything as far as anyone knew.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The third note</p>
+                                        <p class="arm-t">Nobody asked about each charge.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Twelve people agreed. That should count.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the prosecution, in every court.</b> The second jury then found her not guilty of both, out loud.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-what-people-still-argue-about">
+                        <p class="lp-k">What people still argue about</p>
+                        <h3 class="lp-h">The arguments outside court, or that no court has settled</h3>
+                    </div>
+
+                    <article class="row row-off" id="q14">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">14</span>Does &ldquo;not guilty&rdquo; mean she didn&rsquo;t do it?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Witnesses against her</p><p>No. The McCabes, the Alberts and others said the case &ldquo;was infected by lies and conspiracy theories,&rdquo; and called the verdict &ldquo;a devastating miscarriage of justice.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">The jury&rsquo;s foreman</p><p>Yes, to him. &ldquo;Karen Read is innocent, and she didn&rsquo;t do this crime,&rdquo; he said on the &ldquo;Today&rdquo; show.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>A not-guilty verdict means the charges weren&rsquo;t proved <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">beyond a reasonable doubt</a>. It doesn&rsquo;t say who or what killed John O&rsquo;Keefe. The same foreman told another station it&rsquo;s possible she &ldquo;touched him somehow&rdquo; while backing up. Another juror told ABC News, &ldquo;a collision did not occur.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-reaction-mccabe-albert-family/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of June 18, 2025, on the witnesses’ statement, opens in a new tab">CBS Boston, Jun 18, 2025</a> &middot; <a class="cite-doc" href="https://www.boston.com/news/crime/2025/06/24/karen-read-jury-foreman-speaks-out-verdict/" target="_blank" rel="noopener" aria-label="Boston.com’s report of June 24, 2025, on the foreman, opens in a new tab">Boston.com, Jun 24, 2025</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-juror-speaks-verdict/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of June 19, 2025, on the foreman’s interview, opens in a new tab">CBS Boston, Jun 19, 2025</a> &middot; <a class="cite-doc" href="https://abcnews.com/US/karen-read-juror-thinks-collision-occur-blames-sloppy/story?id=123032791" target="_blank" rel="noopener" aria-label="ABC News’s interview of June 20, 2025, with a juror, opens in a new tab">ABC News, Jun 20, 2025</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q15">
+                        <p class="row-label">Argued at trial, never decided</p>
+                        <h4 class="row-q"><span class="row-n">15</span>Was it a cover-up, or just bad police work?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">The prosecution</p><p>Neither one changes the evidence. &ldquo;There&rsquo;s no grand conspiracy,&rdquo; Brennan told the second jury. &ldquo;It leads to one person, the defendant.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">The defense, at the first trial</p><p>A cover-up. David Yannetti told the first jury, &ldquo;Karen Read was framed.&rdquo; At the second trial, the defense talked more about bias and a bad investigation.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>No court has found a cover-up. A federal inquiry into the case closed in 2025 with no charges. The people from the house denied it under oath, and Read&rsquo;s lawsuit making the same claim is still in its early stages. One juror told ABC News, &ldquo;It could be tampering, that&rsquo;s a possibility. It could just be bad police work.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/33/closing-commonwealth/#u-210558" target="_blank" rel="noopener" aria-label="Day 33 of the second trial, prosecution’s closing, opens the transcript at the line">Trial 2, day 33, prosecution&rsquo;s closing</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-1/day/1/opening-defense/#u-281999" target="_blank" rel="noopener" aria-label="Day 1 of the first trial, defense’s opening, opens the transcript at the line">Trial 1, day 1, defense&rsquo;s opening</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.mad.292286/gov.uscourts.mad.292286.89.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="Chief Judge Casper’s order of December 21, 2026, in Read v. Proctor, opens the document at page 1">Dec 21, 2026 order pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://abcnews.com/US/karen-read-juror-thinks-collision-occur-blames-sloppy/story?id=123032791" target="_blank" rel="noopener" aria-label="ABC News’s interview of June 20, 2025, with a juror, opens in a new tab">ABC News, Jun 20, 2025</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q16">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">16</span>Did her supporters go too far?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">The special prosecutor</p><p>Yes. Brennan called it a &ldquo;campaign of intimidation and abuse&rdquo; against witnesses, and &ldquo;the antithesis of justice.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">A lawyer for the blogger Aidan Kearney</p><p>There &ldquo;was no evidence of witness intimidation&rdquo; by Kearney during her trial, Mark Bederow said. He called it an excuse for losing.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>Kearney is charged with intimidating witnesses. He denies it, and that case hasn&rsquo;t been tried. Four witnesses are also suing him and Read for <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: Saying or publishing something false about a person that hurts their reputation.">defamation</a>. Read&rsquo;s lawyers say that suit &ldquo;is not about truth &mdash; it&rsquo;s about retaliation.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.foxnews.com/us/special-prosecutor-warns-karen-read-supporters-behavior-antithesis-justice" target="_blank" rel="noopener" aria-label="Fox News’s report of June 23, 2025, on Hank Brennan’s statement, opens in a new tab">Fox News, Jun 23, 2025</a> &middot; <a class="cite-doc" href="https://www.nbcboston.com/news/local/karen-read-jennifer-mccabe-brian-albert-higgins-lawsuit/3934921/" target="_blank" rel="noopener" aria-label="NBC Boston’s report of April 16, 2026, on the defamation suit, opens in a new tab">NBC Boston, Apr 16, 2026</a> &middot; <a class="cite-doc" href="https://htv-prod-media.s3.amazonaws.com/files/read-witnesses-sue-69e1397d760ba.pdf#page=1" target="_blank" rel="noopener" aria-label="The four witnesses’ defamation complaint, filed April 16, 2026, opens the document at page 1">Defamation complaint pp. 1&ndash;2</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q17">
+                        <p class="row-label">Not argued in court here</p>
+                        <h4 class="row-q"><span class="row-n">17</span>Should every case Proctor worked on be thrown out?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">The District Attorney&rsquo;s office</p><p>It&rsquo;s reviewed nearly 20 of his cases, but hasn&rsquo;t said they should all go. Asked in June 2026, a spokesperson had &ldquo;no comment.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">A defense lawyer in another of his cases</p><p>Yes. Rosemary Scapicchio, who represents a man charged with murder, says it&rsquo;s &ldquo;impossible&rdquo; for prosecutors to show his bias didn&rsquo;t shape the work.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>Proctor was fired in March 2025 and dropped his appeal that October. Lawyers in several other cases have been given evidence from this one. Whether it changes any of them is up to the judges in those cases.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.nbcboston.com/news/local/more-cases-involving-michael-proctor-are-under-review/3841933/" target="_blank" rel="noopener" aria-label="NBC Boston’s report of November 7, 2025, on Proctor’s other cases, opens in a new tab">NBC Boston, Nov 7, 2025</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/michael-proctor-text-messages-karen-read-lawsuit-cases/" target="_blank" rel="noopener" aria-label="CBS Boston’s report of June 4, 2026, on Proctor’s other cases, opens in a new tab">CBS Boston, Jun 4, 2026</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p>
+                    </article>
                 </div>
 
                 <div class="sect-nav">
@@ -178,13 +1134,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -193,25 +1143,41 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the transcripts of both trials, the appeals over the first one, Judge Cannone&rsquo;s ruling of August 23, 2024, the prosecution&rsquo;s <a class="term" href="#t-statement-of-case" data-term="t-statement-of-case" title="Statement of the case: The prosecution’s written summary of what it says happened. It’s what one side alleges, not evidence.">statement of the case</a>, and the papers in the four lawsuits.</p>
+                        <p>The transcripts are read at a trial archive that gives every line its own address, so a transcript link here opens at the line it&rsquo;s cited for. The archive isn&rsquo;t the court. The trial court&rsquo;s own docket isn&rsquo;t online where these pages could read it, so some rulings and dates before and between the trials come from news reports, named where they&rsquo;re used.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document">SJC opinion</a> &middot; <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document">1st Cir. opinion</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24-1048/354548/20250401151332095_No.%2024-__%20Cert%20Petition_Final.pdf" target="_blank" rel="noopener" aria-label="Judge Cannone’s ruling of August 23, 2024, in the appendix to Read’s Supreme Court petition, opens the document">Aug 2024 ruling</a> &middot; <a class="cite-doc" href="https://www.insideedition.com/sites/default/files/inline-files/Karen%20Read%20Statement%20of%20Case.pdf" target="_blank" rel="noopener" aria-label="The prosecution’s statement of the case, June 2022, opens the document">Statement of the case</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/" target="_blank" rel="noopener" aria-label="Commonwealth v. Read trial archive, opens in a new tab">Commonwealth v. Read trial archive</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the Supreme Judicial Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of February 11, 2025. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf" target="_blank" rel="noopener" aria-label="Read v. Commonwealth, the Supreme Judicial Court opinion of February 11, 2025, opens as a PDF">SJC-13663</a></p>
+                        <h3>Which transcripts are official</h3>
+                        <p>The first trial&rsquo;s text is the court reporter&rsquo;s transcript, except for part of day 29. The second trial&rsquo;s is the court reporter&rsquo;s for days 7, 12, 13 and 28, and for parts of days 1, 5, 6, 8 and 11. Every other day of the second trial, the closing arguments and the verdict included, was made from the video captions and then corrected, and captions get words wrong. Quotations from those days haven&rsquo;t been checked against the video.</p>
+                    </div>
+                    <div class="note">
+                        <h3>What was left out</h3>
+                        <p>The people who were in the house that night were never charged with anything. These pages name them where they testified, or where a ruling or a closing argument does, and put what they said under oath beside what the defense said about them. O&rsquo;Keefe&rsquo;s niece and nephew were children, and they aren&rsquo;t named.</p>
+                    </div>
+                    <div class="note">
+                        <h3>Why there was a second trial</h3>
+                        <p>A grand jury returned three <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: A grand jury’s formal charge. Read faced three.">indictments</a> in 2022: second-degree murder, manslaughter while driving under the influence, and leaving the scene of an accident that caused a death. The first trial had eight weeks of evidence, 74 witnesses and 657 exhibits. The jury deliberated for five days and sent three notes saying it couldn&rsquo;t agree, and on July 1, 2024, the judge declared a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a>.</p>
+                        <p>Afterward, some jurors said they had in fact agreed she was not guilty of murder and of leaving the scene, and were split only on manslaughter. Read argued that trying her again on those two charges would be <a class="term" href="#t-double-jeopardy" data-term="t-double-jeopardy" title="Double jeopardy: The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.">double jeopardy</a>. The Supreme Judicial Court said no: no verdict on them was ever given in open court, so she was never acquitted of them. A federal judge, on a petition for <a class="term" href="#t-habeas" data-term="t-habeas" title="Habeas corpus: A request to a federal court to stop a state from holding or trying someone in violation of the Constitution.">habeas corpus</a>, and the First Circuit agreed, and the U.S. Supreme Court declined to step in on April 28, 2025.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=2" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 2">SJC opinion pp. 2&ndash;5</a>, <a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=31" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 31">31</a> &middot; <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf#page=2" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document at page 2">1st Cir. opinion p. 2</a>, <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf#page=22" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document at page 22">22</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-1048.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 24-1048, Read v. Superior Court of Massachusetts, opens in a new tab">U.S. Sup. Ct. No. 24-1048</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The second verdict</h3>
+                        <p>On June 18, 2025, the jury found Read not guilty of second-degree murder, of manslaughter, and of leaving the scene, and guilty of <a class="term" href="#t-oui" data-term="t-oui" title="Operating under the influence: Massachusetts’s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.">operating under the influence</a>. Judge Beverly Cannone, who presided over both trials, sentenced her the same day to a year of <a class="term" href="#t-probation" data-term="t-probation" title="Probation: A sentence served outside jail, under a court’s conditions and supervision.">probation</a> and an alcohol program, the usual sentence for a first offense. The probation ended on June 18, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269940" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269970" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269974" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269978" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-297945" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The lawsuits</h3>
+                        <p>O&rsquo;Keefe&rsquo;s family is suing Read and two bars, and that trial is set for April 5, 2027. Four witnesses are suing Read and the blogger Aidan Kearney for defamation. Read is suing three state police officers and five witnesses in federal court. Her fourth case, against the State Police and the Town of Canton, has settled. A lawsuit&rsquo;s claims are one side&rsquo;s account, and nothing in any of these has been decided at a trial.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.commonwealthvread.com/civil-cases/" target="_blank" rel="noopener" aria-label="The trial archive’s page on the four lawsuits, checked December 21, 2026, opens in a new tab">Civil cases, trial archive</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.mad.292286/gov.uscourts.mad.292286.89.0_1.pdf#page=2" target="_blank" rel="noopener" aria-label="Chief Judge Casper’s order of December 21, 2026, in Read v. Proctor, opens the document at page 2">Dec 21, 2026 order p. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.mad.292286/gov.uscourts.mad.292286.89.0_1.pdf#page=41" target="_blank" rel="noopener" aria-label="Chief Judge Casper’s order of December 21, 2026, in Read v. Proctor, opens the document at page 41">41</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The second jury decided the prosecution hadn&rsquo;t proved three of its charges <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">beyond a reasonable doubt</a>. That isn&rsquo;t a finding of who or what killed John O&rsquo;Keefe, and these pages don&rsquo;t make one.</p>
+                        <p>Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,24 +1238,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 23, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Commonwealth v. Read (Norfolk Super. Ct., Mass.) &middot; Read v. Commonwealth, 495 Mass. 312 (2025)</p>
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">Commonwealth v. Read (Norfolk Super. Ct., Mass.) &middot; Read v. Commonwealth, 495 Mass. 312 (2025) &middot; Read v. Norfolk County Superior Court, No. 25-1257 (1st Cir. Mar. 27, 2025)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,24 +1261,94 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried twice in a state court in Massachusetts, and the fight over a second trial went to the state&rsquo;s highest court and on to federal court.</p>
 
-                <p class="gloss-s">The paperwork</p>
+                <p class="gloss-s">The people</p>
                 <dl class="gloss-l">
+                    <div><dt id="t-commonwealth">Commonwealth</dt><dd>Massachusetts&rsquo;s name for itself. Criminal cases there are brought in its name, the way other states bring them as &ldquo;the State&rdquo; or &ldquo;the People.&rdquo;</dd></div>
+                    <div><dt id="t-special-prosecutor">Special prosecutor</dt><dd>A lawyer from outside the prosecutor&rsquo;s office, appointed to try a particular case. Hank Brennan was appointed for the second trial.</dd></div>
+                    <div><dt id="t-grand-jury">Grand jury</dt><dd>A group of citizens who hear the prosecution&rsquo;s evidence in private and decide whether there&rsquo;s enough to charge someone. The defense isn&rsquo;t there.</dd></div>
+                    <div><dt id="t-medical-examiner">Medical examiner</dt><dd>The state doctor who examines a body and decides the cause of death, and, if possible, the manner.</dd></div>
+                    <div><dt id="t-expert-witness">Expert witness</dt><dd>Someone allowed to give the jury an opinion because of what they know, not what they saw.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>An extra juror who hears the whole case and steps in if one of the twelve can&rsquo;t go on.</dd></div>
+                    <div><dt id="t-sjc">Supreme Judicial Court</dt><dd>Massachusetts&rsquo;s highest court.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indictment">Indictment</dt><dd>A grand jury&rsquo;s formal charge. Read faced three.</dd></div>
+                    <div><dt id="t-second-degree-murder">Second-degree murder</dt><dd>In Massachusetts it doesn&rsquo;t take proof that someone meant to kill. It can also be meaning to do something that any reasonable person, knowing what she knew, would have known was very likely to kill.</dd></div>
+                    <div><dt id="t-oui-manslaughter">Manslaughter while driving drunk</dt><dd>The second charge: driving drunk and so recklessly that it caused a death. Its full name is manslaughter while operating under the influence.</dd></div>
+                    <div><dt id="t-leaving-the-scene">Leaving the scene</dt><dd>The third charge: driving away after causing a collision that killed someone, without stopping or giving a name, to avoid being caught.</dd></div>
+                    <div><dt id="t-lesser-included">Lesser included offense</dt><dd>A smaller crime that&rsquo;s part of a bigger one. A jury that isn&rsquo;t convinced of the bigger one can still convict on the smaller.</dd></div>
+                    <div><dt id="t-oui">Operating under the influence</dt><dd>Massachusetts&rsquo;s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.</dd></div>
+                    <div><dt id="t-beyond-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. Probably guilty isn&rsquo;t enough.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The evidence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-statement-of-case">Statement of the case</dt><dd>The prosecution&rsquo;s written summary of what it says happened. It&rsquo;s what one side alleges, not evidence.</dd></div>
+                    <div><dt id="t-manner-of-death">Manner of death</dt><dd>The category a medical examiner puts a death in: natural, accident, homicide, suicide, or undetermined, which means the facts didn&rsquo;t point to one over the others.</dd></div>
+                    <div><dt id="t-retrograde">Working back a blood alcohol level</dt><dd>Taking a blood test from hours later and estimating what the level was earlier, from how fast bodies clear alcohol. It gives a range, not a number.</dd></div>
+                    <div><dt id="t-event-data">The car&rsquo;s own log</dt><dd>Records a car&rsquo;s computer keeps of things like speed, gear and the gas pedal when something sets it off.</dd></div>
+                    <div><dt id="t-view">View</dt><dd>A trip where the jury goes to see a place or a thing for itself.</dd></div>
+                    <div><dt id="t-voir-dire-hearing">With the jury out</dt><dd>Questioning a witness in front of the judge only, so she can decide what the jury may hear. Lawyers call it a voir dire.</dd></div>
+                    <div><dt id="t-reciprocal-discovery">Sharing evidence before trial</dt><dd>Each side has to show the other certain evidence ahead of time, including what its experts will say. In Massachusetts the rule is Rule 14.</dd></div>
+                    <div><dt id="t-third-party-culprit">Blaming someone else</dt><dd>A defense that says a particular other person did it. The judge has to find enough real evidence of it first. Lawyers call it a third-party culprit defense.</dd></div>
+                    <div><dt id="t-bowden">Weighing police failures</dt><dd>In Massachusetts a jury may count what the police didn&rsquo;t do, or did badly, as a reason to doubt the case. It&rsquo;s named for a 1980 case, Commonwealth v. Bowden.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bail">Bail</dt><dd>Money or conditions a court sets so a person can be free until trial.</dd></div>
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw out charges, or a lawsuit, before a trial decides them.</dd></div>
+                    <div><dt id="t-required-finding">Motion for a not-guilty finding</dt><dd>A request, once the other side&rsquo;s evidence is in, for the judge to rule that no reasonable jury could convict on it.</dd></div>
+                    <div><dt id="t-verdict-slip">Verdict slip</dt><dd>The form the jury fills in for each charge.</dd></div>
+                    <div><dt id="t-tuey-rodriquez">Told to try again</dt><dd>The instruction a Massachusetts judge gives a jury that says it&rsquo;s stuck, asking them to listen to each other once more. It&rsquo;s called the Tuey-Rodriquez charge.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.</dd></div>
+                    <div><dt id="t-with-prejudice">With prejudice</dt><dd>For good. A mistrial or dismissal with prejudice means the case can&rsquo;t be brought again.</dd></div>
+                    <div><dt id="t-double-jeopardy">Double jeopardy</dt><dd>The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.</dd></div>
+                    <div><dt id="t-acquittal">Acquittal</dt><dd>A not-guilty verdict. It&rsquo;s final, and the government can&rsquo;t appeal it.</dd></div>
                     <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-habeas">Habeas corpus</dt><dd>A request to a federal court to stop a state from holding or trying someone in violation of the Constitution.</dd></div>
+                    <div><dt id="t-probation">Probation</dt><dd>A sentence served outside jail, under a court&rsquo;s conditions and supervision.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The lawsuits</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-wrongful-death">Wrongful death</dt><dd>A lawsuit by a family saying someone caused a death and owes them for it.</dd></div>
+                    <div><dt id="t-defamation">Defamation</dt><dd>Saying or publishing something false about a person that hurts their reputation.</dd></div>
+                    <div><dt id="t-preponderance">More likely than not</dt><dd>What has to be shown to win most lawsuits. It&rsquo;s a lower bar than a criminal case&rsquo;s.</dd></div>
+                    <div><dt id="t-settlement">Settlement</dt><dd>A deal that ends a lawsuit without a trial.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indicted">Indicted</dt><dd>The grand jury found enough evidence to charge her and handed up the indictments the card names.</dd></div>
+                    <div><dt id="t-allowed">Allowed</dt><dd>The judge let the jury hear the evidence the card describes.</dd></div>
+                    <div><dt id="t-allowed-in-part">Allowed in part</dt><dd>The judge let some of it in, with the limits the card names.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-affirmed">Affirmed</dt><dd>A higher court agreed with the ruling below.</dd></div>
+                    <div><dt id="t-review-denied">Review denied</dt><dd>The U.S. Supreme Court chose not to take the case. That leaves the ruling below in place and says nothing about who was right.</dd></div>
+                    <div><dt id="t-hung-jury">Hung jury</dt><dd>The jury couldn&rsquo;t agree, so the trial ended without a verdict.</dd></div>
+                    <div><dt id="t-not-guilty">Not guilty</dt><dd>The jury decided the prosecution hadn&rsquo;t proved the charges the card names.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted her of the charge the card names.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions from the other side&rsquo;s lawyer, meant to test what a witness just said.</dd></div>
+                    <div><dt id="t-probable-cause">Probable cause</dt><dd>A good enough reason, based on facts, for police to search or arrest.</dd></div>
+                    <div><dt id="t-circumstantial-evidence">Circumstantial evidence</dt><dd>Evidence that points to a fact without showing it directly, like a footprint in the snow.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

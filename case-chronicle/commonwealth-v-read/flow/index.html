@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261223b">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Commonwealth v. Read as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Commonwealth v. Read as a TLDR case flow: each question the courts and two juries answered, in order, from the grand jury to the hung jury, the fight over a second trial and the 2025 verdict.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/commonwealth-v-read/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/commonwealth-v-read/flow/">
-    <meta property="og:title" content="Commonwealth v. Read, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="Commonwealth v. Read, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="Commonwealth v. Read as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Commonwealth v. Read as a TLDR case flow: each question the courts and two juries answered, in order, from the grand jury to the hung jury, the fight over a second trial and the 2025 verdict.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Commonwealth v. Read, the TLDR &mdash; Case Chronicle</title>
+    <title>Commonwealth v. Read, the TLDR — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="commonwealth-v-read">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,58 +89,57 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/commonwealth-v-read/">&larr;&nbsp; Commonwealth v. Read</a></p>
-                <p class="eyebrow">Norfolk Superior Ct., Mass. &nbsp;&middot;&nbsp; Mass. Supreme Judicial Ct. &middot; SJC-13663</p>
-                <h1 class="masthead-title">Commonwealth <em>v.</em> Read</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/commonwealth-v-read/">&larr;&nbsp; Commonwealth v. Read</a></p>
+                        <p class="eyebrow">Norfolk Superior Ct., Mass. &nbsp;&middot;&nbsp; Mass. Supreme Judicial Ct. &middot; SJC-13663</p>
+                        <h1 class="masthead-title">Commonwealth <em>v.</em> Read</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" aria-current="page" href="/case-chronicle/commonwealth-v-read/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/commonwealth-v-read/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" aria-current="page" href="/case-chronicle/commonwealth-v-read/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/commonwealth-v-read/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
-
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
+             The logic of the case as a map: what had to be answered, in the
+             order it was, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the head of
              its own block what each class is for.
 
+             Every card in the chain is a question, and every way out of it is
+             an answer, written on the line. A thing that is not a question has
+             no card of its own: it is the strip across the head of the question
+             it leads to.
+
              Every card ships open. The script shuts them and shows the
-             controls, so with no JavaScript the whole map is written
-             out and nothing sits behind a dead button.
+             controls, so with no JavaScript the whole map is written out and
+             nothing sits behind a dead button.
              ═══════════════════════════════════════════════ -->
         <section class="band band-tree" id="tree" aria-labelledby="tree-h">
             <div class="wrap">
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>The criminal case is over. On June 18, 2025, a second jury found Karen Read not guilty of murder, manslaughter and leaving the scene, and guilty of drunk driving. She finished her year of probation in June 2026. Three lawsuits are still open, and the O&rsquo;Keefe family&rsquo;s is set for trial on April 5, 2027. As of December 23, 2026.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
                             <li class="cf-key-p">Prosecution</li>
@@ -156,8 +148,7 @@
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
                         </ul>
-                        <!-- Enhancement only, like the one over the ledger in the Side
-                             by Side View: every card opens on its own, and with no
+                        <!-- Enhancement only: every card opens on its own, and with no
                              JavaScript none is shut. -->
                         <button type="button" class="depth-all cf-all" hidden aria-expanded="false">
                             <span class="da-i" aria-hidden="true"></span>
@@ -165,19 +156,459 @@
                         </button>
                     </div>
                     <ol class="cf-flow cf-sides">
-                        <li class="cf-step">
+                        <li class="cf-step is-done">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The charges &middot; Norfolk County, June 2022</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">Where the case starts</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Is there enough evidence to charge her with murder?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there enough evidence to charge her with murder?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Grand jury: yes &middot; Jun 9, 2022</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge: still yes &middot; Mar 26, 2024</span></p>
+                                    <p class="cf-b">This is the question that turned a death in the snow into a murder case. John O&rsquo;Keefe, a Boston police officer, was found outside 34 Fairview Road in Canton, Massachusetts, on the morning of January 29, 2022. Karen Read, his girlfriend, was arrested three days later and charged with manslaughter. Then the case went to a <a class="term" href="#t-grand-jury" data-term="t-grand-jury" title="Grand jury: A group of citizens who hear the prosecution’s evidence in private and decide whether there’s enough to charge someone. The defense isn’t there.">grand jury</a>, which hears only from prosecutors, and in June it <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: A grand jury’s formal charge. Read faced three.">indicted</a> her on three charges: <a class="term" href="#t-second-degree-murder" data-term="t-second-degree-murder" title="Second-degree murder: In Massachusetts it doesn’t take proof that someone meant to kill. It can also be meaning to do something that any reasonable person, knowing what she knew, would have known was very likely to kill.">second-degree murder</a>, <a class="term" href="#t-oui-manslaughter" data-term="t-oui-manslaughter" title="Manslaughter while driving drunk: The second charge: driving drunk and so recklessly that it caused a death. Its full name is manslaughter while operating under the influence.">manslaughter while driving drunk</a>, and <a class="term" href="#t-leaving-the-scene" data-term="t-leaving-the-scene" title="Leaving the scene: The third charge: driving away after causing a collision that killed someone, without stopping or giving a name, to avoid being caught.">leaving the scene</a> of a deadly collision.</p>
+                                    <p class="cf-b">Murder here didn&rsquo;t mean the prosecution thought she planned it. Under Massachusetts law it was enough to say she meant to do something any reasonable person would have known was very likely to kill, and what they said she did was back her SUV toward him, drunk, at about 24 miles an hour.</p>
+                                    <p class="cf-b">Her lawyers asked Judge Beverly Cannone to throw the charges out before trial. She said no, pointing to &ldquo;extensive evidence supporting the indictments.&rdquo;</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No murder charge</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No murder charge"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">No murder trial</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Without the <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: A grand jury’s formal charge. Read faced three.">indictment</a> there&rsquo;s nothing to try her on for his death.</p>
+                                            <p class="cf-b">The grand jury said yes, and the judge let the charges stand.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The first trial &middot; Dedham, Apr 16 to Jul 1, 2024</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Halfway through the trial</p>
+                                </div></div>
+                                <h3 class="cf-h">Was there enough for the first jury to decide?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was there enough for the first jury to decide?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Cannone: yes &middot; Jun 21, 2024</span></p>
+                                    <p class="cf-b">Every criminal trial has this checkpoint, and most people never hear about it. Once the prosecution has called its last witness, the defense can ask the judge for a <a class="term" href="#t-required-finding" data-term="t-required-finding" title="Motion for a not-guilty finding: A request, once the other side’s evidence is in, for the judge to rule that no reasonable jury could convict on it.">not-guilty finding</a> right there. The judge isn&rsquo;t deciding who&rsquo;s right. She has to look at the evidence in the way that&rsquo;s best for the prosecution and ask if a jury could convict on it.</p>
+                                    <p class="cf-b">By then the jury had heard from the people who were in the house that night, from the woman who was with Read when she found him, and from Trooper Michael Proctor, the lead investigator, who had to read out loud the crude texts he sent about Read. Judge Cannone found the prosecution had done enough and sent the case on. The defense called six witnesses over two days, and Read chose not to testify.</p>
+                                    <p class="cf-who"><span class="cf-l">How each side opened</span>Prosecutor Adam Lally told the jury she had said, &ldquo;I hit him. I hit him. I hit him.&rdquo; Defense lawyer David Yannetti told them, &ldquo;Karen Read was framed. Her car never struck John O&rsquo;Keefe.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty, by the judge</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty, by the judge"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The case ends there</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The judge&rsquo;s finding would&rsquo;ve counted as an <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A not-guilty verdict. It’s final, and the government can’t appeal it.">acquittal</a>, and that&rsquo;s final.</p>
+                                            <p class="cf-b">She denied the request.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The first jury &middot; Jul 1, 2024</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The question the whole case is about</p>
+                                </div></div>
+                                <h3 class="cf-h">Did she kill John O&rsquo;Keefe?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did she kill John O’Keefe?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">No answer &middot; Jul 1, 2024</span></p>
+                                    <p class="cf-b">Everything else on this map leads into this question or comes out of it, and the first time a jury was asked, it couldn&rsquo;t answer. O&rsquo;Keefe died of a head injury, with <a class="term" href="#t-medical-examiner" data-term="t-medical-examiner" title="Medical examiner: The state doctor who examines a body and decides the cause of death, and, if possible, the manner.">the medical examiner</a> also listing hypothermia. Nobody said they saw a car hit him, and nobody said they saw him go in the house. The people who were in that house testified that he never came in. The medical examiner put the <a class="term" href="#t-manner-of-death" data-term="t-manner-of-death" title="Manner of death: The category a medical examiner puts a death in: natural, accident, homicide, suicide, or undetermined, which means the facts didn’t point to one over the others.">manner of death</a> down as undetermined.</p>
+                                    <p class="cf-b">So the jury had a broken taillight and pieces of it in the snow, the words people heard Read say that morning, phone and car data, and a long list of complaints about how the police handled all of it. It worked for five days and sent three notes, each one saying it was stuck. After the second, the judge <a class="term" href="#t-tuey-rodriquez" data-term="t-tuey-rodriquez" title="Told to try again: The instruction a Massachusetts judge gives a jury that says it’s stuck, asking them to listen to each other once more. It’s called the Tuey-Rodriquez charge.">told them to try again</a>. The third said they were &ldquo;starkly divided,&rdquo; and on July 1, 2024, she declared a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a>.</p>
+                                    <p class="cf-who"><span class="cf-l">What each side said</span>The prosecution said she backed into him after a night of drinking and an argument, and left him in the snow. The defense said no car hit him, and that he went into the house, got into a fight, and was put outside.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty of murder</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty of murder"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Life in prison</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b"><a class="term" href="#t-second-degree-murder" data-term="t-second-degree-murder" title="Second-degree murder: In Massachusetts it doesn’t take proof that someone meant to kill. It can also be meaning to do something that any reasonable person, knowing what she knew, would have known was very likely to kill.">Second-degree murder</a> carries a life sentence. This jury never got there.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">She can&rsquo;t be tried again</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">An <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A not-guilty verdict. It’s final, and the government can’t appeal it.">acquittal</a> from this jury would&rsquo;ve ended the case for good.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans" data-answer="no">No verdict</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Double jeopardy &middot; Jul 2024 to Apr 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">What the jurors said afterward</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Had the first jury already found her not guilty of two charges?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Had the first jury already found her not guilty of two charges?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Cannone: no &middot; Aug 23, 2024</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">State&rsquo;s top court: no &middot; Feb 11, 2025</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">U.S. Supreme Ct: won&rsquo;t hear it &middot; Apr 28, 2025</span></p>
+                                        <p class="cf-b">This is the part that made people say she was being tried twice for something she&rsquo;d been cleared of. Within days of the mistrial, jurors started contacting the lawyers. Read&rsquo;s side said it had heard from or about five of them, and the story was the same: they&rsquo;d all agreed she was not guilty of murder and not guilty of leaving the scene, and were only stuck on manslaughter. If that counted as a verdict, <a class="term" href="#t-double-jeopardy" data-term="t-double-jeopardy" title="Double jeopardy: The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.">double jeopardy</a> would&rsquo;ve stopped the prosecution from trying her on those two charges again.</p>
+                                        <p class="cf-b">Five courts looked at it, and none of them stopped the second trial. Judge Cannone went first, then the <a class="term" href="#t-sjc" data-term="t-sjc" title="Supreme Judicial Court: Massachusetts’s highest court.">Supreme Judicial Court</a>, then a federal judge in Boston on a <a class="term" href="#t-habeas" data-term="t-habeas" title="Habeas corpus: A request to a federal court to stop a state from holding or trying someone in violation of the Constitution.">habeas petition</a>, then the First Circuit. The U.S. Supreme Court turned the case down without saying who was right.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on any one of these would have ended two of the three charges</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">What a verdict is</p>
+                                        <h4 class="cf-h">Does a vote inside the jury room count as a verdict?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does a vote inside the jury room count as a verdict?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">The three notes the jury sent out only ever said it couldn&rsquo;t agree. None of them said it had agreed on two charges.</p>
+                                            <p class="cf-b">A verdict is what twelve people say together in open court, the state&rsquo;s top court held, because until then any juror can still change their mind. &ldquo;The jury chose to report a deadlock, not a verdict.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The mistrial itself</p>
+                                        <h4 class="cf-h">Should the judge have asked before ending the trial?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Should the judge have asked before ending the trial?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">Read&rsquo;s lawyers said the judge should&rsquo;ve read them the third note first and asked the jury if it had decided any of the charges.</p>
+                                            <p class="cf-b">The top court said &ldquo;the more prudent course might have been&rdquo; to read the lawyers the note, but the judge didn&rsquo;t have to. The jury had told her three times it was stuck, and her own lawyers had been arguing it was.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">After the fact</p>
+                                        <h4 class="cf-h">Should the jurors be questioned now?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Should the jurors be questioned now?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">Read asked for a hearing where the jurors could say what they&rsquo;d decided.</p>
+                                            <p class="cf-b">The court said no. What goes on in a jury room stays private, except for things like outside influence or bias, and she wasn&rsquo;t claiming either. It also wouldn&rsquo;t have changed anything, because votes that were never announced don&rsquo;t become a verdict later.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Two charges gone</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Two charges gone"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Only manslaughter left</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">She&rsquo;d have faced a second trial on the drunk driving manslaughter charge alone.</p>
+                                            <p class="cf-b">All three answers were no, so all three charges went back to a jury.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Before the second trial &middot; Mar 25, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">What the police did</p>
+                                </div></div>
+                                <h3 class="cf-h">Was the investigation so bad that the case had to end?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was the investigation so bad that the case had to end?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Cannone: no &middot; Mar 25, 2025</span></p>
+                                    <p class="cf-b">A judge can throw a case out if the government behaved badly enough, and Read&rsquo;s lawyers said this one had. They had a lot to point to. Trooper Proctor, who ran the investigation, had texted friends and coworkers that Read was a &ldquo;whack job,&rdquo; wrote &ldquo;No nudes so far&rdquo; while he went through her phone, and told a friend early on that the homeowner wouldn&rsquo;t be in trouble because he was &ldquo;a Boston cop, too.&rdquo; The State Police fired him on March 19, 2025.</p>
+                                    <p class="cf-b">The defense also said video from the police garage had been mishandled and evidence held back. Judge Cannone wrote that ending a case is for &ldquo;the most egregious and truly harmful conduct,&rdquo; and that in &ldquo;all but the worst cases, the appropriate remedy is at best a new trial, such as the one that is scheduled to begin soon.&rdquo; So the second jury would hear about the investigation and decide for itself what it was worth.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Case dismissed</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Case dismissed"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">No second trial</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Read&rsquo;s lawyers asked for exactly this, and said she could never get a fair trial.</p>
+                                            <p class="cf-b">The judge said the new trial was itself the fix.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Naming names &middot; Mar 31 and Jun 12, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The other suspects</p>
+                                </div></div>
+                                <h3 class="cf-h">Can the defense tell the jury who else did it?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can the defense tell the jury who else did it?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-set">Two names, for now &middot; Mar 31, 2025</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">In the end, no &middot; Jun 12, 2025</span></p>
+                                    <p class="cf-b">In the first trial this was the heart of the defense: O&rsquo;Keefe went into the house and somebody in there hurt him. But <a class="term" href="#t-third-party-culprit" data-term="t-third-party-culprit" title="Blaming someone else: A defense that says a particular other person did it. The judge has to find enough real evidence of it first. Lawyers call it a third-party culprit defense.">blaming someone else</a> in front of a jury takes a judge&rsquo;s permission and some real evidence, because the person being blamed isn&rsquo;t on trial and has no lawyer in the room.</p>
+                                    <p class="cf-b">For the second trial, Judge Cannone let the defense try to build a case against two men, Brian Albert, who owned the house, and Brian Higgins, a federal agent who was a guest there. She called what they had &ldquo;barely sufficient.&rdquo; She ruled out a third, Brian Albert&rsquo;s nephew Colin, because there wasn&rsquo;t enough to suggest he had the motive, the intent and the opportunity. All three had testified at the first trial. Albert said O&rsquo;Keefe and Read &ldquo;never entered my house,&rdquo; Higgins said he never saw either of them again after the bar, and Colin Albert said he&rsquo;d left at 12:10, before they got there. None of them was ever charged.</p>
+                                    <p class="cf-b">By the end she found the defense hadn&rsquo;t shown enough to accuse Albert or Higgins either, and Read&rsquo;s lawyers said they weren&rsquo;t going to. What they could still do was tell the jury the police never really looked at anyone else, and that a jury can <a class="term" href="#t-bowden" data-term="t-bowden" title="Weighing police failures: In Massachusetts a jury may count what the police didn’t do, or did badly, as a reason to doubt the case. It’s named for a 1980 case, Commonwealth v. Bowden.">hold that against the case</a>.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d cf-dash">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The science &middot; Apr 29 and May 28, 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Did a car do this?</p>
+                                    </div></div>
+                                    <h3 class="cf-h">What can the crash experts tell the jury?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: What can the crash experts tell the jury?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Defense&rsquo;s experts: allowed &middot; Apr 29, 2025</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-set">Prosecution&rsquo;s: with a limit &middot; May 28, 2025</span></p>
+                                        <p class="cf-b">With no eyewitness, the second trial came down to experts more than anything else, so what they were allowed to say mattered a lot. Each side tried to rein in the other&rsquo;s, and each side got something.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">Two rulings, one for each side&rsquo;s experts</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The ARCCA engineers &middot; Apr 29, 2025</p>
+                                        <h4 class="cf-h">Do the defense&rsquo;s experts get to testify at all?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Do the defense’s experts get to testify at all?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">Two engineers from a firm called ARCCA first looked at the case for the federal government, not for Read, and reported that the damage and the injuries didn&rsquo;t fit a car hitting him. Later it came out that Read&rsquo;s lawyers had been in closer touch with them than they&rsquo;d told the court.</p>
+                                            <p class="cf-b">The judge found &ldquo;repeated and deliberate&rdquo; violations of the rules on <a class="term" href="#t-reciprocal-discovery" data-term="t-reciprocal-discovery" title="Sharing evidence before trial: Each side has to show the other certain evidence ahead of time, including what its experts will say. In Massachusetts the rule is Rule 14.">sharing evidence</a> and spoke of an &ldquo;ambush.&rdquo; She let them testify anyway, because &ldquo;a defendant&rsquo;s right to a fair trial is paramount to everything.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Judson Welcher &middot; May 28, 2025</p>
+                                        <h4 class="cf-h">Can the prosecution&rsquo;s expert say her SUV hit him?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can the prosecution’s expert say her SUV hit him?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">No, only &ldquo;consistent with&rdquo;</span></p>
+                                            <p class="cf-b">Welcher could say the damage to the SUV, the car&rsquo;s data and O&rsquo;Keefe&rsquo;s injuries were all consistent with a collision.</p>
+                                            <p class="cf-b">He couldn&rsquo;t say it happened. The judge said that last step isn&rsquo;t science, it&rsquo;s a conclusion, and jurors are &ldquo;as well positioned to draw or reject the inference as is the expert.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The second trial &middot; Dedham, Apr 1 to Jun 18, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The same checkpoint, a new case</p>
+                                </div></div>
+                                <h3 class="cf-h">Was there enough for the second jury to decide?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was there enough for the second jury to decide?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Cannone: yes &middot; May 30, 2025</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes again &middot; Jun 12, 2025</span></p>
+                                    <p class="cf-b">It&rsquo;s the same question as the first trial, but the case in front of the judge had changed. The prosecution had brought in a <a class="term" href="#t-special-prosecutor" data-term="t-special-prosecutor" title="Special prosecutor: A lawyer from outside the prosecutor’s office, appointed to try a particular case. Hank Brennan was appointed for the second trial.">special prosecutor</a>, Hank Brennan. He never called Trooper Proctor, moved the time of the collision from about 12:45 a.m. to about 12:32, hired new crash and car data experts, and played the jury clips of Read&rsquo;s own TV interviews.</p>
+                                    <p class="cf-b">The defense had changed too. It called its own crash and medical experts and spent a lot less time on who might have done it and a lot more on whether any car hit him at all. It asked for a <a class="term" href="#t-required-finding" data-term="t-required-finding" title="Motion for a not-guilty finding: A request, once the other side’s evidence is in, for the judge to rule that no reasonable jury could convict on it.">not-guilty finding</a> twice, once when the prosecution finished and once when all the evidence was in. The judge said no both times.</p>
+                                    <p class="cf-b">In between, it asked twice for a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a> <a class="term" href="#t-with-prejudice" data-term="t-with-prejudice" title="With prejudice: For good. A mistrial or dismissal with prejudice means the case can’t be brought again.">with prejudice</a>, which would&rsquo;ve ended the case for good, over questions Brennan had asked about dog DNA and about holes in O&rsquo;Keefe&rsquo;s sweatshirt. She said no to both of those too.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty, by the judge</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty, by the judge"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The case ends there</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Any charge she threw out would&rsquo;ve been gone for good, the same as an <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A not-guilty verdict. It’s final, and the government can’t appeal it.">acquittal</a> by the jury.</p>
+                                            <p class="cf-b">She let all three go to the jury.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The second jury &middot; Jun 18, 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Asked again, and answered</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did she kill John O&rsquo;Keefe?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did she kill John O’Keefe?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Murder: not guilty</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Manslaughter: not guilty</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Leaving the scene: not guilty</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-open">Drunk driving: guilty</span></p>
+                                        <p class="cf-b">This is where it ends, a year after the first jury got stuck on the same question. The jury got the case on June 13, 2025, and came back on June 18. Along the way it asked the judge four questions. One was what would happen if it found her not guilty on two charges and couldn&rsquo;t agree on the third, which is just what the first jurors said had happened to them. The judge said she couldn&rsquo;t answer a theoretical question.</p>
+                                        <p class="cf-b">It didn&rsquo;t come to that. This jury agreed on everything. A not-guilty verdict means the prosecution didn&rsquo;t prove it <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">beyond a reasonable doubt</a>. It isn&rsquo;t a finding about what did happen to him, and no court has made one.</p>
+                                        <p class="cf-b">The jury had two smaller questions to answer too. One was whether she left the scene of a deadly crash. You can&rsquo;t leave the scene of a collision unless there was one, and she&rsquo;d have had to drive off to avoid getting caught. The jury found her not guilty.</p>
+                                        <p class="cf-b">The other was whether she drove drunk, and there it said yes. Her blood was tested at a hospital just after 9 a.m. and came out right around the legal limit. A state scientist <a class="term" href="#t-retrograde" data-term="t-retrograde" title="Working back a blood alcohol level: Taking a blood test from hours later and estimating what the level was earlier, from how fast bodies clear alcohol. It gives a range, not a number.">worked it back</a> to somewhere between .14 and .28 percent at 12:45 a.m. In an interview clip the prosecution played, Read said, &ldquo;I shouldn&rsquo;t have been driving.&rdquo; <a class="term" href="#t-oui" data-term="t-oui" title="Operating under the influence: Massachusetts’s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.">Operating under the influence</a> is the only thing she was ever convicted of.</p>
+                                        <p class="cf-who"><span class="cf-l">The last word from each side</span>Jackson: &ldquo;There was no collision.&rdquo; Brennan: &ldquo;She was drunk. She hit him and she left him to die.&rdquo;</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on either would have meant she killed him</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count One</p>
+                                        <h4 class="cf-h">Is she guilty of second-degree murder?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is she guilty of second-degree murder?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty</span></p>
+                                            <p class="cf-b">Brennan told the jury he wasn&rsquo;t claiming she meant to kill O&rsquo;Keefe, or even to hit him. He said the murder was in the act: putting the SUV in reverse and speeding back toward the spot where she&rsquo;d left him, after an argument, in the dark, drunk.</p>
+                                            <p class="cf-b">The defense said there was nothing to argue about because it never happened. The jury found her <a class="term" href="#t-not-guilty" data-term="t-not-guilty" title="Not guilty: The jury decided the prosecution hadn’t proved the charges the card names.">not guilty</a>.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Count Two</p>
+                                        <h4 class="cf-h">Did she kill him by driving drunk?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did she kill him by driving drunk?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; not guilty</span></p>
+                                            <p class="cf-b">This was the charge the first jurors said they were split on. It needed drunk driving, recklessness, and proof that her driving killed him.</p>
+                                            <p class="cf-b">The jury found her not guilty of it, and moved down to the smaller crimes <a class="term" href="#t-lesser-included" data-term="t-lesser-included" title="Lesser included offense: A smaller crime that’s part of a bigger one. A jury that isn’t convinced of the bigger one can still convict on the smaller.">folded inside it</a>.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty of killing him</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty of killing him"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Up to life in prison</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Murder carries a life sentence.</p>
+                                            <p class="cf-b">Neither jury convicted her of causing his death.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r is-done">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty of his death</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty of his death"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">One year of probation</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Both sides asked for the usual sentence for a first <a class="term" href="#t-oui" data-term="t-oui" title="Operating under the influence: Massachusetts’s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.">drunk driving</a> conviction, and Judge Cannone gave it the same day: a year of <a class="term" href="#t-probation" data-term="t-probation" title="Probation: A sentence served outside jail, under a court’s conditions and supervision.">probation</a> and an alcohol program. It ended on June 18, 2026. A not-guilty verdict can&rsquo;t be appealed, so the criminal case is over.</p>
+                                            <p class="cf-b">The lawsuits aren&rsquo;t. O&rsquo;Keefe&rsquo;s family is suing Read and two bars for his death, and that&rsquo;s set for trial on April 5, 2027. A jury there only has to find something is <a class="term" href="#t-preponderance" data-term="t-preponderance" title="More likely than not: What has to be shown to win most lawsuits. It’s a lower bar than a criminal case’s.">more likely than not</a>, so it could come out differently without contradicting this one. Four witnesses are suing her for <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: Saying or publishing something false about a person that hurts their reputation.">defamation</a>, and she&rsquo;s suing the investigators and five of the people from that night. Nothing in any of those has been decided at a trial.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -193,13 +624,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -208,25 +633,41 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the transcripts of both trials, the appeals over the first one, Judge Cannone&rsquo;s ruling of August 23, 2024, the prosecution&rsquo;s <a class="term" href="#t-statement-of-case" data-term="t-statement-of-case" title="Statement of the case: The prosecution’s written summary of what it says happened. It’s what one side alleges, not evidence.">statement of the case</a>, and the papers in the four lawsuits.</p>
+                        <p>The transcripts are read at a trial archive that gives every line its own address, so a transcript link here opens at the line it&rsquo;s cited for. The archive isn&rsquo;t the court. The trial court&rsquo;s own docket isn&rsquo;t online where these pages could read it, so some rulings and dates before and between the trials come from news reports, named where they&rsquo;re used.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document">SJC opinion</a> &middot; <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document">1st Cir. opinion</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/24/24-1048/354548/20250401151332095_No.%2024-__%20Cert%20Petition_Final.pdf" target="_blank" rel="noopener" aria-label="Judge Cannone’s ruling of August 23, 2024, in the appendix to Read’s Supreme Court petition, opens the document">Aug 2024 ruling</a> &middot; <a class="cite-doc" href="https://www.insideedition.com/sites/default/files/inline-files/Karen%20Read%20Statement%20of%20Case.pdf" target="_blank" rel="noopener" aria-label="The prosecution’s statement of the case, June 2022, opens the document">Statement of the case</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/" target="_blank" rel="noopener" aria-label="Commonwealth v. Read trial archive, opens in a new tab">Commonwealth v. Read trial archive</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the Supreme Judicial Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of February 11, 2025. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf" target="_blank" rel="noopener" aria-label="Read v. Commonwealth, the Supreme Judicial Court opinion of February 11, 2025, opens as a PDF">SJC-13663</a></p>
+                        <h3>Which transcripts are official</h3>
+                        <p>The first trial&rsquo;s text is the court reporter&rsquo;s transcript, except for part of day 29. The second trial&rsquo;s is the court reporter&rsquo;s for days 7, 12, 13 and 28, and for parts of days 1, 5, 6, 8 and 11. Every other day of the second trial, the closing arguments and the verdict included, was made from the video captions and then corrected, and captions get words wrong. Quotations from those days haven&rsquo;t been checked against the video.</p>
+                    </div>
+                    <div class="note">
+                        <h3>What was left out</h3>
+                        <p>The people who were in the house that night were never charged with anything. These pages name them where they testified, or where a ruling or a closing argument does, and put what they said under oath beside what the defense said about them. O&rsquo;Keefe&rsquo;s niece and nephew were children, and they aren&rsquo;t named.</p>
+                    </div>
+                    <div class="note">
+                        <h3>Why there was a second trial</h3>
+                        <p>A grand jury returned three <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: A grand jury’s formal charge. Read faced three.">indictments</a> in 2022: second-degree murder, manslaughter while driving under the influence, and leaving the scene of an accident that caused a death. The first trial had eight weeks of evidence, 74 witnesses and 657 exhibits. The jury deliberated for five days and sent three notes saying it couldn&rsquo;t agree, and on July 1, 2024, the judge declared a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.">mistrial</a>.</p>
+                        <p>Afterward, some jurors said they had in fact agreed she was not guilty of murder and of leaving the scene, and were split only on manslaughter. Read argued that trying her again on those two charges would be <a class="term" href="#t-double-jeopardy" data-term="t-double-jeopardy" title="Double jeopardy: The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.">double jeopardy</a>. The Supreme Judicial Court said no: no verdict on them was ever given in open court, so she was never acquitted of them. A federal judge, on a petition for <a class="term" href="#t-habeas" data-term="t-habeas" title="Habeas corpus: A request to a federal court to stop a state from holding or trying someone in violation of the Constitution.">habeas corpus</a>, and the First Circuit agreed, and the U.S. Supreme Court declined to step in on April 28, 2025.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=2" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 2">SJC opinion pp. 2&ndash;5</a>, <a class="cite-doc" href="https://cases.justia.com/massachusetts/supreme-court/2025-sjc-13663.pdf#page=31" target="_blank" rel="noopener" aria-label="The Supreme Judicial Court’s opinion of February 11, 2025, opens the document at page 31">31</a> &middot; <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf#page=2" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document at page 2">1st Cir. opinion p. 2</a>, <a class="cite-doc" href="https://cases.justia.com/federal/appellate-courts/ca1/25-1257/25-1257-2025-03-27.pdf#page=22" target="_blank" rel="noopener" aria-label="The First Circuit’s opinion of March 27, 2025, opens the document at page 22">22</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-1048.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 24-1048, Read v. Superior Court of Massachusetts, opens in a new tab">U.S. Sup. Ct. No. 24-1048</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The second verdict</h3>
+                        <p>On June 18, 2025, the jury found Read not guilty of second-degree murder, of manslaughter, and of leaving the scene, and guilty of <a class="term" href="#t-oui" data-term="t-oui" title="Operating under the influence: Massachusetts’s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.">operating under the influence</a>. Judge Beverly Cannone, who presided over both trials, sentenced her the same day to a year of <a class="term" href="#t-probation" data-term="t-probation" title="Probation: A sentence served outside jail, under a court’s conditions and supervision.">probation</a> and an alcohol program, the usual sentence for a first offense. The probation ended on June 18, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269940" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269970" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269974" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">and here</a>, <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-269978" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">and here</a> &middot; <a class="cite-doc" href="https://www.commonwealthvread.com/trial-2/day/36/verdict/#u-297945" target="_blank" rel="noopener" aria-label="Day 36 of the second trial, verdict, opens the transcript at the line">Trial 2, day 36, verdict</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/boston/news/karen-read-trial-timeline-john-okeefe/" target="_blank" rel="noopener" aria-label="CBS Boston’s timeline of the case, opens in a new tab">CBS Boston timeline</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The lawsuits</h3>
+                        <p>O&rsquo;Keefe&rsquo;s family is suing Read and two bars, and that trial is set for April 5, 2027. Four witnesses are suing Read and the blogger Aidan Kearney for defamation. Read is suing three state police officers and five witnesses in federal court. Her fourth case, against the State Police and the Town of Canton, has settled. A lawsuit&rsquo;s claims are one side&rsquo;s account, and nothing in any of these has been decided at a trial.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.commonwealthvread.com/civil-cases/" target="_blank" rel="noopener" aria-label="The trial archive’s page on the four lawsuits, checked December 21, 2026, opens in a new tab">Civil cases, trial archive</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.mad.292286/gov.uscourts.mad.292286.89.0_1.pdf#page=2" target="_blank" rel="noopener" aria-label="Chief Judge Casper’s order of December 21, 2026, in Read v. Proctor, opens the document at page 2">Dec 21, 2026 order p. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.mad.292286/gov.uscourts.mad.292286.89.0_1.pdf#page=41" target="_blank" rel="noopener" aria-label="Chief Judge Casper’s order of December 21, 2026, in Read v. Proctor, opens the document at page 41">41</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The second jury decided the prosecution hadn&rsquo;t proved three of its charges <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. Probably guilty isn’t enough.">beyond a reasonable doubt</a>. That isn&rsquo;t a finding of who or what killed John O&rsquo;Keefe, and these pages don&rsquo;t make one.</p>
+                        <p>Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,24 +728,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 23, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Commonwealth v. Read (Norfolk Super. Ct., Mass.) &middot; Read v. Commonwealth, 495 Mass. 312 (2025)</p>
+                <p class="foot-cite">Commonwealth v. Read (Norfolk Super. Ct., Mass.) &middot; Read v. Commonwealth, 495 Mass. 312 (2025) &middot; Read v. Norfolk County Superior Court, No. 25-1257 (1st Cir. Mar. 27, 2025)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,24 +751,94 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried twice in a state court in Massachusetts, and the fight over a second trial went to the state&rsquo;s highest court and on to federal court.</p>
 
-                <p class="gloss-s">The paperwork</p>
+                <p class="gloss-s">The people</p>
                 <dl class="gloss-l">
+                    <div><dt id="t-commonwealth">Commonwealth</dt><dd>Massachusetts&rsquo;s name for itself. Criminal cases there are brought in its name, the way other states bring them as &ldquo;the State&rdquo; or &ldquo;the People.&rdquo;</dd></div>
+                    <div><dt id="t-special-prosecutor">Special prosecutor</dt><dd>A lawyer from outside the prosecutor&rsquo;s office, appointed to try a particular case. Hank Brennan was appointed for the second trial.</dd></div>
+                    <div><dt id="t-grand-jury">Grand jury</dt><dd>A group of citizens who hear the prosecution&rsquo;s evidence in private and decide whether there&rsquo;s enough to charge someone. The defense isn&rsquo;t there.</dd></div>
+                    <div><dt id="t-medical-examiner">Medical examiner</dt><dd>The state doctor who examines a body and decides the cause of death, and, if possible, the manner.</dd></div>
+                    <div><dt id="t-expert-witness">Expert witness</dt><dd>Someone allowed to give the jury an opinion because of what they know, not what they saw.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>An extra juror who hears the whole case and steps in if one of the twelve can&rsquo;t go on.</dd></div>
+                    <div><dt id="t-sjc">Supreme Judicial Court</dt><dd>Massachusetts&rsquo;s highest court.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indictment">Indictment</dt><dd>A grand jury&rsquo;s formal charge. Read faced three.</dd></div>
+                    <div><dt id="t-second-degree-murder">Second-degree murder</dt><dd>In Massachusetts it doesn&rsquo;t take proof that someone meant to kill. It can also be meaning to do something that any reasonable person, knowing what she knew, would have known was very likely to kill.</dd></div>
+                    <div><dt id="t-oui-manslaughter">Manslaughter while driving drunk</dt><dd>The second charge: driving drunk and so recklessly that it caused a death. Its full name is manslaughter while operating under the influence.</dd></div>
+                    <div><dt id="t-leaving-the-scene">Leaving the scene</dt><dd>The third charge: driving away after causing a collision that killed someone, without stopping or giving a name, to avoid being caught.</dd></div>
+                    <div><dt id="t-lesser-included">Lesser included offense</dt><dd>A smaller crime that&rsquo;s part of a bigger one. A jury that isn&rsquo;t convinced of the bigger one can still convict on the smaller.</dd></div>
+                    <div><dt id="t-oui">Operating under the influence</dt><dd>Massachusetts&rsquo;s name for drunk driving, often shortened to OUI. It covers driving with a blood alcohol level of .08 percent or more.</dd></div>
+                    <div><dt id="t-beyond-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. Probably guilty isn&rsquo;t enough.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The evidence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-statement-of-case">Statement of the case</dt><dd>The prosecution&rsquo;s written summary of what it says happened. It&rsquo;s what one side alleges, not evidence.</dd></div>
+                    <div><dt id="t-manner-of-death">Manner of death</dt><dd>The category a medical examiner puts a death in: natural, accident, homicide, suicide, or undetermined, which means the facts didn&rsquo;t point to one over the others.</dd></div>
+                    <div><dt id="t-retrograde">Working back a blood alcohol level</dt><dd>Taking a blood test from hours later and estimating what the level was earlier, from how fast bodies clear alcohol. It gives a range, not a number.</dd></div>
+                    <div><dt id="t-event-data">The car&rsquo;s own log</dt><dd>Records a car&rsquo;s computer keeps of things like speed, gear and the gas pedal when something sets it off.</dd></div>
+                    <div><dt id="t-view">View</dt><dd>A trip where the jury goes to see a place or a thing for itself.</dd></div>
+                    <div><dt id="t-voir-dire-hearing">With the jury out</dt><dd>Questioning a witness in front of the judge only, so she can decide what the jury may hear. Lawyers call it a voir dire.</dd></div>
+                    <div><dt id="t-reciprocal-discovery">Sharing evidence before trial</dt><dd>Each side has to show the other certain evidence ahead of time, including what its experts will say. In Massachusetts the rule is Rule 14.</dd></div>
+                    <div><dt id="t-third-party-culprit">Blaming someone else</dt><dd>A defense that says a particular other person did it. The judge has to find enough real evidence of it first. Lawyers call it a third-party culprit defense.</dd></div>
+                    <div><dt id="t-bowden">Weighing police failures</dt><dd>In Massachusetts a jury may count what the police didn&rsquo;t do, or did badly, as a reason to doubt the case. It&rsquo;s named for a 1980 case, Commonwealth v. Bowden.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bail">Bail</dt><dd>Money or conditions a court sets so a person can be free until trial.</dd></div>
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw out charges, or a lawsuit, before a trial decides them.</dd></div>
+                    <div><dt id="t-required-finding">Motion for a not-guilty finding</dt><dd>A request, once the other side&rsquo;s evidence is in, for the judge to rule that no reasonable jury could convict on it.</dd></div>
+                    <div><dt id="t-verdict-slip">Verdict slip</dt><dd>The form the jury fills in for each charge.</dd></div>
+                    <div><dt id="t-tuey-rodriquez">Told to try again</dt><dd>The instruction a Massachusetts judge gives a jury that says it&rsquo;s stuck, asking them to listen to each other once more. It&rsquo;s called the Tuey-Rodriquez charge.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that ends without a verdict, or is stopped. After one the case can usually be tried again.</dd></div>
+                    <div><dt id="t-with-prejudice">With prejudice</dt><dd>For good. A mistrial or dismissal with prejudice means the case can&rsquo;t be brought again.</dd></div>
+                    <div><dt id="t-double-jeopardy">Double jeopardy</dt><dd>The constitutional rule that no one can be tried twice for the same crime after being acquitted of it.</dd></div>
+                    <div><dt id="t-acquittal">Acquittal</dt><dd>A not-guilty verdict. It&rsquo;s final, and the government can&rsquo;t appeal it.</dd></div>
                     <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-habeas">Habeas corpus</dt><dd>A request to a federal court to stop a state from holding or trying someone in violation of the Constitution.</dd></div>
+                    <div><dt id="t-probation">Probation</dt><dd>A sentence served outside jail, under a court&rsquo;s conditions and supervision.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The lawsuits</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-wrongful-death">Wrongful death</dt><dd>A lawsuit by a family saying someone caused a death and owes them for it.</dd></div>
+                    <div><dt id="t-defamation">Defamation</dt><dd>Saying or publishing something false about a person that hurts their reputation.</dd></div>
+                    <div><dt id="t-preponderance">More likely than not</dt><dd>What has to be shown to win most lawsuits. It&rsquo;s a lower bar than a criminal case&rsquo;s.</dd></div>
+                    <div><dt id="t-settlement">Settlement</dt><dd>A deal that ends a lawsuit without a trial.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indicted">Indicted</dt><dd>The grand jury found enough evidence to charge her and handed up the indictments the card names.</dd></div>
+                    <div><dt id="t-allowed">Allowed</dt><dd>The judge let the jury hear the evidence the card describes.</dd></div>
+                    <div><dt id="t-allowed-in-part">Allowed in part</dt><dd>The judge let some of it in, with the limits the card names.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-affirmed">Affirmed</dt><dd>A higher court agreed with the ruling below.</dd></div>
+                    <div><dt id="t-review-denied">Review denied</dt><dd>The U.S. Supreme Court chose not to take the case. That leaves the ruling below in place and says nothing about who was right.</dd></div>
+                    <div><dt id="t-hung-jury">Hung jury</dt><dd>The jury couldn&rsquo;t agree, so the trial ended without a verdict.</dd></div>
+                    <div><dt id="t-not-guilty">Not guilty</dt><dd>The jury decided the prosecution hadn&rsquo;t proved the charges the card names.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted her of the charge the card names.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions from the other side&rsquo;s lawyer, meant to test what a witness just said.</dd></div>
+                    <div><dt id="t-probable-cause">Probable cause</dt><dd>A good enough reason, based on facts, for police to search or arrest.</dd></div>
+                    <div><dt id="t-circumstantial-evidence">Circumstantial evidence</dt><dd>Evidence that points to a fact without showing it directly, like a footprint in the snow.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
