@@ -1602,7 +1602,10 @@
   }
 
   /* court: a sitting in this room. away: it happened in some other
-     room. paper: a filing, a written order, or something off the docket. */
+     room. other: it happened somewhere no source puts in this room, or
+     says no more about (a grand jury, another case, a hearing whose
+     courtroom is not named). paper: a filing, a written order, or
+     something off the docket. */
   function kindOf(i) {
     const s = sits.get(moments[i].id);
     return s ? s.kind : 'paper';
@@ -1658,6 +1661,7 @@
     if (st === 'away') return 'Not in the room';
     if (kind === 'court') return 'Not recorded in the room';
     if (kind === 'away') return 'In the case, not in this room';
+    if (kind === 'other') return 'In the case, not recorded in this room';
     return 'In the case, nothing in court on this date';
   }
 
@@ -1837,11 +1841,18 @@
   }
 
   /* A part of the room, as one thing to point at: the question mark in
-     its corner, and the whole of it as the target. */
+     its corner, and the whole of it as the target.
+
+     A row marked cr-field is a part of the room that people are known
+     to have been in, without the record saying which seat was whose:
+     the lawyers at a table, a jury in its box. It is drawn as a box
+     that is always visible, in red, and its card names the people. One
+     circle each would claim more than anyone knows. */
   function placeZone(row) {
     const z = zones.get(row.dataset.zone);
     if (!z) return null;
-    const node = button(row, 'cr-node-zone');
+    const field = row.classList.contains('cr-field');
+    const node = button(row, field ? 'cr-node-zone cr-node-field' : 'cr-node-zone');
     const x = z.x.baseVal.value;
     const y = z.y.baseVal.value;
     frame(node, x, y, x + z.width.baseVal.value, y + z.height.baseVal.value);
@@ -1915,9 +1926,10 @@
                    (!when || when.split(/\s+/).includes(kind)) &&
                    (note.hasAttribute('data-always') || !taken.has(zone));
       /* A note is listed when it is about people: the public, where a
-         source says the benches had them. A part of the room that stood
-         empty says so on the plan and nowhere else. */
-      const crowded = fits && !!note.dataset.crowd;
+         source says the benches had them, or a red box of people whose
+         seats are not recorded. A part of the room that stood empty says
+         so on the plan and nowhere else. */
+      const crowded = fits && (!!note.dataset.crowd || note.classList.contains('cr-field'));
       note.hidden = !crowded;
       if (!fits) continue;
       noted.add(zone);
@@ -1942,6 +1954,7 @@
       none.textContent = i < opens ? 'Nobody yet.'
         : kind === 'court' ? 'Nobody is recorded in the room on this date.'
         : kind === 'away' ? 'Nobody. This did not happen in this room.'
+        : kind === 'other' ? 'Nobody is recorded in this room on this date.'
         : 'Nobody. Nothing was heard in court on this date.';
     }
   }
@@ -1955,7 +1968,10 @@
       tag = 'Before the case';
       body = 'This is before the case reached a court, so the room is empty.';
     } else if (s) {
-      tag = s.kind === 'court' ? 'In court' : 'Not in this room';
+      /* A day can say what it was in its own words, where neither of
+         the two usual ones is true: a grand jury in private, another
+         case, a hearing whose courtroom no source names. */
+      tag = s.li.dataset.tag || (s.kind === 'court' ? 'In court' : 'Not in this room');
       const t = s.li.querySelector('.cr-sit-t');
       const c = s.li.querySelector('.cr-cite');
       body = (t ? t.innerHTML : '') + (c ? ` <span class="cr-cite">${c.innerHTML}</span>` : '');

@@ -144,6 +144,14 @@
   --d-wash: rgba(70, 95, 117, 0.085);
   --d-edge: rgba(70, 95, 117, 0.4);
 
+  /* A courtroom's red box: a part of the room where people are known
+     to have been and their seats are not. Not a side's ink, so it is a
+     plain signal red, brighter and colder than the brick beside it, and
+     5.4:1 on the paper and 4.9:1 on a band, where the courtroom sits,
+     for the small type it sets. */
+  --field: #b3261e;
+  --field-rgb: 179 38 30;
+
   /* ── The bindings ──
      A fourth family, and the only one here with no argument to carry:
      the stock itself, driven down towards the ink. The volumes on the
@@ -4017,6 +4025,51 @@ body::after {
 .cr-node-zone:focus-visible .cr-q,
 .cr-node-zone.is-open .cr-q { background: var(--court); color: var(--paper); }
 
+/* ── a red box ──
+   A part of the room people are known to have been in, when the record
+   does not say which seat was whose: the lawyers at a table, a jury in
+   its box, the witnesses over weeks. One circle each would claim more
+   than anyone knows, so the box is drawn instead, always, and its card
+   names who was in it. A rectangle, never a pill, in the one red on
+   the page that belongs to neither side. Anyone the record does place,
+   like a defendant at his own table, is still a circle on top of it. */
+.cr-node-field {
+  border: 2px dashed rgb(var(--field-rgb) / 0.75);
+  border-radius: 2px;
+  background: rgb(var(--field-rgb) / 0.07);
+}
+
+.cr-node-field:hover,
+.cr-node-field:focus-visible,
+.cr-node-field.is-open {
+  border-color: var(--field);
+  border-style: solid;
+  background: rgb(var(--field-rgb) / 0.14);
+}
+
+.cr-node-field .cr-q {
+  border-color: rgb(var(--field-rgb) / 0.8);
+  color: var(--field);
+}
+
+.cr-node-field:hover .cr-q,
+.cr-node-field:focus-visible .cr-q,
+.cr-node-field.is-open .cr-q { background: var(--field); color: var(--paper); }
+
+/* What every red box's card says first, in the list and in the card
+   over the plan alike: that the seats are not in the record. */
+.cr-field-k {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 2px 6px 1px;
+  border: 1px solid rgb(var(--field-rgb) / 0.55);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--field);
+}
+
 /* ── the key ── */
 .cr-key {
   list-style: none;
@@ -4042,6 +4095,14 @@ body::after {
 .cr-k-in { background: rgb(var(--ink-rgb) / 0.6); }
 .cr-k-remote { border: 2px solid rgb(var(--ink-rgb) / 0.6); background: radial-gradient(circle, rgb(var(--ink-rgb) / 0.6) 0 30%, transparent 36%); }
 .cr-k-case { border: 2px dashed rgb(var(--ink-rgb) / 0.5); }
+
+.cr-k-field {
+  width: 17px;
+  height: 12px;
+  border: 2px dashed rgb(var(--field-rgb) / 0.75);
+  border-radius: 2px;
+  background: rgb(var(--field-rgb) / 0.07);
+}
 
 .cr-k-q {
   width: 15px;
@@ -8572,6 +8633,8 @@ span.cr-cite { margin: 0; white-space: normal; }
     --d-dim: #84a7c6;
     --d-wash: rgba(151, 187, 220, 0.12);
     --d-edge: rgba(151, 187, 220, 0.48);
+    --field: #f07b6c;
+    --field-rgb: 240 123 108;
     --stamp: rgba(220, 227, 231, 0.86);
     --glow-rgb: 255 224 168;
     --pool-a: 0.3;
