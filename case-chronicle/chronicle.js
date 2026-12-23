@@ -2215,6 +2215,7 @@
   /* Shown before it is built, because the year labels are spaced by
      the bar's measured width. */
   bar.hidden = false;
+  if (switches) switches.hidden = false;
   panel.hidden = false;
   if (legend) legend.hidden = false;
   if (days) days.hidden = true;     /* each day now shows under its own moment */
