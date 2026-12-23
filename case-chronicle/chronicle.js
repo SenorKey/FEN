@@ -244,6 +244,9 @@
       svg.setAttribute('focusable', 'false');
       way.prepend(svg);
       way.classList.add('has-logic');
+      /* How much of the lane the lines need beside the answer, so the
+         stylesheet can wrap one too long to leave it. */
+      if (!merge) way.style.setProperty('--cf-spread', `${LANE * (parts.length - 1)}px`);
 
       jobs.push({ card, parts, way, caps, svg, merge, left: way.classList.contains('cf-way-l'), last: '' });
     }

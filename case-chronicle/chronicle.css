@@ -5466,7 +5466,21 @@ span.cr-cite { margin: 0; white-space: normal; }
 
     .cf-way.has-logic > :is(.cf-logic, .cf-ans.cf-ans-x) { display: block; }
 
-    .cf-way.has-logic > .cf-ans { top: var(--cf-y, calc(var(--cf-tap) + 1px)); }
+    /* A long answer wraps before it can push a line past the far edge of
+       the ending: the lane, less the lines, a turn, and what they stand
+       clear of. 18px is the 4px off the answer and 14px inside the edge. */
+    .cf-way.has-logic > .cf-ans {
+      top: var(--cf-y, calc(var(--cf-tap) + 1px));
+      width: max-content;
+      max-width: calc(100% + var(--cf-gap) - var(--cf-clear) - var(--cf-r) - 18px - var(--cf-spread, 0px));
+      border-radius: 14px;
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .cf-way.has-logic > .cf-ans-gate { max-width: calc(100% - var(--cf-r) - 18px); }
+
     .cf-way-l.has-logic > .cf-ans { right: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
     .cf-way-r.has-logic > .cf-ans { left: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
 
