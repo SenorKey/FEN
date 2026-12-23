@@ -2280,6 +2280,28 @@ body::after {
   .shelf-tiers { --plate-h: 320px; }
 }
 
+/* A shelf just started has one tier and so one board, and no gap between
+   boards for a plate to go in: it goes under the board, the way it did
+   when five volumes were the whole shelf. The board runs the width of the
+   page, as it does from 1024px up, because there is not yet a row of
+   volumes to say how long it is. */
+@media (width < 1024px) {
+  .shelf-tiers:not(:has(.shelf-tier + .shelf-tier)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shelf-tiers:not(:has(.shelf-tier + .shelf-tier)) > .shelf-rail::before { content: none; }
+
+  .shelf-tiers:not(:has(.shelf-tier + .shelf-tier)) > .shelf-plate {
+    grid-row: 2;
+    margin-top: calc(var(--board) + var(--plate-gap));
+  }
+
+  .shelf-tiers:not(:has(.shelf-tier + .shelf-tier)) .bk-plate {
+    top: calc(100% + var(--board) + var(--plate-gap));
+  }
+}
+
 /* ── one board, and the plate over it ── */
 
 @media (width >= 1024px) {
