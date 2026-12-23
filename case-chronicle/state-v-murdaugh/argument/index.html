@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261222a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Not for search engines yet, like the case page this view belongs to. Take this line out in the same edit that takes it off the case page. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="State v. Murdaugh, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="State v. Murdaugh, question by question: what the prosecution said, what Murdaugh said, what the courts decided, what the retrial will meet again, and the arguments people make outside court.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/state-v-murdaugh/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/state-v-murdaugh/argument/">
-    <meta property="og:title" content="State v. Murdaugh, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="State v. Murdaugh, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="State v. Murdaugh, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="State v. Murdaugh, question by question: what the prosecution said, what Murdaugh said, what the courts decided, what the retrial will meet again, and the arguments people make outside court.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -125,16 +123,24 @@
         </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
+             The ledger — side by side
 
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
+             Each side speaks in its own final brief to the Supreme Court
+             (November 2025) or, for the retrial, in what Judge McCaslin's
+             order and the news reports say it argued.
 
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             Four parts, each under a ledger-part head: the trial's
+             questions (1-7, the Supreme Court answered only the money),
+             the clerk's (8-11, in the order the court took its steps),
+             the retrial's (12), then the arguments people make outside
+             court. Those last rows are row-off: a label says how far each
+             reached a courtroom, the columns are views and not parties,
+             and "On the record" says what the record has on it. They
+             have no drawers. Questions are h4 under the parts' h3, so
+             the drawer headings are h5.
+
+             A line under each question says where the two summaries at
+             its head come from.
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +148,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Prosecution: State of South Carolina</span>
-                        <span class="lk lk-d">Defendant: Richard Alexander Murdaugh</span>
+                        <span class="lk lk-p">Prosecution: the Attorney General&rsquo;s office</span>
+                        <span class="lk lk-d">Murdaugh</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -155,15 +161,984 @@
                 </div>
 
                 <div class="ledger" id="ledger">
+                <div class="ledger-part" id="part-at-the-trial">
+                    <p class="lp-k">At the trial</p>
+                    <h3 class="lp-h">What the 2023 jury had to weigh, and the fights over what it could hear</h3>
+                    <p class="lp-n">The Supreme Court answered only the money question here. It left the rest undecided, so the retrial judge will meet them again.</p>
+                </div>
+
                 <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
+                    <h4 class="row-q"><span class="row-n">1</span>Why would he kill his wife and son?</h4>
 
                     <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendant</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>To buy time. His stealing was about to come out, from his firm and from a hearing on his finances three days later, and the killings made both stop. As the State put it to the judge, &ldquo;All of these factors start to converge on June 7, 2021.&rdquo;</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>He wouldn&rsquo;t, and there&rsquo;s no evidence he did it for that. The <a class="term" href="#t-motive" data-term="t-motive" title="Motive: The reason someone would commit a crime. The State doesn’t have to prove one, but it can try, and here it did.">motive</a> is &ldquo;illogical, implausible, and unsupported by the evidence.&rdquo; His finance chief dropped her questions that day, and the other side&rsquo;s lawyer in the boat case expected nothing explosive at the hearing.</p></div>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
+                    <p class="row-court"><span class="rc-mark">Court</span>The Supreme Court held the money evidence was relevant to motive, and that whether the motive made sense &ldquo;was not a dispute for the trial court to resolve.&rdquo; That was for the jury.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=21" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 21">Opinion p. 21</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=86" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 75">Murdaugh&rsquo;s brief pp. 75&ndash;76</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=25" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 25">Opinion p. 25</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Years of stealing and debt, the State says, were about to be exposed on two fronts at once: Jeannie Seckinger&rsquo;s questions about the Faris fees that very afternoon, and Mark Tinsley&rsquo;s motion to open his books, set for June 10. The killings, in its words, were his &ldquo;means to shift the focus away from himself and buy himself some additional time.&rdquo;</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The firm&rsquo;s and the bank&rsquo;s records, and the testimony of Seckinger, Tinsley, Chris Wilson and the others about what was closing in. Also what he did after, paying back the Faris money and asking people to change their accounts of the night.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=21" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 21">Opinion p. 21</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=19" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 5">State&rsquo;s brief pp. 5&ndash;12</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Rule 401, that evidence is relevant if it makes a fact more or less likely, and <a class="term" href="#t-rule-404b" data-term="t-rule-404b" title="Rule 404(b): The rule of evidence that keeps a defendant’s other crimes away from the jury when the only point is that he’s the kind of person who commits crimes. They can still come in for another reason, like motive.">Rule 404(b)</a>, which lets evidence of other crimes in to show motive.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The State itself called the killings &ldquo;seemingly inexplicable conduct when standing alone.&rdquo; It never showed that killing them could have stopped the hearing or the firm&rsquo;s questions for good.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=24" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 24">Opinion p. 24</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>There&rsquo;s no evidence of this motive at all, his brief says, only a prosecutor&rsquo;s theory. Seckinger stopped asking once she heard his father was back in the hospital, the firm didn&rsquo;t think he was stealing, and Tinsley said nothing explosive was expected on June 10.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The State&rsquo;s own witnesses: Seckinger and Tinsley, and the many who testified how close he was to Maggie and Paul.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=86" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 75">Murdaugh&rsquo;s brief pp. 75&ndash;76</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=90" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 76">State&rsquo;s brief p. 76</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>South Carolina&rsquo;s rule that a judge has to look hard at a claimed link between other crimes and the one charged, giving the defendant the benefit of the doubt (State v. Lyle, 1923).</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge only had to find the theory reasonably plausible. Whether it was true was the jury&rsquo;s call, and the Supreme Court said so.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=25" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 25">Opinion p. 25</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Is the State&rsquo;s theory of motive reasonably plausible, and could its evidence support it?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Exposure was closing in on June 7, and the killings bought time.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">June 7</p>
+                                    <p class="arm-t">The day it all converged.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">June 7</p>
+                                    <p class="arm-t">An ordinary day, with a father in the hospital.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">Nothing was about to blow up, so there was nothing to buy time from.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For the State, as to letting it in.</b> Whether the motive is true is for the jury.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q2">
+                    <h4 class="row-q"><span class="row-n">2</span>How much of his stealing should the jury hear?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>All of it that bears on motive. The judge heard eight witnesses with the jury out before letting it in, and he found it wouldn&rsquo;t suggest Murdaugh was the kind of person who commits murder.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>None of it, or at least nowhere near what came in. Over a week of testimony about stolen money turned a murder trial into a trial of his character, which <a class="term" href="#t-rule-403" data-term="t-rule-403" title="Rule 403: The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.">Rule 403</a> and <a class="term" href="#t-rule-404b" data-term="t-rule-404b" title="Rule 404(b): The rule of evidence that keeps a defendant’s other crimes away from the jury when the only point is that he’s the kind of person who commits crimes. They can still come in for another reason, like motive.">Rule 404(b)</a> forbid.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Some of it can come in, the Supreme Court held, but the State went &ldquo;far too long and far too deep&rdquo; in 2023. On retrial it has to present the evidence &ldquo;efficiently without the lengthy presentation of inflammatory details.&rdquo;</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=89" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 75">State&rsquo;s brief p. 75</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=82" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 71">Murdaugh&rsquo;s brief p. 71</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=24" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 24">Opinion p. 24</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=27" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 27">Opinion p. 27</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The judge followed every step, the State says, and took care the money wouldn&rsquo;t be used to show bad character. And Murdaugh gave up his objection on appeal by not challenging one of the judge&rsquo;s reasons for letting it in, that it was <a class="term" href="#t-res-gestae" data-term="t-res-gestae" title="Res gestae: Latin for “things done.” Evidence so tied up with the crime that its story can’t be told without it. The State said some of the money evidence was that.">res gestae</a>, part of the story of the crime. And when his lawyers asked Paul&rsquo;s friend Will Loving about Murdaugh&rsquo;s character, they opened the door to questions about what Loving knew of the money.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The judge&rsquo;s written ruling, and the eight witnesses heard with the jury out.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=89" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 75">State&rsquo;s brief p. 75</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=111" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 97">State&rsquo;s brief p. 97</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-rule-404b" data-term="t-rule-404b" title="Rule 404(b): The rule of evidence that keeps a defendant’s other crimes away from the jury when the only point is that he’s the kind of person who commits crimes. They can still come in for another reason, like motive.">Rule 404(b)</a> and <a class="term" href="#t-rule-403" data-term="t-rule-403" title="Rule 403: The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.">Rule 403</a>, and the wide discretion an appeals court gives a trial judge on what evidence comes in.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The Supreme Court counted 12.5 hours of it over ten days, and found some had &ldquo;zero probative value as to Murdaugh&rsquo;s motive.&rdquo; Its example: a son of the family&rsquo;s late housekeeper telling the jury his brother is a vulnerable adult.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=26" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 26">Opinion p. 26</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The evidence was cumulative and inflammatory, his brief says, and it &ldquo;so infected the trial with unfairness&rdquo; that it denied him a fair trial. The jury heard for days that he stole from people who trusted him, and that told it nothing about who shot Maggie and Paul.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The trial record itself: the witnesses, the days, the detail about each victim of the thefts.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=82" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 71">Murdaugh&rsquo;s brief pp. 71&ndash;73</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-rule-403" data-term="t-rule-403" title="Rule 403: The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.">Rule 403</a>, which lets a judge keep out evidence whose unfair prejudice substantially outweighs its value.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The Supreme Court held the judge was within his discretion to let some of it in. Not every justice would have ruled that way, it said, but each agreed it was the judge&rsquo;s call.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=24" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 24">Opinion p. 24</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Does the value of the evidence for motive substantially outweigh the risk the jury convicts him for being a thief?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">The thefts are the motive, so the jury needs to see them.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The money evidence</p>
+                                    <p class="arm-t">The why of the case.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The money evidence</p>
+                                    <p class="arm-t">A second trial, about character.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">Days of it said nothing about the killings.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Split.</b> Some can come in. Not that much, and not that way.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q3">
+                    <h4 class="row-q"><span class="row-n">3</span>Where was he when they were killed, and why did he lie about it?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>At the kennels, minutes before they died. He lied about it to everyone for ten months, until the video on Paul&rsquo;s phone came out, and only admitted it on the stand once he couldn&rsquo;t deny it.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>At the kennels, briefly, and then back at the house. He left before any shots were fired. He lied out of a paranoia from years of opioids, he testified, and then kept lying because he didn&rsquo;t trust SLED.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>No court rules on this. It&rsquo;s the jury&rsquo;s question, and the 2023 jury&rsquo;s answer is gone with the verdict.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=29" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 15">State&rsquo;s brief p. 15</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=50" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 36">State&rsquo;s brief p. 36</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=28" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 17">Murdaugh&rsquo;s brief pp. 17&ndash;18</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The kennel video puts his voice there at 8:44 p.m. Maggie&rsquo;s and Paul&rsquo;s phones go quiet at 8:49. His phone, idle for nearly an hour, then logs 283 steps in four minutes, and he drives to his mother&rsquo;s, calling and texting along the way. To the State that&rsquo;s someone building an alibi.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The kennel video, the phone and car data, and his own interviews, in which he said he was on the couch.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=28" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 14">State&rsquo;s brief pp. 14&ndash;17</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=50" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 36">State&rsquo;s brief p. 36</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Lies about where he was are evidence the jury may weigh as a sign of guilt.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>No witness saw the shooting, and no weapon was found. It&rsquo;s a <a class="term" href="#t-circumstantial" data-term="t-circumstantial" title="Circumstantial evidence: Evidence that points to a fact without showing it directly, like phone records or a video placing someone nearby, instead of an eyewitness or a confession. It can be enough to convict.">circumstantial</a> case, which the Supreme Court said was why his credibility mattered so much.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=19" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 19">Opinion p. 19</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>He rode down on a golf cart because Maggie asked him to, took a chicken from a dog&rsquo;s mouth, and went back to the house. He heard no shots. He&rsquo;d been addicted to opioids for 20 years, since a knee surgery, and he lied out of drug-induced paranoia.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>His testimony, and the defense&rsquo;s experts on the phones and on sound, who said the shots couldn&rsquo;t be heard from the house with the TV on.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=28" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 17">Murdaugh&rsquo;s brief pp. 17&ndash;19</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=24" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 13">Murdaugh&rsquo;s brief p. 13</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The State has to prove guilt <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. It’s the highest standard in the law, and the burden is on the State, never the defendant.">beyond a reasonable doubt</a>. A lie about being there isn&rsquo;t proof of what happened after he left.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He told the lie for ten months, in three interviews and to family and friends, and, the State says, asked at least two people to change their accounts of that night.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=41" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 27">State&rsquo;s brief p. 27</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=44" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 30">State&rsquo;s brief p. 30</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Does the record prove, beyond a reasonable doubt, that he was the one who shot them?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">He was there, then lied about it, then built an alibi.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The lie</p>
+                                    <p class="arm-t">Cover for what he&rsquo;d done.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The lie</p>
+                                    <p class="arm-t">Paranoia, from an addict who had stolen.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">He was there, and he left before it happened.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For the jury.</b> A new one will hear it in Sumter County.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q4">
+                    <h4 class="row-q"><span class="row-n">4</span>Could the State ask why he never told the kennel story before the trial?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, because he was never silent. He talked, and lied, again and again, and on the stand he said the State never gave him the chance to set it right. That invited the questions.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. After his arrest for the murders he had the <a class="term" href="#t-right-to-silence" data-term="t-right-to-silence" title="Right to stay silent: After an arrest and the Miranda warnings, a person can refuse to talk to police. The U.S. Supreme Court held in Doyle v. Ohio (1976) that the prosecution can’t then use that silence against them at trial.">right to stay silent</a>, and the State used that silence against him in front of the jury, which the U.S. Supreme Court forbade in Doyle v. Ohio.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=127" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 113">State&rsquo;s brief p. 113</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=99" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 88">Murdaugh&rsquo;s brief p. 88</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=21" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 21">Opinion p. 21</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>He gave false statements from the first night, with &ldquo;a veneer of cooperation,&rdquo; the State says. When he testified, he said his lawyers had tried for months to sit down with prosecutors. The <a class="term" href="#t-cross-examination" data-term="t-cross-examination" title="Cross-examination: Questions from the other side’s lawyer, after a witness has testified for their own side.">cross-examination</a> only tested that claim.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>His interviews, his own testimony that &ldquo;once I told the lie,&rdquo; he &ldquo;had to keep lying,&rdquo; and what he said about reaching out to the State.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=127" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 113">State&rsquo;s brief p. 113</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The rule that a defendant who opens a subject on the stand can be questioned about it.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The questions went past his offer to talk about the thefts, to whether he&rsquo;d ever told anyone in law enforcement the kennel story, which reached his silence after the murder arrest.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=100" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 89">Murdaugh&rsquo;s brief p. 89</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The prosecutor asked whether he&rsquo;d ever, before that week, told anyone in law enforcement or the prosecution what happened at the kennels. That&rsquo;s the silence of a man under arrest, and using it this way is exactly what Doyle forbids.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The transcript of the cross-examination and his lawyers&rsquo; objection at the time.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=99" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 88">Murdaugh&rsquo;s brief pp. 88&ndash;89</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Doyle v. Ohio (1976), and due process.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He chose to testify that he&rsquo;d lied and why, and that he wanted to talk. Courts often let a prosecutor answer a door a defendant opens himself.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=127" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 113">State&rsquo;s brief p. 113</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Did the questions use his silence after arrest, or test what he himself chose to say?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">He talked, lied and blamed the State. Fair game.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The questions</p>
+                                    <p class="arm-t">About his lies and his claims.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The questions</p>
+                                    <p class="arm-t">About his silence after arrest.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">That&rsquo;s Doyle, plainly.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q5">
+                    <h4 class="row-q"><span class="row-n">5</span>Could he have thrown Maggie&rsquo;s phone from his car?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. Its screen doesn&rsquo;t have to light up when thrown, as a deputy found when he tested it. And the timing fits: his car passes the spot seconds before he texts her, and her phone changes position two seconds before he calls it.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. Her screen would light up if the phone were picked up and thrown, and it stayed dark from 96 seconds before his car passed the spot. If someone else threw it, someone else was there. The State&rsquo;s answer was &ldquo;an unscientific experiment performed by an unqualified&rdquo; deputy.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=29" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 15">State&rsquo;s brief p. 15</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=142" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 128">State&rsquo;s brief p. 128</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=103" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 92">Murdaugh&rsquo;s brief p. 92</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=116" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 105">Murdaugh&rsquo;s brief p. 105</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The State&rsquo;s <a class="term" href="#t-rebuttal" data-term="t-rebuttal" title="Rebuttal: Evidence the prosecution puts on after the defense finishes, to answer it.">rebuttal</a> witness, Sgt. Paul McManigal of the Charleston County Sheriff&rsquo;s Office, threw an iPhone the same way over a weekend. Moved gently, its screen woke. Thrown hard, it didn&rsquo;t. That answered a defense expert who&rsquo;d done his own demonstration in court.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>McManigal&rsquo;s testing, and the phone data showing her phone&rsquo;s orientation changing at 9:06:12 p.m., two seconds before his second call to her.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=142" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 128">State&rsquo;s brief pp. 128&ndash;129</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=29" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 15">State&rsquo;s brief p. 15</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The judge&rsquo;s discretion to let an <a class="term" href="#t-expert-witness" data-term="t-expert-witness" title="Expert witness: A witness the judge lets give opinions, not just facts, because of special training or experience. The judge decides first whether the method behind the opinion is reliable.">expert witness</a> answer an expert from the other side. And Murdaugh objected too late, the State says, so he can&rsquo;t raise it now.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>McManigal kept no data on his results, said he had no expertise in that part of the phone, and agreed his results weren&rsquo;t statistically significant.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=13" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 2">Murdaugh&rsquo;s brief p. 2</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Without McManigal, his brief says, the State would have had to admit someone else was at the kennels, took Maggie&rsquo;s phone from her body and threw it by the road while he was still at the house. &ldquo;The State could not have convicted Murdaugh with that admission.&rdquo;</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The defense&rsquo;s phone expert, and the data showing her screen dark from before his car passed until the phone was found.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=24" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 13">Murdaugh&rsquo;s brief p. 13</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=116" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 105">Murdaugh&rsquo;s brief pp. 105&ndash;106</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>South Carolina&rsquo;s test for scientific evidence, which asks whether a method has been tested, reviewed and shown reliable (State v. Council, 1999).</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The phone&rsquo;s screen behavior was the defense&rsquo;s own subject first. Its expert raised it in court, and the State answered.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=142" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 128">State&rsquo;s brief p. 128</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Could the phone have been thrown from his car without its screen lighting up?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Yes, and the timing puts him there.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The dark screen</p>
+                                    <p class="arm-t">Proves nothing.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The dark screen</p>
+                                    <p class="arm-t">Proves someone else threw it.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">Only a weekend test with no data says otherwise.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q6">
+                    <h4 class="row-q"><span class="row-n">6</span>Do the guns and the raincoat tie him to it?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>They help. The cartridge cases by Maggie came from the same rifle as cases fired around the house, which the State says was Paul&rsquo;s. That rifle and a family shotgun are missing. And a blue raincoat at his mother&rsquo;s house had <a class="term" href="#t-gsr" data-term="t-gsr" title="Gunshot residue: Tiny particles a gun throws off when it’s fired. They can land on the shooter, on anyone or anything close by, and they can be passed along by touch.">gunshot residue</a> inside.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. The <a class="term" href="#t-toolmark" data-term="t-toolmark" title="Toolmark analysis: Comparing the scratches and dents a gun’s parts leave on a cartridge case, to tell whether two cases went through the same gun.">toolmark</a> opinion rests on &ldquo;a discredited toolmark methodology,&rdquo; the guns in evidence weren&rsquo;t the murder weapons, and nothing connects him to the raincoat.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=156" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 142">State&rsquo;s brief p. 142</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=167" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 153">State&rsquo;s brief p. 153</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=117" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 106">Murdaugh&rsquo;s brief p. 106</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The judge let in each piece after the right tests, the State says. The firearms examiner used long-accepted methods. The guns showed what the family owned and which two were missing. And the caregiver&rsquo;s account of a blue bundle ties the raincoat to him.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The SLED firearms report, the guns seized at Moselle, the raincoat and the residue on it, and Shelley Smith&rsquo;s testimony.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=156" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 142">State&rsquo;s brief p. 142</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=166" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 152">State&rsquo;s brief pp. 152&ndash;153</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=48" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 34">State&rsquo;s brief pp. 34&ndash;35</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The rules for <a class="term" href="#t-expert-witness" data-term="t-expert-witness" title="Expert witness: A witness the judge lets give opinions, not just facts, because of special training or experience. The judge decides first whether the method behind the opinion is reliable.">expert witnesses</a>, and relevance. The guns weren&rsquo;t offered as the murder weapons, and his own lawyers raised &ldquo;multiple guns, multiple shooters,&rdquo; as the trial judge put it.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The two guns the State says were used were never found, so no gun in evidence fired a shot that killed anyone.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=167" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 153">State&rsquo;s brief p. 153</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The toolmark opinion assumes every .300 Blackout leaves unique marks, with no tests or error rates behind it. The guns in evidence weren&rsquo;t used in the killings, so they only made him look dangerous. And no one tied the raincoat to him, or to the night.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Defense experts, and the State&rsquo;s own testing, which ruled out the shotguns it seized.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=117" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 106">Murdaugh&rsquo;s brief p. 106</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=124" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 113">Murdaugh&rsquo;s brief p. 113</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=127" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 116">Murdaugh&rsquo;s brief p. 116</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>South Carolina&rsquo;s test for scientific evidence (State v. Council, 1999), and <a class="term" href="#t-rule-403" data-term="t-rule-403" title="Rule 403: The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.">Rule 403</a>.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He didn&rsquo;t object to the shotgun he was holding when the first deputy arrived, and the State used the testing to show which family guns were missing.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=167" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 153">State&rsquo;s brief p. 153</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Is each piece reliable and relevant enough to outweigh the risk it misleads the jury?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">A family rifle and two missing guns point home.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The guns</p>
+                                    <p class="arm-t">What the family owned, and what&rsquo;s gone.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The guns</p>
+                                    <p class="arm-t">Props, with no link to the killings.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">A shaky method and a coat no one tied to him.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>Undecided.</b> The Supreme Court didn&rsquo;t reach it, so the retrial judge rules on it fresh.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q7">
+                    <h4 class="row-q"><span class="row-n">7</span>Was the investigation fair, and do the charges still stand?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. The defense attacked it as sloppy all through trial, and the jury heard all of it. On the grand jury, the lead agent believed what he said at the time, and there was plenty of evidence without it.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. SLED had one suspect from the first night and never looked at anyone else. Footprints, fingerprints, the unknown DNA and Maggie&rsquo;s phone data were lost or never checked, and the grand jury heard two things that weren&rsquo;t true.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>No court ruled on the investigation on appeal. On the charges, Judge McCaslin held on November 20, 2026 that the indictments stand. She found no &ldquo;intentional prosecutorial or investigative misconduct,&rdquo; and enough evidence without the challenged testimony.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=167" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 153">State&rsquo;s brief p. 153</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=12" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 2">Murdaugh&rsquo;s reply p. 2</a> &middot; <a class="cite-doc" href="https://abcnews.com/US/judge-denies-alex-murdaughs-bid-dismiss-murder-charges/story?id=138184686" target="_blank" rel="noopener" aria-label="ABC News report of November 20, 2026, on the ruling that the indictments stand, opens in a new tab">ABC News, Nov 20, 2026</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The defense put on experts who called the investigation sloppy and uninterested in leads. That was a question for the jury, the State says, and it was heard. On the grand jury, the agent&rsquo;s mistakes about spatter and shotgun loads were honest, and the rest of the evidence was enough for <a class="term" href="#t-probable-cause" data-term="t-probable-cause" title="Probable cause: Enough evidence to make it reasonable to believe someone committed a crime. It’s all a grand jury needs to charge someone, and far less than a trial jury needs to convict.">probable cause</a>.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The trial record, and the evidence the grand jury heard apart from the two challenged points.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=167" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 153">State&rsquo;s brief p. 153</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/2026/11/14/murdaugh-judge-indictment-challenge/" target="_blank" rel="noopener" aria-label="FITSNews report of November 14, 2026, on the hearing over the indictments, opens in a new tab">FITSNews, Nov 14, 2026</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The rule that an <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: The formal charge a grand jury hands up. This case runs on four of them, two for murder and two for the weapon.">indictment</a> stands unless misconduct infected the grand jury, and McCaslin&rsquo;s ruling.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Some of what was lost can&rsquo;t be gotten back. The location history on Maggie&rsquo;s phone was written over before anyone pulled it, and, the defense says, the scene was walked through before it was searched.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=18" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 7">Murdaugh&rsquo;s brief pp. 7&ndash;9</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>SLED&rsquo;s chief investigator testified that it works outward in circles, but never took Murdaugh out of the circle or put anyone else in it, his reply says. It never ran the unknown man&rsquo;s DNA from under Maggie&rsquo;s fingernails through <a class="term" href="#t-codis" data-term="t-codis" title="CODIS: The FBI’s national DNA database. Running a DNA profile through it can match it to someone already on file.">CODIS</a>, never chased tire tracks that matched no family car, and never lifted prints from the feed room doors.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The testimony of SLED&rsquo;s own agents and the first deputies, and the blood-spatter reports.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=12" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 2">Murdaugh&rsquo;s reply p. 2</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=18" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 7">Murdaugh&rsquo;s brief pp. 7&ndash;11</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Due process, and the rule that a grand jury mustn&rsquo;t be misled.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Flaws in an investigation don&rsquo;t prove someone else did it, and no court has tied anyone else to the killings.</p><p class="dp-cite"><a class="cite-doc" href="https://abcnews.com/US/judge-denies-alex-murdaughs-bid-dismiss-murder-charges/story?id=138184686" target="_blank" rel="noopener" aria-label="ABC News report of November 20, 2026, on the ruling that the indictments stand, opens in a new tab">ABC News, Nov 20, 2026</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Did the investigation&rsquo;s gaps, or the agent&rsquo;s mistakes, taint the case so badly it can&rsquo;t go forward?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">The gaps were argued, and the charges rest on more.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The investigation</p>
+                                    <p class="arm-t">Imperfect, and aired in full.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The investigation</p>
+                                    <p class="arm-t">Aimed at one man from the start.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">One suspect, lost evidence, and a misled grand jury.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For the State, on the charges.</b> The indictments stand. The gaps are his to argue to the new jury.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <div class="ledger-part" id="part-the-clerk">
+                    <p class="lp-k">The clerk</p>
+                    <h3 class="lp-h">The question that undid the verdict</h3>
+                    <p class="lp-n">In the order the Supreme Court took its steps: what the clerk said, whether harm is presumed, what jurors may be asked, and whether the State showed there was none.</p>
+                </div>
+
+                <article class="row" id="q8">
+                    <h4 class="row-q"><span class="row-n">8</span>What did the clerk say to the jury, and did it count as an outside influence?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>A few &ldquo;foolish and fleeting&rdquo; comments, heard by three jurors at most: that the day he testified was &ldquo;epic&rdquo; or &ldquo;important,&rdquo; and to watch his body language. Inappropriate, but not an attempt to sway the verdict.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>Much more. Rebecca Hill told jurors not to be fooled by the defense and to watch him closely, and Toal found she did it hoping to sell books. In his brief&rsquo;s words, &ldquo;a state official secretly advocates a guilty verdict in the jury room.&rdquo;</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>The Supreme Court found the clerk, Rebecca Hill, said everything the jurors reported, and that her words were &ldquo;more than innocuous interventions.&rdquo; By urging them not to be fooled, &ldquo;Hill essentially implored the jurors to find him guilty.&rdquo;</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=81" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 67">State&rsquo;s brief p. 67</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=12" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 1">Murdaugh&rsquo;s brief p. 1</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=14" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 14">Opinion pp. 14&ndash;15</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Only two jurors heard &ldquo;watch his body language&rdquo; and one heard &ldquo;epic.&rdquo; Calling the day epic shows she couldn&rsquo;t contain her excitement, the State says, not &ldquo;a nefarious plot.&rdquo; And it was obvious his testimony was important.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Justice Toal&rsquo;s findings, and the jurors&rsquo; testimony at her hearing.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=81" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 67">State&rsquo;s brief p. 67</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The rule that due process doesn&rsquo;t require a new trial every time a juror is put in a compromising position (Smith v. Phillips, 1982).</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Toal herself found Hill &ldquo;not completely credible,&rdquo; and the State gave no reason to believe part of Juror Z&rsquo;s affidavit and not the rest.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=14" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 14">Opinion p. 14</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Toal found that Hill tampered with the jury and did it to sell books, &ldquo;attracted by the siren call of celebrity.&rdquo; Jurors swore she told them not to be fooled, not to be confused, and to watch his movements. That&rsquo;s the clerk taking a side on the only question that mattered.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Jurors&rsquo; affidavits and testimony, and the testimony of Rhonda McElveen, the clerk who worked beside Hill.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=41" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 30">Murdaugh&rsquo;s brief pp. 30&ndash;31</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The <a class="term" href="#t-sixth-amendment" data-term="t-sixth-amendment" title="Sixth Amendment: The part of the U.S. Constitution that gives anyone charged with a crime the right to a fair trial by an impartial jury. South Carolina’s constitution promises the same.">Sixth Amendment</a>&rsquo;s guarantee of an impartial jury, and Parker v. Gladden (1966), where a bailiff told jurors a defendant was guilty.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nine of the twelve jurors said they heard nothing from her about the case.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=81" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 67">State&rsquo;s brief p. 67</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Were her words &ldquo;more than innocuous interventions&rdquo; about the case?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Fleeting comments, heard by few.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">Her words</p>
+                                    <p class="arm-t">Excitement, not advocacy.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">Her words</p>
+                                    <p class="arm-t">A court officer arguing for guilty.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">She told them not to believe him.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Murdaugh.</b> More than innocuous, so harm is presumed.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q9">
+                    <h4 class="row-q"><span class="row-n">9</span>Is harm presumed, and can the State ever overcome it?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Toal rightly declined to presume harm, the State says. But it hardly matters, because she found that even if harm were presumed, the State had shown there was none. And there&rsquo;s no rule that it can never be overcome.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>Harm is presumed, and here it can&rsquo;t be overcome. When a state official tells jurors not to believe a defendant, it&rsquo;s a <a class="term" href="#t-structural-error" data-term="t-structural-error" title="Structural error: A mistake so basic to a fair trial that a court doesn’t ask whether it changed the result. It undoes the verdict on its own.">structural error</a>, and the State can&rsquo;t call it <a class="term" href="#t-harmless-error" data-term="t-harmless-error" title="Harmless error: A mistake at trial that a court finds didn’t affect the verdict, so the verdict stands anyway.">harmless</a> by arguing he&rsquo;d have been convicted anyway.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>Presumed, and the State can overcome it, but only by showing &ldquo;there exists no reasonable possibility&rdquo; the verdict was affected. The Supreme Court set that out as a three-step test from the <a class="term" href="#t-remmer" data-term="t-remmer" title="Remmer rule: From Remmer v. United States, a 1954 U.S. Supreme Court case. When someone outside the case contacts a juror about it, harm is presumed, and the prosecution has to prove there’s no reasonable possibility it affected the verdict.">Remmer rule</a>.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=54" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 43">Murdaugh&rsquo;s brief p. 43</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=7" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 7">Opinion p. 7</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=13" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 13">Opinion p. 13</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>South Carolina asks a judge to weigh the outside influence against the whole case: how many jurors heard it, how strong the evidence was, and whether instructions cured it (State v. Kelly, 1998). The presumption question is &ldquo;largely academic,&rdquo; since Toal ruled for the State either way.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Toal&rsquo;s order and its alternative finding.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=63" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 49">State&rsquo;s brief p. 49</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>State v. Kelly, and Smith v. Phillips (1982), which the State reads as narrowing Remmer.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The Supreme Court noted that Kelly never discussed Remmer, and held that Remmer&rsquo;s presumption is &ldquo;[a]live and well.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=13" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 13">Opinion p. 13</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=27" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 27">Opinion p. 27</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Remmer presumes harm from contact with a juror about the case, his brief says. When the contact is a state official urging guilty, it can&rsquo;t be rebutted at all, because there&rsquo;s no way to measure what it did to the jury. A new trial follows on its own.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The finding that Hill tampered with the jury, and Juror Z&rsquo;s testimony that it affected her.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=54" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 43">Murdaugh&rsquo;s brief p. 43</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=59" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 48">Murdaugh&rsquo;s brief p. 48</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Remmer v. United States (1954), Parker v. Gladden (1966), and the cases treating some errors as <a class="term" href="#t-structural-error" data-term="t-structural-error" title="Structural error: A mistake so basic to a fair trial that a court doesn’t ask whether it changed the result. It undoes the verdict on its own.">structural</a>.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The Supreme Court held the presumption can be overcome, even here. He won only because the State failed to overcome it.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=7" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 7">Opinion p. 7</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Once outside contact is shown, who has to prove what?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Weigh it against the whole case.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The burden</p>
+                                    <p class="arm-t">On him, to prove harm.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The burden</p>
+                                    <p class="arm-t">On the State, and it can&rsquo;t be met.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">An official urging guilty can&rsquo;t be undone.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>In between.</b> Presumed, and the State has to disprove any reasonable possibility of harm.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q10">
+                    <h4 class="row-q"><span class="row-n">10</span>Could Toal ask the jurors whether the clerk swayed their votes?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Maybe that went beyond <a class="term" href="#t-rule-606b" data-term="t-rule-606b" title="Rule 606(b): The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.">Rule 606(b)</a>, but her findings still stand. And Murdaugh can&rsquo;t complain about it, because he put Juror Z&rsquo;s affidavit about her vote in front of the court himself.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. Rule 606(b) bars jurors from saying how anything affected their deliberations, so their answers that it didn&rsquo;t are no evidence at all.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>No. Jurors can say what was said to them, but not how it affected their votes. The rule protects the jury room, so it &ldquo;was not Murdaugh&rsquo;s to waive.&rdquo; The court overruled part of its own 2020 decision in Ethier to say so.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=77" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 63">State&rsquo;s brief p. 63</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=36" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 26">Murdaugh&rsquo;s reply pp. 26&ndash;27</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=18" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 18">Opinion p. 18</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Toal had broad discretion over the hearing, and she examined Juror Z on the very statement he&rsquo;d filed. &ldquo;Appellant cannot complain of an alleged error he induced.&rdquo; If the questions went too far, the court can set those answers aside and look at the rest.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Juror Z&rsquo;s affidavit and her testimony at the hearing.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=77" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 63">State&rsquo;s brief p. 63</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>The rule that a party can&rsquo;t complain of an error it caused itself.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Toal asked every juror, not only Juror Z, whether the comments affected their verdict, and she relied on the answers.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=18" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 18">Opinion p. 18</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The no-impeachment rule is centuries old, his reply says. A juror may tell a court that an outside influence reached the jury, but not what it did to her thinking. So eleven jurors saying it didn&rsquo;t affect them proves nothing.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The text of the rule and the cases applying it.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=36" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 26">Murdaugh&rsquo;s reply pp. 26&ndash;27</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-rule-606b" data-term="t-rule-606b" title="Rule 606(b): The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.">Rule 606(b)</a>, and Tanner v. United States (1987).</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The same rule cut against him too. The part of Juror Z&rsquo;s affidavit where she said she felt pressured into her vote couldn&rsquo;t be used either.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=18" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 18">Opinion p. 18</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Can jurors testify about how an outside influence affected their votes?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">He opened it with Juror Z&rsquo;s affidavit.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The jurors&rsquo; answers</p>
+                                    <p class="arm-t">Evidence of no harm.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The jurors&rsquo; answers</p>
+                                    <p class="arm-t">Barred, so no evidence at all.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">The rule keeps that out, whoever asks.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Murdaugh.</b> Toal shouldn&rsquo;t have asked, or relied on the answers.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <article class="row" id="q11">
+                    <h4 class="row-q"><span class="row-n">11</span>Did the State show the clerk&rsquo;s words made no difference?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. &ldquo;The jury convicted Appellant because he was obviously guilty.&rdquo; Three jurors at most heard her, the evidence was overwhelming, and the judge&rsquo;s instructions told jurors to ignore anything outside the courtroom.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>It didn&rsquo;t even try, his brief says. At Toal&rsquo;s hearing the State never argued the presumption was overcome, and nothing in the record supports her finding that it was.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>No. The clerk&rsquo;s words went &ldquo;to the heart of the case,&rdquo; her office &ldquo;amplified the impact,&rdquo; and the State&rsquo;s case rested on circumstantial evidence and his credibility. &ldquo;The breathtaking and disgraceful effort of Hill to undermine the jury process is unprecedented in South Carolina.&rdquo;</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=69" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 58">Murdaugh&rsquo;s brief p. 58</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=19" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 19">Opinion pp. 19&ndash;20</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Nine jurors heard nothing about the case from Hill, and the others&rsquo; verdicts rested on six weeks of evidence. The standard instructions told every juror to ignore outside information. Toal saw the jurors and Hill herself, and her findings deserve deference.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>Toal&rsquo;s findings, the trial evidence, and the jury instructions.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=81" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 67">State&rsquo;s brief p. 67</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>State v. Kelly&rsquo;s factors, and the deference an appeals court owes a judge who heard the witnesses.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>A defendant is &ldquo;entitled to be tried by 12, not 9 or even 10, impartial and unprejudiced jurors,&rdquo; the Supreme Court quoted. And no instruction covered a clerk urging guilty, because no one knew.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=19" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 19">Opinion pp. 19&ndash;20</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The State&rsquo;s closing at the hearing never argued any presumption was overcome, his brief says. Toal&rsquo;s finding that it was cites no evidence. And at least one juror, Juror Z, testified it affected her.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The transcript of the hearing, and Toal&rsquo;s order.</p><p class="dp-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=69" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 58">Murdaugh&rsquo;s brief p. 58</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=72" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 61">Murdaugh&rsquo;s brief p. 61</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>Remmer&rsquo;s heavy burden on the State, and Parker v. Gladden.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Juror Z&rsquo;s account of her own vote was barred by <a class="term" href="#t-rule-606b" data-term="t-rule-606b" title="Rule 606(b): The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.">Rule 606(b)</a>, so that part of his argument fell away.</p><p class="dp-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=18" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 18">Opinion p. 18</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Has the State proved there&rsquo;s no reasonable possibility her words affected the verdict?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Few heard her, and the evidence was overwhelming.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">The verdict</p>
+                                    <p class="arm-t">Earned on the evidence.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">The verdict</p>
+                                    <p class="arm-t">Tainted at its heart.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">The State never even tried to prove that.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Murdaugh.</b> Verdict set aside, new trial ordered, May 13, 2026.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <div class="ledger-part" id="part-the-retrial">
+                    <p class="lp-k">The retrial</p>
+                    <h3 class="lp-h">Where a fair jury can be found</h3>
+                </div>
+
+                <article class="row" id="q12">
+                    <h4 class="row-q"><span class="row-n">12</span>Can he get a fair jury in Colleton County?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>The State opposed moving the trial to Charleston County, calling the defense&rsquo;s push &ldquo;Charleston or bust,&rdquo; and in the end left the choice of county to the judge.</p></div>
+                        <div class="side side-d"><p class="side-tag">Murdaugh</p><p>No. The first trial proved it: most of those called couldn&rsquo;t serve, his family were the area&rsquo;s prosecutors for generations, and the clerk&rsquo;s interference happened in that very courthouse. He asked for Richland or Charleston County.</p></div>
+                    </div>
+
+                    <p class="row-court"><span class="rc-mark">Court</span>No. Judge McCaslin found &ldquo;actual juror prejudice&rdquo; and moved the trial out of the 14th Circuit on August 14, 2026, then to Sumter County on September 8. An outside jury brought into Colleton County wasn&rsquo;t enough, she held.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 1">Venue order p. 1</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 8">Venue order p. 8</a></p>
+
+                    <details class="drawer">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                    <div class="dw-body">
+                    <div class="dp-grid">
+                    <div class="dp dp-p">
+                        <p class="dp-tag">Prosecution</p>
+                        <div class="dp-block"><h5>The argument</h5><p>The State fought the defense&rsquo;s choice of Charleston County, by the news reports of the hearing. When it came to choosing a county, it left that to the judge.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The State&rsquo;s filing on the motion, which isn&rsquo;t online.</p><p class="dp-cite"><a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 8">Venue order p. 8</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>South Carolina Code &sect; 17-21-85, which allows picking a jury in another county and bringing it to the county where the case was charged.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Her order weighed that option and rejected it. The trial would still be in the same courthouse, before the same community, &ldquo;where the Supreme Court determined that Defendant&rsquo;s constitutional right to an impartial jury was compromised.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 6">Venue order pp. 6&ndash;7</a></p></div>
+                    </div>
+                    <div class="dp dp-d">
+                        <p class="dp-tag">Murdaugh</p>
+                        <div class="dp-block"><h5>The argument</h5><p>Fewer than one in seven people called in 2023 qualified to serve. The county has about 39,000 people, his family were its prosecutors for almost a century, and the publicity never stopped: more than ten books, six podcast series and seven documentary and TV productions.</p></div>
+                        <div class="dp-block"><h5>Rests on</h5><p>The 2023 jury-selection transcript, the Supreme Court&rsquo;s opinion, and the record of the publicity.</p><p class="dp-cite"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 2">Venue order pp. 2&ndash;5</a></p></div>
+                        <div class="dp-block"><h5>Authority</h5><p>South Carolina Code &sect; 17-21-80 and State v. Law (1975), which let a judge move a trial out of the circuit, and State v. Manning (1997) on <a class="term" href="#t-actual-prejudice" data-term="t-actual-prejudice" title="Actual juror prejudice: Proof from facts, not guesses, that the people who’d be called for jury duty in a place can’t judge the case fairly. A judge needs it to move a trial before jury selection starts.">actual prejudice</a>.</p></div>
+                        <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The publicity was national, so it reached Sumter County too. Her order answers that what set Colleton County apart was national coverage on top of local familiarity.</p><p class="dp-cite"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 5">Venue order p. 5</a></p></div>
+                    </div>
+                    </div>
+                    </div>
+                    </details>
+
+                    <details class="drawer drawer-chain">
+                        <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                    <div class="dw-body">
+                    <ol class="chain">
+                        <li class="cn cn-test">
+                            <span class="cn-k">Test</span>
+                            <p class="cn-t">Has he shown actual juror prejudice where the trial would be held?</p>
+                        </li>
+                        <li class="cn cn-p">
+                            <span class="cn-k">Prosecution</span>
+                            <p class="cn-t">Not Charleston. The judge can choose.</p>
+                        </li>
+                        <li class="cn cn-fork">
+                            <div class="fork">
+                                <div class="arm arm-p">
+                                    <p class="arm-k">Colleton County</p>
+                                    <p class="arm-t">Hard, but possible.</p>
+                                </div>
+                                <div class="arm arm-d">
+                                    <p class="arm-k">Colleton County</p>
+                                    <p class="arm-t">Proven impossible in 2023.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cn cn-d">
+                            <span class="cn-k">Murdaugh</span>
+                            <p class="cn-t">The first trial already showed it.</p>
+                        </li>
+                        <li class="cn cn-out">
+                            <span class="cn-k">Where it lands</span>
+                            <p class="cn-t"><b>For Murdaugh.</b> Moved to Sumter County. Jury selection starts April 5, 2027.</p>
+                        </li>
+                    </ol>
+                    </div>
+                    </details>
+                </article>
+
+                <div class="ledger-part" id="part-outside">
+                    <p class="lp-k">Outside the courtroom</p>
+                    <h3 class="lp-h">What people argue that no court has decided</h3>
+                    <p class="lp-n">These are the arguments people make about the case in public. Some reached the 2023 trial and went no further, and some never reached a court at all, as each one&rsquo;s label says. Here the left column is the side of it that fits the State&rsquo;s case and the right the side that fits his, though the parties didn&rsquo;t argue most of them. Under each, what the record has on it.</p>
+                </div>
+
+                <article class="row row-off" id="q13">
+                    <p class="row-label">Argued at trial, not on appeal</p>
+                    <h4 class="row-q"><span class="row-n">13</span>One shooter or two?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">The State&rsquo;s case</p><p>One. A single person used two family guns, a shotgun on Paul and a rifle on Maggie, both of a kind the family owned and both missing.</p></div>
+                        <div class="side side-d"><p class="side-tag">The defense, at trial</p><p>Maybe two. Two guns, two kinds of ammunition and two people shot in different places suggest more than one person, and the defense raised it.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>The trial judge noted that &ldquo;issues have been raised regarding multiple guns, multiple shooters.&rdquo; No court has decided how many shooters there were. A new jury will hear it.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=166" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 152">State&rsquo;s brief p. 152</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=36" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 22">State&rsquo;s brief pp. 22&ndash;23</a></p>
+                </article>
+
+                <article class="row row-off" id="q14">
+                    <p class="row-label">Raised in court, not decided</p>
+                    <h4 class="row-q"><span class="row-n">14</span>Does the unknown DNA under Maggie&rsquo;s fingernails point to someone else?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Those who doubt it</p><p>It may be from ordinary contact that day, and it doesn&rsquo;t outweigh the rest of the case. The State told the retrial judge testing would turn up nothing new.</p></div>
+                        <div class="side side-d"><p class="side-tag">His lawyers</p><p>It might identify whoever did it, and SLED never ran it through <a class="term" href="#t-codis" data-term="t-codis" title="CODIS: The FBI’s national DNA database. Running a DNA profile through it can match it to someone already on file.">CODIS</a>, which the defense calls a basic step.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>SLED found DNA from an unknown man under her fingernails. On August 14, 2026, Judge McCaslin let his lawyers have a private lab test it, starting with how much there is. No result was public as of December 22, 2026.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=20" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 10">Murdaugh&rsquo;s reply p. 10</a> &middot; <a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a></p>
+                </article>
+
+                <article class="row row-off" id="q15">
+                    <p class="row-label">Argued at trial, not on appeal</p>
+                    <h4 class="row-q"><span class="row-n">15</span>Was it revenge for the boat crash?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">The State&rsquo;s view</p><p>No. He raised it himself from the first night, on the 911 call and in his interviews, and the killings had nothing to do with it.</p></div>
+                        <div class="side side-d"><p class="side-tag">The defense, at trial</p><p>Perhaps. Paul was threatened and bullied after the crash, and the defense suggested someone who&rsquo;d followed the coverage killed them in an act of vigilante violence.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>Witnesses testified about threats against Paul after the crash, by the State&rsquo;s own account of the trial. No court has tied anyone to the killings as revenge.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=91" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 77">State&rsquo;s brief p. 77</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=33" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 19">State&rsquo;s brief pp. 19&ndash;20</a></p>
+                </article>
+
+                <article class="row row-off" id="q16">
+                    <p class="row-label">Argued at trial, not on appeal</p>
+                    <h4 class="row-q"><span class="row-n">16</span>Did his drug use bring dangerous people to the family?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">Those who doubt it</p><p>No. Nothing puts any dealer at the kennels that night, and the State&rsquo;s case points to him.</p></div>
+                        <div class="side side-d"><p class="side-tag">The defense, at trial</p><p>Maybe. His lawyers suggested the killings could have been the work of a drug ring, and in closing that Paul might have confronted his father&rsquo;s supplier.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>He admitted a long opioid addiction and paid Curtis &ldquo;Eddie&rdquo; Smith, who sold him drugs, hundreds of thousands of dollars. Nothing in the briefs or the opinion ties any drug group to the killings.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=91" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 77">State&rsquo;s brief p. 77</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=48" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 34">State&rsquo;s brief p. 34</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=28" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 17">Murdaugh&rsquo;s brief p. 17</a></p>
+                </article>
+
+                <article class="row row-off" id="q17">
+                    <p class="row-label">Not argued in court</p>
+                    <h4 class="row-q"><span class="row-n">17</span>Would a father really kill his son to buy time?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">People who say yes</p><p>The timing is too neat. The questions about his stealing stopped the day they died, and he was a man who had already lied to everyone around him for years.</p></div>
+                        <div class="side side-d"><p class="side-tag">People who say no</p><p>It&rsquo;s unthinkable, and every witness described a loving father. No amount of money trouble explains it.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>The State itself called the killings &ldquo;seemingly inexplicable conduct when standing alone,&rdquo; which is why it put the money in front of the jury. The legal side of this is question 1 above.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=24" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 24">Opinion p. 24</a></p>
+                </article>
+
+                <article class="row row-off" id="q18">
+                    <p class="row-label">Not argued in court</p>
+                    <h4 class="row-q"><span class="row-n">18</span>Is the new trial just a technicality?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">People who say so</p><p>He was obviously guilty and the jury knew it. A clerk&rsquo;s remarks shouldn&rsquo;t undo six weeks of evidence. The State&rsquo;s own brief said much the same.</p></div>
+                        <div class="side side-d"><p class="side-tag">People who say no</p><p>A fair jury isn&rsquo;t a technicality. A court officer urged guilty in secret, and that&rsquo;s the whole point of a trial.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>The Supreme Court didn&rsquo;t decide whether he did it. It held that &ldquo;notwithstanding &lsquo;the strength&rsquo; of the prosecution&rsquo;s case,&rdquo; the State couldn&rsquo;t show the clerk made no difference.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=52" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 38">State&rsquo;s brief p. 38</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=19" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 19">Opinion p. 19</a></p>
+                </article>
+
+                <article class="row row-off" id="q19">
+                    <p class="row-label">Not argued in court</p>
+                    <h4 class="row-q"><span class="row-n">19</span>Did the jury decide too fast?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">People who say no</p><p>Six weeks of evidence pointed one way. A jury that&rsquo;s already sure doesn&rsquo;t need long.</p></div>
+                        <div class="side side-d"><p class="side-tag">People who say yes</p><p>For a double murder with no weapon and no eyewitness, three hours is quick, and jurors said the real talk took less.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>By the State&rsquo;s count the jury deliberated just over three hours. Jurors told TV interviewers the real discussion took less than an hour, Murdaugh&rsquo;s brief says. Those interviews aren&rsquo;t part of the record.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=51" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 37">State&rsquo;s brief p. 37</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=30" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 19">Murdaugh&rsquo;s brief pp. 19&ndash;20</a></p>
+                </article>
+
+                <article class="row row-off" id="q20">
+                    <p class="row-label">Not argued in court</p>
+                    <h4 class="row-q"><span class="row-n">20</span>Did his family&rsquo;s standing shape how things went?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">People who say no</p><p>The investigation went to SLED, the state police, within hours, and the Attorney General&rsquo;s office prosecuted him, not the local solicitor.</p></div>
+                        <div class="side side-d"><p class="side-tag">People who say yes</p><p>His family ran the local prosecutor&rsquo;s office for almost a century, and he carried its badge as a volunteer. People argue that shaped how earlier matters were handled.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>The record has the family&rsquo;s long hold on the solicitor&rsquo;s office, his volunteer badge, and the sheriff&rsquo;s asking SLED to take the case. The retrial was moved out of the circuit partly for those ties. Claims about how earlier matters were handled aren&rsquo;t in this case&rsquo;s record.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=19" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 5">State&rsquo;s brief p. 5</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=15" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 4">Murdaugh&rsquo;s brief p. 4</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 3">Venue order p. 3</a></p>
+                </article>
+
+                <article class="row row-off" id="q21">
+                    <p class="row-label">Not argued in court</p>
+                    <h4 class="row-q"><span class="row-n">21</span>Are other deaths connected to this case?</h4>
+
+                    <div class="row-sum">
+                        <div class="side side-p"><p class="side-tag">One view</p><p>Some people link other deaths around the family to these killings and to the family&rsquo;s influence.</p></div>
+                        <div class="side side-d"><p class="side-tag">The other</p><p>Those are separate matters, and none has been tied to these murders in any court.</p></div>
+                    </div>
+
+                    <p class="row-court row-record"><span class="rc-mark">On the record</span>No court has tied any other death to the murders of Maggie and Paul. Gloria Satterfield&rsquo;s 2018 death is in this record only as a fall at the home and the insurance money he stole from her sons.</p>
+                    <p class="row-src"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=21" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 7">State&rsquo;s brief p. 7</a></p>
                 </article>
                 </div>
 
@@ -194,24 +1169,33 @@
                 <div class="notes-grid">
                     <div class="note">
                         <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <p>Three of the four views are written: the TLDR, the Chronological View and the Argument View. The Courtroom View isn&rsquo;t yet: it holds one starting card, and its door says the rest is coming.</p>
+                        <p>No transcript of the 2023 trial is online. The views read the record through the Supreme Court&rsquo;s opinion and the two sides&rsquo; final briefs, which cite it page by page, and this page was checked against them in December 2026.</p>
                     </div>
                     <div class="note">
                         <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the South Carolina Supreme Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of May 13, 2026. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf" target="_blank" rel="noopener" aria-label="State v. Murdaugh, the South Carolina Supreme Court opinion of May 13, 2026, opens as a PDF">Op. No. 28329</a></p>
+                        <p>Built from the South Carolina Supreme Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of May 13, 2026, issued <a class="term" href="#t-per-curiam" data-term="t-per-curiam" title="Per curiam: Latin for “by the court.” An opinion no one justice signs, issued in the name of the whole court.">per curiam</a>, and the two sides&rsquo; final briefs to it, which tell the story of the case with citations to the trial record. Who the Murdaughs are comes from Wikipedia.</p>
+                        <p>The retrial comes from Judge McCaslin&rsquo;s order moving it to Sumter County, the Supreme Court&rsquo;s <a class="term" href="#t-remittitur" data-term="t-remittitur" title="Remittitur: The higher court’s notice sending a case back to the trial court once its decision is final.">remittitur</a>, and news reports of her rulings from the bench, named where they&rsquo;re used. So do some dates from the 2023 trial, since its transcript isn&rsquo;t online.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document">Opinion</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document">State&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document">Murdaugh&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document">Venue order</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/a2d0be04-0dbc-4811-9878-ed7eb5fcea22-Remittitur.pdf" target="_blank" rel="noopener" aria-label="The Supreme Court’s remittitur of May 29, 2026, returning the case to Colleton County, as posted by ABC News 4, opens the document">Remittitur</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Why the verdicts were thrown out</h3>
+                        <p>After the trial, Murdaugh filed a <a class="term" href="#t-new-trial" data-term="t-new-trial" title="Motion for a new trial: A request to set a verdict aside and try the case again.">motion for a new trial</a>. It said Colleton County&rsquo;s <a class="term" href="#t-clerk" data-term="t-clerk" title="Clerk of court: The elected official who runs a county court’s office and keeps its records. Here, Rebecca Hill of Colleton County.">clerk of court</a>, Rebecca Hill, had told jurors not to be fooled by the defense, to watch him closely when he testified, and that the verdict shouldn&rsquo;t take long. Jurors signed <a class="term" href="#t-affidavit" data-term="t-affidavit" title="Affidavit: A written statement sworn to be true. Jurors signed some here about what the clerk said.">affidavits</a> about it. Hill denied most of it. Former Chief Justice Jean Toal heard the jurors in January 2024 and turned the motion down.</p>
+                        <p>The Supreme Court <a class="term" href="#t-remand" data-term="t-remand" title="Reversed and remanded: A higher court overturning a decision and sending the case back to the trial court to go on from there. Here, to be tried again.">reversed</a> her. It held that what the clerk said to the jury was an outside influence, that harm from it is <a class="term" href="#t-presumed-prejudice" data-term="t-presumed-prejudice" title="Presumed prejudice: The rule that outside contact with a jury about the case is taken to have harmed the trial, unless the prosecution shows it didn’t.">presumed</a>, and that the state hadn&rsquo;t shown otherwise. For the retrial, it said some evidence of the financial crimes can come in, but not in the depth the first trial went into.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=2" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 2">Opinion</a> p. 2 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=3" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 3">Opinion</a> pp. 3&ndash;4 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=7" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 7">Opinion</a> p. 7 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=25" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 25">Opinion</a> p. 25</p>
+                    </div>
+                    <div class="note">
+                        <h3>The retrial</h3>
+                        <p>The Supreme Court sent the case back to Colleton County on May 29, 2026. Judge Debra McCaslin set the retrial for April 5, 2027. On August 14 she moved it out of the 14th Circuit, a change of <a class="term" href="#t-venue" data-term="t-venue" title="Venue: The place a case is tried. A judge can move it when a fair jury can’t be found where it is.">venue</a>, ruled that his testimony from the first trial can be used, and let his lawyers have the unknown DNA from under Maggie&rsquo;s fingernails tested. Her order of September 8 sent the trial to Sumter County.</p>
+                        <p>On November 20 she refused to throw out the 2022 indictments. The next hearing is set for January 20, 2027, in Sumter County.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/a2d0be04-0dbc-4811-9878-ed7eb5fcea22-Remittitur.pdf" target="_blank" rel="noopener" aria-label="The Supreme Court’s remittitur of May 29, 2026, returning the case to Colleton County, as posted by ABC News 4, opens the document">Remittitur</a> &middot; <a class="cite-doc" href="https://www.scrippsnews.com/us-news/crime/alex-murdaughs-retrial-on-murder-charges-set-for-april-2027" target="_blank" rel="noopener" aria-label="Scripps News report of June 29, 2026 on the retrial date, opens in a new tab">Scripps News, Jun 29, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document">Venue order</a> &middot; <a class="cite-doc" href="https://abcnews.com/US/judge-denies-alex-murdaughs-bid-dismiss-murder-charges/story?id=138184686" target="_blank" rel="noopener" aria-label="ABC News report of November 20, 2026, on the ruling that the indictments stand, opens in a new tab">ABC News, Nov 20, 2026</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/2026/11/14/murdaugh-judge-indictment-challenge/" target="_blank" rel="noopener" aria-label="FITSNews report of November 14, 2026, on the hearing over the indictments, opens in a new tab">FITSNews, Nov 14, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The Supreme Court didn&rsquo;t decide whether Murdaugh killed anyone. It decided he didn&rsquo;t get a fair trial, so the 2023 verdicts no longer stand and a new jury will decide.</p>
+                        <p>Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,14 +1256,13 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 15, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 22, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
+                <p><a href="/">frontendneeded.com</a></p>
                 <p class="foot-cite">State v. Murdaugh, Op. No. 28329 (S.C. May 13, 2026)</p>
             </div>
         </footer>
@@ -287,9 +1270,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,12 +1279,104 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried in a state court in South Carolina and went up to the state&rsquo;s Supreme Court.</p>
+
+                <p class="gloss-s">The people</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-solicitor">Solicitor</dt><dd>South Carolina&rsquo;s word for the elected prosecutor of a judicial circuit.</dd></div>
+                    <div><dt id="t-clerk">Clerk of court</dt><dd>The elected official who runs a county court&rsquo;s office and keeps its records. Here, Rebecca Hill of Colleton County.</dd></div>
+                    <div><dt id="t-per-curiam">Per curiam</dt><dd>Latin for &ldquo;by the court.&rdquo; An opinion no one justice signs, issued in the name of the whole court.</dd></div>
+                    <div><dt id="t-attorney-general">Attorney General</dt><dd>The state&rsquo;s chief lawyer. In South Carolina the Attorney General&rsquo;s office can prosecute a crime anywhere in the state, and it brought this case instead of the local solicitor.</dd></div>
+                    <div><dt id="t-sled">SLED</dt><dd>The South Carolina Law Enforcement Division, the state police agency. It ran the murder investigation from the first night.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-new-trial">Motion for a new trial</dt><dd>A request to set a verdict aside and try the case again.</dd></div>
+                    <div><dt id="t-affidavit">Affidavit</dt><dd>A written statement sworn to be true. Jurors signed some here about what the clerk said.</dd></div>
+                    <div><dt id="t-indictment">Indictment</dt><dd>The formal charge a grand jury hands up. This case runs on four of them, two for murder and two for the weapon.</dd></div>
+                    <div><dt id="t-remittitur">Remittitur</dt><dd>The higher court&rsquo;s notice sending a case back to the trial court once its decision is final.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-presumed-prejudice">Presumed prejudice</dt><dd>The rule that outside contact with a jury about the case is taken to have harmed the trial, unless the prosecution shows it didn&rsquo;t.</dd></div>
+                    <div><dt id="t-remand">Reversed and remanded</dt><dd>A higher court overturning a decision and sending the case back to the trial court to go on from there. Here, to be tried again.</dd></div>
+                    <div><dt id="t-venue">Venue</dt><dd>The place a case is tried. A judge can move it when a fair jury can&rsquo;t be found where it is.</dd></div>
+                    <div><dt id="t-abeyance">In abeyance</dt><dd>On hold. His appeal waited while the trial court heard his motion for a new trial.</dd></div>
+                    <div><dt id="t-recusal">Recusal</dt><dd>A judge stepping aside from a case, usually so no one can question whether the judge is fair.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The lawyers for each side arguing an appeal in person, with the judges asking questions.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-grand-jury">Grand jury</dt><dd>A panel of citizens who hear the prosecution in private and decide whether there&rsquo;s enough evidence to charge someone. It doesn&rsquo;t decide guilt, and the defense isn&rsquo;t there.</dd></div>
+                    <div><dt id="t-probable-cause">Probable cause</dt><dd>Enough evidence to make it reasonable to believe someone committed a crime. It&rsquo;s all a grand jury needs to charge someone, and far less than a trial jury needs to convict.</dd></div>
+                    <div><dt id="t-weapon-count">Weapon during a violent crime</dt><dd>A separate charge for having a gun or other weapon while committing a violent crime like murder. He was charged with two, one for each killing.</dd></div>
+                    <div><dt id="t-without-prejudice">Dismissal without prejudice</dt><dd>Throwing out a charge in a way that lets the prosecution bring it again, for example by going back to a grand jury.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The money</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-structured-settlement">Structured settlement</dt><dd>A settlement paid out over time, often through an annuity, instead of all at once. Forge Consulting set them up for lawyers and their clients.</dd></div>
+                    <div><dt id="t-confession-of-judgment">Confession of judgment</dt><dd>A signed admission that you owe a sum, which a court can enter as a judgment without a trial.</dd></div>
+                    <div><dt id="t-state-grand-jury">State Grand Jury</dt><dd>A grand jury for the whole state, used for big financial crimes and public corruption. It charged his thefts.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-voir-dire">Jury selection</dt><dd>Questioning the people called for jury duty to find out who can be fair. In 2023 about 900 were summoned and filled out written questionnaires first.</dd></div>
+                    <div><dt id="t-circumstantial">Circumstantial evidence</dt><dd>Evidence that points to a fact without showing it directly, like phone records or a video placing someone nearby, instead of an eyewitness or a confession. It can be enough to convict.</dd></div>
+                    <div><dt id="t-motive">Motive</dt><dd>The reason someone would commit a crime. The State doesn&rsquo;t have to prove one, but it can try, and here it did.</dd></div>
+                    <div><dt id="t-rule-404b">Rule 404(b)</dt><dd>The rule of evidence that keeps a defendant&rsquo;s other crimes away from the jury when the only point is that he&rsquo;s the kind of person who commits crimes. They can still come in for another reason, like motive.</dd></div>
+                    <div><dt id="t-rule-403">Rule 403</dt><dd>The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.</dd></div>
+                    <div><dt id="t-in-camera">In camera</dt><dd>Heard by the judge with the jury out of the room, so the judge can decide whether the jury should hear it at all.</dd></div>
+                    <div><dt id="t-res-gestae">Res gestae</dt><dd>Latin for &ldquo;things done.&rdquo; Evidence so tied up with the crime that its story can&rsquo;t be told without it. The State said some of the money evidence was that.</dd></div>
+                    <div><dt id="t-life-without-parole">Life without parole</dt><dd>Prison for the rest of a person&rsquo;s life, with no chance of release. He was given two, one after the other.</dd></div>
+                    <div><dt id="t-acquittal">Acquittal</dt><dd>A verdict of not guilty. It&rsquo;s final, so the prosecution can&rsquo;t appeal it or try the person again for the same crime.</dd></div>
+                    <div><dt id="t-beyond-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. It&rsquo;s the highest standard in the law, and the burden is on the State, never the defendant.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that ends without a verdict, for example when the jury can&rsquo;t agree. The State can usually try the case again.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>A juror who hears the whole trial but only helps decide it if one of the twelve has to leave.</dd></div>
+                    <div><dt id="t-rebuttal">Rebuttal</dt><dd>Evidence the prosecution puts on after the defense finishes, to answer it.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions from the other side&rsquo;s lawyer, after a witness has testified for their own side.</dd></div>
+                    <div><dt id="t-expert-witness">Expert witness</dt><dd>A witness the judge lets give opinions, not just facts, because of special training or experience. The judge decides first whether the method behind the opinion is reliable.</dd></div>
+                    <div><dt id="t-right-to-silence">Right to stay silent</dt><dd>After an arrest and the Miranda warnings, a person can refuse to talk to police. The U.S. Supreme Court held in Doyle v. Ohio (1976) that the prosecution can&rsquo;t then use that silence against them at trial.</dd></div>
+                    <div><dt id="t-jury-view">Jury view</dt><dd>A trip by the jury to a place the case is about, so they can see it for themselves.</dd></div>
+                    <div><dt id="t-closing">Closing argument</dt><dd>Each side&rsquo;s last speech to the jury, saying what it thinks the evidence proved.</dd></div>
+                    <div><dt id="t-gsr">Gunshot residue</dt><dd>Tiny particles a gun throws off when it&rsquo;s fired. They can land on the shooter, on anyone or anything close by, and they can be passed along by touch.</dd></div>
+                    <div><dt id="t-toolmark">Toolmark analysis</dt><dd>Comparing the scratches and dents a gun&rsquo;s parts leave on a cartridge case, to tell whether two cases went through the same gun.</dd></div>
+                    <div><dt id="t-codis">CODIS</dt><dd>The FBI&rsquo;s national DNA database. Running a DNA profile through it can match it to someone already on file.</dd></div>
+                </dl>
+
+                <p class="gloss-s">After the verdict</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-sixth-amendment">Sixth Amendment</dt><dd>The part of the U.S. Constitution that gives anyone charged with a crime the right to a fair trial by an impartial jury. South Carolina&rsquo;s constitution promises the same.</dd></div>
+                    <div><dt id="t-remmer">Remmer rule</dt><dd>From Remmer v. United States, a 1954 U.S. Supreme Court case. When someone outside the case contacts a juror about it, harm is presumed, and the prosecution has to prove there&rsquo;s no reasonable possibility it affected the verdict.</dd></div>
+                    <div><dt id="t-structural-error">Structural error</dt><dd>A mistake so basic to a fair trial that a court doesn&rsquo;t ask whether it changed the result. It undoes the verdict on its own.</dd></div>
+                    <div><dt id="t-harmless-error">Harmless error</dt><dd>A mistake at trial that a court finds didn&rsquo;t affect the verdict, so the verdict stands anyway.</dd></div>
+                    <div><dt id="t-innocuous">Innocuous</dt><dd>Harmless. Contact with a juror that&rsquo;s only innocuous, like small talk, doesn&rsquo;t set off the presumption of harm.</dd></div>
+                    <div><dt id="t-rule-606b">Rule 606(b)</dt><dd>The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The retrial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-actual-prejudice">Actual juror prejudice</dt><dd>Proof from facts, not guesses, that the people who&rsquo;d be called for jury duty in a place can&rsquo;t judge the case fairly. A judge needs it to move a trial before jury selection starts.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indicted">Indicted</dt><dd>The grand jury found enough evidence to charge him and handed up the indictments the card names.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted him of the charges the card names. That verdict was set aside on May 13, 2026.</dd></div>
+                    <div><dt id="t-life">Life</dt><dd>The judge sentenced him to life in prison without parole. The card says on which charges.</dd></div>
+                    <div><dt id="t-certified">Certified</dt><dd>The state Supreme Court took an appeal from the Court of Appeals to decide it itself.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The court heard the lawyers argue and took the case under advisement, with no ruling yet.</dd></div>
+                    <div><dt id="t-reversed">Reversed</dt><dd>The higher court overturned the ruling on the card and sent the case back to be tried again.</dd></div>
+                    <div><dt id="t-moved">Moved</dt><dd>The judge moved the trial somewhere else. The card says where.</dd></div>
+                    <div><dt id="t-set">Set</dt><dd>The court set a date. Nothing was decided.</dd></div>
                 </dl>
             </div>
         </details>
@@ -314,7 +1388,7 @@
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261222a" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

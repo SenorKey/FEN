@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261222a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Not for search engines yet, like the case page this view belongs to. Take this line out in the same edit that takes it off the case page. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="State v. Murdaugh as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="State v. Murdaugh as a TLDR case flow: each question the courts have answered, in order, from the grand jury to the verdict, the clerk, the new trial and the retrial rulings, and where each answer leads.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/state-v-murdaugh/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/state-v-murdaugh/flow/">
-    <meta property="og:title" content="State v. Murdaugh, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="State v. Murdaugh, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="State v. Murdaugh as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="State v. Murdaugh as a TLDR case flow: each question the courts have answered, in order, from the grand jury to the verdict, the clerk, the new trial and the retrial rulings, and where each answer leads.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -127,16 +125,29 @@
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
+             The logic of the case as a map: what had to be answered,
+             in the order the courts answered it, and where each answer
+             leads. Markup only. chronicle.css draws every line from
+             it, and says at the head of its own block what each class
+             is for.
 
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
-             its own block what each class is for.
+             Every card in the chain is a question, and every way out
+             of it is an answer, written on the line. A thing that is
+             not a question has no card of its own: it is the strip
+             across the head of the question it leads to.
+
+             One chain, in the order the decisions were made: the grand
+             jury, the money ruling, the verdict, the clerk, the new
+             trial, the retrial judge's three rulings, and then the
+             verdict's question again, open, where the case is now.
+             Where two courts answered one question, its card carries
+             both stamps, in the order they came.
+
+             Where the case stands is said in three places here, and
+             they are kept in step by hand: the line at the top,
+             is-done on every step and every way the case has been
+             along, and is-here with its flag on the step it is
+             waiting at.
 
              Every card ships open. The script shuts them and shows the
              controls, so with no JavaScript the whole map is written
@@ -147,7 +158,7 @@
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>The Supreme Court threw out the 2023 verdict on May 13, 2026, and the State is trying him again. Jury selection is set for April 5, 2027, in Sumter County. Meanwhile he&rsquo;s in prison on his sentences for the thefts. As of December 22, 2026.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
                             <li class="cf-key-p">Prosecution</li>
@@ -156,28 +167,357 @@
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
                         </ul>
-                        <!-- Enhancement only, like the one over the ledger in the Side
-                             by Side View: every card opens on its own, and with no
-                             JavaScript none is shut. -->
+                        <!-- Enhancement only, like the one over the ledger in the Argument
+                             View: every card opens on its own, and with no JavaScript none
+                             is shut. -->
                         <button type="button" class="depth-all cf-all" hidden aria-expanded="false">
                             <span class="da-i" aria-hidden="true"></span>
                             <span class="da-l">Open every card</span>
                         </button>
                     </div>
                     <ol class="cf-flow cf-sides">
-                        <li class="cf-step">
+                        <li class="cf-step is-done">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The charges &middot; Colleton County, July 2022</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">Where the case starts</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Is there enough evidence to charge him with the murders?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there enough evidence to charge him with the murders?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; indicted Jul 14, 2022</span></p>
+                                    <p class="cf-b">Nobody in South Carolina can be put on trial for murder unless a <a class="term" href="#t-grand-jury" data-term="t-grand-jury" title="Grand jury: A panel of citizens who hear the prosecution in private and decide whether there’s enough evidence to charge someone. It doesn’t decide guilt, and the defense isn’t there.">grand jury</a> signs off first. A grand jury doesn&rsquo;t decide if someone&rsquo;s guilty, only if there&rsquo;s <a class="term" href="#t-probable-cause" data-term="t-probable-cause" title="Probable cause: Enough evidence to make it reasonable to believe someone committed a crime. It’s all a grand jury needs to charge someone, and far less than a trial jury needs to convict.">enough evidence to charge them</a>. On July 14, 2022, a Colleton County grand jury said yes and <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: The formal charge a grand jury hands up. This case runs on four of them, two for murder and two for the weapon.">indicted</a> Murdaugh on two counts of murder, one for Maggie and one for Paul, and two counts of having a <a class="term" href="#t-weapon-count" data-term="t-weapon-count" title="Weapon during a violent crime: A separate charge for having a gun or other weapon while committing a violent crime like murder. He was charged with two, one for each killing.">weapon during a violent crime</a>.</p>
+                                    <p class="cf-b">He was already in jail by then, on charges for stealing from his clients. The defense doesn&rsquo;t get to be in the grand jury room, and nobody wrote down what was said in there. The only witness was the lead state agent, David Owen. His lawyers later said two things Owen told the grand jury weren&rsquo;t true, and that fight comes back near the end of this map, after the verdict was gone.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">No murder charges</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: No murder charges"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">No murder trial</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Without an indictment there&rsquo;s nothing to try him on for the killings. He&rsquo;d still have faced the theft charges, which were already filed.</p>
+                                            <p class="cf-b">The grand jury said yes.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Before the jury heard it &middot; February 2023</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Why would he do it?</p>
+                                </div></div>
+                                <h3 class="cf-h">Can the jury hear about the money he stole?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can the jury hear about the money he stole?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Newman: yes &middot; Feb 2023</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Supreme Ct: some &middot; May 2026</span></p>
+                                    <p class="cf-b">This one matters because of what the State&rsquo;s case was. It said Murdaugh killed his wife and son to buy himself time, because years of stealing from clients and from his own law firm were about to come out. To show that <a class="term" href="#t-motive" data-term="t-motive" title="Motive: The reason someone would commit a crime. The State doesn’t have to prove one, but it can try, and here it did.">motive</a>, it needed the jury to hear about the stealing. But a jury usually isn&rsquo;t allowed to hear about other crimes, so they don&rsquo;t convict someone for being a bad person instead of for what he&rsquo;s charged with. <a class="term" href="#t-rule-404b" data-term="t-rule-404b" title="Rule 404(b): The rule of evidence that keeps a defendant’s other crimes away from the jury when the only point is that he’s the kind of person who commits crimes. They can still come in for another reason, like motive.">Rule 404(b)</a> has an exception for motive, and <a class="term" href="#t-rule-403" data-term="t-rule-403" title="Rule 403: The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.">Rule 403</a> still keeps the evidence out if the unfair harm outweighs what it proves.</p>
+                                    <p class="cf-b">Judge Clifton Newman heard eight of the State&rsquo;s money witnesses first, <a class="term" href="#t-in-camera" data-term="t-in-camera" title="In camera: Heard by the judge with the jury out of the room, so the judge can decide whether the jury should hear it at all.">with the jury out of the room</a>, over parts of three days. Then he let it in, as motive and as <a class="term" href="#t-res-gestae" data-term="t-res-gestae" title="Res gestae: Latin for “things done.” Evidence so tied up with the crime that its story can’t be told without it. The State said some of the money evidence was that.">part of the story</a> of the killings, and the jury heard ten witnesses on it. Three years later the Supreme Court said letting some of it in was his call to make, but the State went &ldquo;far too long and far too deep,&rdquo; 12.5 hours of testimony over ten days. On retrial a new judge decides this again.</p>
+                                    <p class="cf-who"><span class="cf-l">What each side said</span>The State called it &ldquo;a perfect storm that was arriving for this man on June the 7th.&rdquo; Murdaugh called the motive &ldquo;illogical, implausible.&rdquo;</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The trial &middot; Walterboro, Jan 23 to Mar 2, 2023</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The question the whole case is about</p>
+                                </div></div>
+                                <h3 class="cf-h">Did he kill Maggie and Paul?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he kill Maggie and Paul?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Jury: guilty &middot; Mar 2, 2023</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Set aside &middot; May 13, 2026</span></p>
+                                    <p class="cf-b">Everything else on this map circles back to this. Maggie Murdaugh, 52, and Paul, 22, were shot dead by the dog kennels at Moselle, the family&rsquo;s hunting property, on the night of June 7, 2021. Murdaugh called 911 a little after 10 p.m. and said he&rsquo;d found them. Nobody saw it happen and nobody confessed, so the State&rsquo;s case was <a class="term" href="#t-circumstantial" data-term="t-circumstantial" title="Circumstantial evidence: Evidence that points to a fact without showing it directly, like phone records or a video placing someone nearby, instead of an eyewitness or a confession. It can be enough to convict.">circumstantial</a>. One piece mattered more than most, a video Paul took at the kennels at 8:44 p.m. with his father&rsquo;s voice on it. Murdaugh had told investigators he was never down there. The video wasn&rsquo;t found on Paul&rsquo;s phone until April 2022.</p>
+                                    <p class="cf-b">Murdaugh testified. He admitted he&rsquo;d been at the kennels and lied about it, which he blamed on paranoia from his opioid addiction, admitted the stealing, and denied killing anyone. His lawyers said the investigation locked onto him the first night and missed or lost everything that could have pointed somewhere else. On March 2, 2023, after just over three hours, the jury found him guilty on all four counts, and the next day Judge Newman gave him two sentences of <a class="term" href="#t-life-without-parole" data-term="t-life-without-parole" title="Life without parole: Prison for the rest of a person’s life, with no chance of release. He was given two, one after the other.">life without parole</a>, one after the other.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Never tried for the killings again</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">An <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A verdict of not guilty. It’s final, so the prosecution can’t appeal it or try the person again for the same crime.">acquittal</a> is final. The State couldn&rsquo;t appeal it or try him a second time for the same murders.</p>
+                                            <p class="cf-b">The jury said guilty instead. That verdict stood for three years before the Supreme Court set it aside, which is why this same question shows up again at the bottom of the map.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">After the verdict &middot; Jurors come forward, Sept 2023</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">What the clerk said</p>
+                                </div></div>
+                                <h3 class="cf-h">Did the clerk of court talk to the jurors about the case?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the clerk of court talk to the jurors about the case?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Toal: yes, some &middot; Jan 29, 2024</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Supreme Ct: yes, all &middot; May 2026</span></p>
+                                    <p class="cf-b">This is where the case turned around. Rebecca Hill was Colleton County&rsquo;s elected <a class="term" href="#t-clerk" data-term="t-clerk" title="Clerk of court: The elected official who runs a county court’s office and keeps its records. Here, Rebecca Hill of Colleton County.">clerk of court</a>. During the trial she managed the courtroom and looked after the jury, so she was the court official the jurors saw the most. In August 2023 she put out a book about the trial. That September Murdaugh&rsquo;s lawyers said she&rsquo;d tampered with the jury. In October they asked for a <a class="term" href="#t-new-trial" data-term="t-new-trial" title="Motion for a new trial: A request to set a verdict aside and try the case again.">new trial</a>, with jurors&rsquo; <a class="term" href="#t-affidavit" data-term="t-affidavit" title="Affidavit: A written statement sworn to be true. Jurors signed some here about what the clerk said.">affidavits</a> attached, saying she&rsquo;d told jurors not to believe him or his defense, pushed them toward a quick guilty verdict, and tried to get a juror she thought was on his side taken off.</p>
+                                    <p class="cf-b">Judge Newman stepped aside, and a retired chief justice, Jean Toal, was brought in to hear it. In January 2024 she questioned the jurors herself. Hill denied almost all of it and Toal didn&rsquo;t believe her. Toal found Hill did tell jurors it was an &ldquo;important&rdquo; or &ldquo;epic&rdquo; day when he took the stand, and to watch his body language. The Supreme Court went further and found the clerk said everything the jurors described, including that they shouldn&rsquo;t be &ldquo;fooled,&rdquo; &ldquo;confused,&rdquo; &ldquo;thrown off&rdquo; or &ldquo;convinced&rdquo; by the defense.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The verdict stands</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The verdict stands"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Two life sentences</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If nothing improper was said there&rsquo;s nothing to fix, and the guilty verdict and the sentences stay as they are.</p>
+                                            <p class="cf-b">Both courts found she did say things to jurors about the case. What that means was the next fight.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The motion for a new trial &middot; Two courts, two answers</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Is that enough to throw out the verdict?</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Does that mean he gets a new trial?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does that mean he gets a new trial?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Toal: no &middot; Apr 4, 2024</span></p>
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Supreme Ct: yes &middot; May 13, 2026</span></p>
+                                        <p class="cf-b">Proving the clerk said something isn&rsquo;t the end of it. The real question is whether it could have changed the verdict, and a lot rides on who has to prove that. Toal put it on Murdaugh. She found Hill&rsquo;s words didn&rsquo;t sway any juror, that at most three jurors heard them, that the judge&rsquo;s instructions took care of it, and that the evidence was &ldquo;overwhelming and compelling.&rdquo; She turned him down from the bench on January 29, 2024, and filed her written order April 4.</p>
+                                        <p class="cf-b">On May 13, 2026, the Supreme Court unanimously <a class="term" href="#t-remand" data-term="t-remand" title="Reversed and remanded: A higher court overturning a decision and sending the case back to the trial court to go on from there. Here, to be tried again.">reversed her</a> and ordered a new trial. He needed a yes on two questions, which are the two cards inside this one. The court was careful to say it wasn&rsquo;t deciding whether he did it, only that he didn&rsquo;t get the impartial jury the <a class="term" href="#t-sixth-amendment" data-term="t-sixth-amendment" title="Sixth Amendment: The part of the U.S. Constitution that gives anyone charged with a crime the right to a fair trial by an impartial jury. South Carolina’s constitution promises the same.">Constitution</a> promises. Since that was enough, it didn&rsquo;t decide six other things he&rsquo;d appealed, like the gun-toolmark evidence, the raincoat and an iPhone experiment the State showed the jury.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">Both are needed for a new trial</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">First &middot; Who has to prove it</p>
+                                        <h4 class="cf-h">Is harm from what she said presumed?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is harm from what she said presumed?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Toal: no</span></p>
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Supreme Ct: yes</span></p>
+                                            <p class="cf-b">When someone outside a case gets to a juror about it, the defendant doesn&rsquo;t have to prove it changed anyone&rsquo;s mind. Under the <a class="term" href="#t-remmer" data-term="t-remmer" title="Remmer rule: From Remmer v. United States, a 1954 U.S. Supreme Court case. When someone outside the case contacts a juror about it, harm is presumed, and the prosecution has to prove there’s no reasonable possibility it affected the verdict.">Remmer rule</a> harm is <a class="term" href="#t-presumed-prejudice" data-term="t-presumed-prejudice" title="Presumed prejudice: The rule that outside contact with a jury about the case is taken to have harmed the trial, unless the prosecution shows it didn’t.">presumed</a>, as long as the contact was more than <a class="term" href="#t-innocuous" data-term="t-innocuous" title="Innocuous: Harmless. Contact with a juror that’s only innocuous, like small talk, doesn’t set off the presumption of harm.">innocuous</a>, and then it&rsquo;s on the State to prove otherwise.</p>
+                                            <p class="cf-b">Toal didn&rsquo;t use it and made Murdaugh prove harm. The Supreme Court called that a legal mistake. The clerk&rsquo;s words went straight at whether he could be believed and basically urged a guilty verdict, so she &ldquo;became a character witness on behalf of the State.&rdquo; The court also spelled out the steps South Carolina judges have to follow from now on.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Then &middot; The State&rsquo;s answer</p>
+                                        <h4 class="cf-h">Did the presumption hold up?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the presumption hold up?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Toal: no, overcome</span></p>
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Supreme Ct: yes</span></p>
+                                            <p class="cf-b">Once harm is presumed, the State has to show there&rsquo;s &ldquo;no reasonable possibility&rdquo; the verdict was affected, and that&rsquo;s meant to be hard. Toal said any presumption was overcome. To get there she asked the jurors whether Hill&rsquo;s words influenced their verdicts and leaned on their answers.</p>
+                                            <p class="cf-b">The Supreme Court said she couldn&rsquo;t do that. Under <a class="term" href="#t-rule-606b" data-term="t-rule-606b" title="Rule 606(b): The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.">Rule 606(b)</a> jurors can tell a court what was said to them but not how it affected their thinking. It knocked down her other reasons too. He was owed 12 fair jurors, not 9, so it didn&rsquo;t help that only a few said they heard her. The case was circumstantial and leaned on whether the jury believed him, and Hill went &ldquo;to the heart of the case.&rdquo; The court called what she did &ldquo;breathtaking and disgraceful&rdquo; and &ldquo;unprecedented in South Carolina.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The verdict stands</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The verdict stands"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Two life sentences</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">If harm wasn&rsquo;t presumed, or the State could show it made no difference, the 2023 verdict would stand. That&rsquo;s how Toal ruled, and for two years it did.</p>
+                                            <p class="cf-b">The Supreme Court said yes on both, so it didn&rsquo;t.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The retrial &middot; Judge Debra McCaslin</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Where to hold it</p>
+                                </div></div>
+                                <h3 class="cf-h">Can a fair jury be found in Colleton County?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can a fair jury be found in Colleton County?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">No &middot; Aug 14, 2026</span></p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Sumter County &middot; Sept 8, 2026</span></p>
+                                    <p class="cf-b">Once the Supreme Court sent the case back, Judge Debra McCaslin took over the retrial, and the first big question was where to hold it. Murdaugh asked her to <a class="term" href="#t-venue" data-term="t-venue" title="Venue: The place a case is tried. A judge can move it when a fair jury can’t be found where it is.">move it</a>. Colleton County has about 39,000 people, his family were the area&rsquo;s <a class="term" href="#t-solicitor" data-term="t-solicitor" title="Solicitor: South Carolina’s word for the elected prosecutor of a judicial circuit.">solicitors</a> for almost a hundred years, and the clerk who got to the last jury was elected by the same people who&rsquo;d be called for the next one.</p>
+                                    <p class="cf-b">On August 14, 2026, she ruled it has to leave the 14th Circuit altogether, and on September 8 her written order picked Sumter County. She found <a class="term" href="#t-actual-prejudice" data-term="t-actual-prejudice" title="Actual juror prejudice: Proof from facts, not guesses, that the people who’d be called for jury duty in a place can’t judge the case fairly. A judge needs it to move a trial before jury selection starts.">actual juror prejudice</a>, starting with the 2023 <a class="term" href="#t-voir-dire" data-term="t-voir-dire" title="Jury selection: Questioning the people called for jury duty to find out who can be fair. In 2023 about 900 were summoned and filled out written questionnaires first.">jury selection</a> itself, where about 900 people were summoned and only 123 qualified, fewer than one in seven. She also turned down the other option, bringing in jurors from another county to sit in Walterboro, because the trial would still be in the same courthouse where the first one went wrong.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The retrial &middot; His own words</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">What he said last time</p>
+                                </div></div>
+                                <h3 class="cf-h">Can the new jury hear what he said on the stand in 2023?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can the new jury hear what he said on the stand in 2023?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes, in part &middot; Aug 14, 2026</span></p>
+                                    <p class="cf-b">At the first trial Murdaugh admitted being at the kennels, admitted lying to investigators about it, and admitted stealing millions. Nobody charged with a crime has to testify, and at the retrial he could choose not to. So this decides whether the State can put his own words from 2023 in front of the new jury anyway.</p>
+                                    <p class="cf-b">On August 14, 2026, Judge McCaslin said yes, with conditions she set out from the bench. His lawyers argued it was too much about the thefts. She said jurors can hear what&rsquo;s relevant to the new trial, and that &ldquo;when you testify in a case, there are consequences.&rdquo; The same day she let his lawyers start testing the unknown male DNA found under Maggie&rsquo;s fingernails, which had never been run through the national database. First they have to show how much DNA there is to test.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Back to the first question &middot; The indictments</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Can the case go on as charged?</p>
+                                </div></div>
+                                <h3 class="cf-h">Do the 2022 indictments still stand?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Do the 2022 indictments still stand?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Yes &middot; Nov 20, 2026</span></p>
+                                    <p class="cf-b">This is the first question on the map coming back around. His lawyers asked Judge McCaslin to throw out the 2022 <a class="term" href="#t-indictment" data-term="t-indictment" title="Indictment: The formal charge a grand jury hands up. This case runs on four of them, two for murder and two for the weapon.">indictments</a>, saying the grand jury was misled. Owen had told it Murdaugh&rsquo;s shirt had high-velocity blood spatter on it that put him right next to Paul when he was shot, when a state lab&rsquo;s test of the shirt had found no human blood. He&rsquo;d also said shotguns at the house were loaded the same way as the one that killed Paul, which he admitted at trial was wrong. The State&rsquo;s lead prosecutor, Creighton Waters, said Owen believed the spatter evidence at the time and there was plenty of other evidence.</p>
+                                    <p class="cf-b">On November 20, 2026, she said the indictments stand. She found no &ldquo;intentional prosecutorial or investigative misconduct,&rdquo; and that even without the two statements &ldquo;the remaining unchallenged evidence overwhelmingly established <a class="term" href="#t-probable-cause" data-term="t-probable-cause" title="Probable cause: Enough evidence to make it reasonable to believe someone committed a crime. It’s all a grand jury needs to charge someone, and far less than a trial jury needs to convict.">probable cause</a>.&rdquo; So the case goes on under the same charges.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Indictments thrown out</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Indictments thrown out"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Back to a grand jury</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">His lawyers only asked for a <a class="term" href="#t-without-prejudice" data-term="t-without-prejudice" title="Dismissal without prejudice: Throwing out a charge in a way that lets the prosecution bring it again, for example by going back to a grand jury.">dismissal without prejudice</a>, so the State could have asked a new grand jury to charge him again. A Colleton County grand jury was set to meet December 10, and the State said it would be ready.</p>
+                                            <p class="cf-b">The judge had asked whether that could still happen in time for April 5, 2027.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Asked again &middot; Sumter County, from April 5, 2027</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Back to the question in the middle</p>
+                                </div></div>
+                                <h3 class="cf-h">Did he kill Maggie and Paul?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he kill Maggie and Paul?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Undecided</span></p>
+                                    <p class="cf-b">This is the question the 2023 jury answered, asked again from the start. That verdict is gone, so in the eyes of the law he hasn&rsquo;t been convicted of the murders. The State has to prove it <a class="term" href="#t-beyond-reasonable-doubt" data-term="t-beyond-reasonable-doubt" title="Beyond a reasonable doubt: How sure a jury has to be to convict. It’s the highest standard in the law, and the burden is on the State, never the defendant.">beyond a reasonable doubt</a> all over again, to a new jury. Jury selection is set to start April 5, 2027, in Sumter County, and the next hearing is January 20, 2027, when a questionnaire for the people called for jury duty is supposed to be ready to mail.</p>
+                                    <p class="cf-b">A lot could be different this time. The Supreme Court said the money evidence has to be cut way down if it comes in at all. His 2023 testimony can be used. The DNA under Maggie&rsquo;s fingernails is being tested. And the six things he appealed that the Supreme Court never decided, like the toolmarks, the raincoat and the iPhone experiment, are open for a new judge to rule on. Whatever happens, he stays in prison on his 27-year state and 40-year federal sentences for the thefts.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Guilty again</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Guilty again"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Sentenced again for the murders</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">He&rsquo;d be sentenced again for the killings, and could appeal again.</p>
+                                            <p class="cf-b">The first time, he got two life sentences without parole.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Not guilty</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Not guilty"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Never tried for these murders again</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">An <a class="term" href="#t-acquittal" data-term="t-acquittal" title="Acquittal: A verdict of not guilty. It’s final, so the prosecution can’t appeal it or try the person again for the same crime.">acquittal</a> is final. He&rsquo;d still serve out his sentences for the thefts.</p>
+                                            <p class="cf-b">If the jury can&rsquo;t agree at all, the judge declares a <a class="term" href="#t-mistrial" data-term="t-mistrial" title="Mistrial: A trial that ends without a verdict, for example when the jury can’t agree. The State can usually try the case again.">mistrial</a> and the State can try him a third time.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -209,24 +549,33 @@
                 <div class="notes-grid">
                     <div class="note">
                         <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <p>Three of the four views are written: the TLDR, the Chronological View and the Argument View. The Courtroom View isn&rsquo;t yet: it holds one starting card, and its door says the rest is coming.</p>
+                        <p>No transcript of the 2023 trial is online. The views read the record through the Supreme Court&rsquo;s opinion and the two sides&rsquo; final briefs, which cite it page by page, and this page was checked against them in December 2026.</p>
                     </div>
                     <div class="note">
                         <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the South Carolina Supreme Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of May 13, 2026. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf" target="_blank" rel="noopener" aria-label="State v. Murdaugh, the South Carolina Supreme Court opinion of May 13, 2026, opens as a PDF">Op. No. 28329</a></p>
+                        <p>Built from the South Carolina Supreme Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of May 13, 2026, issued <a class="term" href="#t-per-curiam" data-term="t-per-curiam" title="Per curiam: Latin for “by the court.” An opinion no one justice signs, issued in the name of the whole court.">per curiam</a>, and the two sides&rsquo; final briefs to it, which tell the story of the case with citations to the trial record. Who the Murdaughs are comes from Wikipedia.</p>
+                        <p>The retrial comes from Judge McCaslin&rsquo;s order moving it to Sumter County, the Supreme Court&rsquo;s <a class="term" href="#t-remittitur" data-term="t-remittitur" title="Remittitur: The higher court’s notice sending a case back to the trial court once its decision is final.">remittitur</a>, and news reports of her rulings from the bench, named where they&rsquo;re used. So do some dates from the 2023 trial, since its transcript isn&rsquo;t online.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document">Opinion</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document">State&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document">Murdaugh&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document">Venue order</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/a2d0be04-0dbc-4811-9878-ed7eb5fcea22-Remittitur.pdf" target="_blank" rel="noopener" aria-label="The Supreme Court’s remittitur of May 29, 2026, returning the case to Colleton County, as posted by ABC News 4, opens the document">Remittitur</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Why the verdicts were thrown out</h3>
+                        <p>After the trial, Murdaugh filed a <a class="term" href="#t-new-trial" data-term="t-new-trial" title="Motion for a new trial: A request to set a verdict aside and try the case again.">motion for a new trial</a>. It said Colleton County&rsquo;s <a class="term" href="#t-clerk" data-term="t-clerk" title="Clerk of court: The elected official who runs a county court’s office and keeps its records. Here, Rebecca Hill of Colleton County.">clerk of court</a>, Rebecca Hill, had told jurors not to be fooled by the defense, to watch him closely when he testified, and that the verdict shouldn&rsquo;t take long. Jurors signed <a class="term" href="#t-affidavit" data-term="t-affidavit" title="Affidavit: A written statement sworn to be true. Jurors signed some here about what the clerk said.">affidavits</a> about it. Hill denied most of it. Former Chief Justice Jean Toal heard the jurors in January 2024 and turned the motion down.</p>
+                        <p>The Supreme Court <a class="term" href="#t-remand" data-term="t-remand" title="Reversed and remanded: A higher court overturning a decision and sending the case back to the trial court to go on from there. Here, to be tried again.">reversed</a> her. It held that what the clerk said to the jury was an outside influence, that harm from it is <a class="term" href="#t-presumed-prejudice" data-term="t-presumed-prejudice" title="Presumed prejudice: The rule that outside contact with a jury about the case is taken to have harmed the trial, unless the prosecution shows it didn’t.">presumed</a>, and that the state hadn&rsquo;t shown otherwise. For the retrial, it said some evidence of the financial crimes can come in, but not in the depth the first trial went into.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=2" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 2">Opinion</a> p. 2 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=3" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 3">Opinion</a> pp. 3&ndash;4 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=7" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 7">Opinion</a> p. 7 &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=25" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 25">Opinion</a> p. 25</p>
+                    </div>
+                    <div class="note">
+                        <h3>The retrial</h3>
+                        <p>The Supreme Court sent the case back to Colleton County on May 29, 2026. Judge Debra McCaslin set the retrial for April 5, 2027. On August 14 she moved it out of the 14th Circuit, a change of <a class="term" href="#t-venue" data-term="t-venue" title="Venue: The place a case is tried. A judge can move it when a fair jury can’t be found where it is.">venue</a>, ruled that his testimony from the first trial can be used, and let his lawyers have the unknown DNA from under Maggie&rsquo;s fingernails tested. Her order of September 8 sent the trial to Sumter County.</p>
+                        <p>On November 20 she refused to throw out the 2022 indictments. The next hearing is set for January 20, 2027, in Sumter County.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/a2d0be04-0dbc-4811-9878-ed7eb5fcea22-Remittitur.pdf" target="_blank" rel="noopener" aria-label="The Supreme Court’s remittitur of May 29, 2026, returning the case to Colleton County, as posted by ABC News 4, opens the document">Remittitur</a> &middot; <a class="cite-doc" href="https://www.scrippsnews.com/us-news/crime/alex-murdaughs-retrial-on-murder-charges-set-for-april-2027" target="_blank" rel="noopener" aria-label="Scripps News report of June 29, 2026 on the retrial date, opens in a new tab">Scripps News, Jun 29, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document">Venue order</a> &middot; <a class="cite-doc" href="https://abcnews.com/US/judge-denies-alex-murdaughs-bid-dismiss-murder-charges/story?id=138184686" target="_blank" rel="noopener" aria-label="ABC News report of November 20, 2026, on the ruling that the indictments stand, opens in a new tab">ABC News, Nov 20, 2026</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/2026/11/14/murdaugh-judge-indictment-challenge/" target="_blank" rel="noopener" aria-label="FITSNews report of November 14, 2026, on the hearing over the indictments, opens in a new tab">FITSNews, Nov 14, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The Supreme Court didn&rsquo;t decide whether Murdaugh killed anyone. It decided he didn&rsquo;t get a fair trial, so the 2023 verdicts no longer stand and a new jury will decide.</p>
+                        <p>Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,8 +636,7 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 15, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 22, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
@@ -302,9 +650,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,12 +659,104 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried in a state court in South Carolina and went up to the state&rsquo;s Supreme Court.</p>
+
+                <p class="gloss-s">The people</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-solicitor">Solicitor</dt><dd>South Carolina&rsquo;s word for the elected prosecutor of a judicial circuit.</dd></div>
+                    <div><dt id="t-clerk">Clerk of court</dt><dd>The elected official who runs a county court&rsquo;s office and keeps its records. Here, Rebecca Hill of Colleton County.</dd></div>
+                    <div><dt id="t-per-curiam">Per curiam</dt><dd>Latin for &ldquo;by the court.&rdquo; An opinion no one justice signs, issued in the name of the whole court.</dd></div>
+                    <div><dt id="t-attorney-general">Attorney General</dt><dd>The state&rsquo;s chief lawyer. In South Carolina the Attorney General&rsquo;s office can prosecute a crime anywhere in the state, and it brought this case instead of the local solicitor.</dd></div>
+                    <div><dt id="t-sled">SLED</dt><dd>The South Carolina Law Enforcement Division, the state police agency. It ran the murder investigation from the first night.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
                     <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-new-trial">Motion for a new trial</dt><dd>A request to set a verdict aside and try the case again.</dd></div>
+                    <div><dt id="t-affidavit">Affidavit</dt><dd>A written statement sworn to be true. Jurors signed some here about what the clerk said.</dd></div>
+                    <div><dt id="t-indictment">Indictment</dt><dd>The formal charge a grand jury hands up. This case runs on four of them, two for murder and two for the weapon.</dd></div>
+                    <div><dt id="t-remittitur">Remittitur</dt><dd>The higher court&rsquo;s notice sending a case back to the trial court once its decision is final.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-presumed-prejudice">Presumed prejudice</dt><dd>The rule that outside contact with a jury about the case is taken to have harmed the trial, unless the prosecution shows it didn&rsquo;t.</dd></div>
+                    <div><dt id="t-remand">Reversed and remanded</dt><dd>A higher court overturning a decision and sending the case back to the trial court to go on from there. Here, to be tried again.</dd></div>
+                    <div><dt id="t-venue">Venue</dt><dd>The place a case is tried. A judge can move it when a fair jury can&rsquo;t be found where it is.</dd></div>
+                    <div><dt id="t-abeyance">In abeyance</dt><dd>On hold. His appeal waited while the trial court heard his motion for a new trial.</dd></div>
+                    <div><dt id="t-recusal">Recusal</dt><dd>A judge stepping aside from a case, usually so no one can question whether the judge is fair.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The lawyers for each side arguing an appeal in person, with the judges asking questions.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The charges</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-grand-jury">Grand jury</dt><dd>A panel of citizens who hear the prosecution in private and decide whether there&rsquo;s enough evidence to charge someone. It doesn&rsquo;t decide guilt, and the defense isn&rsquo;t there.</dd></div>
+                    <div><dt id="t-probable-cause">Probable cause</dt><dd>Enough evidence to make it reasonable to believe someone committed a crime. It&rsquo;s all a grand jury needs to charge someone, and far less than a trial jury needs to convict.</dd></div>
+                    <div><dt id="t-weapon-count">Weapon during a violent crime</dt><dd>A separate charge for having a gun or other weapon while committing a violent crime like murder. He was charged with two, one for each killing.</dd></div>
+                    <div><dt id="t-without-prejudice">Dismissal without prejudice</dt><dd>Throwing out a charge in a way that lets the prosecution bring it again, for example by going back to a grand jury.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The money</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-structured-settlement">Structured settlement</dt><dd>A settlement paid out over time, often through an annuity, instead of all at once. Forge Consulting set them up for lawyers and their clients.</dd></div>
+                    <div><dt id="t-confession-of-judgment">Confession of judgment</dt><dd>A signed admission that you owe a sum, which a court can enter as a judgment without a trial.</dd></div>
+                    <div><dt id="t-state-grand-jury">State Grand Jury</dt><dd>A grand jury for the whole state, used for big financial crimes and public corruption. It charged his thefts.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-voir-dire">Jury selection</dt><dd>Questioning the people called for jury duty to find out who can be fair. In 2023 about 900 were summoned and filled out written questionnaires first.</dd></div>
+                    <div><dt id="t-circumstantial">Circumstantial evidence</dt><dd>Evidence that points to a fact without showing it directly, like phone records or a video placing someone nearby, instead of an eyewitness or a confession. It can be enough to convict.</dd></div>
+                    <div><dt id="t-motive">Motive</dt><dd>The reason someone would commit a crime. The State doesn&rsquo;t have to prove one, but it can try, and here it did.</dd></div>
+                    <div><dt id="t-rule-404b">Rule 404(b)</dt><dd>The rule of evidence that keeps a defendant&rsquo;s other crimes away from the jury when the only point is that he&rsquo;s the kind of person who commits crimes. They can still come in for another reason, like motive.</dd></div>
+                    <div><dt id="t-rule-403">Rule 403</dt><dd>The rule that lets a judge keep out evidence, even relevant evidence, when the unfair harm it would do to one side substantially outweighs what it proves.</dd></div>
+                    <div><dt id="t-in-camera">In camera</dt><dd>Heard by the judge with the jury out of the room, so the judge can decide whether the jury should hear it at all.</dd></div>
+                    <div><dt id="t-res-gestae">Res gestae</dt><dd>Latin for &ldquo;things done.&rdquo; Evidence so tied up with the crime that its story can&rsquo;t be told without it. The State said some of the money evidence was that.</dd></div>
+                    <div><dt id="t-life-without-parole">Life without parole</dt><dd>Prison for the rest of a person&rsquo;s life, with no chance of release. He was given two, one after the other.</dd></div>
+                    <div><dt id="t-acquittal">Acquittal</dt><dd>A verdict of not guilty. It&rsquo;s final, so the prosecution can&rsquo;t appeal it or try the person again for the same crime.</dd></div>
+                    <div><dt id="t-beyond-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. It&rsquo;s the highest standard in the law, and the burden is on the State, never the defendant.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that ends without a verdict, for example when the jury can&rsquo;t agree. The State can usually try the case again.</dd></div>
+                    <div><dt id="t-alternate">Alternate juror</dt><dd>A juror who hears the whole trial but only helps decide it if one of the twelve has to leave.</dd></div>
+                    <div><dt id="t-rebuttal">Rebuttal</dt><dd>Evidence the prosecution puts on after the defense finishes, to answer it.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions from the other side&rsquo;s lawyer, after a witness has testified for their own side.</dd></div>
+                    <div><dt id="t-expert-witness">Expert witness</dt><dd>A witness the judge lets give opinions, not just facts, because of special training or experience. The judge decides first whether the method behind the opinion is reliable.</dd></div>
+                    <div><dt id="t-right-to-silence">Right to stay silent</dt><dd>After an arrest and the Miranda warnings, a person can refuse to talk to police. The U.S. Supreme Court held in Doyle v. Ohio (1976) that the prosecution can&rsquo;t then use that silence against them at trial.</dd></div>
+                    <div><dt id="t-jury-view">Jury view</dt><dd>A trip by the jury to a place the case is about, so they can see it for themselves.</dd></div>
+                    <div><dt id="t-closing">Closing argument</dt><dd>Each side&rsquo;s last speech to the jury, saying what it thinks the evidence proved.</dd></div>
+                    <div><dt id="t-gsr">Gunshot residue</dt><dd>Tiny particles a gun throws off when it&rsquo;s fired. They can land on the shooter, on anyone or anything close by, and they can be passed along by touch.</dd></div>
+                    <div><dt id="t-toolmark">Toolmark analysis</dt><dd>Comparing the scratches and dents a gun&rsquo;s parts leave on a cartridge case, to tell whether two cases went through the same gun.</dd></div>
+                    <div><dt id="t-codis">CODIS</dt><dd>The FBI&rsquo;s national DNA database. Running a DNA profile through it can match it to someone already on file.</dd></div>
+                </dl>
+
+                <p class="gloss-s">After the verdict</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-sixth-amendment">Sixth Amendment</dt><dd>The part of the U.S. Constitution that gives anyone charged with a crime the right to a fair trial by an impartial jury. South Carolina&rsquo;s constitution promises the same.</dd></div>
+                    <div><dt id="t-remmer">Remmer rule</dt><dd>From Remmer v. United States, a 1954 U.S. Supreme Court case. When someone outside the case contacts a juror about it, harm is presumed, and the prosecution has to prove there&rsquo;s no reasonable possibility it affected the verdict.</dd></div>
+                    <div><dt id="t-structural-error">Structural error</dt><dd>A mistake so basic to a fair trial that a court doesn&rsquo;t ask whether it changed the result. It undoes the verdict on its own.</dd></div>
+                    <div><dt id="t-harmless-error">Harmless error</dt><dd>A mistake at trial that a court finds didn&rsquo;t affect the verdict, so the verdict stands anyway.</dd></div>
+                    <div><dt id="t-innocuous">Innocuous</dt><dd>Harmless. Contact with a juror that&rsquo;s only innocuous, like small talk, doesn&rsquo;t set off the presumption of harm.</dd></div>
+                    <div><dt id="t-rule-606b">Rule 606(b)</dt><dd>The rule that limits what jurors can say about their verdict afterward. They can tell a court about an outside influence that reached them, but not how it affected their thinking or their vote.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The retrial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-actual-prejudice">Actual juror prejudice</dt><dd>Proof from facts, not guesses, that the people who&rsquo;d be called for jury duty in a place can&rsquo;t judge the case fairly. A judge needs it to move a trial before jury selection starts.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-indicted">Indicted</dt><dd>The grand jury found enough evidence to charge him and handed up the indictments the card names.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-guilty">Guilty</dt><dd>The jury convicted him of the charges the card names. That verdict was set aside on May 13, 2026.</dd></div>
+                    <div><dt id="t-life">Life</dt><dd>The judge sentenced him to life in prison without parole. The card says on which charges.</dd></div>
+                    <div><dt id="t-certified">Certified</dt><dd>The state Supreme Court took an appeal from the Court of Appeals to decide it itself.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The court heard the lawyers argue and took the case under advisement, with no ruling yet.</dd></div>
+                    <div><dt id="t-reversed">Reversed</dt><dd>The higher court overturned the ruling on the card and sent the case back to be tried again.</dd></div>
+                    <div><dt id="t-moved">Moved</dt><dd>The judge moved the trial somewhere else. The card says where.</dd></div>
+                    <div><dt id="t-set">Set</dt><dd>The court set a date. Nothing was decided.</dd></div>
                 </dl>
             </div>
         </details>
@@ -329,7 +768,7 @@
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261222a" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
