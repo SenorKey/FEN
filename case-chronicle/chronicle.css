@@ -1421,8 +1421,8 @@ body::after {
 }
 
 /* Three panels, divided where the raised bands divide the cloth: the
-   mark in the head one, the name in the long one, the number in the
-   tail one. Each is set in the dead middle of its own panel, so what is
+   head one for a cover's ornament, the name in the long one, the number
+   in the tail one. Each is set in the dead middle of its own panel, so what is
    in one cannot push what is in another off it. The bands are drawn
    from the same measure. */
 .sp {
@@ -1558,21 +1558,6 @@ body::after {
   color: var(--stamp-dim);
 }
 
-/* The pips are drawn for ink on stock. On cloth they have to invert.
-   They are also drawn to stand before a line of words, and the space
-   they keep for it is what used to push them off the middle here. */
-.sp .pip {
-  display: block;
-  margin: 0;
-}
-
-.sp .pip-open {
-  background: rgba(239, 233, 220, 0.8);
-  box-shadow: 0 0 0 3px rgba(239, 233, 220, 0.2);
-}
-
-.sp .pip-closed { box-shadow: inset 0 0 0 1.5px var(--stamp-dim); }
-
 /* Off the shelf far enough to see it move, not far enough to leave the
    board. */
 .bk:hover .sp,
@@ -1600,17 +1585,6 @@ body::after {
 }
 
 .bk-unbound .sp-vol { color: rgb(var(--print-rgb) / 0.32); }
-
-.bk-unbound .sp .pip-closed {
-  box-shadow: inset 0 0 0 1.5px rgb(var(--shade-rgb) / 0.38);
-}
-
-/* A case still in court, on a volume nobody has written. The same mark
-   in the same ink as the lettering, since the pale one is for cloth. */
-.bk-unbound .sp .pip-open {
-  background: rgb(var(--ink-rgb) / 0.46);
-  box-shadow: 0 0 0 3px rgb(var(--shade-rgb) / 0.1);
-}
 
 /* ── the made book ──
 
@@ -1771,10 +1745,10 @@ body::after {
    of its own, drawn from the parties and from what the case is about,
    the way a publisher binds each title in a clothbound series
    differently. What makes them one series is what every cover keeps:
-   the name at one size down the middle, the status mark in the head,
-   the number in the tail, the bands and the round of the spine. What
+   the name at one size down the middle, the number in the tail, the
+   bands and the round of the spine. What
    each one changes is its cloth, the colour of its lettering, a
-   drawing over the cloth, and an ornament round the status mark.
+   drawing over the cloth, and an ornament in the head.
 
    A cover is a class on the volume, cover-<case>, and nothing in it
    names a measurement of that volume: the drawings are laid from the
@@ -1790,9 +1764,8 @@ body::after {
    defines with the joints in it, and works out its places from --u,
    --sp-h and --end, defined there too. */
 
-/* The ornament round the status mark: centred on it, under it, above
-   the cloth and its bands, the way a stamped or inlaid piece sits on a
-   real binding. Every volume on the hub has the place for one; a cover
+/* The ornament: in the middle of the head, above the cloth and its
+   bands, the way a stamped or inlaid piece sits on a real binding. Every volume on the hub has the place for one; a cover
    fills it with --orn, and a volume with none shows nothing there. */
 .shelf-tiers .sp-head::before {
   content: '';
@@ -1807,13 +1780,13 @@ body::after {
 }
 
 /* I. Doe v. Bonnell. A civil suit over a video: blue cloth, film
-   running down both edges in pink, a camera lens round the mark. */
+   running down both edges in pink, a camera lens at the head. */
 .cover-doe { --bind: #2f4468; }
 
 .cover-doe .sp {
   --stamp: rgba(251, 228, 235, 0.9);
   --stamp-dim: rgba(251, 228, 235, 0.62);
-  --orn: url("/case-chronicle/covers/doe-lens.svg?v=20261221a");
+  --orn: url("/case-chronicle/covers/doe-lens.svg?v=20261223a");
   --orn-w: 40px;
   background-image: var(--round),
     url("/case-chronicle/covers/doe-film.svg?v=20261221a"),
@@ -1859,7 +1832,7 @@ body::after {
 .cover-clancy { --bind: #2c2431; }
 
 .cover-clancy .sp {
-  --orn: url("/case-chronicle/covers/clancy-eye.svg?v=20261221a");
+  --orn: url("/case-chronicle/covers/clancy-eye.svg?v=20261223a");
   --orn-w: 50px;
   --orn-ratio: 48 / 26;
   background-image: var(--round),
@@ -1868,31 +1841,12 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* The eye has no pupil of its own: the status mark is it, drawn as a
-   slit. Filled while the case is open, hollow once it is not, as the
-   round mark is everywhere else. */
-.cover-clancy .sp .pip {
-  width: calc(3.2px * var(--u));
-  height: calc(11px * var(--u));
-  border-radius: 50%;
-}
-
-.cover-clancy .sp .pip-open {
-  background: #0e0305;
-  box-shadow: 0 0 calc(2px * var(--u)) rgba(255, 128, 48, 0.55);
-}
-
-.cover-clancy .sp .pip-closed {
-  box-shadow: inset 0 0 0 1px #0e0305,
-              0 0 calc(2px * var(--u)) rgba(255, 128, 48, 0.55);
-}
-
 /* IV. People v. Mangione. A killing over health insurance: hospital
    green, a scatter of medical crosses, and one of them in the sights. */
 .cover-mangione { --bind: #2a5653; }
 
 .cover-mangione .sp {
-  --orn: url("/case-chronicle/covers/mangione-reticle.svg?v=20261221a");
+  --orn: url("/case-chronicle/covers/mangione-reticle.svg?v=20261223a");
   --orn-w: 40px;
   background-image: var(--round),
     url("/case-chronicle/covers/mangione-cross.svg?v=20261221a");
@@ -1909,7 +1863,7 @@ body::after {
   --stamp: rgba(226, 231, 239, 0.88);
   --stamp-dim: rgba(226, 231, 239, 0.56);
   --stripe: #aeb6c3;
-  --orn: url("/case-chronicle/covers/chauvin-badge.svg?v=20261221a");
+  --orn: url("/case-chronicle/covers/chauvin-badge.svg?v=20261223a");
   --orn-w: 34px;
   --orn-ratio: 40 / 44;
   background-image: var(--round),
@@ -1944,19 +1898,11 @@ body::after {
   background-repeat: no-repeat;
 }
 
-.cover-duterte .sp .pip-open {
-  background: rgb(var(--flag-red-rgb));
-  box-shadow: 0 0 0 2px rgb(var(--flag-red-rgb) / 0.25);
-}
-
 /* VII. South Africa v. Israel. Israel's flag at the head, Palestine's
    at the foot, both torn; olive drab between them, which is also the
-   colour of an olive branch. The Star of David holds the mark, and
-   the number stands on the white of the Palestinian flag. */
-.cover-gaza {
-  --bind: #4b4a32;
-  --flag-blue-rgb: 47 85 151;
-}
+   colour of an olive branch. The number stands on the white of the
+   Palestinian flag. */
+.cover-gaza { --bind: #4b4a32; }
 
 .cover-gaza .sp {
   background-image: var(--round),
@@ -1965,11 +1911,6 @@ body::after {
   background-size: 100% 100%, 100% var(--end), 100% var(--end);
   background-position: 0 0, center top, center bottom;
   background-repeat: no-repeat;
-}
-
-.cover-gaza .sp .pip-open {
-  background: rgb(var(--flag-blue-rgb));
-  box-shadow: 0 0 0 2px rgb(var(--flag-blue-rgb) / 0.22);
 }
 
 .cover-gaza .sp-vol { color: rgba(29, 27, 25, 0.8); }
@@ -1997,11 +1938,6 @@ body::after {
                0 -1px 0 rgba(255, 238, 196, 0.18);
 }
 
-.cover-combs .sp .pip-open {
-  background: rgb(var(--foil-rgb));
-  box-shadow: 0 0 0 3px rgb(var(--foil-rgb) / 0.2);
-}
-
 /* IX. United States v. Google. A monopoly case, so the edge of a
    property-trading board: pale board green, a run of squares, each
    with its colour bar, and the bars in the order of the company's own
@@ -2024,14 +1960,9 @@ body::after {
 
 .cover-google .sp-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
 
-.cover-google .sp .pip-open {
-  background: rgb(var(--letter-rgb));
-  box-shadow: 0 0 0 3px rgb(var(--letter-rgb) / 0.14);
-}
-
 /* X. TikTok v. Garland. A ban on an app, so the volume is the phone it
-   runs on: black, its screen in place of the bands, the mark in the
-   camera's cut-out, a home bar at the foot, and the name split into
+   runs on: black, its screen in place of the bands, a camera in its
+   cut-out, a home bar at the foot, and the name split into
    the app's two colours the way its logo is. */
 .cover-tiktok { --bind: #121214; }
 
@@ -2066,7 +1997,10 @@ body::after {
   height: calc(10px * var(--u));
   aspect-ratio: auto;
   border-radius: 99px;
-  background: #060607;
+  background: radial-gradient(circle,
+      transparent calc(1.3px * var(--u)),
+      var(--stamp-dim) calc(1.6px * var(--u)) calc(2.8px * var(--u)),
+      transparent calc(3.1px * var(--u))) #060607;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
@@ -2076,14 +2010,10 @@ body::after {
                calc(1.4px * var(--u)) 0 rgba(254, 44, 85, 0.9);
 }
 
-/* XI. The Gambia v. Myanmar. Myanmar's flag at the head, its star
-   holding the mark, and The Gambia's at the foot, the number on its
-   blue; slate between them. Laid out as South Africa v. Israel is,
+/* XI. The Gambia v. Myanmar. Myanmar's flag at the head and The
+   Gambia's at the foot, the number on its blue; slate between them. Laid out as South Africa v. Israel is,
    the other genocide case before the same court. */
-.cover-gambia {
-  --bind: #2f3a48;
-  --flag-red-rgb: 179 53 45;
-}
+.cover-gambia { --bind: #2f3a48; }
 
 .cover-gambia .sp {
   background-image: var(--round),
@@ -2094,17 +2024,11 @@ body::after {
   background-repeat: no-repeat;
 }
 
-.cover-gambia .sp .pip-open {
-  background: rgb(var(--flag-red-rgb));
-  box-shadow: 0 0 0 2px rgb(var(--flag-red-rgb) / 0.22);
-}
-
 /* XII. State v. Murdaugh. The Lowcountry, where the family ran the
    local prosecutor's office for almost a century: marsh-green cloth,
    Spanish moss hung from the head and thickest down the edges, and the
    crescent of South Carolina's flag, the State being the party that
-   brings the case, with the mark in its hollow. Nothing of the night
-   itself, and no gun. */
+   brings the case. Nothing of the night itself, and no gun. */
 .cover-murdaugh {
   --bind: #2f3b2e;
   --moss-rgb: 232 235 220;
@@ -2121,10 +2045,27 @@ body::after {
   background-repeat: no-repeat;
 }
 
-.cover-murdaugh .sp .pip-open {
-  background: rgb(var(--moss-rgb));
-  box-shadow: 0 0 0 2px rgb(var(--moss-rgb) / 0.2);
+/* XIII. Commonwealth v. Read. How the taillight of her SUV was broken
+   is what both trials kept coming back to, so the volume is that
+   taillight: a red lens moulded in prisms, a corner of it gone at the
+   head and cracks running on from there, and pieces of it in the snow
+   at the foot, where the number is lettered in ink. Whose account of
+   the break is right, it doesn't say. */
+.cover-read {
+  --bind: #7d161c;
+  --lamp-rgb: 255 238 226;
 }
+
+.cover-read .sp {
+  --stamp: rgb(var(--lamp-rgb) / 0.95);
+  background-image: var(--round),
+    url("/case-chronicle/covers/read-lens.svg?v=20261223c"),
+    url("/case-chronicle/covers/read-prism.svg?v=20261223a");
+  background-size: 100% 100%, 100% 100%, calc(8px * var(--u)) calc(8px * var(--u));
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+.cover-read .sp-vol { color: rgba(29, 27, 25, 0.8); }
 
 /* ── the plate, once there is room beside the shelf ──
 
