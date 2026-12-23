@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261222a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Out of the index, like the courtroom of every case. -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="State v. Murdaugh as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="State v. Murdaugh as a courtroom seen from above: the second-floor courtroom in Walterboro, with the judge, the witnesses, the jury, the lawyers and the clerk at each moment of the 2023 trial.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/state-v-murdaugh/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/state-v-murdaugh/courtroom/">
-    <meta property="og:title" content="State v. Murdaugh, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="State v. Murdaugh, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="State v. Murdaugh as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="State v. Murdaugh as a courtroom seen from above: the second-floor courtroom in Walterboro, with the judge, the witnesses, the jury, the lawyers and the clerk at each moment of the 2023 trial.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -66,11 +64,6 @@
      mislabelled correction. -->
 <body data-case="state-v-murdaugh">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -127,35 +120,45 @@
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             The second-floor courtroom of the Colleton County
+             Courthouse in Walterboro, where the whole 2023 trial was
+             held. No plan of it was found, so the drawing follows
+             photos of the room taken in 2026 (named on the bench's
+             card): the bench, the desk in front of it, the witness
+             stand beside it, and two jury boxes. The counsel tables
+             aren't in the photos and are drawn by the Chronicle's rule.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
+             Only this room is drawn. Days elsewhere (Toal's hearing,
+             the Supreme Court, the retrial's hearings) are listed as
+             such, with nobody seated, and so are days no source puts in
+             this room, each with its own tag.
+
+             The record places almost nobody in a seat. People are
+             circles only where it puts them in one known spot: the
+             judge, Murdaugh at his table and on the stand, and one
+             rebuttal witness. Everyone else is in a red box, a part of
+             the room with its people named on its card and no seat
+             claimed for any of them (cr-field, in chronicle.css under
+             "a red box").
+
+             The list of people underneath is plain markup and is the
+             whole of this page's data: who, in which seat or part of
+             the room, and between which entries of the chronology. The
+             script reads that list, reads the chronology page for the
+             moments, and seats people accordingly. With no script the
+             plan is drawn empty and the list is simply a list.
 
              Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+                    Move the line along the bar, or step with Previous and Next, and the room changes with the
+                    moment: who was in it, and which parts of it stood empty. Where the record says people were in
+                    a part of the room but not which seat was whose, that part is a red box, and its card names them.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/state-v-murdaugh/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/state-v-murdaugh/chronology/" data-opens="ev-indicted" data-neither="Neither side">
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -179,123 +182,84 @@
                         <div class="cr-fig">
                             <div class="cr-plan">
                             <svg class="cr-svg" viewBox="0 0 760 880" aria-hidden="true">
-                            <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
-                            <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                            <path class="cr-wall" d="M350 864H16V16h728v848H410"/>
+                            <path class="cr-door" d="M350 864v-14M410 864v-14"/>
 
-                            <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
-                            <rect class="cr-box" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-box" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-box" x="36" y="230" width="116" height="234"/>
+                            <!-- The bench, the witness stand at its left, and the
+                                 large desk in front of it, where the clerk's office
+                                 and the court reporter work. -->
+                            <rect class="cr-area" data-area="court" x="288" y="30" width="184" height="92"/>
+                            <rect class="cr-desk" x="304" y="80" width="152" height="26"/>
+                            <rect class="cr-box" x="196" y="56" width="78" height="66"/>
+                            <rect class="cr-desk" x="272" y="166" width="216" height="40"/>
 
-                            <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
-                            <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
+                            <!-- Two jury boxes, each in two tiers: the grand jury's
+                                 eighteen seats on the left wall, the trial jury's on
+                                 the right. -->
+                            <rect class="cr-box" x="30" y="150" width="106" height="290"/>
+                            <path class="cr-gate" d="M83 150V440"/>
+                            <rect class="cr-box" x="624" y="150" width="106" height="290"/>
+                            <path class="cr-gate" d="M677 150V440"/>
 
-                            <path class="cr-bar" d="M16 596H364M444 596H744"/>
-                            <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
+                            <!-- Counsel: the State on the left, Murdaugh on the right,
+                                 by the Chronicle's rule and not by the photos, which
+                                 don't show the tables. -->
+                            <rect class="cr-area" data-area="p" x="176" y="268" width="192" height="128"/>
+                            <rect class="cr-area" data-area="d" x="392" y="268" width="192" height="128"/>
+                            <rect class="cr-desk" x="188" y="282" width="168" height="32"/>
+                            <rect class="cr-desk" x="404" y="282" width="168" height="32"/>
 
-                            <rect class="cr-pew" x="70" y="634" width="294" height="24"/><rect class="cr-pew" x="444" y="634" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="692" width="294" height="24"/><rect class="cr-pew" x="444" y="692" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="750" width="294" height="24"/><rect class="cr-pew" x="444" y="750" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="808" width="294" height="24"/><rect class="cr-pew" x="444" y="808" width="246" height="24"/>
+                            <path class="cr-bar" d="M16 468H350M410 468H744"/>
+                            <path class="cr-gate" d="M350 468l26 -10M410 468l-26 -10"/>
+
+                            <rect class="cr-pew" x="52" y="500" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="500" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="548" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="548" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="596" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="596" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="644" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="644" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="692" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="692" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="740" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="740" width="298" height="24"/>
+                            <rect class="cr-pew" x="52" y="788" width="298" height="24"/>
+                            <rect class="cr-pew" x="410" y="788" width="298" height="24"/>
 
                             <!-- The parts of the room, for the script to measure. Never drawn. -->
-                            <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
-                            <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
+                            <rect class="cr-zone" data-zone="bench" x="288" y="30" width="184" height="92"/>
+                            <rect class="cr-zone" data-zone="stand" x="196" y="56" width="78" height="66"/>
+                            <rect class="cr-zone" data-zone="clerk" x="254" y="146" width="252" height="80"/>
+                            <rect class="cr-zone" data-zone="gj" x="30" y="150" width="106" height="290"/>
+                            <rect class="cr-zone" data-zone="jury" x="624" y="150" width="106" height="290"/>
+                            <rect class="cr-zone" data-zone="p" x="176" y="268" width="192" height="128"/>
+                            <rect class="cr-zone" data-zone="d" x="392" y="268" width="192" height="128"/>
+                            <rect class="cr-zone" data-zone="gallery" x="40" y="486" width="680" height="356"/>
 
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
-                            <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
-                            <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
-                            <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
+                            <circle class="cr-seat" data-seat="judge" cx="380" cy="58" r="13"/>
+                            <circle class="cr-seat" data-seat="stand" cx="235" cy="94" r="13"/>
+                            <circle class="cr-seat" data-seat="d1" cx="488" cy="356" r="13"/>
                         </svg>
-                            <span class="cr-lab" style="left:53.16%;top:14.55%">Bench</span>
-                        <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
-                        <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
-                        <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
-                        <span class="cr-lab" style="left:39.34%;top:45%">Prosecution</span>
-                        <span class="cr-lab" style="left:66.97%;top:45%">Defense</span>
-                        <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
-                        <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
+                            <span class="cr-lab" style="left:50%;top:15.23%">Bench</span>
+                        <span class="cr-lab" style="left:31.84%;top:15.23%">Witness stand</span>
+                        <span class="cr-lab" style="left:50%;top:27.27%">Clerk&rsquo;s desk</span>
+                        <span class="cr-lab" style="left:10.92%;top:15.68%">Grand jury</span>
+                        <span class="cr-lab" style="left:89.08%;top:15.68%">Jury box</span>
+                        <span class="cr-lab" style="left:35.79%;top:29.09%">Prosecution</span>
+                        <span class="cr-lab" style="left:64.21%;top:29.09%">Defense</span>
+                        <span class="cr-lab" style="left:92.11%;top:51.59%">The bar</span>
+                        <span class="cr-lab" style="left:26.32%;top:54.55%">Public gallery</span>
                             </div>
+
                             <!-- What the marks mean. Hidden until the script has
-                                 drawn any, since without it there are none. -->
+                                 drawn any, since without it there are none. Nobody
+                                 in this case appeared by video, so there's no key
+                                 for it. -->
                             <ul class="cr-key" hidden>
                                 <li><span class="cr-k cr-k-in"></span>In the room</li>
-                                <li><span class="cr-k cr-k-remote"></span>By video</li>
                                 <li><span class="cr-k cr-k-case"></span>In the case, not recorded in the room</li>
+                                <li><span class="cr-k cr-k-field"></span>People here, seats not in the docket</li>
                                 <li><span class="cr-k cr-k-q">?</span>About this part of the room</li>
                             </ul>
                         </div>
@@ -312,10 +276,318 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
-                                    <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty.</p>
+                                <li class="cr-who" id="cr-p1" data-seat="judge" data-side="court" data-from="ev-the-trial-begins" data-gone="ev-judge-newman-steps-aside" data-in="*">
+                                    <p class="cr-role">The judge</p>
+                                    <p class="cr-name">Clifton Newman</p>
+                                    <p class="cr-note">Presided over the six-week trial, decided what the jury could hear, and sentenced him. After the verdict, Murdaugh asked the Supreme Court to bar him from hearing the new-trial motion over things he&rsquo;d said in public, and he stepped aside.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=2" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 2">Opinion p. 2</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=31" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 20">Murdaugh&rsquo;s brief pp. 20&ndash;21</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="judge" data-side="court" data-from="ev-jean-toal-takes-the-motion" data-gone="ev-the-supreme-court-takes-both">
+                                    <p class="cr-role">The judge on the motion</p>
+                                    <p class="cr-name">Jean Hoefer Toal</p>
+                                    <p class="cr-note">A retired chief justice, appointed to hear the new-trial motion. She heard it at the Richland County Courthouse in Columbia, not in this room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=2" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 2">Opinion p. 2</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">State&rsquo;s brief p. 43</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="judge" data-side="court" data-from="ev-a-date-for-the-retrial">
+                                    <p class="cr-role">The judge for the retrial</p>
+                                    <p class="cr-name">Debra McCaslin</p>
+                                    <p class="cr-note">Assigned to the retrial in June 2026. The hearings in the reports these pages use were in Lexington County, and the retrial itself goes to Sumter County.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.scrippsnews.com/us-news/crime/alex-murdaughs-retrial-on-murder-charges-set-for-april-2027" target="_blank" rel="noopener" aria-label="Scripps News report of June 29, 2026 on the retrial date, opens in a new tab">Scripps News, Jun 29, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 1">Venue order p. 1</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="d1" data-side="d" data-from="ev-indicted" data-not="ev-he-testifies" data-in="*">
+                                    <p class="cr-role">The defendant</p>
+                                    <p class="cr-name">Alex Murdaugh</p>
+                                    <p class="cr-note">Already in jail on the theft charges when he was indicted. In court he sat at the defense table with his lawyers. Which chair was his isn&rsquo;t in the docket, so the circle marks the table, not a seat.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=17" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 3">State&rsquo;s brief p. 3</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="stand" data-side="d" data-at="ev-he-testifies" data-in="*">
+                                    <p class="cr-role">On the stand &middot; his own witness</p>
+                                    <p class="cr-name">Alex Murdaugh</p>
+                                    <p class="cr-note">The judge went over his right to choose first, and he chose to testify. His own lawyer questioned him, then Creighton Waters cross-examined him into the next afternoon. When Waters asked why he&rsquo;d never told the kennel story before, Jim Griffin objected, and the judge told him to sit down.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=131" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 117">State&rsquo;s brief p. 117</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=132" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 118">118&ndash;19</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="stand" data-side="p" data-at="ev-a-deputy-throws-an-iphone" data-in="*">
+                                    <p class="cr-role">On the stand &middot; called by the State</p>
+                                    <p class="cr-name">Sgt. Paul McManigal</p>
+                                    <p class="cr-note">Of the Charleston County Sheriff&rsquo;s Office, testifying in rebuttal about the iPhone he&rsquo;d spent a weekend throwing, to see whether it lit up.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=25" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 14">Murdaugh&rsquo;s brief p. 14</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=142" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 128">State&rsquo;s brief p. 128</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-at="ev-indicted" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">No judge</p>
+                                    <p class="cr-note">A grand jury hears the prosecution in private. There&rsquo;s no judge in the room, Murdaugh and his lawyers aren&rsquo;t there, and what it heard was never transcribed.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=20" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 9">Murdaugh&rsquo;s brief p. 9</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a2" data-zone="bench" data-at="ev-ground-rules-for-the-hearing" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Toal&rsquo;s first hearing</p>
+                                    <p class="cr-note">On who had to prove what, and how the jurors would be heard. The briefs don&rsquo;t say which courtroom it was in.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=32" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 21">Murdaugh&rsquo;s brief pp. 21&ndash;22</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="bench" data-at="ev-the-jurors-are-questioned" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another courthouse</p>
+                                    <p class="cr-note">Toal heard the jurors, the clerk, Rhonda McElveen and the alternate at the Richland County Courthouse in Columbia.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">State&rsquo;s brief p. 43</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=2" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 2">Opinion p. 2</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="bench" data-at="ev-prison-for-the-thefts" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another case</p>
+                                    <p class="cr-note">A federal judge sentences him to 40 years for the thefts, alongside the 27 years a state court gave him.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=21" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 21">Opinion p. 21</a> &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/convicted-murderer-alex-murdaugh-gets-40-years-in-federal-prison-for-stealing-from-clients-and-his-law-firm" target="_blank" rel="noopener" aria-label="PBS NewsHour report of April 1, 2024, on the federal sentence for the thefts, opens in a new tab">PBS NewsHour, Apr 1, 2024</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a5" data-zone="bench" data-at="ev-hill-pleads-guilty" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Another case</p>
+                                    <p class="cr-note">Rebecca Hill pleads guilty in her own case, in Colleton County Circuit Court, before Judge Heath Taylor. The report doesn&rsquo;t say which courtroom.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/news/us-news/court-clerk-helped-alex-murdaughs-trial-pleads-guilty-showing-sealed-e-rcna248011" target="_blank" rel="noopener" aria-label="NBC News report of December 8, 2025, on the former clerk’s guilty plea, opens in a new tab">NBC News, Dec 8, 2025</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a6" data-zone="bench" data-at="ev-the-appeal-is-argued" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Five justices, another court</p>
+                                    <p class="cr-note">The state Supreme Court hears the appeal argued. Its opinion lists the five who decided it: Chief Justice Kittredge and Justices Few, James, Hill and Verdin.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=1" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 1">Opinion p. 1</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=27" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 27">Opinion p. 27</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a7" data-zone="bench" data-at="ev-a-date-for-the-retrial ev-out-of-the-circuit ev-his-testimony-can-be-used ev-the-dna-can-be-tested" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Lexington County</p>
+                                    <p class="cr-note">Judge McCaslin&rsquo;s hearings in the retrial, held in Lexington County.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.scrippsnews.com/us-news/crime/alex-murdaughs-retrial-on-murder-charges-set-for-april-2027" target="_blank" rel="noopener" aria-label="Scripps News report of June 29, 2026 on the retrial date, opens in a new tab">Scripps News, Jun 29, 2026</a> &middot; <a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a8" data-zone="bench" data-at="ev-he-challenges-the-indictments" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">A hearing, courtroom not named</p>
+                                    <p class="cr-note">McCaslin hears his motion to throw out the indictments. The report doesn&rsquo;t say which courthouse.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/2026/11/14/murdaugh-judge-indictment-challenge/" target="_blank" rel="noopener" aria-label="FITSNews report of November 14, 2026, on the hearing over the indictments, opens in a new tab">FITSNews, Nov 14, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a9" data-zone="stand" data-at="ev-the-states-case" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">The State&rsquo;s witnesses, one at a time</p>
+                                    <p class="cr-note">Over four weeks: investigators and experts, among them SLED&rsquo;s phone examiner; Paul&rsquo;s friend Rogan Gibson, who knew the third voice on the kennel video; the caregiver Shelley Smith; and the ten who testified about the money: Jeannie Seckinger, Michael Gunn, Chris Wilson, Jan Malinowski, Tony Satterfield, Carson Burney, Mark Tinsley, Ronnie Crosby, Annette Griswold and Natasha Moodie. The transcript isn&rsquo;t online, so who was on the stand on which day isn&rsquo;t in what these pages read.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=24" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 13">Murdaugh&rsquo;s brief pp. 13&ndash;15</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=22" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 22">Opinion p. 22</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">State&rsquo;s brief p. 43</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a10" data-zone="stand" data-at="ev-the-jury-can-hear-about-the-money" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Eight witnesses, with the jury out</p>
+                                    <p class="cr-note">Before ruling, the judge heard eight of the State&rsquo;s money witnesses himself, over three days, with the jury out of the room: Jeannie Seckinger, Michael Gunn, Chris Wilson, Jan Malinowski, Tony Satterfield, Carson Burney, Mark Tinsley and Ronnie Crosby.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=22" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 22">Opinion p. 22</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=92" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 81">Murdaugh&rsquo;s brief p. 81 n.15</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a11" data-zone="stand" data-at="ev-the-defense-case" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">The defense&rsquo;s witnesses</p>
+                                    <p class="cr-note">Among them his son Buster and his brother John Marvin Murdaugh, his former law partner Mark Ball, Dawes Cooke, his lawyer in the boat case, and experts on phones and on sound. Who was on the stand on which day isn&rsquo;t in what these pages read.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Reply-Brief-Murdaugh-6Nov2025.pdf#page=18" target="_blank" rel="noopener" aria-label="Murdaugh’s final reply brief in the Supreme Court, November 6, 2025, opens the document at page 8">Murdaugh&rsquo;s reply p. 8</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=131" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 117">State&rsquo;s brief p. 117</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=136" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 122">State&rsquo;s brief p. 122</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=25" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 14">Murdaugh&rsquo;s brief p. 14</a>, <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=29" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 18">18&ndash;19</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a12" data-zone="jury" data-at="ev-the-trial-begins" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Not yet a jury</p>
+                                    <p class="cr-note">Of about 900 people summoned and given questionnaires, 123 qualified. Twelve jurors and six alternates were seated on January 25.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document at page 3">Venue order p. 3</a> &middot; <a class="cite-doc" href="https://www.live5news.com/2023/01/25/day-3-murdaugh-jury-seated-opening-statements-conclude/" target="_blank" rel="noopener" aria-label="Live 5 News report of January 25, 2023, on the jury being seated and the opening statements, opens in a new tab">Live 5 News, Jan 25, 2023</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a13" data-zone="jury" data-at="ev-the-jury-can-hear-about-the-money" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Out of the room</p>
+                                    <p class="cr-note">The judge heard the eight money witnesses with the jury out, so he could decide whether the jury should hear them at all.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=92" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 81">Murdaugh&rsquo;s brief p. 81 n.15</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=22" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 22">Opinion p. 22</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a14" data-zone="jury" data-at="ev-juror-785-is-dismissed" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Juror 785 out, an alternate in</p>
+                                    <p class="cr-note">Judge Newman questioned Juror 785 in chambers and removed her, finding she&rsquo;d talked about the case with at least three people, and an alternate took her seat. Whether the rest of the jury was in the room when he ruled isn&rsquo;t in what these pages read.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=55" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 41">State&rsquo;s brief p. 41</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=5" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 5">Opinion p. 5</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a15" data-zone="jury" data-at="ev-guilty" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Twelve jurors, with a verdict</p>
+                                    <p class="cr-note">The twelve who deliberated, among them the alternate who took Juror 785&rsquo;s place, back after just over three hours. Whether the other alternates were in the room for the verdict isn&rsquo;t in the docket, and neither is which box the jury sat in or who sat where.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=51" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 37">State&rsquo;s brief p. 37</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=30" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 19">Murdaugh&rsquo;s brief pp. 19&ndash;20</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a16" data-zone="jury" data-at="ev-two-life-sentences" data-always>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">The jury&rsquo;s part ended with the verdict. The sentence is the judge&rsquo;s alone.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=17" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 3">State&rsquo;s brief p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a17" data-zone="clerk" data-at="ev-the-clerk-talks-to-the-jurors" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">Rebecca Hill, at work</p>
+                                    <p class="cr-note">What she told jurors, they testified, she said outside this room, at the door of one of the two jury rooms or in the hall. Juror X heard it was &ldquo;an epic day,&rdquo; Juror P to &ldquo;watch his body language,&rdquo; and the alternate not to let the defense &ldquo;confuse you.&rdquo; In here she was the clerk at the trial, with Rhonda McElveen helping. McElveen testified that Hill seated a writer with court personnel: the writer of her book&rsquo;s foreword. Which seat was hers isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=3" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 3">Opinion pp. 3&ndash;6</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a18" data-zone="clerk" data-at="ev-juror-785-is-dismissed" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">Rebecca Hill and the juror</p>
+                                    <p class="cr-note">On the Tuesday before closing arguments, Hill brought the judge a Facebook post she believed bore on Juror 785, and later walked the juror to his chambers. What was said on the way is disputed: Hill says the juror volunteered it all, and the juror swore Hill questioned her. Which seat at the desk was Hill&rsquo;s isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=55" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 41">State&rsquo;s brief p. 41</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=5" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 5">Opinion p. 5</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a19" data-zone="bench" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">The second-floor courtroom</p>
+                                    <p class="cr-note">The courtroom upstairs in the Colleton County Courthouse in Walterboro, a building of 1820. No plan of it was found, so this one follows <a class="cite-doc" href="https://www.privilegedbook.com/classic-courthouses/blog-post-title-one-ttc8b-edkf6-3bk2d-mamh8-byhc8-sbjaa-mnt7l-38fh8-nx852-r5spd-rkxsh-w64yg-ja9lb-2tm9n-7z7dn" target="_blank" rel="noopener" aria-label="Robert W. Tarun’s photos of the Colleton County Courthouse and its second-floor courtroom, 2026, opens in a new tab">Robert W. Tarun&rsquo;s photos of the room</a>, taken in 2026: the bench, a large desk in front of it, the witness stand drawn where they show a microphone beside the bench, and two jury boxes, one of them a grand jury&rsquo;s. The counsel tables aren&rsquo;t in them, so the tables are drawn the way every courtroom here is, with the side that brought the case on the left. It&rsquo;s a plan of who was where, not a survey.</p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a20" data-zone="p" data-from="ev-the-trial-begins" data-gone="ev-the-clerks-book" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The State&rsquo;s table</p>
+                                    <p class="cr-name">Creighton Waters and the trial team</p>
+                                    <p class="cr-note">Prosecutors from the Attorney General&rsquo;s office. Creighton Waters led the case and cross-examined Murdaugh, and John Meadors gave the State&rsquo;s last word to the jury. Who else sat at the table, and which seat was whose, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=132" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 118">State&rsquo;s brief p. 118</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">p. 43 n.48</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a21" data-zone="d" data-from="ev-the-trial-begins" data-gone="ev-the-clerks-book" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Dick Harpootlian and Jim Griffin</p>
+                                    <p class="cr-note">His lawyers, with others from their firms. Murdaugh himself is the circle. Who else sat at the table, and which seat was whose, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document">Murdaugh&rsquo;s brief, cover</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=133" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 119">State&rsquo;s brief p. 119 n.81</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a22" data-zone="jury" data-from="ev-the-states-case" data-gone="ev-juror-785-is-dismissed" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Twelve jurors and six alternates</p>
+                                    <p class="cr-note">Seated on January 25. The record calls them by number or by letter, never by name. The room has two jury boxes, and the photos this plan follows mark this one as the trial jury&rsquo;s, but which box the 2023 jury used, and who sat where, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.live5news.com/2023/01/25/day-3-murdaugh-jury-seated-opening-statements-conclude/" target="_blank" rel="noopener" aria-label="Live 5 News report of January 25, 2023, on the jury being seated and the opening statements, opens in a new tab">Live 5 News, Jan 25, 2023</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=3" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 3">Opinion p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a23" data-zone="jury" data-from="ev-his-closing" data-gone="ev-guilty" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Twelve jurors and five alternates</p>
+                                    <p class="cr-note">The jury as it heard the closing arguments and went out: twelve, one of them the alternate who took Juror 785&rsquo;s place, and the five alternates left, who didn&rsquo;t deliberate. Which box they sat in, and who sat where, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=56" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 42">State&rsquo;s brief p. 42</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=5" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 5">Opinion p. 5</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a24" data-zone="clerk" data-from="ev-the-trial-begins" data-gone="ev-the-clerks-book" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">The clerk&rsquo;s office</p>
+                                    <p class="cr-note">Rebecca Hill, Colleton County&rsquo;s clerk of court, who looked after the jury and the exhibits; Rhonda McElveen, Barnwell County&rsquo;s clerk, there to help her; their staff; and the court reporter. Who sat at this desk, and when, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=5" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 5">Opinion p. 5</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/court-clerk-helped-alex-murdaughs-trial-pleads-guilty-showing-sealed-e-rcna248011" target="_blank" rel="noopener" aria-label="NBC News report of December 8, 2025, on the former clerk’s guilty plea, opens in a new tab">NBC News, Dec 8, 2025</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a25" data-zone="gallery" data-from="ev-the-trial-begins" data-gone="ev-the-clerks-book" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Press and public</p>
+                                    <p class="cr-note">Reporters and anyone who got a seat. People waited in line for hours for one, a student reporter wrote on a day in February. Who sat out here, and where, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://carolinanewsandreporter.cic.sc.edu/a-day-in-photos-from-the-murdaugh-trial-in-walterboro/" target="_blank" rel="noopener" aria-label="Carolina News and Reporter photo story of February 20, 2023, from a day of the trial, opens in a new tab">Carolina News and Reporter, Feb 20, 2023</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a26" data-zone="gj" data-when="court">
+                                    <p class="cr-role">The grand jury box</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">The room&rsquo;s second jury box: eighteen seats, for a grand jury. Who sat here during the trial, if anyone, isn&rsquo;t in the docket.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.privilegedbook.com/classic-courthouses/blog-post-title-one-ttc8b-edkf6-3bk2d-mamh8-byhc8-sbjaa-mnt7l-38fh8-nx852-r5spd-rkxsh-w64yg-ja9lb-2tm9n-7z7dn" target="_blank" rel="noopener" aria-label="Robert W. Tarun’s photos of the Colleton County Courthouse and its second-floor courtroom, 2026, opens in a new tab">Robert W. Tarun&rsquo;s photos of the room</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a27" data-zone="jury" data-when="court">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">There&rsquo;s no jury at this moment.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a28" data-zone="stand" data-when="court">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Nobody these pages name is placed here at this moment.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a29" data-zone="clerk" data-when="court">
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the clerk&rsquo;s office and the court reporter work.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a30" data-zone="p" data-when="court">
+                                    <p class="cr-role">The State&rsquo;s table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the prosecutors sit.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a31" data-zone="d" data-when="court">
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where Murdaugh and his lawyers sit.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a32" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Seats for the press and the public.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a33" data-zone="bench" data-when="paper away other">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Not in use for this case</p>
+                                    <p class="cr-note">Where the judge sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a34" data-zone="stand" data-when="paper away other">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a35" data-zone="clerk" data-when="paper away other">
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">Not in use for this case</p>
+                                    <p class="cr-note">Where the clerk&rsquo;s office works. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a36" data-zone="p" data-when="paper away other">
+                                    <p class="cr-role">The State&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the prosecutors sit. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a37" data-zone="d" data-when="paper away other">
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where Murdaugh and his lawyers sit. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a38" data-zone="jury" data-when="paper away other">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the jury sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a39" data-zone="gj" data-when="paper away other">
+                                    <p class="cr-role">The grand jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">The room&rsquo;s second jury box, for a grand jury. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a40" data-zone="gallery" data-when="paper away other">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the press and the public. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a41" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judge sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a42" data-zone="stand" data-before>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where witnesses testify. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a43" data-zone="clerk" data-before>
+                                    <p class="cr-role">The clerk&rsquo;s desk</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the clerk&rsquo;s office works. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a44" data-zone="p" data-before>
+                                    <p class="cr-role">The State&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a45" data-zone="d" data-before>
+                                    <p class="cr-role">The defense table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the defendant and his lawyers sit. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a46" data-zone="jury" data-before>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the jury sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a47" data-zone="gj" data-before>
+                                    <p class="cr-role">The grand jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">The room&rsquo;s second jury box, for a grand jury. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a48" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the press and the public. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +596,31 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-indicted" data-kind="other" data-tag="In private"><span class="cr-sit-d">Jul 14, 2022</span> <span class="cr-sit-t">A Colleton County grand jury hears the State in private and hands up four indictments. There&rsquo;s no judge, no defense and no public, and its testimony was never transcribed.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=20" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 9">Murdaugh&rsquo;s brief p. 9</a></span></li>
+                            <li data-at="ev-the-trial-begins" data-kind="court"><span class="cr-sit-d">Jan 23 &ndash; 25, 2023</span> <span class="cr-sit-t">Jury selection, in the courthouse&rsquo;s second-floor courtroom. Twelve jurors and six alternates are seated on January 25.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=14" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 3">Murdaugh&rsquo;s brief p. 3</a> &middot; <a class="cite-doc" href="https://www.live5news.com/2023/01/25/day-3-murdaugh-jury-seated-opening-statements-conclude/" target="_blank" rel="noopener" aria-label="Live 5 News report of January 25, 2023, on the jury being seated and the opening statements, opens in a new tab">Live 5 News, Jan 25, 2023</a></span></li>
+                            <li data-at="ev-the-states-case" data-kind="court"><span class="cr-sit-d">Jan 25 &ndash; Feb 17, 2023</span> <span class="cr-sit-t">The opening statements, then the State&rsquo;s witnesses, until it rests on Friday, February 17.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.live5news.com/2023/01/25/day-3-murdaugh-jury-seated-opening-statements-conclude/" target="_blank" rel="noopener" aria-label="Live 5 News report of January 25, 2023, on the jury being seated and the opening statements, opens in a new tab">Live 5 News, Jan 25, 2023</a> &middot; <a class="cite-doc" href="https://carolinanewsandreporter.cic.sc.edu/a-day-in-photos-from-the-murdaugh-trial-in-walterboro/" target="_blank" rel="noopener" aria-label="Carolina News and Reporter photo story of February 20, 2023, from a day of the trial, opens in a new tab">Carolina News and Reporter, Feb 20, 2023</a></span></li>
+                            <li data-at="ev-the-jury-can-hear-about-the-money" data-kind="court"><span class="cr-sit-d">Feb 6, 2023</span> <span class="cr-sit-t">With the jury out, the judge hears eight of the State&rsquo;s witnesses on the thefts over three days, then rules that the jury may hear about the money.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=92" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 81">Murdaugh&rsquo;s brief p. 81 n.15</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=22" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 22">Opinion p. 22</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/judge-allows-alex-murdaughs-financial-crimes-evidence-murder-trial-rcna69337" target="_blank" rel="noopener" aria-label="NBC News report of February 6, 2023, on the ruling that the jury could hear about the thefts, opens in a new tab">NBC News, Feb 6, 2023</a></span></li>
+                            <li data-at="ev-the-clerk-talks-to-the-jurors" data-kind="court"><span class="cr-sit-d">Feb 2023</span> <span class="cr-sit-t">Days of the trial. What the clerk said to jurors, as they described it, was said at the door of a jury room or in the hall, not in court.</span> <span class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=6" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 6">Opinion p. 6</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=31" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 20">Murdaugh&rsquo;s brief p. 20</a></span></li>
+                            <li data-at="ev-the-defense-case" data-kind="court"><span class="cr-sit-d">From Feb 20, 2023</span> <span class="cr-sit-t">The defense&rsquo;s witnesses.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=30" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 19">Murdaugh&rsquo;s brief p. 19</a> &middot; <a class="cite-doc" href="https://carolinanewsandreporter.cic.sc.edu/a-day-in-photos-from-the-murdaugh-trial-in-walterboro/" target="_blank" rel="noopener" aria-label="Carolina News and Reporter photo story of February 20, 2023, from a day of the trial, opens in a new tab">Carolina News and Reporter, Feb 20, 2023</a></span></li>
+                            <li data-at="ev-he-testifies" data-kind="court"><span class="cr-sit-d">Feb 23 &ndash; 24, 2023</span> <span class="cr-sit-t">Murdaugh on the stand, questioned first by his own lawyer, then cross-examined by Creighton Waters.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=131" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 117">State&rsquo;s brief pp. 117&ndash;19</a></span></li>
+                            <li data-at="ev-a-deputy-throws-an-iphone" data-kind="court"><span class="cr-sit-d">Feb 2023</span> <span class="cr-sit-t">The State&rsquo;s rebuttal.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=25" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 14">Murdaugh&rsquo;s brief p. 14</a></span></li>
+                            <li data-at="ev-the-jury-visits-moselle" data-kind="court"><span class="cr-sit-d">Mar 1, 2023</span> <span class="cr-sit-t">In the morning the jury is driven to Moselle for about 50 minutes. Back in this room, the State gives its closing argument.</span> <span class="cr-cite"><a class="cite-doc" href="https://abc13.com/post/alex-murdaugh-trial-murders-crime-scene/12897947/" target="_blank" rel="noopener" aria-label="ABC13 report of March 1, 2023, on the jury’s visit to Moselle, opens in a new tab">ABC13, Mar 1, 2023</a></span></li>
+                            <li data-at="ev-juror-785-is-dismissed" data-kind="court"><span class="cr-sit-d">Mar 2, 2023</span> <span class="cr-sit-t">Judge Newman questions Juror 785 in chambers, then removes her on the record. The defense doesn&rsquo;t object.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=55" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 41">State&rsquo;s brief p. 41</a> &middot; <a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=5" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 5">Opinion p. 5</a></span></li>
+                            <li data-at="ev-his-closing" data-kind="court"><span class="cr-sit-d">Mar 2, 2023</span> <span class="cr-sit-t">The defense&rsquo;s closing argument, then John Meadors&rsquo;s reply for the State, the last word to the jury.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=30" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 19">Murdaugh&rsquo;s brief p. 19</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">State&rsquo;s brief p. 43 n.48</a></span></li>
+                            <li data-at="ev-guilty" data-kind="court"><span class="cr-sit-d">Mar 2, 2023</span> <span class="cr-sit-t">The case goes to the jury about 3:45 p.m., and the verdict is read that evening.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=30" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 19">Murdaugh&rsquo;s brief p. 19</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=51" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 37">State&rsquo;s brief p. 37</a></span></li>
+                            <li data-at="ev-two-life-sentences" data-kind="court"><span class="cr-sit-d">Mar 3, 2023</span> <span class="cr-sit-t">The sentencing.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=17" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 3">State&rsquo;s brief p. 3</a> &middot; <a class="cite-doc" href="https://www.opb.org/article/2023/03/03/alex-murdaugh-is-sentenced-to-2-life-terms-for-double-murder-of-his-wife-and-son/" target="_blank" rel="noopener" aria-label="NPR report of March 3, 2023, on the sentence, as published by OPB, opens in a new tab">NPR via OPB, Mar 3, 2023</a></span></li>
+                            <li data-at="ev-ground-rules-for-the-hearing" data-kind="other" data-tag="A hearing"><span class="cr-sit-d">Jan 16, 2024</span> <span class="cr-sit-t">Toal&rsquo;s first hearing, on how the motion would be heard. The briefs don&rsquo;t say which courtroom it was in.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=32" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 21">Murdaugh&rsquo;s brief p. 21</a></span></li>
+                            <li data-at="ev-the-jurors-are-questioned" data-kind="away"><span class="cr-sit-d">Jan 26 & 29, 2024</span> <span class="cr-sit-t">Toal&rsquo;s hearing, at the Richland County Courthouse in Columbia. One juror testifies on the 26th, the others on the 29th.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf#page=57" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document at page 43">State&rsquo;s brief p. 43</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf#page=33" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document at page 22">Murdaugh&rsquo;s brief p. 22</a></span></li>
+                            <li data-at="ev-prison-for-the-thefts" data-kind="other" data-tag="Another case"><span class="cr-sit-d">Apr 1, 2024</span> <span class="cr-sit-t">A federal sentencing, for the thefts. Nothing in the murder case is heard.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.pbs.org/newshour/nation/convicted-murderer-alex-murdaugh-gets-40-years-in-federal-prison-for-stealing-from-clients-and-his-law-firm" target="_blank" rel="noopener" aria-label="PBS NewsHour report of April 1, 2024, on the federal sentence for the thefts, opens in a new tab">PBS NewsHour, Apr 1, 2024</a></span></li>
+                            <li data-at="ev-hill-pleads-guilty" data-kind="other" data-tag="Another case"><span class="cr-sit-d">Dec 8, 2025</span> <span class="cr-sit-t">Hill&rsquo;s own case, in Colleton County Circuit Court before Judge Heath Taylor. The report doesn&rsquo;t say which courtroom.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/news/us-news/court-clerk-helped-alex-murdaughs-trial-pleads-guilty-showing-sealed-e-rcna248011" target="_blank" rel="noopener" aria-label="NBC News report of December 8, 2025, on the former clerk’s guilty plea, opens in a new tab">NBC News, Dec 8, 2025</a></span></li>
+                            <li data-at="ev-the-appeal-is-argued" data-kind="away"><span class="cr-sit-d">Feb 11, 2026</span> <span class="cr-sit-t">The appeal is argued before the five justices of the state Supreme Court.</span> <span class="cr-cite"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf#page=1" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document at page 1">Opinion p. 1</a></span></li>
+                            <li data-at="ev-a-date-for-the-retrial" data-kind="away"><span class="cr-sit-d">Jun 29, 2026</span> <span class="cr-sit-t">Judge McCaslin&rsquo;s first hearing, in Lexington County.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.scrippsnews.com/us-news/crime/alex-murdaughs-retrial-on-murder-charges-set-for-april-2027" target="_blank" rel="noopener" aria-label="Scripps News report of June 29, 2026 on the retrial date, opens in a new tab">Scripps News, Jun 29, 2026</a></span></li>
+                            <li data-at="ev-out-of-the-circuit ev-his-testimony-can-be-used ev-the-dna-can-be-tested" data-kind="away"><span class="cr-sit-d">Aug 14, 2026</span> <span class="cr-sit-t">A hearing in Lexington County, where McCaslin rules from the bench.</span> <span class="cr-cite"><a class="cite-doc" href="https://abcnews4.com/news/local/judge-orders-alex-murdaugh-retrial-moved-outside-14th-circuit-over-jury-fairness-concerns" target="_blank" rel="noopener" aria-label="ABC News 4 report of August 14, 2026, on the venue, testimony and DNA rulings, opens in a new tab">ABC News 4, Aug 14, 2026</a></span></li>
+                            <li data-at="ev-he-challenges-the-indictments" data-kind="other" data-tag="A hearing"><span class="cr-sit-d">Nov 13, 2026</span> <span class="cr-sit-t">A hearing before McCaslin on his motion. The report doesn&rsquo;t say which courthouse it was in.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.fitsnews.com/2026/11/14/murdaugh-judge-indictment-challenge/" target="_blank" rel="noopener" aria-label="FITSNews report of November 14, 2026, on the hearing over the indictments, opens in a new tab">FITSNews, Nov 14, 2026</a></span></li>
                         </ol>
                     </div>
                 </div>
@@ -360,14 +651,10 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Three of the four views are written: the TLDR, the Chronological View and the Argument View. The Courtroom View isn&rsquo;t yet: it holds one starting card, and its door says the rest is coming.</p>
-                        <p>No transcript of the 2023 trial is online. The views read the record through the Supreme Court&rsquo;s opinion and the two sides&rsquo; final briefs, which cite it page by page, and this page was checked against them in December 2026.</p>
-                    </div>
-                    <div class="note">
                         <h3>Source</h3>
                         <p>Built from the South Carolina Supreme Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of May 13, 2026, issued <a class="term" href="#t-per-curiam" data-term="t-per-curiam" title="Per curiam: Latin for “by the court.” An opinion no one justice signs, issued in the name of the whole court.">per curiam</a>, and the two sides&rsquo; final briefs to it, which tell the story of the case with citations to the trial record. Who the Murdaughs are comes from Wikipedia.</p>
                         <p>The retrial comes from Judge McCaslin&rsquo;s order moving it to Sumter County, the Supreme Court&rsquo;s <a class="term" href="#t-remittitur" data-term="t-remittitur" title="Remittitur: The higher court’s notice sending a case back to the trial court once its decision is final.">remittitur</a>, and news reports of her rulings from the bench, named where they&rsquo;re used. So do some dates from the 2023 trial, since its transcript isn&rsquo;t online.</p>
+                        <p>No transcript of the 2023 trial is online. The views read the record through the Supreme Court&rsquo;s opinion and the two sides&rsquo; final briefs, which cite it page by page, and these pages were checked against them in December 2026. The Courtroom View&rsquo;s plan of the room follows photos of it, named on that page.</p>
                         <p class="note-src"><a class="cite-doc" href="https://cases.justia.com/south-carolina/supreme-court/2026-28329.pdf" target="_blank" rel="noopener" aria-label="The South Carolina Supreme Court’s opinion of May 13, 2026, opens the document">Opinion</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Respondent-Murdaugh-5Nov2025.pdf" target="_blank" rel="noopener" aria-label="The State’s final brief in the Supreme Court, November 5, 2025, opens the document">State&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://www.fitsnews.com/wp-content/uploads/securepdfs/2025/11/Final-Brief-of-Appellant-Murdaugh-6Nov2025.pdf" target="_blank" rel="noopener" aria-label="Murdaugh’s final brief in the Supreme Court, November 6, 2025, opens the document">Murdaugh&rsquo;s brief</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/5e22c3ba-858f-4744-a277-7bde61e5d68a-OrderGrantingDefendantsMotiontoTransferVenue.pdf" target="_blank" rel="noopener" aria-label="Judge McCaslin’s order of September 8, 2026, moving the retrial to Sumter County, as posted by ABC News 4, opens the document">Venue order</a> &middot; <a class="cite-doc" href="https://abcnews4.com/resources/pdf/a2d0be04-0dbc-4811-9878-ed7eb5fcea22-Remittitur.pdf" target="_blank" rel="noopener" aria-label="The Supreme Court’s remittitur of May 29, 2026, returning the case to Colleton County, as posted by ABC News 4, opens the document">Remittitur</a></p>
                     </div>
                     <div class="note">
@@ -580,7 +867,7 @@
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261222a" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
