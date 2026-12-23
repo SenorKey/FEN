@@ -1503,6 +1503,8 @@
 
   const legend = root.querySelector('.cr-key');
   const days = root.querySelector('.cr-days');
+  const switches = root.querySelector('.ct-switch');
+  const stretches = switches ? [...switches.children] : [];
 
   /* Everything the line rewrites as it moves is in the page from the
      start, so it is looked up once: the parts of the moment's panel, and
@@ -1997,6 +1999,11 @@
     const m = moments[i];
 
     line.style.left = `${last ? i / last * 100 : 50}%`;
+    /* A case tried twice has a button for each trial. The one the line
+       is inside is the one that is pressed. */
+    for (const b of stretches) {
+      b.setAttribute('aria-pressed', i >= index.get(b.dataset.first) && i <= index.get(b.dataset.last));
+    }
     prev.disabled = i === 0;
     next.disabled = i === last;
 
@@ -2062,6 +2069,7 @@
   function controls() {
     prev.addEventListener('click', () => show(now - 1));
     next.addEventListener('click', () => show(now + 1));
+    for (const b of stretches) b.addEventListener('click', () => show(index.get(b.dataset.first)));
 
     track.addEventListener('keydown', (e) => {
       let to = null;

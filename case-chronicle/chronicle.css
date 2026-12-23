@@ -3670,6 +3670,38 @@ body::after {
   box-shadow: 0 6px 20px rgb(var(--shade-rgb) / 0.14);
 }
 
+.ct-switch {
+  display: flex;
+  margin-bottom: 10px;
+  border: 1px solid rgb(var(--court-rgb) / 0.55);
+}
+
+.ct-switch[hidden] { display: none; }
+
+.ct-switch button {
+  flex: 1 1 0;
+  padding: 12px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ct-switch button + button { border-left: 1px solid rgb(var(--court-rgb) / 0.55); }
+
+.ct-switch button:hover { background: var(--bg-band); color: var(--ink); }
+.ct-switch button:focus-visible { outline-offset: -4px; }
+
+.ct-switch button[aria-pressed="true"] {
+  background: var(--court);
+  color: var(--bg-deep);
+}
+
 .ct-step {
   flex: 0 0 auto;
   display: flex;
@@ -4458,7 +4490,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 @media print {
-  .ct, .cr-pop { display: none; }
+  .ct, .ct-switch, .cr-pop { display: none; }
 }
 
 /* ═══════════════════════════════════════════════
