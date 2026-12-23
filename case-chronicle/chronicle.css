@@ -4591,6 +4591,67 @@ span.cr-cite { margin: 0; white-space: normal; }
   color: var(--faint);
 }
 
+/* ── Parts of a ledger ──
+   A long ledger can be cut into parts, each under a head of its own: a
+   kicker in the court's ink, a title, and a line on what the part holds.
+   The head sits on the ledger's own rules, so it reads as a divider and
+   not as one more question. With parts, the questions under them are
+   h4 and the drawer headings h5 (".dp-block h5" is styled with h4). */
+.ledger-part {
+  padding: 64px 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger > .ledger-part:first-child { padding-top: 40px; }
+
+.lp-k {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--court);
+  margin-bottom: 10px;
+}
+
+.lp-h {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  max-width: 30em;
+}
+
+.lp-n {
+  margin-top: 10px;
+  max-width: 40em;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── A question argued outside court ──
+   A row the parties didn't take to a court, or took no further than the
+   trial, says so in a label over its question, set like a stamp in
+   plain ink so it can't be mistaken for a side. Under the two views,
+   "On the record" is the court's line used for what the record has on
+   it, in the muted ink a third voice takes. */
+.row-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 8px 3px;
+  border: 1px solid rgb(var(--ink-rgb) / 0.3);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.row-record { border-left-color: rgb(var(--ink-rgb) / 0.26); }
+.row-record .rc-mark { color: var(--muted); }
+
 /* ── Ledger head: column key + the global depth control ── */
 
 .ledger-head {
@@ -4726,7 +4787,8 @@ span.cr-cite { margin: 0; white-space: normal; }
   letter-spacing: 0.1em;
 }
 
-.dp-block h4 {
+.dp-block h4,
+.dp-block h5 {
   font-family: var(--mono);
   font-size: 0.6rem;
   letter-spacing: 0.15em;
@@ -6997,6 +7059,61 @@ span.cr-cite { margin: 0; white-space: normal; }
   .tl-more { display: none; }
   .tl.js-collapse .tl-x { grid-template-rows: 1fr; }
   .tl.js-collapse .tl-x-in { opacity: 1; visibility: visible; }
+}
+
+/* ── told in full above ──
+   A card that comes back to a story an earlier card tells in full says
+   so on its face and links up to it. It is a plain in-page link, so with
+   no script it is an ordinary jump, and the entry it lands on takes the
+   ring any addressed entry takes. With the script, following it also
+   bookmarks the card the reader left (chronicle.js), so the dark button
+   at the foot of the window brings them back. The label is in the
+   court's ink, like the citation's, because it is the page speaking and
+   not either side. */
+.tl-see {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tl-see a { color: var(--ink); text-decoration: none; }
+
+.tl-see-k {
+  margin-right: 0.6em;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tl-c-ink);
+}
+
+.tl-see-k::before { content: '\2191'; margin-right: 0.35em; }
+
+.tl-see-t {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.tl-see a:hover .tl-see-t,
+.tl-see a:focus-visible .tl-see-t { color: var(--court); text-decoration-color: var(--court); }
+
+/* ── a content warning ──
+   On the face of a card whose drawer describes something exceptionally
+   graphic, so a reader knows before opening it. Set off by a rule rather
+   than a colour, so it reads as a note and not an alarm. */
+.tl-cw {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--tl-c-ink);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 /* ═══════════════════════════════════════════════

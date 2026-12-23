@@ -796,6 +796,19 @@
 
   tl.classList.add('js-pins');
 
+  /* A "Covered above" link on a card goes up to the card that tells that
+     story in full. It stays an ordinary in-page link, so the page jumps
+     and the entry it lands on is ringed as any addressed entry is. Here
+     it also keeps the card the reader is leaving, so the button at the
+     foot of the window brings them back, and the link's title says so.
+     It takes the place of any bookmark already kept: there is one. */
+  for (const a of tl.querySelectorAll('.tl-see a[href^="#"]')) {
+    const from = a.closest('.tl-ev');
+    if (!pins.has(from)) continue;
+    a.title = 'Goes up to that card and bookmarks this one, so you can come back';
+    a.addEventListener('click', () => { if (kept !== from) keep(from); });
+  }
+
   /* The way back. Dark, so it is found at a glance among the page's
      pale controls, and it names the date it goes to. */
   const go = document.createElement('button');
