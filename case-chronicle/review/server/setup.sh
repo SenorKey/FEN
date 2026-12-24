@@ -13,12 +13,14 @@ if [[ $EUID -ne 0 || -z ${SUDO_USER:-} || $SUDO_USER == root ]]; then
     exit 1
 fi
 
+# (Bash keeps LINES and COLUMNS for itself and sets them to the window's size
+# as it goes, so neither can be the name of anything here.)
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-GROUP=$(id -gn "$SUDO_USER")
+YOUR_GROUP=$(id -gn "$SUDO_USER")
 CONF=/etc/chronicle-review
 DATA=/var/lib/chronicle-review
 SITE=/etc/httpd/conf.d/frontendneeded.com-le-ssl.conf
-LINES=/etc/httpd/conf.d/chronicle-review.inc
+APACHE_LINES=/etc/httpd/conf.d/chronicle-review.inc
 step() { printf '\n%s\n' "$1"; }
 
 step "1. A system user for the service to run as. It can't log in."
@@ -29,7 +31,7 @@ install -d -m 755 "$CONF" "$DATA"
 # You write the suggestions and the service reads them; the service writes
 # the approvals and you read them. Nobody else can open either.
 install -d -o "$SUDO_USER" -g ccreview -m 2750 "$DATA/suggestions"
-install -d -o ccreview -g "$GROUP" -m 2750 "$DATA/db"
+install -d -o ccreview -g "$YOUR_GROUP" -m 2750 "$DATA/db"
 
 step "3. The password. Only a hash of it is kept, in $CONF/config.env."
 if [[ -s $CONF/config.env ]]; then
@@ -53,18 +55,18 @@ if ! systemctl is-active --quiet chronicle-review; then
 fi
 
 step "5. Apache: send /case-chronicle/review/ to the service."
-install -m 644 "$HERE/apache-snippet.conf" "$LINES"
-if ! grep -qF "$LINES" "$SITE"; then
+install -m 644 "$HERE/apache-snippet.conf" "$APACHE_LINES"
+if ! grep -qF "$APACHE_LINES" "$SITE"; then
     if [[ $(grep -c '^[[:space:]]*</VirtualHost>' "$SITE") -ne 1 ]]; then
         echo "   $SITE isn't laid out as expected, so it wasn't touched."
         echo "   Add this line inside its <VirtualHost *:443>, then reload httpd:"
-        echo "       Include $LINES"
+        echo "       Include $APACHE_LINES"
         exit 1
     fi
     BACKUP="$SITE.bak-$(date +%F-%H%M%S)"
     cp -p "$SITE" "$BACKUP"
     echo "   One line added to $SITE. The old copy is $BACKUP"
-    sed -i "s|^[[:space:]]*</VirtualHost>|    # Case Chronicle review (case-chronicle/review/server/setup.sh)\n    Include $LINES\n&|" "$SITE"
+    sed -i "s|^[[:space:]]*</VirtualHost>|    # Case Chronicle review (case-chronicle/review/server/setup.sh)\n    Include $APACHE_LINES\n&|" "$SITE"
 fi
 if ! apachectl configtest 2>&1 | tail -1 | grep -q 'Syntax OK'; then
     echo "   Apache doesn't like the result, so it wasn't loaded:"
