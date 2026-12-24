@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Graham v. UMG as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Graham v. UMG as a TLDR case flow: each question the judge answered on the way to throwing out Drake’s lawsuit over “Not Like Us,” in order, and the ones the appeals court has in front of it now.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/graham-v-umg/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/graham-v-umg/flow/">
-    <meta property="og:title" content="Graham v. UMG, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="Graham v. UMG, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="Graham v. UMG as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Graham v. UMG as a TLDR case flow: each question the judge answered on the way to throwing out Drake’s lawsuit over “Not Like Us,” in order, and the ones the appeals court has in front of it now.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Graham v. UMG, the TLDR &mdash; Case Chronicle</title>
+    <title>Graham v. UMG, the TLDR — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="graham-v-umg">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,58 +89,57 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/graham-v-umg/">&larr;&nbsp; Graham v. UMG</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:25&#8209;cv&#8209;00399&#8209;JAV &nbsp;&middot;&nbsp; 2d&nbsp;Cir. &middot; No. 25&#8209;2758</p>
-                <h1 class="masthead-title">Graham <em>v.</em> UMG</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/graham-v-umg/">&larr;&nbsp; Graham v. UMG</a></p>
+                        <p class="eyebrow">S.D.N.Y. &middot; No. 1:25&#8209;cv&#8209;00399&#8209;JAV &nbsp;&middot;&nbsp; 2d&nbsp;Cir. &middot; No. 25&#8209;2758</p>
+                        <h1 class="masthead-title">Graham <em>v.</em> UMG</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" aria-current="page" href="/case-chronicle/graham-v-umg/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/graham-v-umg/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/graham-v-umg/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/graham-v-umg/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" aria-current="page" href="/case-chronicle/graham-v-umg/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/graham-v-umg/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/graham-v-umg/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/graham-v-umg/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
-
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
+             The logic of the case as a map: what had to be answered, in the
+             order it was, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the head of
              its own block what each class is for.
 
+             Every card in the chain is a question, and every way out of it is
+             an answer, written on the line. A thing that is not a question has
+             no card of its own: it is the strip across the head of the question
+             it leads to.
+
              Every card ships open. The script shuts them and shows the
-             controls, so with no JavaScript the whole map is written
-             out and nothing sits behind a dead button.
+             controls, so with no JavaScript the whole map is written out and
+             nothing sits behind a dead button.
              ═══════════════════════════════════════════════ -->
         <section class="band band-tree" id="tree" aria-labelledby="tree-h">
             <div class="wrap">
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Drake&rsquo;s lawsuit was thrown out on October 9, 2025, and he&rsquo;s asking a federal appeals court to bring it back. The judges there heard both sides on December 4, 2026, and haven&rsquo;t ruled. As of December 24, 2026.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
                             <li class="cf-key-p">Drake</li>
@@ -156,8 +148,7 @@
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
                         </ul>
-                        <!-- Enhancement only, like the one over the ledger in the Side
-                             by Side View: every card opens on its own, and with no
+                        <!-- Enhancement only: every card opens on its own, and with no
                              JavaScript none is shut. -->
                         <button type="button" class="depth-all cf-all" hidden aria-expanded="false">
                             <span class="da-i" aria-hidden="true"></span>
@@ -165,19 +156,431 @@
                         </button>
                     </div>
                     <ol class="cf-flow cf-sides">
-                        <li class="cf-step">
+                        <li class="cf-step is-done">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The first fight &middot; Manhattan, Apr 2, 2025</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">Where the case starts</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Should gathering evidence wait?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Should gathering evidence wait?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: no &middot; Apr 2, 2025</span></p>
+                                    <p class="cf-b">Before anybody argued about the song, the two sides argued about the paperwork. It mattered more than it sounds, because <a class="term" href="#t-discovery" data-term="t-discovery" title="Discovery: The stage where each side has to hand over documents and answer questions under oath.">discovery</a> is where a company&rsquo;s private emails and contracts come out. UMG had already asked the judge to throw the whole case out, and it wanted a <a class="term" href="#t-stay" data-term="t-stay" title="Stay: A pause. UMG asked for one on discovery.">pause</a> on everything until she decided. Its lawyer said Drake was after &ldquo;every document relating to any marketing expense ever paid in support of Kendrick Lamar.&rdquo; Drake&rsquo;s lawyer said there were only 18 requests, and 16 of them covered a single year.</p>
+                                    <p class="cf-b">Judge Jeannette Vargas said no. A pause is the exception, and UMG hadn&rsquo;t shown this case was different enough to need one. She also told both sides not to read it as a hint about who&rsquo;d win. By August, UMG had handed over close to 3,500 documents.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Everything waits</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Everything waits"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">No evidence until she rules</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">UMG would&rsquo;ve handed over nothing while the judge made up her mind.</p>
+                                            <p class="cf-b">She turned the request down.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Who decides &middot; Jun 30 to Oct 9, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Before the question everybody came for</p>
+                                </div></div>
+                                <h3 class="cf-h">Can a judge decide if it&rsquo;s fact or opinion?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can a judge decide if it’s fact or opinion?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: yes &middot; Oct 9, 2025</span></p>
+                                    <p class="cf-b">This one decides who gets to decide, and when. UMG said the judge could settle it right away, just from the complaint and the songs. Drake said that was too soon. He wanted to show what real people thought when they heard it, with experts and surveys, and he said a judge shouldn&rsquo;t guess at that before he&rsquo;d had the chance.</p>
+                                    <p class="cf-b">Judge Vargas went with UMG. In New York, whether something is a fact or an <a class="term" href="#t-statement-of-opinion" data-term="t-statement-of-opinion" title="Statement of opinion: Something a reasonable listener would take as the speaker’s view, not as a fact that could be proved true or false. New York’s constitution protects it completely.">opinion</a> is a legal question, she said, so it belongs to the judge and not a jury, and judges there regularly answer it on a <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motion to dismiss</a>. She added that there&rsquo;s a good reason to do it early, since dragging a speech case through years of evidence can scare people out of talking.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Evidence first</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Evidence first"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Experts, surveys, maybe a jury</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Drake would&rsquo;ve gotten to gather evidence about how people heard the song before anyone ruled on it.</p>
+                                            <p class="cf-b">She decided it herself.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The heart of the case &middot; Oct 9, 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">The question the whole case is about</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Would an ordinary listener take it as a statement of fact?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Would an ordinary listener take it as a statement of fact?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: no &middot; Oct 9, 2025</span></p>
+                                        <p class="cf-b">Everything else in the case hangs on this. Only a false statement of fact can be <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that harms someone’s reputation. Opinion can’t be defamation.">defamation</a>. If people would hear the words as opinion, an insult or an exaggeration, New York protects them completely, however ugly they are. That&rsquo;s why the judge never asked if the accusation was true. She asked how an ordinary person would take it.</p>
+                                        <p class="cf-b">The test is an imaginary <a class="term" href="#t-reasonable-listener" data-term="t-reasonable-listener" title="Reasonable listener: The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.">reasonable listener</a>, so it doesn&rsquo;t come down to counting comments online. In the middle of a heated rap battle, with both men throwing worse and worse accusations at each other, she decided, a &ldquo;reasonable listener could not have concluded that &lsquo;Not Like Us&rsquo; was conveying objective facts about Drake.&rdquo;</p>
+                                        <p class="cf-who"><span class="cf-l">How each side put it</span>Drake&rsquo;s lawyers said that &ldquo;millions of people, all over the world, did understand&rdquo; the song as saying he&rsquo;s a pedophile. UMG&rsquo;s brief said, &ldquo;A rap diss track signals&mdash;if not shouts&mdash;opinion not fact.&rdquo;</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">New York asks three things, and the last one outweighed the other two</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">A precise meaning</p>
+                                        <h4 class="cf-h">Is it clear what the song is accusing him of?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is it clear what the song is accusing him of?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">This one went Drake&rsquo;s way. The accusation &ldquo;has a readily understandable meaning,&rdquo; the judge wrote.</p>
+                                            <p class="cf-b">It&rsquo;s a point for him, but only one of three.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Something you can check</p>
+                                        <h4 class="cf-h">Could somebody prove it true or false?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Could somebody prove it true or false?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">Drake got this one too. Calling somebody a jerk can&rsquo;t be proven. Calling somebody a pedophile can.</p>
+                                            <p class="cf-b">But the judge pointed out that even an accusation of a crime can be opinion, if that&rsquo;s how it comes across where it&rsquo;s said.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The setting</p>
+                                        <h4 class="cf-h">Does the setting tell you it&rsquo;s a fact?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does the setting tell you it’s a fact?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">This is the one that decided it. A diss track isn&rsquo;t the news. Nobody thinks it&rsquo;s been fact-checked, the judge wrote.</p>
+                                            <p class="cf-b">She also looked at the songs that came before it, including Drake&rsquo;s own. The songs answer each other, she said, so you can&rsquo;t pull one out and listen to it alone. And this one is full of swearing, boasting and threats, which are all signs that somebody is venting.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The defamation claim goes on</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The defamation claim goes on"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">On to evidence, and maybe a jury</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A yes wouldn&rsquo;t have won it. Drake would still have had to prove the accusation was false and that UMG knew it, or didn&rsquo;t care.</p>
+                                            <p class="cf-b">She said no.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The other ways in &middot; Oct 9, 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Same claim, three more tries</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Could anything else make it a fact?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Could anything else make it a fact?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: no &middot; Oct 9, 2025</span></p>
+                                        <p class="cf-b">Losing the main question didn&rsquo;t have to end it. Drake had three other ways to get to the same place, and he only needed one of them to work. There was the picture on the cover. There was the idea that Lamar was hinting at something he knew and we don&rsquo;t. And there was everything UMG did later, when the song went from a rap feud to the Super Bowl.</p>
+                                        <p class="cf-b">The judge took them one at a time and said no to each.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on any one of these would have kept the claim alive</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The pictures</p>
+                                        <h4 class="cf-h">Do the pictures say it as a fact?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Do the pictures say it as a fact?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">The cover is an aerial photo of Drake&rsquo;s real house, covered in the markers that public maps use for sex offenders. Drake&rsquo;s side called it a map for attackers.</p>
+                                            <p class="cf-b">The judge called it &ldquo;obviously exaggerated and doctored.&rdquo; Nobody would look at it and believe the police had listed thirteen sex offenders living in his house, she said.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Hidden facts</p>
+                                        <h4 class="cf-h">Does the song hint at secret evidence?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does the song hint at secret evidence?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">You can still get sued over an opinion if it <a class="term" href="#t-mixed-opinion" data-term="t-mixed-opinion" title="Mixed opinion: An opinion that hints the speaker knows damaging facts the audience doesn’t. Unlike a plain opinion, it can be defamation.">hints at damaging facts that only you know</a>. Drake pointed to lines where Lamar says he&rsquo;s heard things and could say more.</p>
+                                            <p class="cf-b">The rumors were already out there, the judge said. No reasonable person would think Lamar alone had proof.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The Grammys and the Super Bowl</p>
+                                        <h4 class="cf-h">Is it a new statement every time it&rsquo;s played?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is it a new statement every time it’s played?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">Putting something out again to a new crowd can count as <a class="term" href="#t-republication" data-term="t-republication" title="Republication: Putting the same statement out again to a new audience. It can count as a new wrong with its own lawsuit.">republication</a>, a new wrong of its own. Drake said a Super Bowl audience never heard the rest of the feud.</p>
+                                            <p class="cf-b">If it was opinion the first time, the judge said, playing it again doesn&rsquo;t change that. She called the argument &ldquo;logically incoherent.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The defamation claim goes on</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The defamation claim goes on"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">At least a piece of it</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Any one of these would&rsquo;ve been enough to get to the next stage.</p>
+                                            <p class="cf-b">None of them worked.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The second claim &middot; Oct 9, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">What the song set off</p>
+                                </div></div>
+                                <h3 class="cf-h">Can you sue somebody in New York for harassment?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can you sue somebody in New York for harassment?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: no &middot; Oct 9, 2025</span></p>
+                                    <p class="cf-b">Drake&rsquo;s second claim was about safety. He said UMG kept pushing the song after a shooting at his home, after he told the company what it was doing to his family, and after he asked it to stop. New York does have a law against <a class="term" href="#t-harassment" data-term="t-harassment" title="Harassment: Here, harassment in the second degree, New York Penal Law § 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It’s an offense the police enforce.">harassment</a>. The catch is that it&rsquo;s a criminal law, the kind the police enforce, and it doesn&rsquo;t say anything about letting people sue.</p>
+                                    <p class="cf-b">Sometimes a court will say a law like that quietly gives people a <a class="term" href="#t-private-right-of-action" data-term="t-private-right-of-action" title="Private right of action: Permission in a law for ordinary people to sue under it. Without that, only the government can enforce it.">right to sue</a> anyway. The judge didn&rsquo;t think lawmakers meant to do that here, and she pointed out that New York courts regularly throw these claims out. She didn&rsquo;t get to UMG&rsquo;s other arguments, or to whether the song put him in danger.</p>
+                                    <p class="cf-who"><span class="cf-l">What Drake says happened</span>Three days after the song came out, somebody shot at his house in Toronto in the middle of the night and seriously wounded a security guard. Over the next few days, he says, two different people got onto the property. No court has decided who or what was behind it.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The harassment claim goes on</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The harassment claim goes on"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">UMG still had other arguments</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">UMG also said it never meant to harass anybody, and that a song is speech. The judge didn&rsquo;t need to decide either one.</p>
+                                            <p class="cf-b">She said there&rsquo;s no lawsuit here to have.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The third claim &middot; Oct 9, 2025</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Bots and payoffs</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did UMG fool people into thinking the song was bigger than it was?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did UMG fool people into thinking the song was bigger than it was?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Vargas: not shown &middot; Oct 9, 2025</span></p>
+                                        <p class="cf-b">The last claim had nothing to do with what the song says. Drake said UMG secretly paid people to push it: fake streams run by bots, money to radio stations, money to influencers. If that&rsquo;s true, he said, it tricked the public into thinking the song was more popular than it was, and it took streams and money away from him. New York has a <a class="term" href="#t-gbl-349" data-term="t-gbl-349" title="Consumer-protection law: New York General Business Law § 349, which forbids deceptive business practices that harm consumers.">consumer-protection law</a> against that kind of trick.</p>
+                                        <p class="cf-b">UMG denies it, and Spotify said it looked and found no evidence of the bots. The judge didn&rsquo;t decide whether it happened. She decided Drake hadn&rsquo;t given her enough to go on, and that even if he had, the law he picked wasn&rsquo;t built for it.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">Drake needed a yes on both of these</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The evidence so far</p>
+                                        <h4 class="cf-h">Were there enough facts behind it?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Were there enough facts behind it?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">Most of it was said <a class="term" href="#t-information-and-belief" data-term="t-information-and-belief" title="On information and belief: What a complaint says when the person suing believes something but doesn’t know it firsthand. It’s allowed, but there have to be some facts behind the belief.">on information and belief</a>, meaning Drake believes it but doesn&rsquo;t know it firsthand. That&rsquo;s allowed if there are facts underneath.</p>
+                                            <p class="cf-b">What was underneath, the judge said, came down to &ldquo;unreliable online commentary,&rdquo; mostly posts from people nobody can name.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Who got hurt</p>
+                                        <h4 class="cf-h">Did he show how it hurt the public?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he show how it hurt the public?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">The law protects people who buy things. The judge couldn&rsquo;t find anyone in the complaint who paid more, or bought something they wouldn&rsquo;t have, or got less for their money.</p>
+                                            <p class="cf-b">At most, she wrote, it said UMG made the song look more popular than it was. That alone isn&rsquo;t enough.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The bots claim goes on</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The bots claim goes on"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">On to UMG&rsquo;s records</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Drake would&rsquo;ve kept digging for the payments he says were made.</p>
+                                            <p class="cf-b">It was thrown out with the rest.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The appeal &middot; Argued Dec 4, 2026</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">The whole case was dismissed on October 9, 2025</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did she throw the case out too soon?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did she throw the case out too soon?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-open">Appeals court: waiting</span></p>
+                                        <p class="cf-b">This is where the case is now. Drake&rsquo;s lawyers say the judge did a jury&rsquo;s job at the very start of the case. They say she pictured a superfan who knows every song in the feud, when most people only ever heard this one, and that her ruling makes anything said in a diss track untouchable. UMG says she followed New York law as it&rsquo;s been for decades and that it&rsquo;s just as clear as she said it was.</p>
+                                        <p class="cf-b">Three appeals judges have it. If they agree with her on everything, the case is over unless Drake can get a <a class="term" href="#t-rehearing" data-term="t-rehearing" title="Rehearing: Asking the same appeals court to look at its decision again, usually with all of its judges. It rarely says yes.">rehearing</a> or the Supreme Court to step in. If they disagree on even one of the three claims, that part goes back to her, and so does the fight over UMG&rsquo;s files.</p>
+                                        <p class="cf-who"><span class="cf-l">From the argument</span>Judge Joseph Bianco told Drake&rsquo;s lawyer it &ldquo;would be crazy to just look at this song alone.&rdquo; Judge Myrna P&eacute;rez told UMG&rsquo;s lawyer that &ldquo;an accusation of pedophilia is pretty extreme,&rdquo; and asked when a rapper ever could be sued, if not here.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on any one of these brings back at least part of the case</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Defamation</p>
+                                        <h4 class="cf-h">Could a listener have taken it as fact?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Could a listener have taken it as fact?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Waiting</span></p>
+                                            <p class="cf-b">At the argument, Bianco said he wasn&rsquo;t persuaded that a song stops being part of a feud because it got popular. He did ask whether playing it at the Super Bowl might be different.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Harassment</p>
+                                        <h4 class="cf-h">Can he sue for harassment after all?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can he sue for harassment after all?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Waiting</span></p>
+                                            <p class="cf-b">Drake also asked the judges to <a class="term" href="#t-certify" data-term="t-certify" title="Certifying a question: A federal court asking a state’s highest court to answer a question of that state’s law. Drake asked for it here, on harassment.">send this one</a> to <a class="term" href="#t-ny-top-court" data-term="t-ny-top-court" title="New York’s top court: The New York Court of Appeals, the last word on what New York law means. A federal court has to follow what it says about state law, and guess when it hasn’t said anything.">New York&rsquo;s top court</a>, since it&rsquo;s New York&rsquo;s law. Nobody brought it up at the argument.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The streaming claim</p>
+                                        <h4 class="cf-h">Did he say enough about the bots?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he say enough about the bots?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Waiting</span></p>
+                                            <p class="cf-b">Drake says the judge asked him for proof he couldn&rsquo;t have yet, because UMG has it. This didn&rsquo;t come up at the argument either.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The case comes back</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The case comes back"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Back to Judge Vargas</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">It wouldn&rsquo;t mean Drake won. It would mean he gets to keep going, starting with the evidence.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The dismissal stands</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The dismissal stands"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Rehearing or the Supreme Court</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">UMG would&rsquo;ve won all of it without anyone deciding if the accusation was true.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -193,13 +596,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -208,25 +605,29 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court papers: Drake&rsquo;s <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> and the <a class="term" href="#t-amended-complaint" data-term="t-amended-complaint" title="Amended complaint: A second version of the complaint, which replaces the first. Drake filed his in April 2025, after UMG had already asked the judge to throw out the original.">amended complaint</a> that replaced it, both sides&rsquo; <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a>, the transcripts of two hearings before Judge Jeannette Vargas, her <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion and order: A judge’s written decision, with the reasons for it. These pages call Judge Vargas’s the ruling, because the case is about the other kind of opinion.">opinion and order</a> of October 9, 2025, the papers on appeal, and the recording of the December 4, 2026 argument.</p>
+                        <p>The court doesn&rsquo;t publish a transcript of that argument. Every quotation from it here was taken down from the recording by computer, twice, and the two had to match. Each one links to the second it starts, so you can check it by ear.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 1">Ruling p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 1">Amended complaint p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 1">Jun 30, 2025 hearing p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 1">Drake&rsquo;s opening brief p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 1">UMG brief p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=9" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 1">Drake reply p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=21" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the district court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of October 9, 2025, and the appeals court&rsquo;s notice of the hearing. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf" target="_blank" rel="noopener" aria-label="Graham v. UMG Recordings, the opinion and order of October 9, 2025, opens as a PDF">ECF No. 96</a></p>
+                        <h3>Why the judge dismissed it</h3>
+                        <p>Only a false statement of fact can be defamation. So on UMG&rsquo;s <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motion to dismiss</a>, the question was whether a <a class="term" href="#t-reasonable-listener" data-term="t-reasonable-listener" title="Reasonable listener: The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.">reasonable listener</a> would hear &ldquo;Not Like Us&rdquo; as saying, as a fact, that Drake is a pedophile. Judge Vargas held that no reasonable listener would. The accusation came in a heated rap battle, she wrote, with incendiary language and offensive accusations from both men, which made it a <a class="term" href="#t-statement-of-opinion" data-term="t-statement-of-opinion" title="Statement of opinion: Something a reasonable listener would take as the speaker’s view, not as a fact that could be proved true or false. New York’s constitution protects it completely.">statement of opinion</a>. Online commenters who took it literally didn&rsquo;t change that, and the song&rsquo;s cover art and video were opinion too.</p>
+                        <p>She also held that New York doesn&rsquo;t let a person sue for <a class="term" href="#t-harassment" data-term="t-harassment" title="Harassment: Here, harassment in the second degree, New York Penal Law § 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It’s an offense the police enforce.">harassment</a>, and that Drake hadn&rsquo;t shown the harm to consumers the <a class="term" href="#t-gbl-349" data-term="t-gbl-349" title="Consumer-protection law: New York General Business Law § 349, which forbids deceptive business practices that harm consumers.">consumer-protection law</a> needs. She closed the case.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 11">Ruling p. 11</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=25" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 25">25&ndash;26</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 29">29</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=33" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 33">33&ndash;38</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The appeal</h3>
+                        <p>Drake says the judge decided too early: that she leaned on material outside his complaint, weighed evidence, and drew conclusions against him that could only come after he&rsquo;d had a chance to gather evidence, at <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren’t in real dispute.">summary judgment</a> at the least. UMG says she applied settled New York law. Two groups of scholars filed <a class="term" href="#t-amicus" data-term="t-amicus" title="Friend-of-the-court brief: A brief from somebody who isn’t in the case but wants the court to hear a point. Lawyers call it an amicus brief. A judge can turn one away.">briefs</a> on UMG&rsquo;s side, and one of them says Drake can&rsquo;t sue over an insult he asked for. Drake also asked the court to <a class="term" href="#t-certify" data-term="t-certify" title="Certifying a question: A federal court asking a state’s highest court to answer a question of that state’s law. Drake asked for it here, on harassment.">certify</a> the harassment question to <a class="term" href="#t-ny-top-court" data-term="t-ny-top-court" title="New York’s top court: The New York Court of Appeals, the last word on what New York law means. A federal court has to follow what it says about state law, and guess when it hasn’t said anything.">New York&rsquo;s top court</a>, and that request went to the judges hearing the appeal.</p>
+                        <p>The <a class="term" href="#t-panel" data-term="t-panel" title="Panel: The three judges who hear and decide one appeal.">panel</a> is Joseph Bianco, Michael Park and Myrna P&eacute;rez. Bianco and P&eacute;rez heard <a class="term" href="#t-oral-argument" data-term="t-oral-argument" title="Oral argument: The hearing where each side’s lawyer argues to the judge or judges and answers their questions.">oral argument</a> in person on December 4, 2026. Complex, which was there, reported that Park would listen to the recording. They haven&rsquo;t ruled.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 1">Drake&rsquo;s opening brief p. 1</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 19">19&ndash;20</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 1">UMG brief pp. 1&ndash;2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=24" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 13">13</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 2">Yale brief pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.90.0.pdf" target="_blank" rel="noopener" aria-label="The Second Circuit’s notice of the hearing on December 4, 2026, opens the document">Notice of hearing</a> &middot; <a class="cite-doc" href="https://www.complex.com/music/a/shawn-setaro/drake-not-like-us-lawsuit-appeal-oral-arguments" target="_blank" rel="noopener" aria-label="Complex’s report of December 4, 2026, on the appeal argument, opens in a new tab">Complex, Dec 4, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The judge didn&rsquo;t decide whether anything in the song is true or false. She decided listeners wouldn&rsquo;t take it as fact, so its truth never came up.</p>
+                        <p>Kendrick Lamar wasn&rsquo;t sued and isn&rsquo;t a party, and no court has looked into whether what Drake&rsquo;s own songs said about him is true. These pages don&rsquo;t quote the words of any song, on either side. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,24 +688,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Graham v. UMG Recordings, Inc., No. 1:25-cv-00399-JAV (S.D.N.Y.) &middot; No. 25-2758 (2d Cir.)</p>
+                <p class="foot-cite">Graham v. UMG Recordings, Inc., No. 1:25-cv-00399-JAV (S.D.N.Y. Oct. 9, 2025), appeal pending, No. 25-2758 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,24 +711,84 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was brought in federal court in Manhattan, mostly under New York law, and is on appeal.</p>
+
+                <p class="gloss-s">The courts</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-district-court">District court</dt><dd>A federal trial court. This one is the Southern District of New York, in Manhattan.</dd></div>
+                    <div><dt id="t-second-circuit">Second Circuit</dt><dd>The federal court of appeals for New York, Connecticut and Vermont. Its appeals are heard by panels of three judges.</dd></div>
+                    <div><dt id="t-panel">Panel</dt><dd>The three judges who hear and decide one appeal.</dd></div>
+                    <div><dt id="t-ny-top-court">New York&rsquo;s top court</dt><dd>The New York Court of Appeals, the last word on what New York law means. A federal court has to follow what it says about state law, and guess when it hasn&rsquo;t said anything.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-amended-complaint">Amended complaint</dt><dd>A second version of the complaint, which replaces the first. Drake filed his in April 2025, after UMG had already asked the judge to throw out the original.</dd></div>
+                    <div><dt id="t-opinion">Opinion and order</dt><dd>A judge&rsquo;s written decision, with the reasons for it. These pages call Judge Vargas&rsquo;s the ruling, because the case is about the other kind of opinion.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-amicus">Friend-of-the-court brief</dt><dd>A brief from somebody who isn&rsquo;t in the case but wants the court to hear a point. Lawyers call it an amicus brief. A judge can turn one away.</dd></div>
+                    <div><dt id="t-rule-11">Rule 11 letter</dt><dd>A warning from one side&rsquo;s lawyers to the other&rsquo;s that something in their papers is false or baseless, sent before asking the judge to punish them for it. It gives them 21 days to take it back.</dd></div>
+                    <div><dt id="t-declaration">Declaration</dt><dd>A written statement signed under penalty of perjury. It counts as evidence without the witness appearing in person.</dd></div>
+                    <div><dt id="t-sealed">Under seal</dt><dd>Filed with the court but kept from the public.</dd></div>
+                    <div><dt id="t-mediator">Mediator</dt><dd>A neutral person who helps two sides try to settle. A mediator can&rsquo;t force anybody to agree.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Gathering evidence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage where each side has to hand over documents and answer questions under oath.</dd></div>
+                    <div><dt id="t-stay">Stay</dt><dd>A pause. UMG asked for one on discovery.</dd></div>
+                    <div><dt id="t-subpoena">Subpoena</dt><dd>A court-backed order to turn over documents or testify, which can go to people who aren&rsquo;t in the case.</dd></div>
+                    <div><dt id="t-compel">Motion to compel</dt><dd>Asking the judge to make the other side hand something over.</dd></div>
+                    <div><dt id="t-information-and-belief">On information and belief</dt><dd>What a complaint says when the person suing believes something but doesn&rsquo;t know it firsthand. It&rsquo;s allowed, but there have to be some facts behind the belief.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that harms someone&rsquo;s reputation. Opinion can&rsquo;t be defamation.</dd></div>
+                    <div><dt id="t-statement-of-opinion">Statement of opinion</dt><dd>Something a reasonable listener would take as the speaker&rsquo;s view, not as a fact that could be proved true or false. New York&rsquo;s constitution protects it completely.</dd></div>
+                    <div><dt id="t-reasonable-listener">Reasonable listener</dt><dd>The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.</dd></div>
+                    <div><dt id="t-mixed-opinion">Mixed opinion</dt><dd>An opinion that hints the speaker knows damaging facts the audience doesn&rsquo;t. Unlike a plain opinion, it can be defamation.</dd></div>
+                    <div><dt id="t-republication">Republication</dt><dd>Putting the same statement out again to a new audience. It can count as a new wrong with its own lawsuit.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something while knowing it&rsquo;s false, or not caring if it is. A public figure has to prove it to win a defamation case.</dd></div>
+                    <div><dt id="t-public-figure">Public figure</dt><dd>Somebody famous enough that the law makes them prove more before they can win a defamation case. Drake says he is one.</dd></div>
+                    <div><dt id="t-consent">Consent</dt><dd>A defense: you can&rsquo;t sue somebody for doing what you invited them to do.</dd></div>
+                    <div><dt id="t-judicial-notice">Judicial notice</dt><dd>When a judge accepts something as existing without anyone having to prove it, because nobody can seriously dispute it, like the fact that a newspaper ran a story.</dd></div>
+                    <div><dt id="t-harassment">Harassment</dt><dd>Here, harassment in the second degree, New York Penal Law &sect; 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It&rsquo;s an offense the police enforce.</dd></div>
+                    <div><dt id="t-private-right-of-action">Private right of action</dt><dd>Permission in a law for ordinary people to sue under it. Without that, only the government can enforce it.</dd></div>
+                    <div><dt id="t-gbl-349">Consumer-protection law</dt><dd>New York General Business Law &sect; 349, which forbids deceptive business practices that harm consumers.</dd></div>
+                    <div><dt id="t-payola">Payola</dt><dd>Paying a radio station to play a song without telling listeners.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw a case out at the start, because even if everything the complaint says is true, it doesn&rsquo;t add up to a claim the law allows.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren&rsquo;t in real dispute.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The hearing where each side&rsquo;s lawyer argues to the judge or judges and answers their questions.</dd></div>
+                    <div><dt id="t-certify">Certifying a question</dt><dd>A federal court asking a state&rsquo;s highest court to answer a question of that state&rsquo;s law. Drake asked for it here, on harassment.</dd></div>
+                    <div><dt id="t-rehearing">Rehearing</dt><dd>Asking the same appeals court to look at its decision again, usually with all of its judges. It rarely says yes.</dd></div>
+                </dl>
+
+                <p class="gloss-s">On the rulings</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-allowed">Allowed</dt><dd>The court said yes to a request.</dd></div>
+                    <div><dt id="t-dismissed">Dismissed</dt><dd>Thrown out. The case, or that part of it, is over in this court.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-moot">Moot</dt><dd>No longer worth deciding, because something else already settled it.</dd></div>
+                    <div><dt id="t-sent-to-the-panel">Sent to the panel</dt><dd>Put off, so the judges who hear the whole appeal can decide it along with everything else.</dd></div>
+                    <div><dt id="t-argued">Argued</dt><dd>The judges have heard both sides and haven&rsquo;t decided.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

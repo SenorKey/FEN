@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Graham v. UMG, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Graham v. UMG, question by question: what Drake’s lawyers said, what UMG’s lawyers said, what Judge Vargas decided, what the appeals judges have in front of them now, and the arguments people still make outside court.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/graham-v-umg/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/graham-v-umg/argument/">
-    <meta property="og:title" content="Graham v. UMG, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="Graham v. UMG, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="Graham v. UMG, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Graham v. UMG, question by question: what Drake’s lawyers said, what UMG’s lawyers said, what Judge Vargas decided, what the appeals judges have in front of them now, and the arguments people still make outside court.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Graham v. UMG, the arguments &mdash; Case Chronicle</title>
+    <title>Graham v. UMG, the arguments — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="graham-v-umg">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,45 +89,36 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/graham-v-umg/">&larr;&nbsp; Graham v. UMG</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:25&#8209;cv&#8209;00399&#8209;JAV &nbsp;&middot;&nbsp; 2d&nbsp;Cir. &middot; No. 25&#8209;2758</p>
-                <h1 class="masthead-title">Graham <em>v.</em> UMG</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/graham-v-umg/">&larr;&nbsp; Graham v. UMG</a></p>
+                        <p class="eyebrow">S.D.N.Y. &middot; No. 1:25&#8209;cv&#8209;00399&#8209;JAV &nbsp;&middot;&nbsp; 2d&nbsp;Cir. &middot; No. 25&#8209;2758</p>
+                        <h1 class="masthead-title">Graham <em>v.</em> UMG</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/graham-v-umg/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/graham-v-umg/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/graham-v-umg/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/graham-v-umg/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/graham-v-umg/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/graham-v-umg/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/graham-v-umg/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/graham-v-umg/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
-
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
-
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             The ledger: each side's argument on every question, side by side
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +126,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Plaintiff: Aubrey Drake Graham</span>
-                        <span class="lk lk-d">Defendant: UMG Recordings, Inc.</span>
+                        <span class="lk lk-p">Drake</span>
+                        <span class="lk lk-d">UMG</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -155,16 +139,988 @@
                 </div>
 
                 <div class="ledger" id="ledger">
-                <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
-
-                    <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Plaintiff</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendant</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                    <div class="ledger-part" id="part-the-accusation">
+                        <p class="lp-k">The accusation</p>
+                        <h3 class="lp-h">Defamation, the claim the case is really about</h3>
+                        <p class="lp-n">Only a false statement of fact can be <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that harms someone’s reputation. Opinion can’t be defamation.">defamation</a>. So nearly everything here comes down to how a person hearing the song would take it.</p>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
-                </article>
+                    <article class="row" id="q1">
+                        <h4 class="row-q"><span class="row-n">1</span>Fact or opinion?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Fact. It says one specific, terrible thing about him, and millions of people took it at its word.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Opinion. It&rsquo;s an insult in a rap battle, and everybody knows what those are.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: opinion. &ldquo;[A] reasonable listener could not have concluded that &lsquo;Not Like Us&rsquo; was conveying objective facts about Drake.&rdquo; On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.58.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Drake’s brief against UMG’s motion, May 28, 2025, opens the document at page 1">Drake&rsquo;s opposition p. 1</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.58.0.pdf#page=14" target="_blank" rel="noopener" aria-label="Drake’s brief against UMG’s motion, May 28, 2025, opens the document at page 7">7&ndash;9</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=32" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 21">UMG brief p. 21</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=25" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 25">Ruling p. 25</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The song doesn&rsquo;t call him a bad rapper or a bad dad. It accuses him of one crime, over and over, and the cover marks his real house with sex-offender symbols. Most insults you can shrug off. This one, he says, got somebody shot at his door.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The words themselves, the cover, and the fact that the judge agreed the accusation is clear and could be checked.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=42" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 32">Drake&rsquo;s opening brief p. 32</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=45" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 35">35</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=51" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 41">41&ndash;43</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=13" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 13">Ruling p. 13</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>New York looks at three things: whether the words have a precise meaning, whether they can be proven true or false, and what the setting tells you. Drake won the first two.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The third one is the one that counts most. And courts have already said that calling someone a pedophile, in the middle of a feud, can be opinion.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=13" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 13">Ruling p. 13</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 16">16&ndash;17</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>A diss track is where you&rsquo;d expect to hear the worst thing somebody can think of. It&rsquo;s full of boasts, threats and name-calling, and it came at the end of two weeks of exactly that.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p><em>Rapaport v. Barstool Sports</em>, about another diss track, one that accused a man of abusing his ex-girlfriend. A judge called it opinion, and the same appeals court that has this case now agreed.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=31" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 20">UMG brief pp. 20&ndash;21</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=38" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 27">27</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=17" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 17">Ruling pp. 17&ndash;18</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 8">Jun 30, 2025 hearing p. 8</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Statements that sound like facts can count as opinion when people expect &ldquo;epithets, fiery rhetoric or hyperbole.&rdquo; A lawyer for UMG told the judge the old case that says so might as well have said &ldquo;statements in a rap battle.&rdquo;</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p><em>Rapaport</em> was decided after both sides had gathered evidence, not at the start. And that video called a man a barrel of curdled milk. This cover used a real photo of a real house.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=41" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 31">Drake&rsquo;s opening brief pp. 31&ndash;32</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=13" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 5">Drake reply p. 5</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Would an ordinary person hear it as a fact about Drake, or as Lamar&rsquo;s best shot at him?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">It names one crime, and you could look it up.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The setting</p>
+                                        <p class="arm-t">A song everybody knew.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The setting</p>
+                                        <p class="arm-t">A rap battle.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Nobody fact-checks a diss track, and nobody thinks they do.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> The appeals judges have it now.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q2">
+                        <h4 class="row-q"><span class="row-n">2</span>Who is the ordinary listener?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Somebody who heard this song and none of the others, like most of the people who heard it.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Somebody who knows there was a feud, because it was impossible to miss.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: the feud was famous too. The songs &ldquo;are in dialogue with one another&rdquo; and have to be heard together. On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=38" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 28">Drake&rsquo;s opening brief pp. 28&ndash;29</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=10" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 5">UMG&rsquo;s reply p. 5</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=20" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 20">Ruling pp. 20&ndash;21</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=194" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 3:14</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>By Drake&rsquo;s count, the next biggest song in the feud reached 4.1 percent of this one&rsquo;s audience. His lawyers picture kids at a school dance, parents driving a carpool, football fans. The judge, they say, pictured a &ldquo;rap superfan&rdquo; instead.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The streaming numbers in his complaint, and a 13-year-old at a bar mitzvah.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 19">Drake&rsquo;s opening brief p. 19</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=38" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 28">28</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=44" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 34">34</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=32" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 32">Jun 30, 2025 hearing pp. 32&ndash;33</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>When something goes out to the whole public, the test is how the public would take it, not a slice of it that knows more.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>You don&rsquo;t need to have heard every song to know what this one is. He also agreed that the judges can look at the others.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=39" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 28">UMG brief pp. 28&ndash;34</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=157" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 2:37</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The song itself tells you it&rsquo;s part of a fight. It names Drake, answers him and dares him to answer back. And the feud was all over the news that week, in the kind of papers people&rsquo;s parents read.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>About 150 mentions in The New York Times, and the coverage the judge listed from the BBC, Forbes, The Washington Post and The Wall Street Journal.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=10" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 3">UMG&rsquo;s motion p. 3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=16" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 5">UMG brief p. 5</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=39" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 28">28</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=21" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 21">Ruling p. 21</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A judge has to look at the whole setting, including what came before. In <em>Torain v. Liu</em>, a radio host was called a pedophile in the middle of a feud, and the appeals court let the judge use his own earlier remarks.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Knowing there&rsquo;s a feud isn&rsquo;t the same as knowing what&rsquo;s in it. In <em>Torain</em>, the radio host had put his own remarks in his complaint. Drake didn&rsquo;t.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=546" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 9:06</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=43" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 33">Drake&rsquo;s opening brief p. 33</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What does the average person already know when this song comes on?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">Next to nothing. It played at the Super Bowl.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The feud</p>
+                                        <p class="arm-t">News to them.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The feud</p>
+                                        <p class="arm-t">Front-page news.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Enough to know it&rsquo;s a fight.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> &ldquo;It would be crazy to just look at this song alone,&rdquo; one of the appeals judges said, but they haven&rsquo;t ruled.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q3">
+                        <h4 class="row-q"><span class="row-n">3</span>Does &ldquo;Taylor Made Freestyle&rdquo; count against him?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>No. Hardly anybody heard it, it was online for about a week, and it wasn&rsquo;t even his voice.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Yes. He dared Lamar to bring up the rumor, and Lamar did.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: it counts. She called Lamar&rsquo;s line a &ldquo;direct callback&rdquo; to it. On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=17" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 9">Drake reply p. 9</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=11" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 4">UMG&rsquo;s motion p. 4</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=14" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 7">7</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=19" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 19">Ruling p. 19</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You can&rsquo;t use a song the public didn&rsquo;t hear to decide what the public thought. Drake&rsquo;s lawyers also say the line doesn&rsquo;t mean what the judge thinks. They say it isn&rsquo;t Drake stating a fact about himself, and that it&rsquo;s about a podcast that had gone after him for dating women in their twenties.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The song had been pulled from streaming and isn&rsquo;t mentioned anywhere in his complaint.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 27">Drake&rsquo;s opening brief pp. 27&ndash;28</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=17" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 9">Drake reply pp. 9&ndash;11</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>At this stage, a judge is supposed to read anything unclear in favor of the person suing.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>When Judge Vargas asked his lawyer, in person, what else the line could mean, he didn&rsquo;t give her another reading. That&rsquo;s in her ruling.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=34" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 34">Jun 30, 2025 hearing pp. 34&ndash;35</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=28" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 28">Ruling p. 28</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The whole claim is that Lamar&rsquo;s accusation came out of nowhere and people believed it. It didn&rsquo;t come out of nowhere. Drake&rsquo;s own song told him to say it, days earlier.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The words of the two songs, side by side, and Drake&rsquo;s reply song, which shows he knew which rumors Lamar meant.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 1">UMG brief p. 1</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=39" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 28">28</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=19" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 19">Ruling p. 19</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=28" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 28">28</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Songs in a feud answer each other, so you read them together, the way you&rsquo;d read a letter and its reply.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Even if Drake asked for it, that only matters to somebody who heard him ask.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=39" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 29">Drake&rsquo;s opening brief pp. 29&ndash;30</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Can a song most people never heard change how they took the one they did?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">They can&rsquo;t have been thinking about it.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">His dare</p>
+                                        <p class="arm-t">Nobody heard it.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">His dare</p>
+                                        <p class="arm-t">It&rsquo;s on the record.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">It shows what the fight was about.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> It also gave the scholars at Yale their argument, further down.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q4">
+                        <h4 class="row-q"><span class="row-n">4</span>Could the judge look at things that weren&rsquo;t in his complaint?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>No. That&rsquo;s weighing evidence, and he never got to put in any of his own.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Yes. It&rsquo;s all public, and his own lawyer agreed to it.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: yes. She used the songs and the news coverage as proof that they exist, not that they&rsquo;re true. On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=30" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 20">Drake&rsquo;s opening brief pp. 20&ndash;27</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=57" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 46">UMG brief pp. 46&ndash;49</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 3">Ruling pp. 3&ndash;4</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>UMG handed the judge 17 exhibits along with a motion that&rsquo;s only supposed to be about his complaint. Once a judge leans on that kind of material, he says, she has to stop, let both sides gather evidence, and decide later.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The rule that turns a <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motion to dismiss</a> into a <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren’t in real dispute.">summary judgment</a> motion when outside evidence comes in. He says he&rsquo;d have answered with experts and surveys.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=19" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 9">Drake&rsquo;s opening brief p. 9</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=30" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 20">20&ndash;27</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Federal Rule 12(d).</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>At the hearing, his lawyer said the exhibits could be considered for the fact that they exist.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=39" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 39">Jun 30, 2025 hearing pp. 39&ndash;41</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 4">Ruling p. 4</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Nobody disputes what the songs say or that the newspapers wrote about them. A judge can take <a class="term" href="#t-judicial-notice" data-term="t-judicial-notice" title="Judicial notice: When a judge accepts something as existing without anyone having to prove it, because nobody can seriously dispute it, like the fact that a newspaper ran a story.">judicial notice</a> of things like that.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Drake&rsquo;s own complaint, which cites several of the same songs and articles, and what his lawyer said in court.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=57" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 46">UMG brief pp. 46&ndash;49</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=39" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 39">Jun 30, 2025 hearing pp. 39&ndash;41</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Courts look at the whole setting of a statement when they decide if it&rsquo;s opinion, and the setting is always outside the complaint to some extent.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Drake says there&rsquo;s a difference between noticing that a song exists and deciding what its listeners took from it.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 22">Drake&rsquo;s opening brief pp. 22&ndash;27</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Was she looking at the setting, or weighing evidence?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">She decided what a line in another song meant.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">17 exhibits</p>
+                                        <p class="arm-t">Evidence.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">17 exhibits</p>
+                                        <p class="arm-t">Background.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">She read what everybody agrees was said.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> Drake says this is the biggest mistake in the ruling.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q5">
+                        <h4 class="row-q"><span class="row-n">5</span>What about all the people who believed it?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>They&rsquo;re the proof. You don&rsquo;t have to guess how people took it. You can read what they wrote.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Some people will believe anything. That&rsquo;s not the test.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: it doesn&rsquo;t matter. Support for almost anything can be found online &ldquo;with little effort.&rdquo; On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 29">Amended complaint pp. 29&ndash;40</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=7" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 2">UMG&rsquo;s reply pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=24" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 24">Ruling pp. 24&ndash;25</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=605" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 10:05</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The complaint quotes page after page of comments from people who took it as the truth, plus a poll. Between August 2023 and May 2024, the share of people with a bad opinion of him went up 13 points.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Comments on YouTube, X and Instagram, and an Economist/YouGov poll.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 29">Amended complaint pp. 29&ndash;40</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=95" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 92">92</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1622" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 27:02</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The question is what a reasonable listener <em>could</em> have concluded. If plenty of ordinary people did, he says, then somebody reasonable could.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The song has been played billions of times. The complaint quotes a few dozen strangers, most of them under made-up names.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=54" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 43">UMG brief p. 43</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=7" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 2">UMG&rsquo;s reply pp. 2&ndash;3</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>No matter how plain an opinion is, somebody somewhere will take it literally. If that were enough, nothing would be opinion anymore.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p><em>Rapaport</em>, where the man suing pointed to online comments too and lost.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=7" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 2">UMG&rsquo;s reply pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=53" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 42">UMG brief pp. 42&ndash;45</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The <a class="term" href="#t-reasonable-listener" data-term="t-reasonable-listener" title="Reasonable listener: The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.">reasonable listener</a> isn&rsquo;t a real person and can&rsquo;t be found in a comment section. It&rsquo;s a legal standard, and judges apply it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Then what would prove it? If comments don&rsquo;t count, he says, he should at least have gotten to bring a survey.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 27">Drake&rsquo;s opening brief p. 27</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 7">Drake reply p. 7</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Do real reactions tell you what a reasonable one would be?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">Thousands of people said out loud that they believed it.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The comments</p>
+                                        <p class="arm-t">What people think.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The comments</p>
+                                        <p class="arm-t">What the internet says.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">You can find somebody online who believes anything.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> Judge Bianco worried about the same thing on appeal. If that&rsquo;s the test, he said, &ldquo;we&rsquo;re in a lot of trouble.&rdquo;</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q6">
+                        <h4 class="row-q"><span class="row-n">6</span>Is it a new statement every time it&rsquo;s played?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes. UMG took it to the Grammys and the Super Bowl, where people had no idea there&rsquo;d been a feud.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. It&rsquo;s the same recording. If it was opinion in May, it&rsquo;s opinion in February.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: no. The argument is &ldquo;logically incoherent.&rdquo; On appeal, one judge asked if the Super Bowl might be different.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=46" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 36">Drake&rsquo;s opening brief pp. 36&ndash;41</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=60" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 49">UMG brief pp. 49&ndash;55</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=22" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 22">Ruling p. 22</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1291" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 21:31</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>UMG released a video in July, cheered the song on at concerts and rallies, and let it play for 133.5 million Super Bowl viewers, all after Drake told the company what was happening to him. Each of those is a new crowd and a new decision.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p><em>Firth v. State</em>, which says putting something out again is a new wrong if it&rsquo;s meant for a new audience and reaches one.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=46" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 36">Drake&rsquo;s opening brief pp. 36&ndash;41</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-republication" data-term="t-republication" title="Republication: Putting the same statement out again to a new audience. It can count as a new wrong with its own lawsuit.">Republication</a> is its own claim in New York, and what the publisher knows at that moment is what matters.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>His lawyers barely made this argument in the first round. At the hearing, one of them blamed &ldquo;imprecise briefing on our part.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=37" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 37">Jun 30, 2025 hearing pp. 37&ndash;38</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=60" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 49">UMG brief pp. 49&ndash;51</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>A song doesn&rsquo;t turn into a news report because more people hear it. And the halftime show wasn&rsquo;t UMG&rsquo;s. Lamar performed it, on television, without the word Drake is suing over.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The judge&rsquo;s point that Lamar couldn&rsquo;t have known, when he put it out, that any of this would happen.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=60" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 49">UMG brief pp. 49&ndash;55</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=22" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 22">Ruling p. 22</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1338" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 22:18</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Speech is protected or it isn&rsquo;t. It can&rsquo;t lose its protection by becoming a hit.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The appeals court could say the setting has to be judged each time, and a halftime show isn&rsquo;t a rap battle.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1291" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 21:31</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=48" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 38">Drake&rsquo;s opening brief pp. 38&ndash;39</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">When a new crowd hears it somewhere new, do you ask the question again?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">They&rsquo;d never heard of the feud.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The Super Bowl</p>
+                                        <p class="arm-t">A new audience.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The Super Bowl</p>
+                                        <p class="arm-t">The same song.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Playing it louder doesn&rsquo;t change what it says.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> This is one of the few things the appeals judges sounded curious about.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q7">
+                        <h4 class="row-q"><span class="row-n">7</span>Did she make diss tracks untouchable?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes. By her logic you can say anything about anybody, as long as you rap it and swear.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. She looked at this song, in this feud. She never said &ldquo;always.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas said the kind of song is one clue and doesn&rsquo;t settle it. The appeals judges pushed UMG hard on this one.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=51" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 41">Drake&rsquo;s opening brief pp. 41&ndash;43</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=34" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 23">UMG brief pp. 23&ndash;24</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 15">Ruling p. 15</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=925" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 15:25</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>If swearing, threats and a beat are what make it opinion, then every diss track is safe forever, no matter how false or how dangerous. That&rsquo;s a &ldquo;defamation-free zone.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Her reasons, which he says would fit any song like this one.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=51" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 41">Drake&rsquo;s opening brief pp. 41&ndash;43</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=10" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 2">Drake reply p. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=24" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 16">16&ndash;17</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Courts are supposed to take these one at a time. A statement doesn&rsquo;t get a pass because of where it shows up.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Even Drake agrees that diss tracks &ldquo;may only be actionable infrequently.&rdquo; He has to show this is one of the rare ones.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=24" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 16">Drake reply pp. 16&ndash;17</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Drake &ldquo;blatantly mischaracterizes&rdquo; what she wrote. She went through the setting, the tone, the cover and the feud, which nobody has to do for an automatic rule.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Her line that the kind of publication isn&rsquo;t the whole answer, and UMG&rsquo;s own promise to the appeals court that it isn&rsquo;t asking for a special rule.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=34" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 23">UMG brief pp. 23&ndash;24</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 15">Ruling p. 15</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1156" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 19:16</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rap scholars go further. They say battles are a kind of verbal combat with its own rules, and everybody in the crowd knows it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Asked to name a rapper who could ever be sued over a diss track, UMG&rsquo;s lawyer couldn&rsquo;t come up with one &ldquo;off the top of my head.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=1124" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 18:44</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.66.0.pdf#page=13" target="_blank" rel="noopener" aria-label="The rap scholars’ brief in the Second Circuit, April 15, 2026, opens the document at page 7">Rap scholars&rsquo; brief pp. 7&ndash;11</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is there a diss track, somewhere, that you could sue over?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">If not this one, then none.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">Her ruling</p>
+                                        <p class="arm-t">A rule for all of them.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">Her ruling</p>
+                                        <p class="arm-t">A rule for this one.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Sure, if somebody people trust said it straight.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Undecided.</b> &ldquo;An accusation of pedophilia is pretty extreme,&rdquo; Judge P&eacute;rez said.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q8">
+                        <h4 class="row-q"><span class="row-n">8</span>Did the song hint that Lamar knew something?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes. He says he&rsquo;s heard things and could say more. That tells people there&rsquo;s proof.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. The rumors were already going around, and Drake&rsquo;s own song had just brought them up.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: no. Nobody reasonable would &ldquo;assume that Lamar uniquely had access to credible, provable facts.&rdquo; On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=54" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 44">Drake&rsquo;s opening brief pp. 44&ndash;47</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=48" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 37">UMG brief pp. 37&ndash;41</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=26" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 26">Ruling pp. 26&ndash;29</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Even an opinion can be <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that harms someone’s reputation. Opinion can’t be defamation.">defamation</a> if it hints at damaging facts the audience can&rsquo;t see. Lamar has been around Drake for years, and in the song he says there&rsquo;s more where that came from.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>A few lines in the song. His lawyers say the ruling fights with itself here, since it says those lines are both a real answer to a rumor and nothing but bluster.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=54" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 44">Drake&rsquo;s opening brief pp. 44&ndash;47</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=26" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 18">Drake reply pp. 18&ndash;21</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>New York lets you sue over a <a class="term" href="#t-mixed-opinion" data-term="t-mixed-opinion" title="Mixed opinion: An opinion that hints the speaker knows damaging facts the audience doesn’t. Unlike a plain opinion, it can be defamation.">mixed opinion</a> like that.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Drake used the same kind of line about Lamar. Both of them kept hinting at dark secrets.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 29">Ruling p. 29</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>In a rap battle, saying you&rsquo;ve got more dirt is part of the show. Nobody hears it and thinks the rapper has a file.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p><em>LaNasa v. Stiene</em>, a 2025 appeals decision that says people don&rsquo;t hear hidden facts in a setting where they expect wild insults.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=48" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 37">UMG brief pp. 37&ndash;41</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=27" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 27">Ruling p. 27</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>If the setting makes the words opinion, the same setting makes the hints opinion too.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge wrote that one of the lines might be read Drake&rsquo;s way &ldquo;standing alone.&rdquo; She decided the setting ruled it out.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=28" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 28">Ruling pp. 28&ndash;29</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">When he says there&rsquo;s more, do you believe there&rsquo;s more?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">He&rsquo;s an insider, and he says so.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The hint</p>
+                                        <p class="arm-t">A tip.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The hint</p>
+                                        <p class="arm-t">A taunt.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Every rapper in every feud says that.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> It came up only in passing on appeal.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q9">
+                        <h4 class="row-q"><span class="row-n">9</span>Did UMG know it was false?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes. UMG never even claims it&rsquo;s true. It knew him for 15 years, and he told it twice.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>He can&rsquo;t name one person at UMG who knew.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided. Judge Vargas told the lawyers she didn&rsquo;t need to hear about it, and her ruling doesn&rsquo;t get there.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=31" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 28">Amended complaint p. 28</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=102" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 99">99</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=26" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 19">UMG&rsquo;s motion p. 19</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=42" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 42">Jun 30, 2025 hearing p. 42</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>UMG was his label. It could have asked him. He denied it the very next day, his lawyers wrote in July and August, and UMG kept promoting the song anyway.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His letters to UMG, and what UMG and its chairman said when they were accused of something themselves. &ldquo;A single lie can destroy a reputation,&rdquo; Sir Lucian Grainge said in 2024.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=31" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 28">Amended complaint p. 28</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=92" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 89">89</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=98" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 95">95</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.58.0.pdf#page=27" target="_blank" rel="noopener" aria-label="Drake’s brief against UMG’s motion, May 28, 2025, opens the document at page 20">Drake&rsquo;s opposition pp. 20&ndash;21</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>He says he&rsquo;s a <a class="term" href="#t-public-figure" data-term="t-public-figure" title="Public figure: Somebody famous enough that the law makes them prove more before they can win a defamation case. Drake says he is one.">public figure</a>, so he has to prove <a class="term" href="#t-actual-malice" data-term="t-actual-malice" title="Actual malice: Saying something while knowing it’s false, or not caring if it is. A public figure has to prove it to win a defamation case.">actual malice</a>, that UMG knew or didn&rsquo;t care.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Being told something is false isn&rsquo;t the same as knowing it is. People who get accused of things deny them all the time.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 7">UMG&rsquo;s reply pp. 7&ndash;8</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>A big company doesn&rsquo;t &ldquo;know&rdquo; something. A person does. The complaint never says which one, and Grainge swore he hadn&rsquo;t heard the song before it came out.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What&rsquo;s missing from the complaint.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=26" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 19">UMG&rsquo;s motion p. 19</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.59.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s reply brief, June 11, 2025, opens the document at page 7">UMG&rsquo;s reply pp. 7&ndash;8</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.86.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Sir Lucian Grainge’s declaration of August 14, 2025, opens the document at page 2">Grainge declaration p. 2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The knowledge has to belong to whoever was responsible for putting it out.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>That&rsquo;s the kind of thing you find out from emails, and Drake never got the ones he was asking for.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.78.0.pdf" target="_blank" rel="noopener" aria-label="Drake’s letter of August 12, 2025, asking for Lucian Grainge’s files, opens the document">Drake letter on Grainge, Aug 12, 2025</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.58.0.pdf#page=27" target="_blank" rel="noopener" aria-label="Drake’s brief against UMG’s motion, May 28, 2025, opens the document at page 20">Drake&rsquo;s opposition pp. 20&ndash;21</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Who at UMG would have had to know?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">The company, after two letters from his lawyers.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">His letters</p>
+                                        <p class="arm-t">Fair warning.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">His letters</p>
+                                        <p class="arm-t">One side&rsquo;s word.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Somebody with a name.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Not reached.</b> If the appeals court sends the case back, this comes next.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q10">
+                        <h4 class="row-q"><span class="row-n">10</span>Did he agree to it?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>No. Asking for a comeback isn&rsquo;t asking to be called a pedophile all over the world.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Yes. He dared Lamar to say it. A boxer can&rsquo;t sue because he got hit.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided. UMG itself didn&rsquo;t argue it. A free-speech institute and a law professor did, and Judge Bianco asked Drake&rsquo;s lawyer about something close to it.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=18" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 10">Drake reply p. 10</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 2">Yale brief pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=643" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording, 10:43</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=687" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">11:27</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>It&rsquo;s an &ldquo;imaginative&rdquo; argument, his lawyers say, and it&rsquo;s too late to raise it. It would also stretch any dare to cover whatever a record company did with the answer for the next year.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The fact that UMG never made this argument in either court.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=18" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 10">Drake reply p. 10</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>An appeals court usually won&rsquo;t decide a case on something only an outsider brought up.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>If he did ask for it, it hurts him either way, because it also shows how the crowd would have heard the answer.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=14" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 5">Yale brief pp. 5&ndash;6</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=26" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 17">17&ndash;19</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>This side isn&rsquo;t UMG&rsquo;s. It comes from a free-speech institute at Yale Law School and a law professor in Florida. Even if the song stated a fact, they say, Drake can&rsquo;t sue over something he told Lamar to say.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>&ldquo;Taylor Made Freestyle,&rdquo; and old cases about people who asked for the insult they got.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 2">Yale brief pp. 2&ndash;6</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=16" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 7">Yale brief pp. 7&ndash;8</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=31" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 22">22&ndash;24</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-consent" data-term="t-consent" title="Consent: A defense: you can’t sue somebody for doing what you invited them to do.">Consent</a> is &ldquo;a complete defense&rdquo; to defamation. They call it a narrower way to rule for UMG, one that doesn&rsquo;t need a big rule about rap.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Their own brief admits it&rsquo;s the kind of defense that often needs evidence first, and there isn&rsquo;t any yet.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=35" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 26">Yale brief p. 26</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">How much did he sign up for when he got in the ring?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">A reply. Not the Super Bowl.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">His dare</p>
+                                        <p class="arm-t">Trash talk.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">His dare</p>
+                                        <p class="arm-t">Permission.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">Exactly what he asked for.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Not reached.</b> The appeals judges could use it, or leave it alone.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-the-other-two-claims">
+                        <p class="lp-k">The other two claims</p>
+                        <h3 class="lp-h">Harassment, and the bots</h3>
+                    </div>
+
+                    <article class="row" id="q11">
+                        <h4 class="row-q"><span class="row-n">11</span>Can you sue somebody in New York for harassment?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes. Plenty of judges have allowed it, and somebody got shot.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. It&rsquo;s a crime, and the police handle crimes.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: no. On appeal, along with Drake&rsquo;s request to ask New York&rsquo;s top court.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=57" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 47">Drake&rsquo;s opening brief pp. 47&ndash;51</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=66" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 55">UMG brief pp. 55&ndash;62</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 29">Ruling pp. 29&ndash;33</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The law against <a class="term" href="#t-harassment" data-term="t-harassment" title="Harassment: Here, harassment in the second degree, New York Penal Law § 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It’s an offense the police enforce.">harassment</a> is there to protect people, and he&rsquo;s a person who needed protecting. UMG kept going after a shooting, two break-ins and a letter telling it to stop.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Older New York cases that let people sue, going back to Jacqueline Onassis and the photographer who wouldn&rsquo;t leave her alone. He counts 12 decisions his way and 14 against.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=57" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 47">Drake&rsquo;s opening brief pp. 47&ndash;51</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.39.0.pdf#page=6" target="_blank" rel="noopener" aria-label="Drake’s reply on asking New York’s top court, February 9, 2026, opens the document at page 1">Drake reply on certification p. 1</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.39.0.pdf#page=9" target="_blank" rel="noopener" aria-label="Drake’s reply on asking New York’s top court, February 9, 2026, opens the document at page 4">4</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A criminal law can carry a <a class="term" href="#t-private-right-of-action" data-term="t-private-right-of-action" title="Private right of action: Permission in a law for ordinary people to sue under it. Without that, only the government can enforce it.">private right of action</a> when that fits what lawmakers were after. If it&rsquo;s a close call, New York&rsquo;s top court should make it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Judge Vargas found that the newer cases on his side don&rsquo;t mention the decision that set today&rsquo;s test, <em>Hammer v. American Kennel Club</em>.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=32" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 32">Ruling p. 32</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Lawmakers wrote a criminal law and left it to the police. Every New York appeals court that has looked at suing under it has said no.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Four appeals court rulings, from 1991 to 2015.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=66" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 55">UMG brief pp. 55&ndash;62</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.38.0.pdf#page=15" target="_blank" rel="noopener" aria-label="UMG’s opposition to asking New York’s top court, February 2, 2026, opens the document at page 8">UMG on certification pp. 8&ndash;9</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><em>Hammer</em> says judges shouldn&rsquo;t invent a right to sue that lawmakers left out. UMG also says releasing a song is speech, and that it had an ordinary business reason to do it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Drake says three of those four rulings don&rsquo;t even mention this law, and the fourth spends one sentence on it.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.39.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Drake’s reply on asking New York’s top court, February 9, 2026, opens the document at page 3">Drake reply on certification pp. 3&ndash;4</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did New York mean for people to sue over this, or only to call the police?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">The law protects the person being harassed.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The silence in the law</p>
+                                        <p class="arm-t">Left for the courts.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The silence in the law</p>
+                                        <p class="arm-t">Left out on purpose.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">If lawmakers had wanted lawsuits, they&rsquo;d have said so.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> Nobody asked about it at the argument.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q12">
+                        <h4 class="row-q"><span class="row-n">12</span>Did UMG use bots and payoffs to make it a hit?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>Yes, secretly, and it fooled the public.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. It&rsquo;s rumor, and nobody has pointed to one customer who got hurt.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: he didn&rsquo;t show enough, and it isn&rsquo;t what this law is for. She didn&rsquo;t decide if it happened. On appeal.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=61" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 51">Drake&rsquo;s opening brief pp. 51&ndash;59</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=73" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 62">UMG brief pp. 62&ndash;69</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=33" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 33">Ruling pp. 33&ndash;38</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Streams lead to more streams. If UMG paid for fake ones, or paid radio stations and influencers without saying so, then people were tricked about what&rsquo;s popular, and Drake&rsquo;s own music lost plays and money.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Posts from people who say they saw it, &ldquo;confidential sources,&rdquo; a podcast he says was paid, and UMG&rsquo;s $12 million <a class="term" href="#t-payola" data-term="t-payola" title="Payola: Paying a radio station to play a song without telling listeners.">payola</a> settlement with New York in 2006.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=77" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 74">Amended complaint pp. 74&ndash;82</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=106" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 103">103</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=63" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 53">Drake&rsquo;s opening brief pp. 53&ndash;58</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The <a class="term" href="#t-gbl-349" data-term="t-gbl-349" title="Consumer-protection law: New York General Business Law § 349, which forbids deceptive business practices that harm consumers.">consumer-protection law</a> doesn&rsquo;t need somebody to have bought something. Being tricked is the harm.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The most specific part of the first version, 30 million fake streams, had to be taken out after UMG said it was false. Spotify said it found no sign of bots.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 9">Apr 2, 2025 hearing p. 9</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=77" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 66">UMG brief p. 66</a> &middot; <a class="cite-doc" href="https://www.musicbusinessworldwide.com/spotify-fires-back-at-drake-streaming-platform-says-it-has-no-economic-incentive-for-users-to-stream-not-like-us-over-any-of-drakes-tracks/" target="_blank" rel="noopener" aria-label="Music Business Worldwide’s report of December 20, 2024, on Spotify’s answer, opens in a new tab">Music Business Worldwide, Dec 20, 2024</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Almost all of it is said &ldquo;<a class="term" href="#t-information-and-belief" data-term="t-information-and-belief" title="On information and belief: What a complaint says when the person suing believes something but doesn’t know it firsthand. It’s allowed, but there have to be some facts behind the belief.">on information and belief</a>,&rdquo; which here means people online said so. And if the song looked more popular than it was, who paid more for anything because of that?</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What the complaint leaves out. His own lawyer agreed that by his theory every artist on Spotify could sue.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=73" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 62">UMG brief pp. 62&ndash;69</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=48" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 48">Jun 30, 2025 hearing p. 48</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The law is for customers. A business can use it against a competitor only if customers were hurt too.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>If there were secret payments, UMG would be the only one with the records.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=63" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 53">Drake&rsquo;s opening brief pp. 53&ndash;54</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=36" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 36">Ruling p. 36</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is there enough here to make UMG open its books?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">The proof is sitting in UMG&rsquo;s files.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">The posts</p>
+                                        <p class="arm-t">A place to start.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">The posts</p>
+                                        <p class="arm-t">Gossip.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">You can&rsquo;t sue first and look for the reason later.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For UMG.</b> Nobody asked about this one at the argument either.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-when-the-evidence-comes-in">
+                        <p class="lp-k">When the evidence comes in</p>
+                        <h3 class="lp-h">The first fight, before anybody got to the song</h3>
+                    </div>
+
+                    <article class="row" id="q13">
+                        <h4 class="row-q"><span class="row-n">13</span>Should the evidence have waited?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake</p><p>No. That&rsquo;s how lawsuits work, and there were only 18 requests.</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>Yes. If the case was going to be thrown out anyway, nobody should have to open their files for it.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Vargas: it goes ahead. A pause is &ldquo;the exception and not the rule.&rdquo; Six months later the ruling ended it.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.29.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Drake’s letter of March 20, 2025, against a pause, opens the document at page 1">Drake letter, Mar 20, 2025 pp. 1&ndash;4</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.27.0.pdf#page=1" target="_blank" rel="noopener" aria-label="UMG’s letter of March 18, 2025, asking to pause discovery, opens the document at page 1">UMG letter, Mar 18, 2025 pp. 1&ndash;4</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=18" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 18">Apr 2, 2025 hearing pp. 18&ndash;19</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Drake</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;UMG is not a newspaper,&rdquo; his lawyer said. It sells music for money, and answering questions about how it sold this song wouldn&rsquo;t scare anybody out of speaking.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>How small the first round was. Sixteen of the 18 requests covered a single year.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 11">Apr 2, 2025 hearing pp. 11&ndash;12</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Whoever wants a <a class="term" href="#t-stay" data-term="t-stay" title="Stay: A pause. UMG asked for one on discovery.">stay</a> has to show a good reason for it, and a pending <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motion to dismiss</a> isn&rsquo;t one by itself.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>One request asked for every document about any marketing money ever spent on Lamar.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 5">Apr 2, 2025 hearing p. 5</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">UMG</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Speech cases are different. Getting dragged through somebody&rsquo;s evidence requests is a punishment by itself, which is why judges try to settle these cases early.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The kind of thing Drake wanted, like Lamar&rsquo;s contract and what Interscope&rsquo;s bosses get paid.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 5">Apr 2, 2025 hearing pp. 5&ndash;6</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.27.0.pdf#page=2" target="_blank" rel="noopener" aria-label="UMG’s letter of March 18, 2025, asking to pause discovery, opens the document at page 2">UMG letter, Mar 18, 2025 pp. 2&ndash;4</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Other judges in the same courthouse have paused defamation cases for this reason.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It ended up mattering less than either side thought. UMG handed over close to 3,500 documents, but the big fights were never decided.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.85.0.pdf#page=1" target="_blank" rel="noopener" aria-label="UMG’s letter of August 14, 2025, against searching Lucian Grainge’s files, opens the document at page 1">UMG letter on Grainge, Aug 14, 2025 p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=38" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 38">Ruling p. 38</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is this case different enough to stop the clock?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Drake</span>
+                                <p class="cn-t">It&rsquo;s one person suing one company.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">18 requests</p>
+                                        <p class="arm-t">Ordinary.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">18 requests</p>
+                                        <p class="arm-t">A fishing trip.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">UMG</span>
+                                <p class="cn-t">It&rsquo;s about speech, so be careful.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For Drake.</b> It&rsquo;s the one big ruling that has gone his way.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-outside-court">
+                        <p class="lp-k">Outside court</p>
+                        <h3 class="lp-h">What people argue about that the judges haven&rsquo;t been asked</h3>
+                    </div>
+
+                    <article class="row row-off" id="q14">
+                        <p class="row-label">Argued outside court too</p>
+                        <h4 class="row-q"><span class="row-n">14</span>Was throwing it out this early the right call?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">A law professor and a First Amendment lawyer</p><p>Maybe not. Benjamin Zipursky of Fordham told Billboard there&rsquo;s a good argument that the word wasn&rsquo;t meant as a metaphor. Marina Bogorad said letting songs off the hook &ldquo;as a matter of law is quite a holding.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">The head of a free-speech center</p><p>Yes. Roy Gutterman of Syracuse told Billboard that making anybody pay for a diss track &ldquo;seemed contrary to basic defamation law from the beginning.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>Zipursky also called the ruling &ldquo;artful.&rdquo; Bogorad said the judge might have waited for evidence about how listeners really took the song. The appeals court will decide this one.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.billboard.com/pro/drake-lawsuit-kendrick-lamar-not-like-us-appeal-analysis/" target="_blank" rel="noopener" aria-label="Billboard’s November 2025 report on experts who saw a closer case, opens in a new tab">Billboard, Nov 2025</a> &middot; <a class="cite-doc" href="https://www.billboard.com/pro/why-drake-lost-lawsuit-kendrick-lamar-not-like-us-experts/" target="_blank" rel="noopener" aria-label="Billboard’s October 2025 report on why experts expected the dismissal, opens in a new tab">Billboard, Oct 2025</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q15">
+                        <p class="row-label">Not part of this case</p>
+                        <h4 class="row-q"><span class="row-n">15</span>Should rap lyrics be treated as fact in criminal trials?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Fani Willis, the prosecutor in Atlanta</p><p>Yes, if they sound like a confession. &ldquo;I think if you decide to admit your crimes over a beat, I&rsquo;m going to use it,&rdquo; she told reporters in 2022.</p></div>
+                            <div class="side side-d"><p class="side-tag">The people behind &ldquo;Protect Black Art&rdquo;</p><p>No. Their petition says rap artists are storytellers who make up characters, and that treating their lyrics as confessions punishes Black artists for making art.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>UMG says Drake signed that petition in 2022, and has been using it against him since the case began. His lawyers say what he thinks about criminal trials has nothing to do with this case. They also point out that courts do let lyrics in, so somebody must think they can be facts.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.nbcnews.com/news/nbcblk/georgia-da-fani-willis-says-rap-lyrics-will-continue-used-criminal-cas-rcna45680" target="_blank" rel="noopener" aria-label="NBC News’s report of August 30, 2022, on District Attorney Fani Willis and rap lyrics, opens in a new tab">NBC News, Aug 30, 2022</a> &middot; <a class="cite-doc" href="https://www.change.org/p/art-on-trial-protect-black-art" target="_blank" rel="noopener" aria-label="The Art on Trial: Protect Black Art petition, opens in a new tab">Protect Black Art petition</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.43.0.pdf#page=9" target="_blank" rel="noopener" aria-label="UMG’s brief for throwing out the amended complaint, May 7, 2025, opens the document at page 2">UMG&rsquo;s motion pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=53" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 43">Drake&rsquo;s opening brief p. 43</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q16">
+                        <p class="row-label">Argued in court, and still argued about</p>
+                        <h4 class="row-q"><span class="row-n">16</span>Should a record company answer for what its artists say?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake&rsquo;s lawyers</p><p>Yes, when it knows better. They say he&rsquo;s &ldquo;holding the largest music conglomerate in the world accountable for its actions.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">UMG</p><p>No. It says Drake used UMG his whole career to say outrageous things about other artists, and now wants to use the courts &ldquo;to silence an artist&rsquo;s creative expression.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>The law does treat a publisher as responsible for what it publishes. Judge Vargas never had to say how far that goes for a record label, because she found there was nothing here to be responsible for.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.chron.com/culture/music/article/drake-texas-not-like-us-trial-lawsuit-20280802.php" target="_blank" rel="noopener" aria-label="The Houston Chronicle’s report of April 17, 2025, on the end of the Texas petition, opens in a new tab">Houston Chronicle, Apr 17, 2025</a> &middot; <a class="cite-doc" href="https://www.xxlmag.com/drake-unlikely-prove-defamation-umg-legal-experts/" target="_blank" rel="noopener" aria-label="XXL’s January 2025 report, with UMG’s statement on the lawsuit, opens in a new tab">XXL, Jan 2025</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=25" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 25">Ruling p. 25</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q17">
+                        <p class="row-label">Never proven, and never decided</p>
+                        <h4 class="row-q"><span class="row-n">17</span>Did bots make it a hit?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Drake&rsquo;s first filing, in 2024</p><p>Yes. It said UMG paid people to use bots and gave Spotify a 30 percent discount to push the song.</p></div>
+                            <div class="side side-d"><p class="side-tag">Spotify and UMG</p><p>No. Spotify said there was no discount and that it &ldquo;found no evidence to substantiate&rdquo; the bots. UMG said &ldquo;fans choose the music they want to hear.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>Drake withdrew that filing, and later took out the claim about 30 million fake streams. No court has looked at the evidence either way.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.npr.org/2024/11/26/nx-s1-5206303/drake-kendrick-lamar-umg-spotify" target="_blank" rel="noopener" aria-label="NPR’s report of November 26, 2024, on Drake’s petition in New York, opens in a new tab">NPR, Nov 26, 2024</a> &middot; <a class="cite-doc" href="https://www.musicbusinessworldwide.com/spotify-fires-back-at-drake-streaming-platform-says-it-has-no-economic-incentive-for-users-to-stream-not-like-us-over-any-of-drakes-tracks/" target="_blank" rel="noopener" aria-label="Music Business Worldwide’s report of December 20, 2024, on Spotify’s answer, opens in a new tab">Music Business Worldwide, Dec 20, 2024</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.36.0.pdf#page=9" target="_blank" rel="noopener" aria-label="The transcript of the April 2, 2025 hearing, opens the document at page 9">Apr 2, 2025 hearing p. 9</a> &middot; <a class="cite-doc" href="https://www.digitalmusicnews.com/wp-content/uploads/2025/01/drake-v-umg-spotify-161023-2024-withdraw-jan-2025.pdf" target="_blank" rel="noopener" aria-label="The notice ending the New York petition, January 14, 2025, opens the document">Withdrawal notice</a></p>
+                    </article>
                 </div>
 
                 <div class="sect-nav">
@@ -178,13 +1134,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -193,25 +1143,29 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court papers: Drake&rsquo;s <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> and the <a class="term" href="#t-amended-complaint" data-term="t-amended-complaint" title="Amended complaint: A second version of the complaint, which replaces the first. Drake filed his in April 2025, after UMG had already asked the judge to throw out the original.">amended complaint</a> that replaced it, both sides&rsquo; <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a>, the transcripts of two hearings before Judge Jeannette Vargas, her <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion and order: A judge’s written decision, with the reasons for it. These pages call Judge Vargas’s the ruling, because the case is about the other kind of opinion.">opinion and order</a> of October 9, 2025, the papers on appeal, and the recording of the December 4, 2026 argument.</p>
+                        <p>The court doesn&rsquo;t publish a transcript of that argument. Every quotation from it here was taken down from the recording by computer, twice, and the two had to match. Each one links to the second it starts, so you can check it by ear.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 1">Ruling p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.41.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Drake’s amended complaint, April 16, 2025, opens the document at page 1">Amended complaint p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.64.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the June 30, 2025 hearing, opens the document at page 1">Jun 30, 2025 hearing p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 1">Drake&rsquo;s opening brief p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 1">UMG brief p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.71.0.pdf#page=9" target="_blank" rel="noopener" aria-label="Drake’s reply brief in the Second Circuit, April 20, 2026, opens the document at page 1">Drake reply p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/mp3/2026/12/04/graham_v._umg_recordings_inc._cl.mp3#t=21" target="_blank" rel="noopener" aria-label="the recording of the December 4, 2026 argument, starts at that moment">Argument recording</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the district court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of October 9, 2025, and the appeals court&rsquo;s notice of the hearing. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf" target="_blank" rel="noopener" aria-label="Graham v. UMG Recordings, the opinion and order of October 9, 2025, opens as a PDF">ECF No. 96</a></p>
+                        <h3>Why the judge dismissed it</h3>
+                        <p>Only a false statement of fact can be defamation. So on UMG&rsquo;s <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motion to dismiss</a>, the question was whether a <a class="term" href="#t-reasonable-listener" data-term="t-reasonable-listener" title="Reasonable listener: The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.">reasonable listener</a> would hear &ldquo;Not Like Us&rdquo; as saying, as a fact, that Drake is a pedophile. Judge Vargas held that no reasonable listener would. The accusation came in a heated rap battle, she wrote, with incendiary language and offensive accusations from both men, which made it a <a class="term" href="#t-statement-of-opinion" data-term="t-statement-of-opinion" title="Statement of opinion: Something a reasonable listener would take as the speaker’s view, not as a fact that could be proved true or false. New York’s constitution protects it completely.">statement of opinion</a>. Online commenters who took it literally didn&rsquo;t change that, and the song&rsquo;s cover art and video were opinion too.</p>
+                        <p>She also held that New York doesn&rsquo;t let a person sue for <a class="term" href="#t-harassment" data-term="t-harassment" title="Harassment: Here, harassment in the second degree, New York Penal Law § 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It’s an offense the police enforce.">harassment</a>, and that Drake hadn&rsquo;t shown the harm to consumers the <a class="term" href="#t-gbl-349" data-term="t-gbl-349" title="Consumer-protection law: New York General Business Law § 349, which forbids deceptive business practices that harm consumers.">consumer-protection law</a> needs. She closed the case.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 11">Ruling p. 11</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=25" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 25">25&ndash;26</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 29">29</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.635046/gov.uscourts.nysd.635046.96.0.pdf#page=33" target="_blank" rel="noopener" aria-label="Judge Vargas’s ruling of October 9, 2025, opens the document at page 33">33&ndash;38</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The appeal</h3>
+                        <p>Drake says the judge decided too early: that she leaned on material outside his complaint, weighed evidence, and drew conclusions against him that could only come after he&rsquo;d had a chance to gather evidence, at <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren’t in real dispute.">summary judgment</a> at the least. UMG says she applied settled New York law. Two groups of scholars filed <a class="term" href="#t-amicus" data-term="t-amicus" title="Friend-of-the-court brief: A brief from somebody who isn’t in the case but wants the court to hear a point. Lawyers call it an amicus brief. A judge can turn one away.">briefs</a> on UMG&rsquo;s side, and one of them says Drake can&rsquo;t sue over an insult he asked for. Drake also asked the court to <a class="term" href="#t-certify" data-term="t-certify" title="Certifying a question: A federal court asking a state’s highest court to answer a question of that state’s law. Drake asked for it here, on harassment.">certify</a> the harassment question to <a class="term" href="#t-ny-top-court" data-term="t-ny-top-court" title="New York’s top court: The New York Court of Appeals, the last word on what New York law means. A federal court has to follow what it says about state law, and guess when it hasn’t said anything.">New York&rsquo;s top court</a>, and that request went to the judges hearing the appeal.</p>
+                        <p>The <a class="term" href="#t-panel" data-term="t-panel" title="Panel: The three judges who hear and decide one appeal.">panel</a> is Joseph Bianco, Michael Park and Myrna P&eacute;rez. Bianco and P&eacute;rez heard <a class="term" href="#t-oral-argument" data-term="t-oral-argument" title="Oral argument: The hearing where each side’s lawyer argues to the judge or judges and answers their questions.">oral argument</a> in person on December 4, 2026. Complex, which was there, reported that Park would listen to the recording. They haven&rsquo;t ruled.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=11" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 1">Drake&rsquo;s opening brief p. 1</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.35.0.pdf#page=29" target="_blank" rel="noopener" aria-label="Drake’s opening brief in the Second Circuit, January 21, 2026, opens the document at page 19">19&ndash;20</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=12" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 1">UMG brief pp. 1&ndash;2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.42.0.pdf#page=24" target="_blank" rel="noopener" aria-label="UMG’s brief in the Second Circuit, March 30, 2026, opens the document at page 13">13</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.79.0.pdf#page=11" target="_blank" rel="noopener" aria-label="The brief of Yale’s Floyd Abrams Institute and Professor Lyrissa Lidsky, May 6, 2026, opens the document at page 2">Yale brief pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21/gov.uscourts.ca2.299e2839-063e-4b10-bcdb-f54b22dfed21.90.0.pdf" target="_blank" rel="noopener" aria-label="The Second Circuit’s notice of the hearing on December 4, 2026, opens the document">Notice of hearing</a> &middot; <a class="cite-doc" href="https://www.complex.com/music/a/shawn-setaro/drake-not-like-us-lawsuit-appeal-oral-arguments" target="_blank" rel="noopener" aria-label="Complex’s report of December 4, 2026, on the appeal argument, opens in a new tab">Complex, Dec 4, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. The judge didn&rsquo;t decide whether anything in the song is true or false. She decided listeners wouldn&rsquo;t take it as fact, so its truth never came up.</p>
+                        <p>Kendrick Lamar wasn&rsquo;t sued and isn&rsquo;t a party, and no court has looked into whether what Drake&rsquo;s own songs said about him is true. These pages don&rsquo;t quote the words of any song, on either side. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,24 +1226,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Graham v. UMG Recordings, Inc., No. 1:25-cv-00399-JAV (S.D.N.Y.) &middot; No. 25-2758 (2d Cir.)</p>
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">Graham v. UMG Recordings, Inc., No. 1:25-cv-00399-JAV (S.D.N.Y. Oct. 9, 2025), appeal pending, No. 25-2758 (2d Cir.)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,24 +1249,84 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was brought in federal court in Manhattan, mostly under New York law, and is on appeal.</p>
+
+                <p class="gloss-s">The courts</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-district-court">District court</dt><dd>A federal trial court. This one is the Southern District of New York, in Manhattan.</dd></div>
+                    <div><dt id="t-second-circuit">Second Circuit</dt><dd>The federal court of appeals for New York, Connecticut and Vermont. Its appeals are heard by panels of three judges.</dd></div>
+                    <div><dt id="t-panel">Panel</dt><dd>The three judges who hear and decide one appeal.</dd></div>
+                    <div><dt id="t-ny-top-court">New York&rsquo;s top court</dt><dd>The New York Court of Appeals, the last word on what New York law means. A federal court has to follow what it says about state law, and guess when it hasn&rsquo;t said anything.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-amended-complaint">Amended complaint</dt><dd>A second version of the complaint, which replaces the first. Drake filed his in April 2025, after UMG had already asked the judge to throw out the original.</dd></div>
+                    <div><dt id="t-opinion">Opinion and order</dt><dd>A judge&rsquo;s written decision, with the reasons for it. These pages call Judge Vargas&rsquo;s the ruling, because the case is about the other kind of opinion.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-amicus">Friend-of-the-court brief</dt><dd>A brief from somebody who isn&rsquo;t in the case but wants the court to hear a point. Lawyers call it an amicus brief. A judge can turn one away.</dd></div>
+                    <div><dt id="t-rule-11">Rule 11 letter</dt><dd>A warning from one side&rsquo;s lawyers to the other&rsquo;s that something in their papers is false or baseless, sent before asking the judge to punish them for it. It gives them 21 days to take it back.</dd></div>
+                    <div><dt id="t-declaration">Declaration</dt><dd>A written statement signed under penalty of perjury. It counts as evidence without the witness appearing in person.</dd></div>
+                    <div><dt id="t-sealed">Under seal</dt><dd>Filed with the court but kept from the public.</dd></div>
+                    <div><dt id="t-mediator">Mediator</dt><dd>A neutral person who helps two sides try to settle. A mediator can&rsquo;t force anybody to agree.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Gathering evidence</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage where each side has to hand over documents and answer questions under oath.</dd></div>
+                    <div><dt id="t-stay">Stay</dt><dd>A pause. UMG asked for one on discovery.</dd></div>
+                    <div><dt id="t-subpoena">Subpoena</dt><dd>A court-backed order to turn over documents or testify, which can go to people who aren&rsquo;t in the case.</dd></div>
+                    <div><dt id="t-compel">Motion to compel</dt><dd>Asking the judge to make the other side hand something over.</dd></div>
+                    <div><dt id="t-information-and-belief">On information and belief</dt><dd>What a complaint says when the person suing believes something but doesn&rsquo;t know it firsthand. It&rsquo;s allowed, but there have to be some facts behind the belief.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that harms someone&rsquo;s reputation. Opinion can&rsquo;t be defamation.</dd></div>
+                    <div><dt id="t-statement-of-opinion">Statement of opinion</dt><dd>Something a reasonable listener would take as the speaker&rsquo;s view, not as a fact that could be proved true or false. New York&rsquo;s constitution protects it completely.</dd></div>
+                    <div><dt id="t-reasonable-listener">Reasonable listener</dt><dd>The ordinary person a judge imagines hearing the words. Not a superfan, not somebody determined to believe the worst, and not a count of what actual people thought.</dd></div>
+                    <div><dt id="t-mixed-opinion">Mixed opinion</dt><dd>An opinion that hints the speaker knows damaging facts the audience doesn&rsquo;t. Unlike a plain opinion, it can be defamation.</dd></div>
+                    <div><dt id="t-republication">Republication</dt><dd>Putting the same statement out again to a new audience. It can count as a new wrong with its own lawsuit.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something while knowing it&rsquo;s false, or not caring if it is. A public figure has to prove it to win a defamation case.</dd></div>
+                    <div><dt id="t-public-figure">Public figure</dt><dd>Somebody famous enough that the law makes them prove more before they can win a defamation case. Drake says he is one.</dd></div>
+                    <div><dt id="t-consent">Consent</dt><dd>A defense: you can&rsquo;t sue somebody for doing what you invited them to do.</dd></div>
+                    <div><dt id="t-judicial-notice">Judicial notice</dt><dd>When a judge accepts something as existing without anyone having to prove it, because nobody can seriously dispute it, like the fact that a newspaper ran a story.</dd></div>
+                    <div><dt id="t-harassment">Harassment</dt><dd>Here, harassment in the second degree, New York Penal Law &sect; 240.26: doing things over and over that alarm or seriously annoy somebody, on purpose and for no legitimate reason. It&rsquo;s an offense the police enforce.</dd></div>
+                    <div><dt id="t-private-right-of-action">Private right of action</dt><dd>Permission in a law for ordinary people to sue under it. Without that, only the government can enforce it.</dd></div>
+                    <div><dt id="t-gbl-349">Consumer-protection law</dt><dd>New York General Business Law &sect; 349, which forbids deceptive business practices that harm consumers.</dd></div>
+                    <div><dt id="t-payola">Payola</dt><dd>Paying a radio station to play a song without telling listeners.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw a case out at the start, because even if everything the complaint says is true, it doesn&rsquo;t add up to a claim the law allows.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren&rsquo;t in real dispute.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The hearing where each side&rsquo;s lawyer argues to the judge or judges and answers their questions.</dd></div>
+                    <div><dt id="t-certify">Certifying a question</dt><dd>A federal court asking a state&rsquo;s highest court to answer a question of that state&rsquo;s law. Drake asked for it here, on harassment.</dd></div>
+                    <div><dt id="t-rehearing">Rehearing</dt><dd>Asking the same appeals court to look at its decision again, usually with all of its judges. It rarely says yes.</dd></div>
+                </dl>
+
+                <p class="gloss-s">On the rulings</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-allowed">Allowed</dt><dd>The court said yes to a request.</dd></div>
+                    <div><dt id="t-dismissed">Dismissed</dt><dd>Thrown out. The case, or that part of it, is over in this court.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-moot">Moot</dt><dd>No longer worth deciding, because something else already settled it.</dd></div>
+                    <div><dt id="t-sent-to-the-panel">Sent to the panel</dt><dd>Put off, so the judges who hear the whole appeal can decide it along with everything else.</dd></div>
+                    <div><dt id="t-argued">Argued</dt><dd>The judges have heard both sides and haven&rsquo;t decided.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
