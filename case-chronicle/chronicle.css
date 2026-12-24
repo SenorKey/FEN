@@ -2058,6 +2058,58 @@ body::after {
 
 .cover-read .sp-vol { color: rgba(29, 27, 25, 0.8); }
 
+/* XIV. Graham v. UMG. A fight over one song, so the volume is a record:
+   black, its grooves risen from the foot of the spine, a track for each
+   of the nine songs in the feud, and the number on the label. */
+.cover-graham {
+  --bind: #131315;
+  --foil-rgb: 222 190 112;
+  --letter-rgb: 34 24 8;
+}
+
+.cover-graham .sp {
+  --stamp: rgb(var(--foil-rgb));
+  background-image: var(--round),
+    url("/case-chronicle/covers/graham-record.svg?v=20261224a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.cover-graham .sp-name {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7),
+               0 -1px 0 rgba(255, 238, 196, 0.16);
+}
+
+.cover-graham .sp-vol { color: rgb(var(--letter-rgb) / 0.82); }
+
+/* XV. Lafferty v. Jones. What was broadcast, and who it was about:
+   static coming in from the head and the right, and down the left the
+   green ribbon people wore for Sandy Hook. */
+.cover-lafferty { --bind: #20262a; }
+
+.cover-lafferty .sp {
+  --stamp: rgba(240, 243, 240, 0.94);
+  --stamp-dim: rgba(240, 243, 240, 0.66);
+  background-image: var(--round),
+    url("/case-chronicle/covers/lafferty-static.svg?v=20261224a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* XVI. Lively v. Wayfarer. She played a woman who owns a flower shop,
+   in the film the two of them fell out over: a floral print, whole at
+   the head and coming loose going down, its petals along the foot. */
+.cover-lively { --bind: #35525a; }
+
+.cover-lively .sp {
+  --stamp: rgba(252, 240, 230, 0.95);
+  --stamp-dim: rgba(252, 240, 230, 0.7);
+  background-image: var(--round),
+    url("/case-chronicle/covers/lively-florals.svg?v=20261224a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
 /* ── the plate, once there is room beside the shelf ──
 
    The plate takes the rest of the row: on the wall, its first line a
@@ -2210,6 +2262,23 @@ body::after {
 
 @media (width < 390px) {
   .shelf-tiers { --plate-h: 320px; }
+}
+
+/* Five written volumes are wider than five in plain boards, so on a
+   phone they stand closer together, and a step smaller on each smaller
+   phone, or the fifth is off the end of its board. Every step has room
+   for five that come to 540px at full size. */
+@media (width < 414px) {
+  .shelf-tiers > .shelf-rail { --bk-scale: 0.59; }
+  .shelf-tier { gap: 3px; padding-left: 4px; }
+}
+
+@media (width < 386px) {
+  .shelf-tiers > .shelf-rail { --bk-scale: 0.54; }
+}
+
+@media (width < 360px) {
+  .shelf-tiers > .shelf-rail { --bk-scale: 0.465; }
 }
 
 /* A shelf just started has one tier and so one board, and no gap between
@@ -5871,7 +5940,10 @@ span.cr-cite { margin: 0; white-space: normal; }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  white-space: nowrap;
+  /* One line wherever it fits. On a phone a long one takes two, so it
+     can't run off both sides of the card. */
+  text-align: center;
+  text-wrap: balance;
   color: var(--tl-c-ink);
 }
 
