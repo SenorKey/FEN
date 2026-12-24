@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Lively v. Wayfarer as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="Lively v. Wayfarer as a courtroom seen from above: which lawyers were at the tables at each hearing before Judge Liman, and the one day both stars came to the courthouse.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/lively-v-wayfarer/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/lively-v-wayfarer/courtroom/">
-    <meta property="og:title" content="Lively v. Wayfarer, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="Lively v. Wayfarer, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="Lively v. Wayfarer as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="Lively v. Wayfarer as a courtroom seen from above: which lawyers were at the tables at each hearing before Judge Liman, and the one day both stars came to the courthouse.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Lively v. Wayfarer, the courtroom &mdash; Case Chronicle</title>
+    <title>Lively v. Wayfarer, the courtroom — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="lively-v-wayfarer">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,66 +89,57 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/lively-v-wayfarer/">&larr;&nbsp; Lively v. Wayfarer</a></p>
-                <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cv&#8209;10049&#8209;LJL &nbsp;&middot;&nbsp; with&nbsp;No. 1:25&#8209;cv&#8209;00449&#8209;LJL</p>
-                <h1 class="masthead-title">Lively <em>v.</em> Wayfarer</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/lively-v-wayfarer/">&larr;&nbsp; Lively v. Wayfarer</a></p>
+                        <p class="eyebrow">S.D.N.Y. &middot; No. 1:24&#8209;cv&#8209;10049&#8209;LJL &nbsp;&middot;&nbsp; with&nbsp;No. 1:25&#8209;cv&#8209;00449&#8209;LJL</p>
+                        <h1 class="masthead-title">Lively <em>v.</em> Wayfarer</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/lively-v-wayfarer/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lively-v-wayfarer/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lively-v-wayfarer/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/lively-v-wayfarer/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/lively-v-wayfarer/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lively-v-wayfarer/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lively-v-wayfarer/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/lively-v-wayfarer/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             The list of people is plain markup and is the whole of this page's
+             data: who, in which seat or part of the room, and between which
+             entries of the chronology. The script reads that list, reads the
+             chronology page for the moments, and seats people accordingly. With
+             no script the plan is drawn empty and the list is simply a list.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
-
-             Left is the side that filed, as everywhere else here.
+             A circle is a person in one known spot. A red box (cr-field) is a
+             part of the room people were in without the record saying which seat
+             was whose. Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+        Move the line along the bar, or step with Previous and Next, and the room changes with the
+        moment: who was in it, and which parts of it stood empty. Where the record says people were in a part of the room but not which seat was whose, that part is a red box, and its card names them.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/lively-v-wayfarer/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/lively-v-wayfarer/chronology/" data-opens="ev-she-sues-them-and-they-sue-the-times" data-neither="Neither side">
+
+                    <div class="ct-switch" role="group" aria-label="Go to" hidden><button type="button" aria-pressed="false" data-first="ev-the-first-day-in-court" data-last="ev-a-jury-will-speak">The first day, February 2025</button><button type="button" aria-pressed="false" data-first="ev-welcome-to-the-case" data-last="ev-the-trial-moves-to-may">The new date, December 2025</button><button type="button" aria-pressed="false" data-first="ev-wayfarer-goes-first" data-last="ev-then-its-her-sides-turn">The big argument, January 2026</button><button type="button" aria-pressed="false" data-first="ev-the-last-meeting-before-trial" data-last="ev-an-hour-on-one-question">The last two, spring 2026</button></div>
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -179,123 +163,123 @@
                         <div class="cr-fig">
                             <div class="cr-plan">
                             <svg class="cr-svg" viewBox="0 0 760 880" aria-hidden="true">
-                            <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
-                            <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                                <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
+                                <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                                <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
+                                <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
+                                <rect class="cr-box" x="128" y="62" width="102" height="80"/>
+                                <rect class="cr-box" x="590" y="70" width="76" height="64"/>
+                                <rect class="cr-box" x="36" y="230" width="116" height="234"/>
 
-                            <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
-                            <rect class="cr-box" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-box" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-box" x="36" y="230" width="116" height="234"/>
+                                <!-- The two sides' tables. -->
+                                <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
+                                <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
+                                <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
+                                <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
 
-                            <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
-                            <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
+                                <path class="cr-bar" d="M16 596H364M444 596H744"/>
+                                <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
 
-                            <path class="cr-bar" d="M16 596H364M444 596H744"/>
-                            <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
+                                <rect class="cr-pew" x="70" y="634" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="634" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="692" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="692" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="750" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="750" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="808" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="808" width="246" height="24"/>
 
-                            <rect class="cr-pew" x="70" y="634" width="294" height="24"/><rect class="cr-pew" x="444" y="634" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="692" width="294" height="24"/><rect class="cr-pew" x="444" y="692" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="750" width="294" height="24"/><rect class="cr-pew" x="444" y="750" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="808" width="294" height="24"/><rect class="cr-pew" x="444" y="808" width="246" height="24"/>
+                                <!-- The parts of the room, for the script to measure. Never drawn. -->
+                                <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
+                                <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
+                                <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
+                                <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
+                                <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
+                                <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
+                                <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
 
-                            <!-- The parts of the room, for the script to measure. Never drawn. -->
-                            <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
-                            <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
-
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
-                            <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
-                            <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
-                            <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
-                        </svg>
+                                <circle class="cr-seat" data-seat="judge" cx="404" cy="62" r="13"/>
+                                <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
+                                <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
+                                <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
+                                <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
+                                <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
+                                <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
+                            </svg>
                             <span class="cr-lab" style="left:53.16%;top:14.55%">Bench</span>
-                        <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
-                        <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
-                        <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
-                        <span class="cr-lab" style="left:39.34%;top:45%">Lively</span>
-                        <span class="cr-lab" style="left:66.97%;top:45%">Wayfarer</span>
-                        <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
-                        <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
+                            <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
+                            <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
+                            <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
+                            <span class="cr-lab" style="left:39.34%;top:45%">Lively</span>
+                            <span class="cr-lab" style="left:66.97%;top:45%">Wayfarer</span>
+                            <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
+                            <span class="cr-lab" style="left:28.55%;top:69.2%">Public gallery</span>
                             </div>
-                            <!-- What the marks mean. Hidden until the script has
-                                 drawn any, since without it there are none. -->
+
+                    <!-- What the marks mean. Hidden until the script has drawn any,
+                         since without it there are none. -->
                             <ul class="cr-key" hidden>
                                 <li><span class="cr-k cr-k-in"></span>In the room</li>
-                                <li><span class="cr-k cr-k-remote"></span>By video</li>
                                 <li><span class="cr-k cr-k-case"></span>In the case, not recorded in the room</li>
+                                <li><span class="cr-k cr-k-field"></span>People here, seats not in the docket</li>
                                 <li><span class="cr-k cr-k-q">?</span>About this part of the room</li>
                             </ul>
                         </div>
@@ -312,10 +296,285 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
-                                    <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty. The plan drawn here is the Chronicle&rsquo;s stock courtroom. This case never reached a trial: it settled about two weeks before one was to begin, so the plan will be redrawn for it.</p>
+                                <li class="cr-who" id="cr-p1" data-seat="judge" data-side="court" data-from="ev-she-sues-them-and-they-sue-the-times" data-in="*">
+                                    <p class="cr-role">The judge</p>
+                                    <p class="cr-name">Lewis Liman</p>
+                                    <p class="cr-note">The federal judge who got both suits. He threw out Wayfarer&rsquo;s in June 2025 and most of Lively&rsquo;s in April 2026, and he decided what Wayfarer owed her lawyers.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 1">Feb 3, 2025 transcript p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 1">Jun 2025 opinion p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 1">Apr 2026 opinion p. 1</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="p1" data-side="p" data-from="ev-she-sues-them-and-they-sue-the-times" data-in="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may">
+                                    <p class="cr-role">Lively&rsquo;s lawyer</p>
+                                    <p class="cr-name">Michael Gottlieb</p>
+                                    <p class="cr-note">From Willkie Farr &amp; Gallagher, and he did most of the talking for her at both 2025 hearings. Which chair was his isn&rsquo;t in the record, so the circle marks the table and not a seat.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript p. 4</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript pp. 3&ndash;4</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="p2" data-side="p" data-from="ev-she-sues-them-and-they-sue-the-times" data-in="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak ev-wayfarer-goes-first ev-then-its-her-sides-turn">
+                                    <p class="cr-role">Lively&rsquo;s lawyer</p>
+                                    <p class="cr-name">Esra Hudson</p>
+                                    <p class="cr-note">From Manatt, Phelps &amp; Phillips. In January 2026 she took the judge through what Lively says happened on the set. Which chair was hers isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript p. 4</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="d1" data-side="d" data-from="ev-she-sues-them-and-they-sue-the-times" data-in="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may">
+                                    <p class="cr-role">Wayfarer&rsquo;s lawyer</p>
+                                    <p class="cr-name">Bryan Freedman</p>
+                                    <p class="cr-note">The one who&rsquo;d been talking to reporters. He spoke for everybody on Wayfarer&rsquo;s side at both 2025 hearings. The first transcript spells his name &ldquo;Brian Friedman.&rdquo; Which chair was his isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript pp. 4&ndash;5</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript p. 3</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="d2" data-side="d" data-from="ev-welcome-to-the-case" data-in="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may ev-wayfarer-goes-first ev-then-its-her-sides-turn">
+                                    <p class="cr-role">Wayfarer&rsquo;s lawyer</p>
+                                    <p class="cr-name">Jonathan Bach</p>
+                                    <p class="cr-note">New in December 2025, with his partner Alexandra Shapiro. He&rsquo;s the one who argued in January that Lively&rsquo;s case should be thrown out. Which chair was his isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript pp. 3&ndash;4</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="rep" data-side="court" data-at="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak" data-in="*">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Samuel Mauro</p>
+                                    <p class="cr-note">Took down every word of the February hearing.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p7" data-seat="rep" data-side="court" data-at="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may" data-in="*">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Lisa O&rsquo;Brien</p>
+                                    <p class="cr-note">Took down every word of the December hearing.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-at="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 15C, probably</p>
+                                    <p class="cr-note">This hearing was set for 15C, and then it got moved to December. The order that moved it doesn&rsquo;t name a room, and the transcript doesn&rsquo;t either. So it&rsquo;s drawn in the same one.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 1">Dec 9, 2025 transcript p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a2" data-zone="bench" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Courtroom 15C</p>
+                                    <p class="cr-note">Courtroom 15C in the Daniel Patrick Moynihan Courthouse, 500 Pearl Street, in Manhattan. No plan of it was found, so this is the Chronicle&rsquo;s stock courtroom. The side that brought the case is always drawn on the left.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1100.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s order of December 9, 2025, moving the trial to May, opens the document at page 2">Order moving the trial p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1437.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of May 28, 2026, setting the June 1 argument, opens the document at page 1">Order for the June argument pp. 1&ndash;2</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="bench" data-at="ev-six-hours-in-separate-rooms" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">A different judge</p>
+                                    <p class="cr-note"><a class="term" href="#t-magistrate-judge" data-term="t-magistrate-judge" title="Magistrate judge: A federal judge who helps the main one, often by running settlement talks or sorting out fights over evidence.">Magistrate Judge</a> Sarah Cave ran this one, in Courtroom 18A. She went back and forth between the two sides for most of the day.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1127.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Magistrate Judge Cave’s order of December 18, 2025, setting the settlement conference, opens the document at page 1">Order for the settlement conference pp. 1&ndash;4</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/blake-lively-justin-baldoni-settlement-conference-rcna258199" target="_blank" rel="noopener" aria-label="NBC News, February 11, 2026, opens in a new tab">NBC News, Feb 11, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="bench" data-at="ev-about-15-minutes" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">On the phone</p>
+                                    <p class="cr-note">Judge Liman was on the line. He&rsquo;d put out his ruling that same afternoon.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1277.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The transcript of the phone conference of April 2, 2026, opens the document at page 2">Apr 2, 2026 transcript pp. 2&ndash;3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a5" data-zone="p" data-at="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Lively&rsquo;s side in February</p>
+                                    <p class="cr-note">Gottlieb and Hudson were there with Aaron Nathan, Kristin Bender and Stephanie Roeser. Sigrid McCawley and Andrew Villacastin came for Lively&rsquo;s publicist, Leslie Sloane. The record doesn&rsquo;t say who sat where.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript p. 4</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a6" data-zone="p" data-at="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Lively&rsquo;s side in December</p>
+                                    <p class="cr-note">Gottlieb was there with Aaron Nathan and Matthew Bruno. The record doesn&rsquo;t say who sat where.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a7" data-zone="p" data-at="ev-wayfarer-goes-first ev-then-its-her-sides-turn" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Lively&rsquo;s side in January</p>
+                                    <p class="cr-note">NBC has two people speaking for Lively, Hudson and Sigrid McCawley. On the docket, McCawley is the lawyer for Lively&rsquo;s publicist. There&rsquo;s no transcript to say who else was at the table.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a8" data-zone="p" data-at="ev-six-hours-in-separate-rooms" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Lively and her lawyers</p>
+                                    <p class="cr-note">She was there in person, in a room of her own with her lawyers. <em>Rolling Stone</em> says she walked in by herself, and NBC says she came with her team.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/blake-lively-justin-baldoni-settlement-conference-rcna258199" target="_blank" rel="noopener" aria-label="NBC News, February 11, 2026, opens in a new tab">NBC News, Feb 11, 2026</a> &middot; <a class="cite-doc" href="https://www.rollingstone.com/tv-movies/tv-movie-news/blake-lively-justin-baldoni-lawsuit-settlement-not-reached-1235514346/" target="_blank" rel="noopener" aria-label="Rolling Stone, February 11, 2026, opens in a new tab">Rolling Stone, Feb 11, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a9" data-zone="p" data-at="ev-about-15-minutes">
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">On the line for Lively</p>
+                                    <p class="cr-note">Gottlieb did the talking. Stephanie Roeser was on the call too.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1277.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the phone conference of April 2, 2026, opens the document at page 1">Apr 2, 2026 transcript pp. 1&ndash;2</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a10" data-zone="p" data-at="ev-the-last-meeting-before-trial ev-an-hour-on-one-question" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Lively&rsquo;s lawyers</p>
+                                    <p class="cr-note">There&rsquo;s no transcript on the docket, and nothing says which of her lawyers came. The judge&rsquo;s ruling after the June argument just calls them &ldquo;Lively&rsquo;s counsel.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1421.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of April 29, 2026, setting the trial courtroom, opens the document at page 1">Trial courtroom order p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 16">Jun 2026 opinion pp. 16&ndash;18</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a11" data-zone="d" data-at="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Wayfarer&rsquo;s side in February</p>
+                                    <p class="cr-note">Freedman was there with Summer Benson, Mitchell Schuster and Kevin Fritz. The judge calls theirs &ldquo;the defense table.&rdquo; The record doesn&rsquo;t say who sat where, or which table that was.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript pp. 4&ndash;5</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a12" data-zone="d" data-at="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Wayfarer&rsquo;s side in December</p>
+                                    <p class="cr-note">Freedman and Bach were there with Ellyn Garofalo, Alexandra Shapiro, Mitchell Schuster and Kevin Fritz. The record doesn&rsquo;t say who sat where.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript pp. 3&ndash;4</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a13" data-zone="d" data-at="ev-wayfarer-goes-first ev-then-its-her-sides-turn" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Wayfarer&rsquo;s side in January</p>
+                                    <p class="cr-note">NBC has Bach arguing. There&rsquo;s no transcript to say who else was at the table.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a14" data-zone="d" data-at="ev-six-hours-in-separate-rooms" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Baldoni and his lawyers</p>
+                                    <p class="cr-note">He came with his wife, Emily, and was kept in a different room from Lively. Freedman talked to reporters outside when it was over.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/blake-lively-justin-baldoni-settlement-conference-rcna258199" target="_blank" rel="noopener" aria-label="NBC News, February 11, 2026, opens in a new tab">NBC News, Feb 11, 2026</a> &middot; <a class="cite-doc" href="https://www.rollingstone.com/tv-movies/tv-movie-news/blake-lively-justin-baldoni-lawsuit-settlement-not-reached-1235514346/" target="_blank" rel="noopener" aria-label="Rolling Stone, February 11, 2026, opens in a new tab">Rolling Stone, Feb 11, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a15" data-zone="d" data-at="ev-about-15-minutes">
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">On the line for Wayfarer</p>
+                                    <p class="cr-note">Bach and Freedman did the talking. Ellyn Garofalo, Mitra Ahouraian and Kevin Fritz were on the call too.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1277.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the phone conference of April 2, 2026, opens the document at page 1">Apr 2, 2026 transcript pp. 1&ndash;4</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a16" data-zone="d" data-at="ev-the-last-meeting-before-trial ev-an-hour-on-one-question" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Wayfarer&rsquo;s lawyers</p>
+                                    <p class="cr-note">There&rsquo;s no transcript on the docket, and nothing says which of their lawyers came.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1421.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of April 29, 2026, setting the trial courtroom, opens the document at page 1">Trial courtroom order p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 4">Jun 2026 opinion p. 4</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a17" data-zone="staff" data-at="ev-wayfarer-goes-first ev-then-its-her-sides-turn ev-the-last-meeting-before-trial ev-an-hour-on-one-question">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">No transcript</p>
+                                    <p class="cr-note">A transcript of this one isn&rsquo;t on the docket, so there&rsquo;s no name for who took it down.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a18" data-zone="stand" data-when="court paper away other">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Nobody testified</p>
+                                    <p class="cr-note">They settled before there was a trial, so no witness ever sat here. What people said under oath, they said at <a class="term" href="#t-deposition" data-term="t-deposition" title="Deposition: Answering a lawyer’s questions under oath, usually in an office and on video, before any trial.">depositions</a>.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 1">Settlement p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 3">Jun 2026 opinion pp. 3&ndash;4</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a19" data-zone="jury" data-when="court paper away other">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">No jury</p>
+                                    <p class="cr-note">The trial was supposed to start May 18, 2026, in a different courtroom, 26A. They settled two weeks before.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1421.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of April 29, 2026, setting the trial courtroom, opens the document at page 1">Trial courtroom order p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1100.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s order of December 9, 2025, moving the trial to May, opens the document at page 2">Order moving the trial p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 1">Settlement p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a20" data-zone="gallery" data-at="ev-the-first-day-in-court ev-what-the-lawyers-can-say-to-reporters ev-a-jury-will-speak" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Who else was there in February</p>
+                                    <p class="cr-note">Stephanie Jones&rsquo;s lawyers, Kristin Tahler and Nicholas Inns, were in the room, and so was David McCraw, for <em>The New York Times</em>. Where they sat isn&rsquo;t in the record. Lively and Baldoni weren&rsquo;t there.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=5" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 5">Feb 3, 2025 transcript p. 5</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/justin-baldoni-blake-lively-it-ends-with-us-court-hearing-rcna190529" target="_blank" rel="noopener" aria-label="NBC News, February 3, 2025, opens in a new tab">NBC News, Feb 3, 2025</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a21" data-zone="gallery" data-at="ev-welcome-to-the-case ev-he-sends-them-to-talk-about-settling ev-the-trial-moves-to-may" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Who else was there in December</p>
+                                    <p class="cr-note">Stephanie Jones&rsquo;s lawyers were in the room, Maaren Shah, Kristin Tahler and Morgan Anastasio. The transcript doesn&rsquo;t say where they sat, or who was watching.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a22" data-zone="gallery" data-at="ev-wayfarer-goes-first ev-then-its-her-sides-turn" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Who came to watch</p>
+                                    <p class="cr-note">Reporters covered it. NBC&rsquo;s story doesn&rsquo;t say who else was there, and it doesn&rsquo;t put Lively or Baldoni in the room.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a23" data-zone="gallery" data-at="ev-six-hours-in-separate-rooms">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Nobody was let in</p>
+                                    <p class="cr-note">It was closed to reporters and to everybody else. Judge Cave&rsquo;s rules say that whatever gets said at one of these stays private.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/blake-lively-justin-baldoni-settlement-conference-rcna258199" target="_blank" rel="noopener" aria-label="NBC News, February 11, 2026, opens in a new tab">NBC News, Feb 11, 2026</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1127.0.pdf#page=5" target="_blank" rel="noopener" aria-label="Magistrate Judge Cave’s order of December 18, 2025, setting the settlement conference, opens the document at page 5">Order for the settlement conference p. 5</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a24" data-zone="gallery" data-at="ev-the-last-meeting-before-trial ev-an-hour-on-one-question" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Who came to watch</p>
+                                    <p class="cr-note">The docket doesn&rsquo;t say who was in the public seats.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a25" data-zone="staff" data-when="court">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the court reporter sits.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a26" data-zone="p" data-when="court">
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a27" data-zone="d" data-when="court">
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a28" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Seats for the press and the public.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a29" data-zone="bench" data-when="paper away other">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Not in use for this case</p>
+                                    <p class="cr-note">Where the judge sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a30" data-zone="staff" data-when="paper away other">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the court reporter sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a31" data-zone="p" data-when="paper away other">
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a32" data-zone="d" data-when="paper away other">
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a33" data-zone="gallery" data-when="paper away other">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the press and the public. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a34" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judge sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a35" data-zone="stand" data-before>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where witnesses testify. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a36" data-zone="staff" data-before>
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the court reporter sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a37" data-zone="jury" data-before>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the jury sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a38" data-zone="p" data-before>
+                                    <p class="cr-role">Lively&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a39" data-zone="d" data-before>
+                                    <p class="cr-role">Wayfarer&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a40" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the press and the public. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +583,22 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-the-first-day-in-court" data-kind="court"><span class="cr-sit-d">Feb 3, 2025, 11 a.m.</span> <span class="cr-sit-t">Everybody says who they are, and then the judge hears from each side in turn.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 4">Feb 3, 2025 transcript pp. 4&ndash;6</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69510553/lively-v-wayfarer-studios-llc/" target="_blank" rel="noopener" aria-label="The docket of Lively v. Wayfarer, opens in a new tab">Docket</a></span></li>
+                            <li data-at="ev-what-the-lawyers-can-say-to-reporters" data-kind="court"><span class="cr-sit-d">Feb 3, 2025</span> <span class="cr-sit-t">Michael Gottlieb is arguing for Lively, and the judge keeps stopping him with questions.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=44" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 44">Feb 3, 2025 transcript pp. 44&ndash;55</a></span></li>
+                            <li data-at="ev-a-jury-will-speak" data-kind="court"><span class="cr-sit-d">Feb 3, 2025</span> <span class="cr-sit-t">Bryan Freedman answers for Wayfarer, and the judge decides right there.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.63.0.pdf#page=55" target="_blank" rel="noopener" aria-label="The transcript of the hearing of February 3, 2025, opens the document at page 55">Feb 3, 2025 transcript pp. 55&ndash;60</a></span></li>
+                            <li data-at="ev-welcome-to-the-case" data-kind="court"><span class="cr-sit-d">Dec 9, 2025, 10:30 a.m.</span> <span class="cr-sit-t">Gottlieb asks if he should use the podium. &ldquo;Whatever suits you,&rdquo; the judge says. &ldquo;The podium would be helpful.&rdquo;</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 3">Dec 9, 2025 transcript pp. 3&ndash;14</a></span></li>
+                            <li data-at="ev-he-sends-them-to-talk-about-settling" data-kind="court"><span class="cr-sit-d">Dec 9, 2025</span> <span class="cr-sit-t">The judge goes down his list. Freedman&rsquo;s still standing. &ldquo;Mr. Freedman, you can sit down,&rdquo; he says.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=15" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 15">Dec 9, 2025 transcript pp. 15&ndash;17</a></span></li>
+                            <li data-at="ev-the-trial-moves-to-may" data-kind="court"><span class="cr-sit-d">Dec 9, 2025</span> <span class="cr-sit-t">The lawyers go through their calendars.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1238.0.pdf#page=18" target="_blank" rel="noopener" aria-label="The transcript of the hearing of December 9, 2025, opens the document at page 18">Dec 9, 2025 transcript pp. 18&ndash;21</a></span></li>
+                            <li data-at="ev-wayfarer-goes-first" data-kind="court"><span class="cr-sit-d">Jan 22, 2026, 9:30 a.m.</span> <span class="cr-sit-t">Jonathan Bach argues for Wayfarer. This one&rsquo;s from what reporters wrote down.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1226.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of January 15, 2026, setting the January 22 argument, opens the document at page 1">Order for the January argument p. 1</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></span></li>
+                            <li data-at="ev-then-its-her-sides-turn" data-kind="court"><span class="cr-sit-d">Jan 22, 2026</span> <span class="cr-sit-t">Esra Hudson argues for Lively.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1226.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of January 15, 2026, setting the January 22 argument, opens the document at page 1">Order for the January argument p. 1</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/news/us-news/justin-baldoni-asks-federal-judge-throw-blake-livelys-lawsuit-rcna255447" target="_blank" rel="noopener" aria-label="NBC News, January 22, 2026, opens in a new tab">NBC News, Jan 22, 2026</a></span></li>
+                            <li data-at="ev-six-hours-in-separate-rooms" data-kind="away"><span class="cr-sit-d">Feb 11, 2026, 10 a.m.</span> <span class="cr-sit-t">Same building, different courtroom and a different judge. Both stars are here, and nobody&rsquo;s allowed in to watch.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1127.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Magistrate Judge Cave’s order of December 18, 2025, setting the settlement conference, opens the document at page 1">Order for the settlement conference p. 1</a> &middot; <a class="cite-doc" href="https://www.nbcnews.com/pop-culture/pop-culture-news/blake-lively-justin-baldoni-settlement-conference-rcna258199" target="_blank" rel="noopener" aria-label="NBC News, February 11, 2026, opens in a new tab">NBC News, Feb 11, 2026</a> &middot; <a class="cite-doc" href="https://abc7.com/post/blake-lively-justin-baldoni-attend-settlement-hearing-nyc-amid-legal-battle-ends-us-lawsuits/18585988/" target="_blank" rel="noopener" aria-label="ABC7’s report of February 11, 2026, on the settlement conference, opens in a new tab">ABC7, Feb 11, 2026</a></span></li>
+                            <li data-at="ev-about-15-minutes" data-kind="other" data-tag="By phone"><span class="cr-sit-d">Apr 2, 2026, 5 p.m.</span> <span class="cr-sit-t">Everybody&rsquo;s on a conference call.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1277.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The transcript of the phone conference of April 2, 2026, opens the document at page 1">Apr 2, 2026 transcript pp. 1&ndash;4</a></span></li>
+                            <li data-at="ev-the-last-meeting-before-trial" data-kind="court"><span class="cr-sit-d">Apr 28, 2026</span> <span class="cr-sit-t">The last conference before the trial, which is supposed to start in three weeks.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1421.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of April 29, 2026, setting the trial courtroom, opens the document at page 1">Trial courtroom order pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1100.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s order of December 9, 2025, moving the trial to May, opens the document at page 2">Order moving the trial p. 2</a></span></li>
+                            <li data-at="ev-an-hour-on-one-question" data-kind="court"><span class="cr-sit-d">Jun 1, 2026, 2 p.m.</span> <span class="cr-sit-t">One hour, split down the middle.</span> <span class="cr-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1437.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s order of May 28, 2026, setting the June 1 argument, opens the document at page 1">Order for the June argument pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 4">Jun 2026 opinion p. 4</a></span></li>
                         </ol>
                     </div>
                 </div>
@@ -345,13 +614,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -360,25 +623,37 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court papers: both sides&rsquo; <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why. An amended complaint is a new version that takes the place of the old one.">complaints</a> and <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a>, Judge Lewis Liman&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion and order: A judge’s written decision, with the reasons for it.">opinions</a> and shorter orders from January 2025 to September 2026, the transcripts of three hearings, the settlement the two sides filed on May 7, 2026, and the judgment that followed, all on the public docket.</p>
+                        <p>Most of what&rsquo;s here about the film set and the publicity is one side&rsquo;s account or the other&rsquo;s, and the pages say whose. The deposition transcripts and exhibits weren&rsquo;t read whole, only what the two sides and the judge quoted from them.</p>
+                        <p>There&rsquo;s no transcript on the docket of the argument on January 22, 2026, and the settlement talks that February were closed. What&rsquo;s here about those two days comes from news reports, which are named.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.521.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Lively’s Second Amended Complaint, July 30, 2025, opens the document at page 1">Lively&rsquo;s complaint</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.50.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Wayfarer’s First Amended Complaint, January 31, 2025, opens the document at page 1">Wayfarer&rsquo;s complaint</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 1">Jun 2025 opinion</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 1">Apr 2026 opinion</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 1">Jun 2026 opinion</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 1">Aug 2026 opinion</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document">Settlement</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of April 2, 2026, and the settlement the two sides filed on May 7, 2026. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf" target="_blank" rel="noopener" aria-label="Lively v. Wayfarer Studios, the opinion and order of April 2, 2026, opens as a PDF">ECF No. 1273</a></p>
+                        <h3>Two suits, and why theirs failed</h3>
+                        <p>Lively sued on December 31, 2024. About two weeks later, the Wayfarer side sued her, her husband Ryan Reynolds, her publicist Leslie Sloane and Sloane&rsquo;s firm, Vision PR, and soon added the <em>Times</em>, for <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that harms someone’s reputation.">defamation</a>, <a class="term" href="#t-extortion" data-term="t-extortion" title="Civil extortion: In California, a claim to get back money or property someone got from you by threats.">civil extortion</a> and more. The two suits were <a class="term" href="#t-consolidated" data-term="t-consolidated" title="Consolidated: Two cases joined so one judge hears them together. Each keeps its own number.">consolidated</a> before Judge Liman.</p>
+                        <p>On June 9, 2025, he granted the <a class="term" href="#t-motion-to-dismiss" data-term="t-motion-to-dismiss" title="Motion to dismiss: A request to throw a case out at the start, because even if everything the complaint says is true, it doesn’t add up to a claim the law allows.">motions to dismiss</a> their suit. The only statements of Lively&rsquo;s they pointed to were in her complaint to the state, which were <a class="term" href="#t-privileged" data-term="t-privileged" title="Privileged: Protected by law, so it can’t be the basis of a lawsuit. Statements in a complaint to a court or agency usually are.">privileged</a>. They hadn&rsquo;t claimed that Reynolds, Sloane or the <em>Times</em> seriously doubted what they said was true, which the law required. And her demands during filming were hard bargaining, not extortion. He let them try again on two of their claims. They didn&rsquo;t.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 2">Aug 2026 opinion</a> p. 2 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=37" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 37">Jun 2025 opinion</a> pp. 37&ndash;38 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.296.0.pdf#page=132" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 9, 2025, dismissing the Wayfarer suit, opens the document at page 132">Jun 2025 opinion</a> p. 132</p>
+                    </div>
+                    <div class="note">
+                        <h3>Why most of her suit failed</h3>
+                        <p>On April 2, 2026, the judge ruled for the Wayfarer side on most of Lively&rsquo;s claims, partly on <a class="term" href="#t-summary-judgment" data-term="t-summary-judgment" title="Summary judgment: A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren’t in real dispute.">summary judgment</a>. Federal harassment law protects employees, and he found she was an <a class="term" href="#t-independent-contractor" data-term="t-independent-contractor" title="Independent contractor: Someone hired to do a job on their own terms, not as an employee. Federal harassment law protects employees.">independent contractor</a>: she had approval over the script, the director and her co-star, and was owed her fee even if the film was never made. Her California harassment claims failed because what she complained of happened on a set in New Jersey, without enough connection to California. He didn&rsquo;t decide whether it was harassment, and said he didn&rsquo;t have to.</p>
+                        <p>Three claims survived. One said the studio and its production company retaliated against her under California law, since the campaign she described was run from California. One said The Agency Group helped them do it. The last said the production company broke the agreement, signed in January 2024, that set out protections for her return to filming.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=53" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 53">Apr 2026 opinion</a> p. 53 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=82" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 82">Apr 2026 opinion</a> p. 82 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=93" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 93">Apr 2026 opinion</a> pp. 93&ndash;94 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 3">Apr 2026 opinion</a> p. 3 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=107" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 107">Apr 2026 opinion</a> p. 107 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=151" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 151">Apr 2026 opinion</a> p. 151</p>
+                    </div>
+                    <div class="note">
+                        <h3>The settlement and the fees</h3>
+                        <p>Trial was set for May 18, 2026. The two sides settled on May 4, and on May 7 they filed a <a class="term" href="#t-stipulation" data-term="t-stipulation" title="Stipulation: A written agreement between the sides, filed with the court.">stipulation</a> that doesn&rsquo;t give the terms. Both sides gave up any appeal, and her suit against them was dismissed. She kept one thing: her request for fees under <a class="term" href="#t-section-47-1" data-term="t-section-47-1" title="California Civil Code § 47.1: A California law: someone who sues for defamation over a report of sexual assault, harassment or discrimination, and loses, has to pay the reporter’s legal fees, unless the report was made with malice.">California Civil Code &sect; 47.1</a>. The agreement itself came out in June, when Baldoni&rsquo;s lawyer let Megyn Kelly&rsquo;s site publish it. It names no payment by either side.</p>
+                        <p>On June 12, 2026, the judge granted her request for fees. Lively&rsquo;s statements were the kind that law covers, she had won, and there was no evidence of malice. He turned down her request for <a class="term" href="#t-treble-punitive" data-term="t-treble-punitive" title="Treble and punitive damages: Money beyond the actual harm. Treble damages triple it. Punitive damages are meant to punish.">treble and punitive damages</a>. She asked for $8,035,040.88. On August 26 he counted only the work on defending the defamation claim, and awarded $363,245.40 in fees and $44,206.35 in costs, $407,451.75 in all.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 4">Jun 2026 opinion</a> p. 4 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1432.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The notice of settlement and joint stipulation of May 7, 2026, opens the document at page 1">Settlement</a> pp. 1&ndash;2 &middot; <a class="cite-doc" href="https://www.megynkelly.com/2026/06/15/read-full-blake-lively-justin-baldoni-legal-settlement-exclusive/" target="_blank" rel="noopener" aria-label="The settlement agreement, as published by Megyn Kelly’s site, June 15, 2026, opens in a new tab">Settlement agreement</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1440.0.pdf#page=47" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of June 12, 2026, on Lively’s fee motion, opens the document at page 47">Jun 2026 opinion</a> p. 47 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 3">Aug 2026 opinion</a> pp. 3&ndash;4 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1452.0.pdf#page=18" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of August 26, 2026, on the amount of fees, opens the document at page 18">Aug 2026 opinion</a> pp. 18&ndash;21 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1453.0.pdf" target="_blank" rel="noopener" aria-label="The judgment for fees and costs of August 27, 2026, opens the document">Judgment</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, not a finding, and not a verdict. No jury heard the case, and no court decided whether Lively was harassed or whether a campaign against her happened. The rulings were about which laws applied, what the complaints said, and what a jury would&rsquo;ve been allowed to decide.</p>
+                        <p>Three side cases aren&rsquo;t finished, and get only a mention here. Jennifer Abel says Jonesworks, the publicity firm she worked for until August 2024, has to cover her legal costs. Jonesworks and its founder, Stephanie Jones, are suing Abel, Nathan, Baldoni and Wayfarer over how Abel left. And Jed Wallace, a publicity contractor, sued Lively in Texas. That judge threw it out because a Texas court had no say over her, and she&rsquo;s asking for fees there under the same California law. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1273.0.pdf#page=107" target="_blank" rel="noopener" aria-label="Judge Liman’s opinion and order of April 2, 2026, on Lively’s claims, opens the document at page 107">Apr 2026 opinion</a> p. 107 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.634304/gov.uscourts.nysd.634304.1495.0.pdf#page=7" target="_blank" rel="noopener" aria-label="Jennifer Abel’s brief of November 23, 2026, against Jonesworks’s motion, opens the document at page 3">Abel brief</a> p. 3 &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.txwd.1172823305/gov.uscourts.txwd.1172823305.42.0_2.pdf#page=21" target="_blank" rel="noopener" aria-label="Judge Ezra’s order of November 12, 2025, dismissing Jed Wallace’s suit in Texas, opens the document at page 21">Texas ruling</a> p. 21 &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69581767/jones-v-abel/" target="_blank" rel="noopener" aria-label="The docket of Stephanie Jones’s suit against Abel, Nathan, Baldoni and Wayfarer, opens in a new tab">Jones docket</a></p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -439,8 +714,7 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
@@ -454,9 +728,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -464,24 +737,98 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The two suits were brought in federal court in Manhattan, mostly under California law.</p>
+
+                <p class="gloss-s">The court and the sides</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-consolidated">Consolidated</dt><dd>Two cases joined so one judge hears them together. Each keeps its own number.</dd></div>
+                    <div><dt id="t-wayfarer-parties">Wayfarer Parties</dt><dd>The court&rsquo;s name for the eight on Baldoni&rsquo;s side: Wayfarer Studios, Baldoni, Jamey Heath, Steve Sarowitz, It Ends With Us Movie LLC, Melissa Nathan, The Agency Group, and Jennifer Abel.</dd></div>
+                    <div><dt id="t-magistrate-judge">Magistrate judge</dt><dd>A federal judge who helps the main one, often by running settlement talks or sorting out fights over evidence.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why. An amended complaint is a new version that takes the place of the old one.</dd></div>
+                    <div><dt id="t-crd-complaint">Civil Rights Department complaint</dt><dd>A complaint to California&rsquo;s civil-rights agency. In California, it&rsquo;s the usual first step before suing over harassment at work.</dd></div>
+                    <div><dt id="t-motion">Motion</dt><dd>A request asking the judge to do something.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-opinion">Opinion and order</dt><dd>A judge&rsquo;s written decision, with the reasons for it.</dd></div>
+                    <div><dt id="t-stipulation">Stipulation</dt><dd>A written agreement between the sides, filed with the court.</dd></div>
+                    <div><dt id="t-subpoena">Subpoena</dt><dd>A court paper that makes somebody hand over records, or show up and answer questions, even if they aren&rsquo;t part of the case.</dd></div>
+                    <div><dt id="t-under-seal">Under seal</dt><dd>Filed so that only the judge and the two sides can read it. Unsealing makes it public.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Harassment and payback</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-title-vii">Title VII</dt><dd>The federal law against discrimination at work. Sexual harassment counts as discrimination under it. It protects employees.</dd></div>
+                    <div><dt id="t-feha">FEHA</dt><dd>California&rsquo;s own law against discrimination and harassment at work, the Fair Employment and Housing Act. It covers more people than the federal one does.</dd></div>
+                    <div><dt id="t-hostile-work-environment">Hostile work environment</dt><dd>Harassment bad enough, or constant enough, to change what a job is like. One rude comment usually isn&rsquo;t.</dd></div>
+                    <div><dt id="t-independent-contractor">Independent contractor</dt><dd>Someone hired to do a job on their own terms, not as an employee. Federal harassment law protects employees.</dd></div>
+                    <div><dt id="t-retaliation">Retaliation</dt><dd>Punishing someone for complaining about harassment or discrimination. It&rsquo;s unlawful on its own, whether or not the complaint is proved.</dd></div>
+                    <div><dt id="t-protected-activity">Protected activity</dt><dd>Something you can&rsquo;t be punished for, like complaining in good faith about harassment. A retaliation case has to start with one.</dd></div>
+                    <div><dt id="t-adverse-action">Adverse action</dt><dd>The punishment in a retaliation case. It has to be something serious enough to hurt a person&rsquo;s job or their chances at the next one.</dd></div>
+                    <div><dt id="t-aiding-and-abetting">Aiding and abetting</dt><dd>Knowingly helping somebody else break the law. The helper can be sued for it too.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Reputation</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that harms someone&rsquo;s reputation.</dd></div>
+                    <div><dt id="t-privileged">Privileged</dt><dd>Protected by law, so it can&rsquo;t be the basis of a lawsuit. Statements in a complaint to a court or agency usually are.</dd></div>
+                    <div><dt id="t-fair-report">Fair report</dt><dd>A rule that protects people who accurately pass along what&rsquo;s in a court case or a complaint to the government. They can&rsquo;t be sued just because the case itself turns out to be wrong.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something you know is false, or not caring whether it&rsquo;s true. It has nothing to do with being mean. Well-known people who sue for defamation have to prove it.</dd></div>
+                    <div><dt id="t-false-light">False light</dt><dd>Making somebody look like something they aren&rsquo;t, in public. California lets people sue over it. New York doesn&rsquo;t.</dd></div>
+                    <div><dt id="t-section-47-1">California Civil Code &sect; 47.1</dt><dd>A California law: someone who sues for defamation over a report of sexual assault, harassment or discrimination, and loses, has to pay the reporter&rsquo;s legal fees, unless the report was made with malice.</dd></div>
+                    <div><dt id="t-malice-47-1">Malice</dt><dd>Under &sect; 47.1, making the report out of hatred or ill will, or without any good reason to think it was true. It isn&rsquo;t the same test as actual malice in a defamation case.</dd></div>
+                    <div><dt id="t-treble-punitive">Treble and punitive damages</dt><dd>Money beyond the actual harm. Treble damages triple it. Punitive damages are meant to punish.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Threats and contracts</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-extortion">Civil extortion</dt><dd>In California, a claim to get back money or property someone got from you by threats.</dd></div>
+                    <div><dt id="t-implied-covenant">Implied covenant</dt><dd>A promise every contract is taken to include, even if it isn&rsquo;t written down: that neither side will cheat the other out of what the deal was for.</dd></div>
+                    <div><dt id="t-loan-out-company">Loan-out company</dt><dd>A company an actor owns that &ldquo;lends&rdquo; the actor to a film. The studio&rsquo;s contract is with the company. Lively&rsquo;s is called Blakel, Inc.</dd></div>
+                    <div><dt id="t-rider">Rider</dt><dd>Extra terms attached to a contract.</dd></div>
+                    <div><dt id="t-intimacy-coordinator">Intimacy coordinator</dt><dd>Somebody hired to help plan and look after sex scenes and scenes with nudity, so the actors know what will happen and have agreed to it.</dd></div>
+                    <div><dt id="t-indemnification">Indemnification</dt><dd>One person or company covering another&rsquo;s losses, or their legal bills.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>A request to throw a case out at the start, because even if everything the complaint says is true, it doesn&rsquo;t add up to a claim the law allows.</dd></div>
+                    <div><dt id="t-without-prejudice">Without prejudice</dt><dd>Thrown out, but you&rsquo;re allowed to try again. With prejudice means it&rsquo;s over for good.</dd></div>
+                    <div><dt id="t-personal-jurisdiction">Personal jurisdiction</dt><dd>A court&rsquo;s power over a particular person. If somebody doesn&rsquo;t have enough to do with a state, they usually can&rsquo;t be made to defend a lawsuit there.</dd></div>
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage of a lawsuit where each side has to hand over the evidence the other asks for.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Answering a lawyer&rsquo;s questions under oath, usually in an office and on video, before any trial.</dd></div>
+                    <div><dt id="t-spoliation">Spoliation</dt><dd>Losing or destroying evidence you were supposed to keep. A judge can punish it.</dd></div>
+                    <div><dt id="t-rule-3-6">Rule 3.6</dt><dd>The ethics rule on what lawyers can tell the press about a case that&rsquo;s still going. They aren&rsquo;t supposed to say things likely to spoil the trial.</dd></div>
+                    <div><dt id="t-rule-11">Rule 11</dt><dd>The federal rule that says a lawyer who signs a court paper is promising that there&rsquo;s a real basis for it.</dd></div>
+                    <div><dt id="t-sanction">Sanction</dt><dd>A penalty from the judge for breaking the rules of a lawsuit. It can be anything from a scolding to a fine to losing.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, made after both sides have gathered evidence, when the facts that matter aren&rsquo;t in real dispute.</dd></div>
+                    <div><dt id="t-mediation">Mediation</dt><dd>Settlement talks run by somebody neutral who can&rsquo;t force either side to agree.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ruling stamps</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-dismissed">Dismissed</dt><dd>Thrown out, either because of what the complaint says or because the case is in the wrong court.</dd></div>
+                    <div><dt id="t-struck">Struck</dt><dd>Taken off the public file, as if it had never been there.</dd></div>
+                    <div><dt id="t-reprimand">Reprimand</dt><dd>The judge formally told a lawyer off in writing. It&rsquo;s the lightest penalty there is.</dd></div>
+                    <div><dt id="t-admonished">Admonished</dt><dd>A warning. The judge said the lawyer was out of line, and that next time it&rsquo;ll be worse.</dd></div>
+                    <div><dt id="t-settled">Settled</dt><dd>Both sides agreed to end it, so nobody ruled on who was right.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
