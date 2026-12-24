@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Lafferty v. Jones as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Lafferty v. Jones as a TLDR case flow: each question that decided what Alex Jones owes the Sandy Hook families, in order, from his first try at getting out of the case to his last appeal.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/lafferty-v-jones/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/lafferty-v-jones/flow/">
-    <meta property="og:title" content="Lafferty v. Jones, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="Lafferty v. Jones, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="Lafferty v. Jones as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Lafferty v. Jones as a TLDR case flow: each question that decided what Alex Jones owes the Sandy Hook families, in order, from his first try at getting out of the case to his last appeal.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Lafferty v. Jones, the TLDR &mdash; Case Chronicle</title>
+    <title>Lafferty v. Jones, the TLDR — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="lafferty-v-jones">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,68 +89,66 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/lafferty-v-jones/">&larr;&nbsp; Lafferty v. Jones</a></p>
-                <p class="eyebrow">Conn. Super. Ct. &middot; No. UWY&#8209;CV18&#8209;6046436&#8209;S &nbsp;&middot;&nbsp; Conn. App. Ct. &middot; AC&nbsp;46131</p>
-                <h1 class="masthead-title">Lafferty <em>v.</em> Jones</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/lafferty-v-jones/">&larr;&nbsp; Lafferty v. Jones</a></p>
+                        <p class="eyebrow">Conn. Super. Ct. &middot; No. UWY&#8209;CV18&#8209;6046436&#8209;S &nbsp;&middot;&nbsp; Conn. App. Ct. &middot; AC&nbsp;46131</p>
+                        <h1 class="masthead-title">Lafferty <em>v.</em> Jones</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" aria-current="page" href="/case-chronicle/lafferty-v-jones/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" aria-current="page" href="/case-chronicle/lafferty-v-jones/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
-
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
+             The logic of the case as a map: what had to be answered, in the
+             order it was, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the head of
              its own block what each class is for.
 
+             Every card in the chain is a question, and every way out of it is
+             an answer, written on the line. A thing that is not a question has
+             no card of its own: it is the strip across the head of the question
+             it leads to.
+
              Every card ships open. The script shuts them and shows the
-             controls, so with no JavaScript the whole map is written
-             out and nothing sits behind a dead button.
+             controls, so with no JavaScript the whole map is written out and
+             nothing sits behind a dead button.
              ═══════════════════════════════════════════════ -->
         <section class="band band-tree" id="tree" aria-labelledby="tree-h">
             <div class="wrap">
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>The families won, and nobody is left to appeal to. The jury&rsquo;s $965 million stands, and so do the lawyers&rsquo; fees on top of it. Getting him to pay is a separate fight, and it isn&rsquo;t over. As of December 24, 2026.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
-                            <li class="cf-key-p">Families</li>
+                            <li class="cf-key-p">The families</li>
                             <li class="cf-key-d">Jones</li>
                             <li class="cf-key-done">Settled or decided</li>
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
                         </ul>
-                        <!-- Enhancement only, like the one over the ledger in the Side
-                             by Side View: every card opens on its own, and with no
+                        <!-- Enhancement only: every card opens on its own, and with no
                              JavaScript none is shut. -->
                         <button type="button" class="depth-all cf-all" hidden aria-expanded="false">
                             <span class="da-i" aria-hidden="true"></span>
@@ -165,19 +156,589 @@
                         </button>
                     </div>
                     <ol class="cf-flow cf-sides">
-                        <li class="cf-step">
+                        <li class="cf-step is-done">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The free speech motion &middot; Bridgeport, Jun 18, 2019</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Where the case starts</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did Jones lose his early way out?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did Jones lose his early way out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Bellis: yes &middot; Jun 18, 2019</span></p>
+                                        <p class="cf-b">Connecticut has an <a class="term" href="#t-anti-slapp" data-term="t-anti-slapp" title="Anti-SLAPP law: A law that lets somebody who’s sued over speech ask a judge to throw the case out at the start. SLAPP stands for a lawsuit meant to scare people out of speaking up. Connecticut calls the request a special motion to dismiss.">anti-SLAPP law</a>. If somebody sues you over something you said about a public issue, you can ask a judge to end it at the start, before you&rsquo;ve had to turn over much of anything. Jones asked. It was his best chance to walk away, because the families would&rsquo;ve had to show right then that they had a real case.</p>
+                                        <p class="cf-b">He never got an answer. Judge Barbara Bellis said the families could see some of his records first, and the next six months went badly enough that she took the whole motion away from him as a <a class="term" href="#t-sanction" data-term="t-sanction" title="Sanction: A penalty a court puts on a party for breaking its rules or orders.">sanction</a>. She didn&rsquo;t say he was wrong about free speech. She said he&rsquo;d lost the right to raise it this way. She also warned him that if it kept up, he could lose the case.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">She added these two together</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The records</p>
+                                        <h4 class="cf-h">Did he hold back records?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he hold back records?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">He missed the deadlines, caught up enough in April that she let it go, and then fell behind again. For the data on who visited his website, the families got a 35-page report. &ldquo;Inexcusable,&rdquo; she said.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The broadcast</p>
+                                        <h4 class="cf-h">Did he go after their lawyer?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he go after their lawyer?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">Child sexual abuse images had turned up in emails his company handed over. He said the FBI told him he&rsquo;d never opened them, and no ruling says he had, or that he went looking for them. But he went on the air and said they&rsquo;d been planted, with the face of one of the families&rsquo; lawyers, Christopher Mattei, on the screen. &ldquo;Total war. You want it, you got it.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">She decides if it&rsquo;s free speech</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: She decides if it’s free speech"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And the case might end in 2019</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The families would&rsquo;ve had to show her early on that they had a real case. If they couldn&rsquo;t, that would&rsquo;ve been the end of it.</p>
+                                            <p class="cf-b">He lost the chance to ask.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The first appeal &middot; Jul 23, 2020</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">He took the punishment to the state&rsquo;s top court</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Can a judge punish him for what he said on his own show?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can a judge punish him for what he said on his own show?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Connecticut Supreme Court: yes &middot; Jul 23, 2020</span></p>
+                                    <p class="cf-b">He said it into his own microphone, not in a courtroom. So he told the Connecticut Supreme Court that the punishment broke the First Amendment, and it&rsquo;s a fair thing to worry about. People in lawsuits complain about the other side all the time, and nobody wants a judge policing that.</p>
+                                    <p class="cf-b">All seven justices sided with Judge Bellis anyway. Courts can&rsquo;t work if the people in a case get scared off, they said, and what he put on the air was &ldquo;an imminent and likely threat to the administration of justice.&rdquo; They also looked at the missing records, and said the two together were enough. The U.S. Supreme Court wouldn&rsquo;t take it up.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">He gets his motion back</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: He gets his motion back"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Free speech gets argued first</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">They&rsquo;d have been back to the question he started with.</p>
+                                            <p class="cf-b">They said she was allowed to do it.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Three years of asking &middot; 2018 to 2021</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">What the whole case turned on</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did he turn over the evidence?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he turn over the evidence?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Bellis: no &middot; Nov 15, 2021</span></p>
+                                        <p class="cf-b">This decided the case, more than anything he said about Sandy Hook. The families believed he told the lie because it paid. To prove that, they needed his books, and they needed the numbers showing who was watching and what made them show up. <a class="term" href="#t-discovery" data-term="t-discovery" title="Discovery: The stage of a lawsuit where each side has to hand over the evidence the other asks for.">Trading evidence like that</a> is how every lawsuit works, and you don&rsquo;t get to keep the parts that hurt.</p>
+                                        <p class="cf-b">In June 2021 the judge gave Jones and his companies one last deadline, and said that missing it could end in a <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a>. She heard three days of argument that fall. This is what she found.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">He had to do all three of these</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The ledgers</p>
+                                        <h4 class="cf-h">Did he hand over his real books?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he hand over his real books?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">His own accounting manager said the detailed records were easy to get. An expert he hired said they didn&rsquo;t exist. What the families got had been reworked by that expert, and the judge called it &ldquo;sanitized&rdquo; and &ldquo;inaccurate.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The numbers</p>
+                                        <h4 class="cf-h">Did he hand over the audience data?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he hand over the audience data?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">His side said nothing showed he&rsquo;d ever used it to decide what to put on the air. Then an old email turned up with the business manager explaining those very numbers. &ldquo;The higher our engagement, the more valuable our audience will become to our business.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The secrecy order</p>
+                                        <h4 class="cf-h">Did he keep private testimony private?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he keep private testimony private?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">His side had asked for a <a class="term" href="#t-protective-order" data-term="t-protective-order" title="Protective order: A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.">protective order</a> to keep things like that sealed. Then, while the first of the plaintiffs was still being questioned, his companies put some of what the witness said in a public filing. They were asking to question Hillary Clinton.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">On to a real trial</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: On to a real trial"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Where he could&rsquo;ve argued all of it</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A jury would&rsquo;ve decided whether what he said was false, whether he knew it, and whether it was his fault.</p>
+                                            <p class="cf-b">She found he&rsquo;d failed at all three.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The default &middot; Waterbury, Nov 15, 2021</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The biggest punishment there is</p>
+                                </div></div>
+                                <h3 class="cf-h">Is losing the whole case the right penalty?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is losing the whole case the right penalty?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Bellis: yes &middot; Nov 15, 2021</span></p>
+                                    <p class="cf-b">There were smaller ones. She could&rsquo;ve fined him, or kept some of his evidence out, or told a jury to assume the missing records looked bad for him. A <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a> goes further than any of that. It means the families win, and everything in their <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> counts as true, without a trial on any of it.</p>
+                                    <p class="cf-b">She called it a &ldquo;last resort.&rdquo; But she&rsquo;d already tried something smaller in 2019, she said, and nothing short of this would make up for what was still missing. So on November 15, 2021, she ruled that Jones and four of his companies were liable. That&rsquo;s why no jury ever decided that he <a class="term" href="#t-defamation" data-term="t-defamation" title="Defamation: A false statement of fact that hurts somebody’s reputation. Saying it out loud is slander, writing it down is libel, and broadcasting counts too.">defamed</a> anybody, or that he didn&rsquo;t.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Something smaller</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Something smaller"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Fines, or evidence he can&rsquo;t use</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The families would still have had to prove their case to a jury.</p>
+                                            <p class="cf-b">She said it was too late for that.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">What&rsquo;s left to prove &middot; Waterbury, fall 2022</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">A trial about money only</p>
+                                </div></div>
+                                <h3 class="cf-h">Do the families still have to prove he caused it?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Do the families still have to prove he caused it?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Bellis: no &middot; Oct 6, 2022</span></p>
+                                    <p class="cf-b">Jones didn&rsquo;t knock on anybody&rsquo;s door. Strangers did, and he says he never sent them. In a regular trial his lawyers could&rsquo;ve spent days on that, because you don&rsquo;t usually pay for what somebody else did.</p>
+                                    <p class="cf-b">The default settled it. The families said his lies are what set those people off, and that now counted as true. &ldquo;The cause of the harm is not in question,&rdquo; the judge told the jury. What was left was how bad the harm was, which is what a <a class="term" href="#t-hearing-in-damages" data-term="t-hearing-in-damages" title="Hearing in damages: A trial about money only. Who’s responsible has already been decided, so the only question is how much it should cost.">hearing in damages</a> is for. Jones&rsquo;s lawyers said that let the families blame him for anything that ever happened to them. The <a class="term" href="#t-appellate-court" data-term="t-appellate-court" title="Appellate Court: Connecticut’s middle court of appeals, between the trial court and the state Supreme Court.">Appellate Court</a> later agreed with the judge.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Every threat gets traced</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Every threat gets traced"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Letter by letter, stranger by stranger</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">They would&rsquo;ve had to show that each person who came after them got the idea from him.</p>
+                                            <p class="cf-b">They only had to show how much it hurt.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The jury &middot; Sep 13 to Oct 12, 2022</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The only thing a jury decided</p>
+                                </div></div>
+                                <h3 class="cf-h">How much does he owe them?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: How much does he owe them?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Jury: $965 million &middot; Oct 12, 2022</span></p>
+                                    <p class="cf-b">Six people sat through about three weeks of this. They heard parents, sisters, a brother, a daughter, a husband and an FBI agent talk about ten years of being told, online and to their faces, that it never happened.</p>
+                                    <p class="cf-b">Jones was on the stand for one day, called by the families&rsquo; side. Then he decided not to come back, and his lawyers put on nobody. There&rsquo;s no formula for something like this. The judge told the jury to be fair, just and reasonable, and to give each person two numbers, one for their name and one for what they went through. It added up to $965 million. That&rsquo;s supposed to be what the harm was worth. It isn&rsquo;t a punishment.</p>
+                                    <p class="cf-who"><span class="cf-l">Who got what</span>Robbie Parker, $120 million. William Aldenberg, $90 million. Ian Hockley, $81.6 million. Erica Lafferty, $76 million. Nicole Hockley, $73.6 million. Jillian Soto-Marino, $68.8 million. Carlee Soto Parisi, $66 million. Carlos Mathew Soto, $57.6 million. Mark Barden, $57.6 million. David Wheeler, $55 million. Francine Wheeler, $54 million. Jennifer Hensel, $52 million. Donna Soto, $48 million. William Sherlach, $36 million. Jacqueline Barden, $28.8 million.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">Close to nothing</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">A win on paper</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: A win on paper"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And not much else</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">His lawyer had asked them to keep it small.</p>
+                                            <p class="cf-b">They didn&rsquo;t.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">$965 million</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Punitive damages &middot; Nov 10, 2022</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Back to the judge</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Should he be punished too?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Should he be punished too?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Bellis: yes &middot; Nov 10, 2022</span></p>
+                                        <p class="cf-b">Connecticut is stricter than most places about <a class="term" href="#t-punitive" data-term="t-punitive" title="Punitive damages: Money meant to punish. Under Connecticut’s common law, they’re paid as the winners’ lawyers’ fees.">punitive damages</a>. In a regular lawsuit there&rsquo;s only one kind, and it&rsquo;s the winners&rsquo; legal bills. The jury said he should pay those, and left the amount to the judge.</p>
+                                        <p class="cf-b">There was one other way. If you break the state&rsquo;s <a class="term" href="#t-cutpa" data-term="t-cutpa" title="Unfair Trade Practices Act: Connecticut’s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.">law against crooked business practices</a>, a judge can add whatever seems right. The families said that&rsquo;s what this was, a sales pitch. They&rsquo;d shown the jury that his store&rsquo;s sales jumped the day after he ran a story with the false headline that the FBI said nobody died.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">Two ways to do it, and she used both</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The legal bills</p>
+                                        <h4 class="cf-h">Does he pay their lawyers?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does he pay their lawyers?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">$321,650,000. That&rsquo;s what the families had agreed to pay their lawyers if they won. She added about $1.5 million for costs.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Trade practices</p>
+                                        <h4 class="cf-h">Did he break the business law?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he break the business law?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes, for now</span></p>
+                                            <p class="cf-b">$10 million for each of them, $150 million in all. She called what he&rsquo;d done a &ldquo;cruel, persistent course of conduct.&rdquo; This is the piece that didn&rsquo;t last.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Just the $965 million</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Just the $965 million"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And then the appeal</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">His lawyers said the verdict was punishment enough already.</p>
+                                            <p class="cf-b">She didn&rsquo;t agree.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The appeal &middot; Dec 10, 2024</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Three appeals judges went through it</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did the judge get any of it wrong?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the judge get any of it wrong?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Appellate Court: one thing &middot; Dec 10, 2024</span></p>
+                                        <p class="cf-b">Jones took the whole thing to the Appellate Court. If the default was unfair, everything after it would come down too, the trial and the money included. If only the number was wrong, that&rsquo;s all that would change.</p>
+                                        <p class="cf-b">One of his bigger arguments never got an answer. He said you should never be able to default somebody in a case about speech, no matter what they did with the paperwork. The court said his lawyers hadn&rsquo;t explained it well enough to rule on. It said the same about the limits the judge had put on his testimony.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">Any one of these would have changed something</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The penalty</p>
+                                        <h4 class="cf-h">Was the default unfair?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was the default unfair?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">He said his company was a mess, not defiant, and that he&rsquo;d turned over tens of thousands of documents. The court said the judge had good reason to see it differently.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The number</p>
+                                        <h4 class="cf-h">Was $965 million too much?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was $965 million too much?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">No doctor or expert had put a price on anybody&rsquo;s pain. You don&rsquo;t need one, the court said, and there was enough in what the families told the jury.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">Trade practices</p>
+                                        <h4 class="cf-h">Was the business law the wrong one?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was the business law the wrong one?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">Yes</span></p>
+                                            <p class="cf-b">He lied to sell things, the court said, but the lies weren&rsquo;t about the things he sold, and the families weren&rsquo;t hurt by the selling. Stretching the business law that far was &ldquo;simply a bridge too far.&rdquo;</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="no">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Every dollar stands</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Every dollar stands"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The $150 million too</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">They would&rsquo;ve kept all of what Judge Bellis gave them.</p>
+                                            <p class="cf-b">She was wrong about one thing.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The last two tries &middot; Apr 8 and Oct 14, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The $150 million came off, and the rest stood</p>
+                                </div></div>
+                                <h3 class="cf-h">Will a higher court hear him out?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Will a higher court hear him out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Both courts: no &middot; Oct 14, 2025</span></p>
+                                    <p class="cf-b">Jones still had two places to go, and both of them pick their own cases. The Connecticut Supreme Court passed on April 8, 2025, though one justice wanted to hear it. So he went to Washington.</p>
+                                    <p class="cf-b">His lawyers called the default a &ldquo;Death Penalty Sanction.&rdquo; A judge can&rsquo;t just announce that somebody lied on purpose, they said. The people suing are supposed to prove it, especially in a case about speech. The U.S. Supreme Court turned him down on October 14, 2025, and didn&rsquo;t say why. It almost never does. That doesn&rsquo;t mean the justices thought the courts below got it right. It does mean there&rsquo;s nobody left to ask.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">One more round</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: One more round"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Can you lose a speech case by default?</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">That&rsquo;s the question he wanted answered, and no court has.</p>
+                                            <p class="cf-b">They both passed.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-l is-done">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The families win</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The families win"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">The judgment is final</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A judge decided he was liable, as a penalty. A jury decided what the harm was worth. Both of those are settled now.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                    </ol>
+                    <div class="cf-chain">
+                        <h3 class="cf-chain-h">Getting paid</h3>
+                        <p class="cf-chain-n">Winning was one case. Collecting is another, and it&rsquo;s mostly in Texas, where Jones lives. As of August 2026, the Associated Press reported, he hadn&rsquo;t paid the families anything.</p>
+                    </div>
+                    <ol class="cf-flow cf-sides">
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Bankruptcy court &middot; Houston, Oct 19, 2023</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Jones had filed for bankruptcy in December 2022</p>
+                                </div></div>
+                                <h3 class="cf-h">Can bankruptcy wipe it out?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can bankruptcy wipe it out?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Lopez: not the $965 million &middot; Oct 19, 2023</span></p>
+                                    <p class="cf-b">People file for <a class="term" href="#t-bankruptcy-court" data-term="t-bankruptcy-court" title="Bankruptcy court: A federal court where people and companies who can’t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.">bankruptcy</a> to get out from under what they owe. But you can&rsquo;t use it to walk away from a debt for hurting somebody on purpose. Jones said nobody ever proved he meant to hurt anyone, because there was never a trial on it. Judge Christopher Lopez said he&rsquo;d had his chance to fight that in Connecticut, and lost it.</p>
+                                    <p class="cf-b">So the $965 million follows him for good. The lawyers&rsquo; fees are different. The jury could&rsquo;ve approved those for something less than doing it on purpose, so the judge wouldn&rsquo;t promise they&rsquo;d survive, and in 2025 the families stopped asking for that.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">He starts over</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: He starts over"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And they split whatever&rsquo;s there</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The families would get a share of what he has now, along with everybody else he owes, and nothing after that.</p>
+                                            <p class="cf-b">That isn&rsquo;t what happened to the $965 million.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Texas &middot; Sep 9, 2026</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The company behind his show</p>
+                                </div></div>
+                                <h3 class="cf-h">Can they take Infowars?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can they take Infowars?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">On hold &middot; Sep 9, 2026</span></p>
+                                    <p class="cf-b">A judge in Austin put a <a class="term" href="#t-receiver" data-term="t-receiver" title="Receiver: Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.">receiver</a> in charge of Jones&rsquo;s company in 2025, and in April 2026 the receiver lined up a deal to rent Infowars to The Onion, the joke newspaper. Jones went to a Texas appeals court, and it put everything on hold. By May, Infowars had gone dark. Nobody agrees on who turned it off.</p>
+                                    <p class="cf-b">The families asked the Texas Supreme Court to get things moving again. On September 9, 2026, it said no, Law360 reported. That&rsquo;s where it stands.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The Onion gets Infowars</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The Onion gets Infowars"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And the families get something</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">It wouldn&rsquo;t come close to what he owes them.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">He keeps it from them</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: He keeps it from them"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">They look for something else</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The debt would still be there. They&rsquo;d have to find another way to collect it.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -193,13 +754,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -208,25 +763,38 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court papers: the families&rsquo; <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a>, the rulings Judge Barbara Bellis made between 2019 and 2022, both sides&rsquo; <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> after the trial, the jury&rsquo;s verdict, and what the Connecticut Supreme Court, the <a class="term" href="#t-appellate-court" data-term="t-appellate-court" title="Appellate Court: Connecticut’s middle court of appeals, between the trial court and the state Supreme Court.">Appellate Court</a> and the U.S. Supreme Court did with it.</p>
+                        <p>Connecticut doesn&rsquo;t post trial <a class="term" href="#t-transcript" data-term="t-transcript" title="Transcript: A word-for-word record of what was said in court.">transcripts</a>. What the witnesses said comes mostly from a few hundred pages of them that the families&rsquo; lawyers attached to a brief in November 2022, so those pages were picked by one side. Where the only account of a day is a news report, the card names it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=14615382#page=1" target="_blank" rel="noopener" aria-label="The families’ complaint, May 23, 2018, opens the document at page 1">Complaint p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/pdf/2021/03/23/lafferty_v._jones.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s opinion of July 23, 2020, opens the document at page 1">2020 opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=163" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 107">Default ruling p. 107</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=42" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 42">Trial transcripts p. 42</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 1">Appellate opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=17" target="_blank" rel="noopener" aria-label="Jones’s petition to the U.S. Supreme Court, September 5, 2025, opens the document at page 1">Petition p. 1</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the Connecticut Appellate Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of December 10, 2024, and the U.S. Supreme Court&rsquo;s docket. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf" target="_blank" rel="noopener" aria-label="Lafferty v. Jones, the Connecticut Appellate Court opinion of December 10, 2024, opens as a PDF">229 Conn. App. 487</a></p>
+                        <h3>Why there was no trial on liability</h3>
+                        <p>A court can rule against a party who won&rsquo;t follow its orders. It didn&rsquo;t happen all at once here. In June 2019 Judge Bellis took away Jones&rsquo;s shot at getting the case thrown out early, and warned him that a <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a> could come next. On November 15, 2021, it did.</p>
+                        <p>She gave three reasons. His lawyers had put confidential testimony from one of the families into a public filing, which a <a class="term" href="#t-protective-order" data-term="t-protective-order" title="Protective order: A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.">protective order</a> didn&rsquo;t allow. His company&rsquo;s bookkeeping had been changed before it was handed over, and some of it never was. And the data showing who his audience was, and what brought them in, was mostly missing. She entered the default against Jones and four of his companies.</p>
+                        <p>The default settled that Jones was liable. So the trial in Waterbury in 2022 was only about how much he owed, and the families didn&rsquo;t have to prove what caused their harm.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=9" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 8">Jun 18, 2019 ruling p. 8</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=165" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 109">Default ruling p. 109</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=169" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 113">113</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=174" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 118">118&ndash;119</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=2" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 2">Appellate opinion p. 2</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=6" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 6">6&ndash;7</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The money and the appeal</h3>
+                        <p>On October 12, 2022, the jury awarded the families $965 million in <a class="term" href="#t-compensatory" data-term="t-compensatory" title="Compensatory damages: Money meant to make up for the harm done.">compensatory damages</a>. On November 10, 2022, Judge Bellis added $321,650,000 in <a class="term" href="#t-punitive" data-term="t-punitive" title="Punitive damages: Money meant to punish. Under Connecticut’s common law, they’re paid as the winners’ lawyers’ fees.">punitive damages</a> in the form of lawyers&rsquo; fees, $1,489,555.94 in costs, and $150 million more in punitive damages under Connecticut&rsquo;s <a class="term" href="#t-cutpa" data-term="t-cutpa" title="Unfair Trade Practices Act: Connecticut’s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.">Unfair Trade Practices Act</a>.</p>
+                        <p>The Appellate Court upheld the default and the jury&rsquo;s award: the families&rsquo; testimony about the threats and harassment supported it. But it threw out the unfair-trade-practices claim, and the $150 million with it. Jones spread the lies to sell products to his audience, it said, but the families weren&rsquo;t harmed by how he advertised or sold them, so the lies weren&rsquo;t trade or commerce under that law. Everything else stood.</p>
+                        <p>The Connecticut Supreme Court turned down his <a class="term" href="#t-certification" data-term="t-certification" title="Petition for certification: A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.">petition for certification</a> on April 8, 2025. The U.S. Supreme Court turned down his <a class="term" href="#t-certiorari" data-term="t-certiorari" title="Petition for certiorari: A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.">petition for certiorari</a> on October 14, 2025. Some news reports still give a total of $1.4 billion or more. They&rsquo;re counting the $150 million that was taken off, or the Texas cases, or both.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=7" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 7">7</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=51" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 51">51</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=62" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 62">62</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=22" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s order of April 8, 2025, as reprinted in Jones’s application to the U.S. Supreme Court, opens the document at page 22">Conn. Sup. Ct. order</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-268.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 25-268, Jones v. Lafferty, opens in a new tab">U.S. Sup. Ct. No. 25-268</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Collecting it</h3>
+                        <p>Winning a judgment isn&rsquo;t the same as being paid. Jones filed for bankruptcy in December 2022. The <a class="term" href="#t-bankruptcy-court" data-term="t-bankruptcy-court" title="Bankruptcy court: A federal court where people and companies who can’t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.">bankruptcy court</a> ruled the next year that the jury&rsquo;s $965 million can&rsquo;t be wiped out that way, because it&rsquo;s for harm done on purpose. The lawyers&rsquo; fees and costs are different. In July 2025 the families stopped arguing that those have to survive, though they can still claim them alongside his other debts.</p>
+                        <p>In August 2026 the Associated Press reported that Jones hadn&rsquo;t paid anything on the judgments against him. A Texas court put a <a class="term" href="#t-receiver" data-term="t-receiver" title="Receiver: Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.">receiver</a> in charge of his company in 2025, but an appeals court there stopped it, and in September 2026 the Texas Supreme Court refused to step in.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=15" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 15">Bankruptcy ruling p. 15</a>, <a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=17" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 17">17&ndash;18</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.txsb.461616/gov.uscourts.txsb.461616.135.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The families’ notice in the bankruptcy court, July 14, 2025, opens the document at page 2">Families&rsquo; notice, Jul 14, 2025 pp. 2&ndash;4</a> &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/court-slashes-50m-judgment-against-alex-jones-over-falsely-calling-sandy-hook-shooting-a-hoax" target="_blank" rel="noopener" aria-label="Associated Press report of August 21, 2026, on PBS News, opens in a new tab">AP, Aug 21, 2026</a> &middot; <a class="cite-doc" href="https://www.law360.com/articles/2472653/" target="_blank" rel="noopener" aria-label="Law360’s report of September 9, 2026, on the Texas Supreme Court, opens in a new tab">Law360, Sep 9, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice. Jones&rsquo;s liability was decided by default, as a penalty, not by a jury weighing evidence. The jury decided only the damages, and these pages say which was which.</p>
+                        <p>The shooting happened, and the people who died in it were real. The false things Jones said are quoted only where the case doesn&rsquo;t make sense without them, and always marked as false. Nothing here links to a broadcast.</p>
+                        <p>Suits by other Sandy Hook parents against Jones in Texas are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,24 +855,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Lafferty v. Jones, 229 Conn. App. 487 (2024), cert. denied, No. 25-268 (U.S. Oct. 14, 2025)</p>
+                <p class="foot-cite">Lafferty v. Jones, No. UWY-CV18-6046436-S (Conn. Super. Ct.), aff&rsquo;d in part, 229 Conn. App. 487 (2024), cert. denied, No. 25-268 (U.S. Oct. 14, 2025)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,24 +878,98 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried in a state court in Connecticut, under Connecticut law, and appealed in the state&rsquo;s courts and to the U.S. Supreme Court.</p>
+
+                <p class="gloss-s">The courts</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-superior-court">Superior Court</dt><dd>Connecticut&rsquo;s trial court. This case was heard in its Complex Litigation Docket in Waterbury, a part of the court for large, complicated cases.</dd></div>
+                    <div><dt id="t-appellate-court">Appellate Court</dt><dd>Connecticut&rsquo;s middle court of appeals, between the trial court and the state Supreme Court.</dd></div>
+                    <div><dt id="t-bankruptcy-court">Bankruptcy court</dt><dd>A federal court where people and companies who can&rsquo;t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-affidavit">Affidavit</dt><dd>A written statement signed under oath.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>A word-for-word record of what was said in court.</dd></div>
+                    <div><dt id="t-protective-order">Protective order</dt><dd>A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.</dd></div>
+                </dl>
+
+                <p class="gloss-s">What the families sued for</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that hurts somebody&rsquo;s reputation. Saying it out loud is slander, writing it down is libel, and broadcasting counts too.</dd></div>
+                    <div><dt id="t-false-light">False light</dt><dd>Making somebody look like something they aren&rsquo;t, in public, in a way most people would find highly offensive. It protects your feelings and your privacy where defamation protects your name.</dd></div>
+                    <div><dt id="t-emotional-distress">Infliction of emotional distress</dt><dd>Behavior so outrageous that it causes somebody severe suffering. The families sued over the version where it&rsquo;s done on purpose. They also sued over a careless version, and dropped it during the trial.</dd></div>
+                    <div><dt id="t-cutpa">Unfair Trade Practices Act</dt><dd>Connecticut&rsquo;s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something you know is false, or not caring whether it&rsquo;s true. It has nothing to do with being mean. Public figures who sue for defamation have to prove it.</dd></div>
+                    <div><dt id="t-public-figure">Public figure</dt><dd>Somebody famous, or somebody who stepped into a public fight. They have a harder time winning a defamation case, because the law gives people more room to talk about them.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-anti-slapp">Anti-SLAPP law</dt><dd>A law that lets somebody who&rsquo;s sued over speech ask a judge to throw the case out at the start. SLAPP stands for a lawsuit meant to scare people out of speaking up. Connecticut calls the request a special motion to dismiss.</dd></div>
+                    <div><dt id="t-removal">Removal</dt><dd>Moving a case from state court to federal court. If it doesn&rsquo;t belong there, the federal judge sends it back, which is called a remand.</dd></div>
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage of a lawsuit where each side has to hand over the evidence the other asks for.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Answering a lawyer&rsquo;s questions under oath, usually in an office and on video, before any trial. It can be played for a jury later.</dd></div>
+                    <div><dt id="t-corporate-rep">Corporate representative</dt><dd>Somebody a company picks to answer questions under oath on its behalf. The company has to prepare them, and it&rsquo;s stuck with what they say.</dd></div>
+                    <div><dt id="t-sanction">Sanction</dt><dd>A penalty a court puts on a party for breaking its rules or orders.</dd></div>
+                    <div><dt id="t-default">Default</dt><dd>A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.</dd></div>
+                    <div><dt id="t-motion-to-strike">Motion to strike</dt><dd>In Connecticut, a request to throw out a claim because it wouldn&rsquo;t be a real legal claim even if every word of it were true.</dd></div>
+                    <div><dt id="t-contempt">Contempt</dt><dd>Disobeying a court&rsquo;s order. A judge can fine somebody, or lock them up, until they do what they were told. Doing it is called purging the contempt.</dd></div>
+                    <div><dt id="t-hearing-in-damages">Hearing in damages</dt><dd>A trial about money only. Who&rsquo;s responsible has already been decided, so the only question is how much it should cost.</dd></div>
+                    <div><dt id="t-in-limine">Motion in limine</dt><dd>A request, made before a trial, for the judge to decide what the jury can and can&rsquo;t hear.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions for a witness from the side that didn&rsquo;t call them.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury about the law, read out loud before they start deliberating.</dd></div>
+                    <div><dt id="t-fifth-amendment">Fifth Amendment</dt><dd>The right not to be made a witness against yourself. In a civil case the jury may be allowed to hold it against you if you use it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that&rsquo;s stopped and thrown out before it&rsquo;s finished, usually because something went wrong that can&rsquo;t be fixed.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The money</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-compensatory">Compensatory damages</dt><dd>Money meant to make up for the harm done.</dd></div>
+                    <div><dt id="t-punitive">Punitive damages</dt><dd>Money meant to punish. Under Connecticut&rsquo;s common law, they&rsquo;re paid as the winners&rsquo; lawyers&rsquo; fees.</dd></div>
+                    <div><dt id="t-remittitur">Remittitur</dt><dd>A judge&rsquo;s order cutting a jury&rsquo;s award because it&rsquo;s too high.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeals</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-stay">Stay</dt><dd>A pause. A higher court can put a ruling on hold while an appeal goes on.</dd></div>
+                    <div><dt id="t-certification">Petition for certification</dt><dd>A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.</dd></div>
+                    <div><dt id="t-certiorari">Petition for certiorari</dt><dd>A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Collecting</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-dischargeable">Dischargeable</dt><dd>A debt that bankruptcy can wipe out. Some kinds can&rsquo;t be, and one of them is a debt for hurting somebody on purpose.</dd></div>
+                    <div><dt id="t-trustee">Trustee</dt><dd>The person a bankruptcy court puts in charge of what&rsquo;s left, to sell it and split the money among everybody who&rsquo;s owed.</dd></div>
+                    <div><dt id="t-receiver">Receiver</dt><dd>Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ruling stamps</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-sanctioned">Sanctioned</dt><dd>The judge punished a side for how it behaved in the case.</dd></div>
+                    <div><dt id="t-affirmed">Affirmed</dt><dd>A higher court agreed with the judge below.</dd></div>
+                    <div><dt id="t-defaulted">Defaulted</dt><dd>The judge ruled against a side without a trial, as a penalty.</dd></div>
+                    <div><dt id="t-in-contempt">In contempt</dt><dd>The judge found that somebody willfully disobeyed an order.</dd></div>
+                    <div><dt id="t-fines-returned">Fines returned</dt><dd>He did what he was told, so he got the money back.</dd></div>
+                    <div><dt id="t-verdict">Verdict</dt><dd>What the jury decided.</dd></div>
+                    <div><dt id="t-affirmed-in-part">Affirmed in part</dt><dd>A higher court agreed with some of the ruling and threw out the rest.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-turned-down">Turned down</dt><dd>A higher court said no without hearing the case. That isn&rsquo;t a ruling on who was right.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Lafferty v. Jones as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="Lafferty v. Jones as a courtroom seen from above: who was on the stand, at the tables and in the public seats at each moment of the 2022 trial over what Alex Jones owed the Sandy Hook families.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/lafferty-v-jones/courtroom/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/lafferty-v-jones/courtroom/">
-    <meta property="og:title" content="Lafferty v. Jones, the courtroom &mdash; Case Chronicle">
+    <meta property="og:title" content="Lafferty v. Jones, the courtroom — Case Chronicle">
     <meta property="og:description"
-        content="Lafferty v. Jones as a courtroom seen from above: who is in the case at each step, seat by seat. This view is under construction.">
+        content="Lafferty v. Jones as a courtroom seen from above: who was on the stand, at the tables and in the public seats at each moment of the 2022 trial over what Alex Jones owed the Sandy Hook families.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Lafferty v. Jones, the courtroom &mdash; Case Chronicle</title>
+    <title>Lafferty v. Jones, the courtroom — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="lafferty-v-jones">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,66 +89,57 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/lafferty-v-jones/">&larr;&nbsp; Lafferty v. Jones</a></p>
-                <p class="eyebrow">Conn. Super. Ct. &middot; No. UWY&#8209;CV18&#8209;6046436&#8209;S &nbsp;&middot;&nbsp; Conn. App. Ct. &middot; AC&nbsp;46131</p>
-                <h1 class="masthead-title">Lafferty <em>v.</em> Jones</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/lafferty-v-jones/">&larr;&nbsp; Lafferty v. Jones</a></p>
+                        <p class="eyebrow">Conn. Super. Ct. &middot; No. UWY&#8209;CV18&#8209;6046436&#8209;S &nbsp;&middot;&nbsp; Conn. App. Ct. &middot; AC&nbsp;46131</p>
+                        <h1 class="masthead-title">Lafferty <em>v.</em> Jones</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/lafferty-v-jones/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/lafferty-v-jones/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/lafferty-v-jones/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/lafferty-v-jones/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              The courtroom, from above
 
-             Under construction: the stock plan is drawn and nobody is
-             seated in it. The list under "In the room" is this page's
-             data, and it holds one note for now. The chronology has no
-             moment yet, only its starting card, so the script leaves
-             the bar hidden and the page is the plan and the two lists.
+             The list of people is plain markup and is the whole of this page's
+             data: who, in which seat or part of the room, and between which
+             entries of the chronology. The script reads that list, reads the
+             chronology page for the moments, and seats people accordingly. With
+             no script the plan is drawn empty and the list is simply a list.
 
-             On a written case that list has one row a person: who, in
-             which seat, and between which entries of the chronology.
-             The script reads the list, reads the chronology page for
-             the moments, and seats people accordingly. The days the
-             court sat go in ol.cr-sits, each with the id of its entry
-             in data-at and data-kind="court". With no script the plan
-             is drawn empty and the list is simply a list.
-
-             Left is the side that filed, as everywhere else here.
+             A circle is a person in one known spot. A red box (cr-field) is a
+             part of the room people were in without the record saying which seat
+             was whose. Left is the side that filed, as everywhere else here.
              ═══════════════════════════════════════════════ -->
         <section class="band band-room" id="courtroom" aria-labelledby="cr-h">
             <div class="wrap">
                 <h2 class="section-title" id="cr-h">The room, one moment at a time</h2>
-                <!-- The lede a written case carries here: "The same case as the
-                     Chronological View, drawn as the room it happened in. Move
-                     the line along the bar, or step with Previous and Next, and
-                     the room changes with the moment: who was in it, who was
-                     only on a screen, and which parts of it stood empty." -->
                 <p class="section-lede">The same case as the Chronological View, drawn as the room it happened in.
-                    The room is empty for now. Once the case is written, a bar of its moments goes over the plan,
-                    and moving along it shows who was in the room at each one.</p>
+        Move the line along the bar, or step with Previous and Next, and the room changes with the
+        moment: who was in it, and which parts of it stood empty. Where the record says people were in a part of the room but not which seat was whose, that part is a red box, and its card names them.</p>
 
-                <div class="cr" data-chronology="/case-chronicle/lafferty-v-jones/chronology/" data-opens="ev-under-construction">
+                <div class="cr" data-chronology="/case-chronicle/lafferty-v-jones/chronology/" data-opens="ev-the-families-sue" data-neither="Neither side">
+
+                    <div class="ct-switch" role="group" aria-label="Go to" hidden><button type="button" aria-pressed="false" data-first="ev-the-judge-takes-away-his-early-exit" data-last="ev-hes-fined-25-000-a-day-and-climbing">Before the trial</button><button type="button" aria-pressed="false" data-first="ev-before-the-jury-comes-in-one-more-penalty" data-last="ev-a-brother-and-a-mother">The trial, September 2022</button><button type="button" aria-pressed="false" data-first="ev-francine-wheeler-in-the-elevator" data-last="ev-965-million">The end, October 2022</button></div>
 
                     <!-- The bar of moments. Empty here and hidden: it is built
                          from the chronology, which only the script can fetch. -->
@@ -179,123 +163,123 @@
                         <div class="cr-fig">
                             <div class="cr-plan">
                             <svg class="cr-svg" viewBox="0 0 760 880" aria-hidden="true">
-                            <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
-                            <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                                <path class="cr-wall" d="M374 864H16V16h728v848H434"/>
+                                <path class="cr-door" d="M374 864v-14M434 864v-14"/>
+                                <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
+                                <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
+                                <rect class="cr-box" x="128" y="62" width="102" height="80"/>
+                                <rect class="cr-box" x="590" y="70" width="76" height="64"/>
+                                <rect class="cr-box" x="36" y="230" width="116" height="234"/>
 
-                            <rect class="cr-area" data-area="court" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-desk" x="269" y="88" width="270" height="30"/>
-                            <rect class="cr-box" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-box" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-box" x="36" y="230" width="116" height="234"/>
+                                <!-- The two sides' tables. -->
+                                <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
+                                <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
+                                <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
+                                <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
 
-                            <rect class="cr-area" data-area="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-area" data-area="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-desk" x="209" y="420" width="180" height="32"/>
-                            <rect class="cr-desk" x="419" y="420" width="180" height="32"/>
+                                <path class="cr-bar" d="M16 596H364M444 596H744"/>
+                                <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
 
-                            <path class="cr-bar" d="M16 596H364M444 596H744"/>
-                            <path class="cr-gate" d="M364 596l34 -12M444 596l-34 -12"/>
+                                <rect class="cr-pew" x="70" y="634" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="634" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="692" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="692" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="750" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="750" width="246" height="24"/>
+                                <rect class="cr-pew" x="70" y="808" width="294" height="24"/>
+                                <rect class="cr-pew" x="444" y="808" width="246" height="24"/>
 
-                            <rect class="cr-pew" x="70" y="634" width="294" height="24"/><rect class="cr-pew" x="444" y="634" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="692" width="294" height="24"/><rect class="cr-pew" x="444" y="692" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="750" width="294" height="24"/><rect class="cr-pew" x="444" y="750" width="246" height="24"/>
-                            <rect class="cr-pew" x="70" y="808" width="294" height="24"/><rect class="cr-pew" x="444" y="808" width="246" height="24"/>
+                                <!-- The parts of the room, for the script to measure. Never drawn. -->
+                                <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
+                                <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
+                                <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
+                                <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
+                                <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
+                                <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
+                                <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
 
-                            <!-- The parts of the room, for the script to measure. Never drawn. -->
-                            <rect class="cr-zone" data-zone="bench" x="239" y="34" width="330" height="104"/>
-                            <rect class="cr-zone" data-zone="stand" x="128" y="62" width="102" height="80"/>
-                            <rect class="cr-zone" data-zone="staff" x="590" y="70" width="76" height="64"/>
-                            <rect class="cr-zone" data-zone="jury" x="36" y="230" width="116" height="234"/>
-                            <rect class="cr-zone" data-zone="p" x="199" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="d" x="409" y="408" width="200" height="152"/>
-                            <rect class="cr-zone" data-zone="gallery" x="56" y="622" width="648" height="222"/>
-
-                            <circle class="cr-seat" data-seat="judge-l" cx="354" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="judge-r" cx="454" cy="62" r="13"/>
-                            <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-a" cx="154" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-b" cx="204" cy="88" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-c" cx="154" cy="122" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="stand-d" cx="204" cy="122" r="13"/>
-                            <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
-                            <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
-                            <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
-                            <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
-                            <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
-                            <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
-                            <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
-                            <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
-                            <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
-                        </svg>
+                                <circle class="cr-seat" data-seat="judge" cx="404" cy="62" r="13"/>
+                                <circle class="cr-seat" data-seat="stand" cx="179" cy="102" r="13"/>
+                                <circle class="cr-seat" data-seat="rep" cx="628" cy="102" r="13"/>
+                                <circle class="cr-seat" data-seat="p1" cx="239" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p2" cx="299" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p3" cx="359" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="p4" cx="239" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="p5" cx="299" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="p6" cx="359" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d1" cx="449" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d2" cx="509" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d3" cx="569" cy="484" r="13"/>
+                                <circle class="cr-seat" data-seat="d4" cx="449" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d5" cx="509" cy="534" r="13"/>
+                                <circle class="cr-seat" data-seat="d6" cx="569" cy="534" r="13"/>
+                                <circle class="cr-seat cr-seat-bench" data-seat="g1" cx="112" cy="646" r="13"/>
+                                <circle class="cr-seat cr-seat-bench" data-seat="g5" cx="482" cy="646" r="13"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="1" cx="70" cy="264" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="2" cx="118" cy="264" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="3" cx="70" cy="298" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="4" cx="118" cy="298" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="5" cx="70" cy="332" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="6" cx="118" cy="332" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="7" cx="70" cy="366" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="8" cx="118" cy="366" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="9" cx="70" cy="400" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="10" cx="118" cy="400" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="11" cx="70" cy="434" r="11"/>
+                                <circle class="cr-seat cr-seat-j" data-juror="12" cx="118" cy="434" r="11"/>
+                                <circle class="cr-pub" data-pub="1" cx="98" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="2" cx="145" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="3" cx="193" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="4" cx="240" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="5" cx="288" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="6" cx="336" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="7" cx="472" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="8" cx="510" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="9" cx="548" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="10" cx="586" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="11" cx="624" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="12" cx="662" cy="704" r="8"/>
+                                <circle class="cr-pub" data-pub="13" cx="98" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="14" cx="145" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="15" cx="193" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="16" cx="240" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="17" cx="288" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="18" cx="336" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="19" cx="472" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="20" cx="510" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="21" cx="548" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="22" cx="586" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="23" cx="624" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="24" cx="662" cy="762" r="8"/>
+                                <circle class="cr-pub" data-pub="25" cx="98" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="26" cx="145" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="27" cx="193" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="28" cx="240" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="29" cx="288" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="30" cx="336" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="31" cx="472" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="32" cx="510" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="33" cx="548" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="34" cx="586" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="35" cx="624" cy="820" r="8"/>
+                                <circle class="cr-pub" data-pub="36" cx="662" cy="820" r="8"/>
+                            </svg>
                             <span class="cr-lab" style="left:53.16%;top:14.55%">Bench</span>
-                        <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
-                        <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
-                        <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
-                        <span class="cr-lab" style="left:39.34%;top:45%">Families</span>
-                        <span class="cr-lab" style="left:66.97%;top:45%">Jones</span>
-                        <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
-                        <span class="cr-lab" style="left:28.55%;top:70.23%">Public gallery</span>
+                            <span class="cr-lab" style="left:23.55%;top:17.73%">Witness stand</span>
+                            <span class="cr-lab" style="left:82.63%;top:16.82%">Reporter</span>
+                            <span class="cr-lab" style="left:12.37%;top:24.55%">Jury box</span>
+                            <span class="cr-lab" style="left:39.34%;top:45%">Families</span>
+                            <span class="cr-lab" style="left:66.97%;top:45%">Jones</span>
+                            <span class="cr-lab" style="left:90.79%;top:66.14%">The bar</span>
+                            <span class="cr-lab" style="left:28.55%;top:69.2%">Public gallery</span>
                             </div>
-                            <!-- What the marks mean. Hidden until the script has
-                                 drawn any, since without it there are none. -->
+
+                    <!-- What the marks mean. Hidden until the script has drawn any,
+                         since without it there are none. -->
                             <ul class="cr-key" hidden>
                                 <li><span class="cr-k cr-k-in"></span>In the room</li>
-                                <li><span class="cr-k cr-k-remote"></span>By video</li>
                                 <li><span class="cr-k cr-k-case"></span>In the case, not recorded in the room</li>
+                                <li><span class="cr-k cr-k-field"></span>People here, seats not in the docket</li>
                                 <li><span class="cr-k cr-k-q">?</span>About this part of the room</li>
                             </ul>
                         </div>
@@ -312,10 +296,421 @@
                             <div class="cr-list">
                                 <h3 class="cr-cast-h">In the room</h3>
                                 <ul class="cr-cast">
-                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-always>
-                                    <p class="cr-role">The room</p>
-                                    <p class="cr-name">Under construction</p>
-                                    <p class="cr-note">Nobody is seated yet. The hearings in this case have not been read for this page, so the room is drawn empty.</p>
+                                <li class="cr-who" id="cr-p1" data-seat="judge" data-side="court" data-from="ev-he-asks-for-an-early-exit" data-gone="ev-the-fines-were-fair" data-in="*">
+                                    <p class="cr-role">The trial judge</p>
+                                    <p class="cr-name">Barbara Bellis</p>
+                                    <p class="cr-note">She had the case from the start of the fight over the records, entered the default, ran the trial, and added the punitive damages. Jones&rsquo;s side tried to get the case moved to a different judge, and that got turned down.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=2" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 1">Jun 18, 2019 ruling p. 1</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23791406#page=7" target="_blank" rel="noopener" aria-label="Jones’s brief asking for a new trial, October 21, 2022, opens the document at page 7">Jones on a new trial p. 7</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p2" data-seat="p1" data-side="p" data-from="ev-the-families-sue" data-gone="ev-the-fines-were-fair" data-in="*">
+                                    <p class="cr-role">The families&rsquo; lead lawyer</p>
+                                    <p class="cr-name">Christopher Mattei</p>
+                                    <p class="cr-note">He opened and closed the case for the families, and questioned Jones. Which chair was his isn&rsquo;t in the record, so the circle marks the table and not a seat.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a>, <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=44" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 44">44</a> &middot; <a class="cite-doc" href="https://www.news4jax.com/news/national/2022/10/06/closing-arguments-set-in-alex-jones-sandy-hook-trial/" target="_blank" rel="noopener" aria-label="Associated Press report on the closing arguments, October 6, 2022, opens in a new tab">AP, Oct 6, 2022</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p3" data-seat="d1" data-side="d" data-from="ev-jones-goes-on-the-air-about-the-case" data-gone="ev-the-fines-were-fair" data-in="*">
+                                    <p class="cr-role">Jones&rsquo;s lawyer</p>
+                                    <p class="cr-name">Norman Pattis</p>
+                                    <p class="cr-note">He tried the case for Jones and Free Speech Systems, mostly by himself. Which chair was his isn&rsquo;t in the record, so the circle marks the table and not a seat.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a>, <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=44" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 44">44</a> &middot; <a class="cite-doc" href="https://www.news4jax.com/news/national/2022/10/06/closing-arguments-set-in-alex-jones-sandy-hook-trial/" target="_blank" rel="noopener" aria-label="Associated Press report on the closing arguments, October 6, 2022, opens in a new tab">AP, Oct 6, 2022</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p4" data-seat="rep" data-side="court" data-at="ev-before-the-jury-comes-in-one-more-penalty ev-an-fbi-agent-goes-first ev-how-many-people-heard-it ev-david-wheeler-and-the-student-film ev-jones-takes-the-stand ev-the-jury-keeps-getting-sent-out ev-his-lawyer-saves-it-for-later ev-ian-hockley-at-the-costco ev-nicole-hockley-is-waiting-for-somebody-to-come ev-william-sherlach ev-a-brother-and-a-mother" data-in="*">
+                                    <p class="cr-role">The court recording monitor</p>
+                                    <p class="cr-name">Darlene Orsatti</p>
+                                    <p class="cr-note">Ran the recording that the transcripts were typed from.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=178" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 178">Trial transcripts p. 178</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p5" data-seat="rep" data-side="court" data-at="ev-was-sandy-hook-real" data-in="*">
+                                    <p class="cr-role">The court recording monitor</p>
+                                    <p class="cr-name">Janet Orozco</p>
+                                    <p class="cr-note">Ran the recording for the end of the first day.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=59" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 59">Trial transcripts p. 59</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p6" data-seat="rep" data-side="court" data-at="ev-the-company-sends-a-lawyer-to-answer-for-it ev-erica-lafferty-moves-again ev-jennifer-hensel-and-the-avielle-foundation ev-jillian-soto-marino-stops-using-her-name ev-robbie-and-alissa-parker" data-in="*">
+                                    <p class="cr-role">The court recording monitor</p>
+                                    <p class="cr-name">Kendyl Henaghan</p>
+                                    <p class="cr-note">Ran the recording for a lot of the trial&rsquo;s afternoons.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=68" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 68">Trial transcripts p. 68</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=160" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 160">Trial transcripts p. 160</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=226" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 226">Trial transcripts p. 226</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p7" data-seat="rep" data-side="court" data-at="ev-francine-wheeler-in-the-elevator ev-jacqueline-and-mark-barden ev-pattis-says-its-the-wrong-law ev-jones-isnt-coming-back ev-both-sides-close" data-in="*">
+                                    <p class="cr-role">The court recording monitor</p>
+                                    <p class="cr-name">Linda Coon</p>
+                                    <p class="cr-note">Ran the recording for the last days, and typed up a lot of the transcripts.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=302" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 302">Trial transcripts p. 302</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=344" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 344">Trial transcripts p. 344</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=354" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 354">Trial transcripts p. 354</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p8" data-seat="stand" data-side="p" data-at="ev-an-fbi-agent-goes-first" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">William Aldenberg</p>
+                                    <p class="cr-note">An FBI agent, and the only one of the fifteen who didn&rsquo;t lose somebody in the family. He was one of the first people into the school. Mattei asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=45" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 45">Trial transcripts pp. 45&ndash;57</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p9" data-seat="stand" data-side="p" data-at="ev-was-sandy-hook-real" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Carlee Soto Parisi</p>
+                                    <p class="cr-note">Vicki Soto&rsquo;s little sister. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=60" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 60">Trial transcripts pp. 60&ndash;65</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p10" data-seat="stand" data-side="d" data-at="ev-the-company-sends-a-lawyer-to-answer-for-it" data-in="*">
+                                    <p class="cr-role">On the stand &middot; for the company</p>
+                                    <p class="cr-name">Brittany Paz</p>
+                                    <p class="cr-note">A Connecticut lawyer Free Speech Systems hired to answer for it. The families&rsquo; side called her, and Mattei asked most of the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=69" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 69">Trial transcripts pp. 69&ndash;75</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=101" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 101">Trial transcripts p. 101</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p11" data-seat="stand" data-side="p" data-at="ev-how-many-people-heard-it" data-in="*">
+                                    <p class="cr-role">On the stand &middot; an expert for the families</p>
+                                    <p class="cr-name">Clint Watts</p>
+                                    <p class="cr-note">He studies how lies move around online, and he was the only expert the jury heard. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=131" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 131">Trial transcripts pp. 131&ndash;145</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p12" data-seat="stand" data-side="p" data-at="ev-david-wheeler-and-the-student-film" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">David Wheeler</p>
+                                    <p class="cr-note">Ben&rsquo;s father. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=149" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 149">Trial transcripts pp. 149&ndash;158</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p13" data-seat="stand" data-side="p" data-at="ev-erica-lafferty-moves-again" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Erica Lafferty</p>
+                                    <p class="cr-note">The case is named after her. Her mother, Dawn Hochsprung, was the principal. Mattei asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=161" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 161">Trial transcripts pp. 161&ndash;165</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p14" data-seat="stand" data-side="p" data-at="ev-jennifer-hensel-and-the-avielle-foundation" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Jennifer Hensel</p>
+                                    <p class="cr-note">Avielle Richman&rsquo;s mother. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=168" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 168">Trial transcripts pp. 168&ndash;170</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p15" data-seat="stand" data-side="d" data-at="ev-jones-takes-the-stand ev-the-jury-keeps-getting-sent-out" data-in="*">
+                                    <p class="cr-role">On the stand &middot; the one being sued</p>
+                                    <p class="cr-name">Alex Jones</p>
+                                    <p class="cr-note">The families&rsquo; lawyers called him, and Mattei questioned him for most of the day. It&rsquo;s the only time this jury heard from him in person.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=178" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 178">Trial transcripts pp. 178&ndash;187</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/news/alex-jones-testifies-in-trial-over-sandy-hook-hoax-lies" target="_blank" rel="noopener" aria-label="CBS News and Associated Press report on Jones’s testimony, September 22, 2022, opens in a new tab">CBS News, Sep 22, 2022</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p16" data-seat="stand" data-side="p" data-at="ev-ian-hockley-at-the-costco" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Ian Hockley</p>
+                                    <p class="cr-note">Dylan&rsquo;s father. Koskoff asked the questions, then Pattis.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=197" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 197">Trial transcripts pp. 197&ndash;209</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p17" data-seat="stand" data-side="p" data-at="ev-nicole-hockley-is-waiting-for-somebody-to-come" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Nicole Hockley</p>
+                                    <p class="cr-note">Dylan&rsquo;s mother. Mattei asked the questions, then Pattis.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=210" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 210">Trial transcripts pp. 210&ndash;224</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p18" data-seat="stand" data-side="p" data-at="ev-jillian-soto-marino-stops-using-her-name" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Jillian Soto-Marino</p>
+                                    <p class="cr-note">Vicki Soto&rsquo;s sister. Koskoff asked the questions, then Pattis.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=227" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 227">Trial transcripts pp. 227&ndash;236</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p19" data-seat="stand" data-side="p" data-at="ev-william-sherlach" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">William Sherlach</p>
+                                    <p class="cr-note">Mary Sherlach&rsquo;s husband. Koskoff asked the questions. This is the testimony the jury asked to hear again on its last morning.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=241" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 241">Trial transcripts pp. 241&ndash;247</a></p>
+                                </li>
+                                <li class="cr-who" id="cr-p20" data-seat="stand" data-side="p" data-at="ev-francine-wheeler-in-the-elevator" data-in="*">
+                                    <p class="cr-role">On the stand &middot; one of the fifteen</p>
+                                    <p class="cr-name">Francine Wheeler</p>
+                                    <p class="cr-note">Ben&rsquo;s mother. Mattei asked the questions, then Pattis.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=304" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 304">Trial transcripts pp. 304&ndash;314</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a1" data-zone="bench" data-from="ev-before-the-jury-comes-in-one-more-penalty" data-gone="ev-the-families-ask-for-the-most-she-can-give" data-when="court" data-always>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">The trial room</p>
+                                    <p class="cr-note">A courtroom at 400 Grand Street in Waterbury. Which one isn&rsquo;t in the record, and no plan of it was found, so this is the Chronicle&rsquo;s stock courtroom. Photos from the trial show a pale wood wall behind the judge, with a U.S. flag and a Connecticut flag. The side that brought the case is always drawn on the left.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a> &middot; <a class="cite-doc" href="https://www.ctpublic.org/live-updates/connecticut-alex-jones-trial-updates" target="_blank" rel="noopener" aria-label="Connecticut Public’s live updates from the first days of the trial, opens in a new tab">CT Public, Sep 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a2" data-zone="bench" data-at="ev-the-big-appeal-gets-argued" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Three appeals judges</p>
+                                    <p class="cr-note">Judges Moll, Clark and Eveleigh. Who sat where isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a3" data-zone="bench" data-at="ev-the-judge-takes-away-his-early-exit">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">In Bridgeport</p>
+                                    <p class="cr-note">Judge Bellis had a courtroom in Bridgeport in 2019. This isn&rsquo;t a drawing of it.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=2" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 1">Jun 18, 2019 ruling p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a4" data-zone="p" data-at="ev-an-afternoon-over-one-sentence ev-hes-fined-25-000-a-day-and-climbing">
+                                    <p class="cr-role">The families&rsquo; table</p>
+                                    <p class="cr-name">The families&rsquo; side, by video</p>
+                                    <p class="cr-note">Christopher Mattei did the talking both times, with Alinor Sterling and Matthew Blumenthal.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=21598956#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of October 20, 2021, opens the document at page 1">Oct 20, 2021 hearing p. 1</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=22490641#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of March 30, 2022, opens the document at page 1">Contempt hearing p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a5" data-zone="p" data-at="ev-the-judge-takes-away-his-early-exit">
+                                    <p class="cr-role">The families&rsquo; table</p>
+                                    <p class="cr-name">The families&rsquo; side in Bridgeport</p>
+                                    <p class="cr-note">Christopher Mattei, William Bloss, Joshua Koskoff and Matthew Blumenthal. Mattei was the lawyer Jones had gone after on the air four days before.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=2" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 1">Jun 18, 2019 ruling p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a6" data-zone="p" data-at="ev-the-big-appeal-gets-argued">
+                                    <p class="cr-role">The families&rsquo; table</p>
+                                    <p class="cr-name">The families&rsquo; side on appeal</p>
+                                    <p class="cr-note">Alinor Sterling argued.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a7" data-zone="p" data-from="ev-before-the-jury-comes-in-one-more-penalty" data-gone="ev-the-families-ask-for-the-most-she-can-give" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The families&rsquo; table</p>
+                                    <p class="cr-name">The families&rsquo; lawyers</p>
+                                    <p class="cr-note">Mattei tried it with Alinor Sterling and Joshua Koskoff, and Matthew Blumenthal was there most days. The exact seats aren&rsquo;t in the record, and neither is which table was theirs.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=44" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 44">Trial transcripts p. 44</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=191" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 191">Trial transcripts p. 191</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a8" data-zone="d" data-at="ev-an-afternoon-over-one-sentence">
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Jones&rsquo;s side in October 2021</p>
+                                    <p class="cr-note">Jay Wolman for Jones, with Wesley Horton there as Wolman&rsquo;s own lawyer. Cameron Atkinson spoke for the companies.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=21598956#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of October 20, 2021, opens the document at page 1">Oct 20, 2021 hearing p. 1</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a9" data-zone="d" data-at="ev-hes-fined-25-000-a-day-and-climbing">
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Jones&rsquo;s side in March 2022</p>
+                                    <p class="cr-note">Cameron Atkinson, who warned the judge about &ldquo;a bit of a shaky internet connection.&rdquo;</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=22490641#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of March 30, 2022, opens the document at page 1">Contempt hearing p. 1</a>, <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=22490641#page=11" target="_blank" rel="noopener" aria-label="The transcript of the hearing of March 30, 2022, opens the document at page 10">10&ndash;11</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a10" data-zone="d" data-at="ev-the-big-appeal-gets-argued">
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Jones&rsquo;s side on appeal</p>
+                                    <p class="cr-note">Norman Pattis argued.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a11" data-zone="d" data-at="ev-the-company-sends-a-lawyer-to-answer-for-it ev-both-sides-close" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Two lawyers for Jones</p>
+                                    <p class="cr-note">Pattis was here with Zachary Reiland, from his office. The exact seats aren&rsquo;t in the record, and neither is which table was theirs.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=68" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 68">Trial transcripts p. 68</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=354" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 354">Trial transcripts p. 354</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a12" data-zone="d" data-at="ev-his-lawyer-saves-it-for-later" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Two lawyers for Jones, Sep 23</p>
+                                    <p class="cr-note">Pattis was here with Kevin Smith. The exact seats aren&rsquo;t in the record, and neither is which table was theirs.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=191" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 191">Trial transcripts pp. 191&ndash;192</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a13" data-zone="d" data-from="ev-before-the-jury-comes-in-one-more-penalty" data-gone="ev-the-families-ask-for-the-most-she-can-give" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Jones&rsquo;s side of the room</p>
+                                    <p class="cr-note">On most days Pattis is the only lawyer the transcripts list. One of the families&rsquo; lawyers told the jury that Jones wasn&rsquo;t here for any of the families&rsquo; testimony, and he wasn&rsquo;t here for the verdict. Which table was theirs isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=44" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 44">Trial transcripts p. 44</a> &middot; <a class="cite-doc" href="https://www.news4jax.com/news/national/2022/10/06/closing-arguments-set-in-alex-jones-sandy-hook-trial/" target="_blank" rel="noopener" aria-label="Associated Press report on the closing arguments, October 6, 2022, opens in a new tab">AP, Oct 6, 2022</a> &middot; <a class="cite-doc" href="https://ctmirror.org/2022/10/12/alex-jones-trial-infowars-sandy-hook-shooting-jury-damages" target="_blank" rel="noopener" aria-label="The Connecticut Mirror’s report on the verdict, October 12, 2022, opens in a new tab">CT Mirror, Oct 12, 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a14" data-zone="jury" data-at="ev-before-the-jury-comes-in-one-more-penalty">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Not in yet</p>
+                                    <p class="cr-note">The judge and the lawyers do this part without the jury.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts pp. 41&ndash;42</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a15" data-zone="jury" data-at="ev-his-lawyer-saves-it-for-later ev-pattis-says-its-the-wrong-law ev-jones-isnt-coming-back">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Out of the room</p>
+                                    <p class="cr-note">The jury isn&rsquo;t here for this.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=42" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 42">Appellate opinion p. 42</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=345" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 345">Trial transcripts p. 345</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a16" data-zone="jury" data-at="ev-the-jury-keeps-getting-sent-out" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">In and out</p>
+                                    <p class="cr-note">The judge sent them out several times. &ldquo;You&rsquo;re going to get your exercise today,&rdquo; she told them, if they wore Fitbits.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=42" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 42">Appellate opinion p. 42</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/news/alex-jones-testifies-in-trial-over-sandy-hook-hoax-lies" target="_blank" rel="noopener" aria-label="CBS News and Associated Press report on Jones’s testimony, September 22, 2022, opens in a new tab">CBS News, Sep 22, 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a17" data-zone="jury" data-at="ev-the-jury-goes-back-and-forth">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Deciding</p>
+                                    <p class="cr-note">The six of them are in their own room, writing notes. On the last morning they come back in to hear William Sherlach&rsquo;s testimony again.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=225" target="_blank" rel="noopener" aria-label="Judge Bellis’s instructions to the jury, October 6, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 169">Jury charge pp. 169&ndash;170</a> &middot; <a class="cite-doc" href="https://www.nbcconnecticut.com/news/local/deliberations-continue-in-alex-jones-sandy-hook-defamation-trial/2890908/" target="_blank" rel="noopener" aria-label="NBC Connecticut and Associated Press report on the verdict, October 12, 2022, opens in a new tab">NBC Connecticut, Oct 12, 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a18" data-zone="jury" data-at="ev-965-million" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Six people who agreed</p>
+                                    <p class="cr-note">The foreperson was told to sit in the first seat of the front row. Which side of the room that was on isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=225" target="_blank" rel="noopener" aria-label="Judge Bellis’s instructions to the jury, October 6, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 169">Jury charge p. 169</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=228" target="_blank" rel="noopener" aria-label="The jury’s verdict, October 12, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 172">Verdict p. 172</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a19" data-zone="jury" data-from="ev-before-the-jury-comes-in-one-more-penalty" data-gone="ev-965-million" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">The jury</p>
+                                    <p class="cr-note">Three men and three women, with several alternates. During the families&rsquo; testimony one juror started crying, and another one comforted them. Where the jury box was isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.ctpublic.org/live-updates/connecticut-alex-jones-trial-updates" target="_blank" rel="noopener" aria-label="Connecticut Public’s live updates from the first days of the trial, opens in a new tab">CT Public, Sep 2022</a> &middot; <a class="cite-doc" href="https://www.nbcconnecticut.com/news/local/testimony-to-continue-in-alex-jones-defamation-trial/2880997/" target="_blank" rel="noopener" aria-label="NBC Connecticut’s report on the families’ testimony, September 28, 2022, opens in a new tab">NBC Connecticut, Sep 28, 2022</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=204" target="_blank" rel="noopener" aria-label="Judge Bellis’s instructions to the jury, October 6, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 148">Jury charge p. 148</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a20" data-zone="stand" data-at="ev-robbie-and-alissa-parker" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Robbie and Alissa Parker</p>
+                                    <p class="cr-note">Alissa Parker first, then Robbie Parker. He was still on the stand when they broke for the day, and Mattei picked it up in the morning.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=256" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 256">Trial transcripts pp. 256&ndash;259</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=263" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 263">Trial transcripts pp. 263&ndash;283</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a21" data-zone="stand" data-at="ev-a-brother-and-a-mother" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Carlos Mathew Soto and Donna Soto</p>
+                                    <p class="cr-note">Vicki Soto&rsquo;s brother, then her mother. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=286" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 286">Trial transcripts pp. 286&ndash;294</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=295" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 295">Trial transcripts pp. 295&ndash;299</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a22" data-zone="stand" data-at="ev-jacqueline-and-mark-barden" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Jacqueline and Mark Barden</p>
+                                    <p class="cr-note">Daniel&rsquo;s mother, then his father. Koskoff asked the questions.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=315" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 315">Trial transcripts pp. 315&ndash;327</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=330" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 330">Trial transcripts pp. 330&ndash;341</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a23" data-zone="stand" data-at="ev-jones-isnt-coming-back">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Nobody</p>
+                                    <p class="cr-note">This is where Jones was supposed to be. His side rested without calling a witness.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=43" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 43">Appellate opinion p. 43</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23987044#page=6" target="_blank" rel="noopener" aria-label="The families’ brief against a new trial, November 22, 2022, opens the document at page 3">Families on a new trial p. 3</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a24" data-zone="staff" data-from="ev-before-the-jury-comes-in-one-more-penalty" data-gone="ev-the-families-ask-for-the-most-she-can-give" data-when="court" data-always>
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">The clerk and the recording</p>
+                                    <p class="cr-note">Ron Ferraro, from the court&rsquo;s staff, looked after the exhibits and carried the jury&rsquo;s notes to the judge. Connecticut records its trials, and somebody types them up afterward. Where they sat isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=225" target="_blank" rel="noopener" aria-label="Judge Bellis’s instructions to the jury, October 6, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 169">Jury charge pp. 169&ndash;170</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts p. 41</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a25" data-zone="gallery" data-at="ev-an-fbi-agent-goes-first" data-always data-crowd="some">
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Nicole Hockley, listening</p>
+                                    <p class="cr-note">The families came in together that morning. A photo shows Nicole Hockley listening while Aldenberg talks about going into the school.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.ctpublic.org/live-updates/connecticut-alex-jones-trial-updates" target="_blank" rel="noopener" aria-label="Connecticut Public’s live updates from the first days of the trial, opens in a new tab">CT Public, Sep 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a26" data-zone="gallery" data-at="ev-jones-takes-the-stand ev-the-jury-keeps-getting-sent-out" data-always data-crowd="some">
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">&ldquo;The families behind me&rdquo;</p>
+                                    <p class="cr-note">More than a dozen of the families&rsquo; relatives came to watch him. Mattei pointed to them when he asked Jones about the lie. Who sat where isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.cbsnews.com/news/alex-jones-testifies-in-trial-over-sandy-hook-hoax-lies" target="_blank" rel="noopener" aria-label="CBS News and Associated Press report on Jones’s testimony, September 22, 2022, opens in a new tab">CBS News, Sep 22, 2022</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23987044#page=21" target="_blank" rel="noopener" aria-label="The families’ brief against a new trial, November 22, 2022, opens the document at page 18">Families on a new trial p. 18</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a27" data-zone="gallery" data-at="ev-both-sides-close" data-always data-crowd="some">
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Robbie Parker and David Wheeler</p>
+                                    <p class="cr-note">Photos show both of them listening. Wheeler is wiping away tears, because Mattei is showing the jury a picture of his family.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.news4jax.com/news/national/2022/10/06/closing-arguments-set-in-alex-jones-sandy-hook-trial/" target="_blank" rel="noopener" aria-label="Associated Press report on the closing arguments, October 6, 2022, opens in a new tab">AP, Oct 6, 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a28" data-zone="gallery" data-at="ev-965-million" data-always data-crowd="some">
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">On the hard benches</p>
+                                    <p class="cr-note">Some of the families wiped their eyes with tissues. Others sat with their heads down. Who sat where isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://ctmirror.org/2022/10/12/alex-jones-trial-infowars-sandy-hook-shooting-jury-damages" target="_blank" rel="noopener" aria-label="The Connecticut Mirror’s report on the verdict, October 12, 2022, opens in a new tab">CT Mirror, Oct 12, 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about cr-field" id="cr-a29" data-zone="gallery" data-at="ev-was-sandy-hook-real ev-the-company-sends-a-lawyer-to-answer-for-it ev-how-many-people-heard-it ev-david-wheeler-and-the-student-film ev-erica-lafferty-moves-again ev-jennifer-hensel-and-the-avielle-foundation ev-ian-hockley-at-the-costco ev-nicole-hockley-is-waiting-for-somebody-to-come ev-jillian-soto-marino-stops-using-her-name ev-william-sherlach ev-robbie-and-alissa-parker ev-a-brother-and-a-mother ev-francine-wheeler-in-the-elevator ev-jacqueline-and-mark-barden" data-always data-crowd="few">
+                                    <p class="cr-field-k">Exact seats not in the docket</p>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">The public seats</p>
+                                    <p class="cr-note">Photos show the public sitting behind a wooden rail. Who was here each day isn&rsquo;t in the record.</p>
+                                    <p class="cr-cite"><a class="cite-doc" href="https://www.ctpublic.org/live-updates/connecticut-alex-jones-trial-updates" target="_blank" rel="noopener" aria-label="Connecticut Public’s live updates from the first days of the trial, opens in a new tab">CT Public, Sep 2022</a></p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a30" data-zone="bench" data-when="court">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the judge sits.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a31" data-zone="stand" data-when="court">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where witnesses testify.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a32" data-zone="staff" data-when="court">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the court reporter sits.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a33" data-zone="jury" data-when="court">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the jury sits.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a34" data-zone="p" data-when="court">
+                                    <p class="cr-role">Families&rsquo;s table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a35" data-zone="d" data-when="court">
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a36" data-zone="gallery" data-when="court">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Not recorded</p>
+                                    <p class="cr-note">Seats for the press and the public.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a37" data-zone="bench" data-when="paper away other">
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Not in use for this case</p>
+                                    <p class="cr-note">Where the judge sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a38" data-zone="stand" data-when="paper away other">
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where witnesses testify. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a39" data-zone="staff" data-when="paper away other">
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the court reporter sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a40" data-zone="jury" data-when="paper away other">
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the jury sits. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a41" data-zone="p" data-when="paper away other">
+                                    <p class="cr-role">Families&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a42" data-zone="d" data-when="paper away other">
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a43" data-zone="gallery" data-when="paper away other">
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty</p>
+                                    <p class="cr-note">Seats for the press and the public. Nothing in the record puts this case in this room on this date.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a44" data-zone="bench" data-before>
+                                    <p class="cr-role">The bench</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the judge sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a45" data-zone="stand" data-before>
+                                    <p class="cr-role">The witness stand</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where witnesses testify. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a46" data-zone="staff" data-before>
+                                    <p class="cr-role">The court reporter</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the court reporter sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a47" data-zone="jury" data-before>
+                                    <p class="cr-role">The jury box</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the jury sits. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a48" data-zone="p" data-before>
+                                    <p class="cr-role">Families&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side that brought the case sits. It is always drawn on the left here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a49" data-zone="d" data-before>
+                                    <p class="cr-role">Jones&rsquo;s table</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Where the side answering the case sits. It is always drawn on the right here. On this date there was no case yet.</p>
+                                </li>
+                                <li class="cr-who cr-about" id="cr-a50" data-zone="gallery" data-before>
+                                    <p class="cr-role">The public gallery</p>
+                                    <p class="cr-name">Empty: no case yet</p>
+                                    <p class="cr-note">Seats for the press and the public. On this date there was no case yet.</p>
                                 </li>
                                 </ul>
                             </div>
@@ -324,12 +719,40 @@
 
                     <!-- The days something happened in a room. With the script
                          each one is shown under its own moment; without it this
-                         is the list. The line here has no data-at, so the
-                         script passes over it. -->
+                         is the list. -->
                     <div class="cr-days">
                         <h3 class="cr-cast-h">Days in court</h3>
                         <ol class="cr-sits">
-                            <li><span class="cr-sit-t">None listed yet.</span></li>
+                            <li data-at="ev-the-judge-takes-away-his-early-exit" data-kind="away"><span class="cr-sit-d">Jun 18, 2019</span> <span class="cr-sit-t">Judge Bellis rules from the bench in Bridgeport, where she&rsquo;s working at the time. When she gets moved to Waterbury, the case goes with her.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=2" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 1">Jun 18, 2019 ruling p. 1</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23791406#page=7" target="_blank" rel="noopener" aria-label="Jones’s brief asking for a new trial, October 21, 2022, opens the document at page 7">Jones on a new trial p. 7</a></span></li>
+                            <li data-at="ev-an-afternoon-over-one-sentence" data-kind="other" data-tag="By video"><span class="cr-sit-d">Oct 20, 2021</span> <span class="cr-sit-t">The judge and the lawyers are all on a video call.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=21598956#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of October 20, 2021, opens the document at page 1">Oct 20, 2021 hearing p. 1</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=21598956#page=50" target="_blank" rel="noopener" aria-label="The transcript of the hearing of October 20, 2021, opens the document at page 49">Oct 20, 2021 hearing pp. 49&ndash;57</a></span></li>
+                            <li data-at="ev-jones-loses-the-case" data-kind="other" data-tag="Read out loud"><span class="cr-sit-d">Nov 15, 2021</span> <span class="cr-sit-t">Judge Bellis reads her ruling so it&rsquo;ll be in the transcript, and says she&rsquo;ll sign that and file it as her decision. It doesn&rsquo;t say who&rsquo;s listening, or how.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=163" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 107">Default ruling pp. 107&ndash;108</a></span></li>
+                            <li data-at="ev-hes-fined-25-000-a-day-and-climbing" data-kind="other" data-tag="By video"><span class="cr-sit-d">Mar 30, 2022</span> <span class="cr-sit-t">Another video call, with the news cameras allowed to record it. &ldquo;This isn&rsquo;t a press conference,&rdquo; the judge tells the lawyers.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=22490641#page=2" target="_blank" rel="noopener" aria-label="The transcript of the hearing of March 30, 2022, opens the document at page 1">Contempt hearing pp. 1&ndash;3</a></span></li>
+                            <li data-at="ev-before-the-jury-comes-in-one-more-penalty" data-kind="court"><span class="cr-sit-d">Sep 13, 2022, first thing</span> <span class="cr-sit-t">The first morning. The judge deals with the web numbers before the jury comes in.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=41" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 41">Trial transcripts pp. 41&ndash;42</a></span></li>
+                            <li data-at="ev-an-fbi-agent-goes-first" data-kind="court"><span class="cr-sit-d">Sep 13, 2022</span> <span class="cr-sit-t">William Aldenberg on the stand, the first witness.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=44" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 44">Trial transcripts pp. 44&ndash;57</a></span></li>
+                            <li data-at="ev-was-sandy-hook-real" data-kind="court"><span class="cr-sit-d">Sep 13, 2022, late</span> <span class="cr-sit-t">Carlee Soto Parisi on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=59" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 59">Trial transcripts pp. 59&ndash;65</a></span></li>
+                            <li data-at="ev-the-company-sends-a-lawyer-to-answer-for-it" data-kind="court"><span class="cr-sit-d">Sep 14 &ndash; 16, 2022</span> <span class="cr-sit-t">Brittany Paz on the stand for the company, over three days.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=68" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 68">Trial transcripts pp. 68&ndash;120</a></span></li>
+                            <li data-at="ev-how-many-people-heard-it" data-kind="court"><span class="cr-sit-d">Sep 20, 2022</span> <span class="cr-sit-t">Clint Watts on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=123" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 123">Trial transcripts pp. 123&ndash;145</a></span></li>
+                            <li data-at="ev-david-wheeler-and-the-student-film" data-kind="court"><span class="cr-sit-d">Sep 21, 2022</span> <span class="cr-sit-t">David Wheeler on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=148" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 148">Trial transcripts pp. 148&ndash;158</a></span></li>
+                            <li data-at="ev-erica-lafferty-moves-again" data-kind="court"><span class="cr-sit-d">Sep 21, 2022</span> <span class="cr-sit-t">Erica Lafferty on the stand, before and after lunch.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=160" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 160">Trial transcripts pp. 160&ndash;165</a></span></li>
+                            <li data-at="ev-jennifer-hensel-and-the-avielle-foundation" data-kind="court"><span class="cr-sit-d">Sep 21, 2022</span> <span class="cr-sit-t">Jennifer Hensel on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=167" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 167">Trial transcripts pp. 167&ndash;170</a></span></li>
+                            <li data-at="ev-jones-takes-the-stand" data-kind="court"><span class="cr-sit-d">Sep 22, 2022</span> <span class="cr-sit-t">Alex Jones on the stand. The families&rsquo; lawyers called him.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=178" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 178">Trial transcripts pp. 178&ndash;180</a> &middot; <a class="cite-doc" href="https://www.cbsnews.com/news/alex-jones-testifies-in-trial-over-sandy-hook-hoax-lies" target="_blank" rel="noopener" aria-label="CBS News and Associated Press report on Jones’s testimony, September 22, 2022, opens in a new tab">CBS News, Sep 22, 2022</a></span></li>
+                            <li data-at="ev-the-jury-keeps-getting-sent-out" data-kind="court"><span class="cr-sit-d">Sep 22, 2022</span> <span class="cr-sit-t">Jones is still on the stand, and the jury keeps going in and out.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=181" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 181">Trial transcripts pp. 181&ndash;187</a></span></li>
+                            <li data-at="ev-his-lawyer-saves-it-for-later" data-kind="court"><span class="cr-sit-d">Sep 23, 2022</span> <span class="cr-sit-t">Norman Pattis tells the judge he won&rsquo;t question Jones today, and that Jones is about to leave the building.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=190" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 190">Trial transcripts pp. 190&ndash;192</a></span></li>
+                            <li data-at="ev-ian-hockley-at-the-costco" data-kind="court"><span class="cr-sit-d">Sep 27, 2022</span> <span class="cr-sit-t">Ian Hockley on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=195" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 195">Trial transcripts pp. 195&ndash;209</a></span></li>
+                            <li data-at="ev-nicole-hockley-is-waiting-for-somebody-to-come" data-kind="court"><span class="cr-sit-d">Sep 27, 2022</span> <span class="cr-sit-t">Nicole Hockley on the stand, before and after lunch.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=210" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 210">Trial transcripts pp. 210&ndash;224</a></span></li>
+                            <li data-at="ev-jillian-soto-marino-stops-using-her-name" data-kind="court"><span class="cr-sit-d">Sep 27, 2022</span> <span class="cr-sit-t">Jillian Soto-Marino on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=226" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 226">Trial transcripts pp. 226&ndash;236</a></span></li>
+                            <li data-at="ev-william-sherlach" data-kind="court"><span class="cr-sit-d">Sep 28, 2022</span> <span class="cr-sit-t">William Sherlach on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=240" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 240">Trial transcripts pp. 240&ndash;247</a></span></li>
+                            <li data-at="ev-robbie-and-alissa-parker" data-kind="court"><span class="cr-sit-d">Sep 28 &ndash; 29, 2022</span> <span class="cr-sit-t">Alissa Parker on the stand, then Robbie Parker, who&rsquo;s still up there the next morning.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=255" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 255">Trial transcripts pp. 255&ndash;283</a></span></li>
+                            <li data-at="ev-a-brother-and-a-mother" data-kind="court"><span class="cr-sit-d">Sep 29, 2022</span> <span class="cr-sit-t">Carlos Mathew Soto on the stand, then his mother, Donna Soto.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=285" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 285">Trial transcripts pp. 285&ndash;299</a></span></li>
+                            <li data-at="ev-francine-wheeler-in-the-elevator" data-kind="court"><span class="cr-sit-d">Oct 4, 2022</span> <span class="cr-sit-t">Francine Wheeler on the stand.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=302" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 302">Trial transcripts pp. 302&ndash;314</a></span></li>
+                            <li data-at="ev-jacqueline-and-mark-barden" data-kind="court"><span class="cr-sit-d">Oct 4, 2022</span> <span class="cr-sit-t">Jacqueline Barden on the stand, then Mark Barden. A fire drill stops everything in the middle of it.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=315" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 315">Trial transcripts pp. 315&ndash;341</a></span></li>
+                            <li data-at="ev-pattis-says-its-the-wrong-law" data-kind="court"><span class="cr-sit-d">Oct 5, 2022</span> <span class="cr-sit-t">The lawyers argue with the jury out of the room.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=344" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 344">Trial transcripts pp. 344&ndash;350</a></span></li>
+                            <li data-at="ev-jones-isnt-coming-back" data-kind="court"><span class="cr-sit-d">Oct 5, 2022</span> <span class="cr-sit-t">Pattis tells the judge that Jones won&rsquo;t testify again, and the jury isn&rsquo;t there to hear it.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=42" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 42">Appellate opinion pp. 42&ndash;43</a></span></li>
+                            <li data-at="ev-both-sides-close" data-kind="court"><span class="cr-sit-d">Oct 6, 2022, morning</span> <span class="cr-sit-t">Christopher Mattei goes first for the families. Joshua Koskoff speaks for them too, and Norman Pattis for Jones.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=354" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 354">Trial transcripts p. 354</a> &middot; <a class="cite-doc" href="https://www.news4jax.com/news/national/2022/10/06/closing-arguments-set-in-alex-jones-sandy-hook-trial/" target="_blank" rel="noopener" aria-label="Associated Press report on the closing arguments, October 6, 2022, opens in a new tab">AP, Oct 6, 2022</a></span></li>
+                            <li data-at="ev-the-judge-tells-the-jury-whats-already-settled" data-kind="court"><span class="cr-sit-d">Oct 6, 2022, afternoon</span> <span class="cr-sit-t">Judge Bellis reads the jury 29 pages of instructions.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=203" target="_blank" rel="noopener" aria-label="Judge Bellis’s instructions to the jury, October 6, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 147">Jury charge pp. 147&ndash;171</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23987044#page=6" target="_blank" rel="noopener" aria-label="The families’ brief against a new trial, November 22, 2022, opens the document at page 3">Families on a new trial p. 3</a></span></li>
+                            <li data-at="ev-the-jury-goes-back-and-forth" data-kind="court"><span class="cr-sit-d">Oct 6 &ndash; 12, 2022</span> <span class="cr-sit-t">The jury&rsquo;s deciding. The lawyers wait, and come back in for its notes.</span> <span class="cr-cite"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23987044#page=7" target="_blank" rel="noopener" aria-label="The families’ brief against a new trial, November 22, 2022, opens the document at page 4">Families on a new trial p. 4</a> &middot; <a class="cite-doc" href="https://www.nbcconnecticut.com/news/local/deliberations-continue-in-alex-jones-sandy-hook-defamation-trial/2890908/" target="_blank" rel="noopener" aria-label="NBC Connecticut and Associated Press report on the verdict, October 12, 2022, opens in a new tab">NBC Connecticut, Oct 12, 2022</a></span></li>
+                            <li data-at="ev-965-million" data-kind="court"><span class="cr-sit-d">Oct 12, 2022, afternoon</span> <span class="cr-sit-t">The verdict is read out, one name at a time.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=228" target="_blank" rel="noopener" aria-label="The jury’s verdict, October 12, 2022, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 172">Verdict pp. 172&ndash;188</a> &middot; <a class="cite-doc" href="https://ctmirror.org/2022/10/12/alex-jones-trial-infowars-sandy-hook-shooting-jury-damages" target="_blank" rel="noopener" aria-label="The Connecticut Mirror’s report on the verdict, October 12, 2022, opens in a new tab">CT Mirror, Oct 12, 2022</a></span></li>
+                            <li data-at="ev-the-big-appeal-gets-argued" data-kind="away"><span class="cr-sit-d">Feb 8, 2024</span> <span class="cr-sit-t">The appeal is argued to three judges of a different court. There&rsquo;s no jury and there aren&rsquo;t any witnesses.</span> <span class="cr-cite"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion pp. 3&ndash;5</a></span></li>
                         </ol>
                     </div>
                 </div>
@@ -345,13 +768,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -360,25 +777,38 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the court papers: the families&rsquo; <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a>, the rulings Judge Barbara Bellis made between 2019 and 2022, both sides&rsquo; <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> after the trial, the jury&rsquo;s verdict, and what the Connecticut Supreme Court, the <a class="term" href="#t-appellate-court" data-term="t-appellate-court" title="Appellate Court: Connecticut’s middle court of appeals, between the trial court and the state Supreme Court.">Appellate Court</a> and the U.S. Supreme Court did with it.</p>
+                        <p>Connecticut doesn&rsquo;t post trial <a class="term" href="#t-transcript" data-term="t-transcript" title="Transcript: A word-for-word record of what was said in court.">transcripts</a>. What the witnesses said comes mostly from a few hundred pages of them that the families&rsquo; lawyers attached to a brief in November 2022, so those pages were picked by one side. Where the only account of a day is a news report, the card names it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=14615382#page=1" target="_blank" rel="noopener" aria-label="The families’ complaint, May 23, 2018, opens the document at page 1">Complaint p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/pdf/2021/03/23/lafferty_v._jones.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s opinion of July 23, 2020, opens the document at page 1">2020 opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=163" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 107">Default ruling p. 107</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=42" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 42">Trial transcripts p. 42</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 1">Appellate opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=17" target="_blank" rel="noopener" aria-label="Jones’s petition to the U.S. Supreme Court, September 5, 2025, opens the document at page 1">Petition p. 1</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the Connecticut Appellate Court&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of December 10, 2024, and the U.S. Supreme Court&rsquo;s docket. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf" target="_blank" rel="noopener" aria-label="Lafferty v. Jones, the Connecticut Appellate Court opinion of December 10, 2024, opens as a PDF">229 Conn. App. 487</a></p>
+                        <h3>Why there was no trial on liability</h3>
+                        <p>A court can rule against a party who won&rsquo;t follow its orders. It didn&rsquo;t happen all at once here. In June 2019 Judge Bellis took away Jones&rsquo;s shot at getting the case thrown out early, and warned him that a <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a> could come next. On November 15, 2021, it did.</p>
+                        <p>She gave three reasons. His lawyers had put confidential testimony from one of the families into a public filing, which a <a class="term" href="#t-protective-order" data-term="t-protective-order" title="Protective order: A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.">protective order</a> didn&rsquo;t allow. His company&rsquo;s bookkeeping had been changed before it was handed over, and some of it never was. And the data showing who his audience was, and what brought them in, was mostly missing. She entered the default against Jones and four of his companies.</p>
+                        <p>The default settled that Jones was liable. So the trial in Waterbury in 2022 was only about how much he owed, and the families didn&rsquo;t have to prove what caused their harm.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=9" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 8">Jun 18, 2019 ruling p. 8</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=165" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 109">Default ruling p. 109</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=169" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 113">113</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=174" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 118">118&ndash;119</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=2" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 2">Appellate opinion p. 2</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=6" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 6">6&ndash;7</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The money and the appeal</h3>
+                        <p>On October 12, 2022, the jury awarded the families $965 million in <a class="term" href="#t-compensatory" data-term="t-compensatory" title="Compensatory damages: Money meant to make up for the harm done.">compensatory damages</a>. On November 10, 2022, Judge Bellis added $321,650,000 in <a class="term" href="#t-punitive" data-term="t-punitive" title="Punitive damages: Money meant to punish. Under Connecticut’s common law, they’re paid as the winners’ lawyers’ fees.">punitive damages</a> in the form of lawyers&rsquo; fees, $1,489,555.94 in costs, and $150 million more in punitive damages under Connecticut&rsquo;s <a class="term" href="#t-cutpa" data-term="t-cutpa" title="Unfair Trade Practices Act: Connecticut’s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.">Unfair Trade Practices Act</a>.</p>
+                        <p>The Appellate Court upheld the default and the jury&rsquo;s award: the families&rsquo; testimony about the threats and harassment supported it. But it threw out the unfair-trade-practices claim, and the $150 million with it. Jones spread the lies to sell products to his audience, it said, but the families weren&rsquo;t harmed by how he advertised or sold them, so the lies weren&rsquo;t trade or commerce under that law. Everything else stood.</p>
+                        <p>The Connecticut Supreme Court turned down his <a class="term" href="#t-certification" data-term="t-certification" title="Petition for certification: A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.">petition for certification</a> on April 8, 2025. The U.S. Supreme Court turned down his <a class="term" href="#t-certiorari" data-term="t-certiorari" title="Petition for certiorari: A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.">petition for certiorari</a> on October 14, 2025. Some news reports still give a total of $1.4 billion or more. They&rsquo;re counting the $150 million that was taken off, or the Texas cases, or both.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=7" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 7">7</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=51" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 51">51</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=62" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 62">62</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=22" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s order of April 8, 2025, as reprinted in Jones’s application to the U.S. Supreme Court, opens the document at page 22">Conn. Sup. Ct. order</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-268.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 25-268, Jones v. Lafferty, opens in a new tab">U.S. Sup. Ct. No. 25-268</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Collecting it</h3>
+                        <p>Winning a judgment isn&rsquo;t the same as being paid. Jones filed for bankruptcy in December 2022. The <a class="term" href="#t-bankruptcy-court" data-term="t-bankruptcy-court" title="Bankruptcy court: A federal court where people and companies who can’t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.">bankruptcy court</a> ruled the next year that the jury&rsquo;s $965 million can&rsquo;t be wiped out that way, because it&rsquo;s for harm done on purpose. The lawyers&rsquo; fees and costs are different. In July 2025 the families stopped arguing that those have to survive, though they can still claim them alongside his other debts.</p>
+                        <p>In August 2026 the Associated Press reported that Jones hadn&rsquo;t paid anything on the judgments against him. A Texas court put a <a class="term" href="#t-receiver" data-term="t-receiver" title="Receiver: Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.">receiver</a> in charge of his company in 2025, but an appeals court there stopped it, and in September 2026 the Texas Supreme Court refused to step in.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=15" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 15">Bankruptcy ruling p. 15</a>, <a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=17" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 17">17&ndash;18</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.txsb.461616/gov.uscourts.txsb.461616.135.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The families’ notice in the bankruptcy court, July 14, 2025, opens the document at page 2">Families&rsquo; notice, Jul 14, 2025 pp. 2&ndash;4</a> &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/court-slashes-50m-judgment-against-alex-jones-over-falsely-calling-sandy-hook-shooting-a-hoax" target="_blank" rel="noopener" aria-label="Associated Press report of August 21, 2026, on PBS News, opens in a new tab">AP, Aug 21, 2026</a> &middot; <a class="cite-doc" href="https://www.law360.com/articles/2472653/" target="_blank" rel="noopener" aria-label="Law360’s report of September 9, 2026, on the Texas Supreme Court, opens in a new tab">Law360, Sep 9, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice. Jones&rsquo;s liability was decided by default, as a penalty, not by a jury weighing evidence. The jury decided only the damages, and these pages say which was which.</p>
+                        <p>The shooting happened, and the people who died in it were real. The false things Jones said are quoted only where the case doesn&rsquo;t make sense without them, and always marked as false. Nothing here links to a broadcast.</p>
+                        <p>Suits by other Sandy Hook parents against Jones in Texas are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -439,24 +869,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
                 <p><a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">Lafferty v. Jones, 229 Conn. App. 487 (2024), cert. denied, No. 25-268 (U.S. Oct. 14, 2025)</p>
+                <p class="foot-cite">Lafferty v. Jones, No. UWY-CV18-6046436-S (Conn. Super. Ct.), aff&rsquo;d in part, 229 Conn. App. 487 (2024), cert. denied, No. 25-268 (U.S. Oct. 14, 2025)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -464,24 +892,98 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the courts use them. The case was tried in a state court in Connecticut, under Connecticut law, and appealed in the state&rsquo;s courts and to the U.S. Supreme Court.</p>
+
+                <p class="gloss-s">The courts</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-superior-court">Superior Court</dt><dd>Connecticut&rsquo;s trial court. This case was heard in its Complex Litigation Docket in Waterbury, a part of the court for large, complicated cases.</dd></div>
+                    <div><dt id="t-appellate-court">Appellate Court</dt><dd>Connecticut&rsquo;s middle court of appeals, between the trial court and the state Supreme Court.</dd></div>
+                    <div><dt id="t-bankruptcy-court">Bankruptcy court</dt><dd>A federal court where people and companies who can&rsquo;t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.</dd></div>
+                </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-affidavit">Affidavit</dt><dd>A written statement signed under oath.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>A word-for-word record of what was said in court.</dd></div>
+                    <div><dt id="t-protective-order">Protective order</dt><dd>A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.</dd></div>
+                </dl>
+
+                <p class="gloss-s">What the families sued for</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that hurts somebody&rsquo;s reputation. Saying it out loud is slander, writing it down is libel, and broadcasting counts too.</dd></div>
+                    <div><dt id="t-false-light">False light</dt><dd>Making somebody look like something they aren&rsquo;t, in public, in a way most people would find highly offensive. It protects your feelings and your privacy where defamation protects your name.</dd></div>
+                    <div><dt id="t-emotional-distress">Infliction of emotional distress</dt><dd>Behavior so outrageous that it causes somebody severe suffering. The families sued over the version where it&rsquo;s done on purpose. They also sued over a careless version, and dropped it during the trial.</dd></div>
+                    <div><dt id="t-cutpa">Unfair Trade Practices Act</dt><dd>Connecticut&rsquo;s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something you know is false, or not caring whether it&rsquo;s true. It has nothing to do with being mean. Public figures who sue for defamation have to prove it.</dd></div>
+                    <div><dt id="t-public-figure">Public figure</dt><dd>Somebody famous, or somebody who stepped into a public fight. They have a harder time winning a defamation case, because the law gives people more room to talk about them.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-anti-slapp">Anti-SLAPP law</dt><dd>A law that lets somebody who&rsquo;s sued over speech ask a judge to throw the case out at the start. SLAPP stands for a lawsuit meant to scare people out of speaking up. Connecticut calls the request a special motion to dismiss.</dd></div>
+                    <div><dt id="t-removal">Removal</dt><dd>Moving a case from state court to federal court. If it doesn&rsquo;t belong there, the federal judge sends it back, which is called a remand.</dd></div>
+                    <div><dt id="t-discovery">Discovery</dt><dd>The stage of a lawsuit where each side has to hand over the evidence the other asks for.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Answering a lawyer&rsquo;s questions under oath, usually in an office and on video, before any trial. It can be played for a jury later.</dd></div>
+                    <div><dt id="t-corporate-rep">Corporate representative</dt><dd>Somebody a company picks to answer questions under oath on its behalf. The company has to prepare them, and it&rsquo;s stuck with what they say.</dd></div>
+                    <div><dt id="t-sanction">Sanction</dt><dd>A penalty a court puts on a party for breaking its rules or orders.</dd></div>
+                    <div><dt id="t-default">Default</dt><dd>A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.</dd></div>
+                    <div><dt id="t-motion-to-strike">Motion to strike</dt><dd>In Connecticut, a request to throw out a claim because it wouldn&rsquo;t be a real legal claim even if every word of it were true.</dd></div>
+                    <div><dt id="t-contempt">Contempt</dt><dd>Disobeying a court&rsquo;s order. A judge can fine somebody, or lock them up, until they do what they were told. Doing it is called purging the contempt.</dd></div>
+                    <div><dt id="t-hearing-in-damages">Hearing in damages</dt><dd>A trial about money only. Who&rsquo;s responsible has already been decided, so the only question is how much it should cost.</dd></div>
+                    <div><dt id="t-in-limine">Motion in limine</dt><dd>A request, made before a trial, for the judge to decide what the jury can and can&rsquo;t hear.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions for a witness from the side that didn&rsquo;t call them.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury about the law, read out loud before they start deliberating.</dd></div>
+                    <div><dt id="t-fifth-amendment">Fifth Amendment</dt><dd>The right not to be made a witness against yourself. In a civil case the jury may be allowed to hold it against you if you use it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that&rsquo;s stopped and thrown out before it&rsquo;s finished, usually because something went wrong that can&rsquo;t be fixed.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The money</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-compensatory">Compensatory damages</dt><dd>Money meant to make up for the harm done.</dd></div>
+                    <div><dt id="t-punitive">Punitive damages</dt><dd>Money meant to punish. Under Connecticut&rsquo;s common law, they&rsquo;re paid as the winners&rsquo; lawyers&rsquo; fees.</dd></div>
+                    <div><dt id="t-remittitur">Remittitur</dt><dd>A judge&rsquo;s order cutting a jury&rsquo;s award because it&rsquo;s too high.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeals</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-stay">Stay</dt><dd>A pause. A higher court can put a ruling on hold while an appeal goes on.</dd></div>
+                    <div><dt id="t-certification">Petition for certification</dt><dd>A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.</dd></div>
+                    <div><dt id="t-certiorari">Petition for certiorari</dt><dd>A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Collecting</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-dischargeable">Dischargeable</dt><dd>A debt that bankruptcy can wipe out. Some kinds can&rsquo;t be, and one of them is a debt for hurting somebody on purpose.</dd></div>
+                    <div><dt id="t-trustee">Trustee</dt><dd>The person a bankruptcy court puts in charge of what&rsquo;s left, to sell it and split the money among everybody who&rsquo;s owed.</dd></div>
+                    <div><dt id="t-receiver">Receiver</dt><dd>Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ruling stamps</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-sanctioned">Sanctioned</dt><dd>The judge punished a side for how it behaved in the case.</dd></div>
+                    <div><dt id="t-affirmed">Affirmed</dt><dd>A higher court agreed with the judge below.</dd></div>
+                    <div><dt id="t-defaulted">Defaulted</dt><dd>The judge ruled against a side without a trial, as a penalty.</dd></div>
+                    <div><dt id="t-in-contempt">In contempt</dt><dd>The judge found that somebody willfully disobeyed an order.</dd></div>
+                    <div><dt id="t-fines-returned">Fines returned</dt><dd>He did what he was told, so he got the money back.</dd></div>
+                    <div><dt id="t-verdict">Verdict</dt><dd>What the jury decided.</dd></div>
+                    <div><dt id="t-affirmed-in-part">Affirmed in part</dt><dd>A higher court agreed with some of the ruling and threw out the rest.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-turned-down">Turned down</dt><dd>A higher court said no without hearing the case. That isn&rsquo;t a ruling on who was right.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

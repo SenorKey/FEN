@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224c">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,22 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Not for search engines yet. The case page is written (Dec 16,
-         2026); the four views behind its doors are still skeletons, and
-         the shelf on the hub does not link here. Take this line out, here
-         and on the four views, in the same edit that adds the case to the
-         sitemap. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Lafferty v. Jones in plain English: the Sandy Hook families&rsquo; suit against Alex Jones in Connecticut, the default, the $965 million verdict, and the appeals.">
+        content="Lafferty v. Jones in plain English: the Sandy Hook families’ suit against Alex Jones in Connecticut, the default, the $965 million verdict, and the appeals.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/lafferty-v-jones/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/lafferty-v-jones/">
-    <meta property="og:title" content="Lafferty v. Jones &mdash; Case Chronicle">
+    <meta property="og:title" content="Lafferty v. Jones — Case Chronicle">
     <meta property="og:description"
-        content="Lafferty v. Jones in plain English: the Sandy Hook families&rsquo; suit against Alex Jones in Connecticut, the default, the $965 million verdict, and the appeals.">
+        content="Lafferty v. Jones in plain English: the Sandy Hook families’ suit against Alex Jones in Connecticut, the default, the $965 million verdict, and the appeals.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -50,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Lafferty v. Jones &mdash; Case Chronicle</title>
+    <title>Lafferty v. Jones — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -62,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="lafferty-v-jones">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -97,8 +88,6 @@
 
         <!-- ═══════════════════════════════════════════════
              Masthead
-             Written Dec 16, 2026, from a first reading of the record:
-             enough for this page, not yet for the four views.
              ═══════════════════════════════════════════════ -->
         <header class="masthead masthead-case" id="top">
             <div class="mh">
@@ -175,19 +164,11 @@
 
         <!-- ═══════════════════════════════════════════════
              Four ways in
-             The same four doorways every case has, in the same order.
-             The case page is written and the views behind the doors are
-             not, so every door here is a door-soon: it still opens on
-             the one starting card its view holds, and the line under it
-             says the rest is coming, when the door is pointed at or, on
-             a screen that cannot point, all the time. chronicle.css,
-             under "a door to a view not written yet", says how. When a
-             view is written, take door-soon off its link and the
-             door-go-soon off its line.
-             A courtroom is locked until the court has sat in it: put
-             data-door-lock on the Courtroom door's slot for a case with
-             no day in court yet. This case has had its days in court,
-             so its door is not locked.
+             The same four doorways every case has, in the same order. A door to
+             a view that isn't written yet is a door-soon, and says so when it
+             is pointed at. chronicle.css, under "a door to a view not written
+             yet", says how. A courtroom no court has sat in yet has data-door-lock
+             on its slot, and the button that unlocks it.
              ═══════════════════════════════════════════════ -->
         <nav class="doors" aria-label="Four ways to see this case">
             <div class="wrap">
@@ -195,7 +176,7 @@
                 <p class="doors-sub">Same case behind every door.</p>
                 <div class="doorway">
                     <div class="door-slot">
-                        <a class="door door-soon" href="/case-chronicle/lafferty-v-jones/flow/">
+                        <a class="door" href="/case-chronicle/lafferty-v-jones/flow/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -215,12 +196,12 @@
                             <span class="door-plate">
                                 <span class="door-t">TLDR <span class="door-t-v">View</span></span>
                                 <span class="door-s">A TLDR case flow. What has to be decided, and where each answer leads.</span>
-                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door door-soon" href="/case-chronicle/lafferty-v-jones/chronology/">
+                        <a class="door" href="/case-chronicle/lafferty-v-jones/chronology/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -238,12 +219,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Chronological <span class="door-t-v">View</span></span>
                                 <span class="door-s">Every step of the case, in the order it happened.</span>
-                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door door-soon" href="/case-chronicle/lafferty-v-jones/argument/">
+                        <a class="door" href="/case-chronicle/lafferty-v-jones/argument/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -262,12 +243,12 @@
                             <span class="door-plate">
                                 <span class="door-t">Argument <span class="door-t-v">View</span></span>
                                 <span class="door-s">Each side&rsquo;s argument on every question, next to the other&rsquo;s.</span>
-                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
                             </span>
                         </a>
                     </div>
                     <div class="door-slot">
-                        <a class="door door-soon" href="/case-chronicle/lafferty-v-jones/courtroom/">
+                        <a class="door" href="/case-chronicle/lafferty-v-jones/courtroom/">
                             <span class="door-case" aria-hidden="true">
                                 <span class="door-pane">
                                     <svg viewBox="0 0 242 128">
@@ -288,7 +269,7 @@
                             <span class="door-plate">
                                 <span class="door-t">Courtroom <span class="door-t-v">View</span></span>
                                 <span class="door-s">The room from above, and who sat where.</span>
-                                <span class="door-go"><span class="door-go-now"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span><span class="door-go-soon">Content coming soon</span></span>
+                                <span class="door-go"><span class="door-go-l">Enter</span> <span class="door-go-a" aria-hidden="true">&rarr;</span></span>
                             </span>
                         </a>
                         <button class="door-unlock" type="button" hidden>
@@ -307,7 +288,7 @@
         </nav>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -316,37 +297,35 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only this page is written. The four views behind its doors aren&rsquo;t yet: each holds one starting card, and its door says the rest is coming.</p>
-                        <p>This page comes from a first reading of the record. The views will be built on a full one, and this page will be checked against it then.</p>
-                    </div>
-                    <div class="note">
                         <h3>Source</h3>
-                        <p>Built so far from the Connecticut <a class="term" href="#t-appellate-court" data-term="t-appellate-court" title="Appellate Court: Connecticut’s middle court of appeals, between the trial court and the state Supreme Court.">Appellate Court</a>&rsquo;s <a class="term" href="#t-opinion" data-term="t-opinion" title="Opinion: A court’s written decision, with its reasons.">opinion</a> of December 10, 2024, which sets out the case&rsquo;s history, and from what came after: the Connecticut Supreme Court&rsquo;s order refusing to hear it, and the U.S. Supreme Court&rsquo;s docket.</p>
-                        <p>Whether Jones has paid anything comes from reporting. The trial court&rsquo;s own docket, its 2021 ruling on the default, and the trial transcripts haven&rsquo;t been read yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 1">Appellate opinion</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=22" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s order of April 8, 2025, as reprinted in Jones’s application to the U.S. Supreme Court, opens the document at page 22">Conn. Sup. Ct. order</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-268.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 25-268, Jones v. Lafferty, opens in a new tab">U.S. Sup. Ct. No. 25-268</a> &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/court-slashes-50m-judgment-against-alex-jones-over-falsely-calling-sandy-hook-shooting-a-hoax" target="_blank" rel="noopener" aria-label="Associated Press report of August 21, 2026, on PBS News, opens in a new tab">AP, Aug 21, 2026</a></p>
+                        <p>Built from the court papers: the families&rsquo; <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a>, the rulings Judge Barbara Bellis made between 2019 and 2022, both sides&rsquo; <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> after the trial, the jury&rsquo;s verdict, and what the Connecticut Supreme Court, the <a class="term" href="#t-appellate-court" data-term="t-appellate-court" title="Appellate Court: Connecticut’s middle court of appeals, between the trial court and the state Supreme Court.">Appellate Court</a> and the U.S. Supreme Court did with it.</p>
+                        <p>Connecticut doesn&rsquo;t post trial <a class="term" href="#t-transcript" data-term="t-transcript" title="Transcript: A word-for-word record of what was said in court.">transcripts</a>. What the witnesses said comes mostly from a few hundred pages of them that the families&rsquo; lawyers attached to a brief in November 2022, so those pages were picked by one side. Where the only account of a day is a news report, the card names it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=14615382#page=1" target="_blank" rel="noopener" aria-label="The families’ complaint, May 23, 2018, opens the document at page 1">Complaint p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/pdf/2021/03/23/lafferty_v._jones.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s opinion of July 23, 2020, opens the document at page 1">2020 opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=163" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 107">Default ruling p. 107</a> &middot; <a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=23986973#page=42" target="_blank" rel="noopener" aria-label="Pages of the trial transcripts, filed with the families’ brief of November 21, 2022, opens the document at page 42">Trial transcripts p. 42</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=1" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 1">Appellate opinion p. 1</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=17" target="_blank" rel="noopener" aria-label="Jones’s petition to the U.S. Supreme Court, September 5, 2025, opens the document at page 1">Petition p. 1</a></p>
                     </div>
                     <div class="note">
                         <h3>Why there was no trial on liability</h3>
-                        <p>A court can rule against a party who won&rsquo;t follow its orders. On November 15, 2021, Judge Barbara Bellis of the <a class="term" href="#t-superior-court" data-term="t-superior-court" title="Superior Court: Connecticut’s trial court. This case was heard in its Complex Litigation Docket in Waterbury, a part of the court for large, complicated cases.">Superior Court</a> entered a <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a> against Jones and Free Speech Systems, as a <a class="term" href="#t-sanction" data-term="t-sanction" title="Sanction: A penalty a court puts on a party for breaking its rules or orders.">sanction</a>. The Appellate Court later described why: they had repeatedly and willfully failed to hand over documents the families needed in <a class="term" href="#t-discovery" data-term="t-discovery" title="Discovery: The stage of a lawsuit where each side has to hand over the evidence the other asks for.">discovery</a>, and had broken a <a class="term" href="#t-protective-order" data-term="t-protective-order" title="Protective order: A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.">protective order</a> by making highly confidential information about the families available on the Internet.</p>
+                        <p>A court can rule against a party who won&rsquo;t follow its orders. It didn&rsquo;t happen all at once here. In June 2019 Judge Bellis took away Jones&rsquo;s shot at getting the case thrown out early, and warned him that a <a class="term" href="#t-default" data-term="t-default" title="Default: A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.">default</a> could come next. On November 15, 2021, it did.</p>
+                        <p>She gave three reasons. His lawyers had put confidential testimony from one of the families into a public filing, which a <a class="term" href="#t-protective-order" data-term="t-protective-order" title="Protective order: A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.">protective order</a> didn&rsquo;t allow. His company&rsquo;s bookkeeping had been changed before it was handed over, and some of it never was. And the data showing who his audience was, and what brought them in, was mostly missing. She entered the default against Jones and four of his companies.</p>
                         <p>The default settled that Jones was liable. So the trial in Waterbury in 2022 was only about how much he owed, and the families didn&rsquo;t have to prove what caused their harm.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=2" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 2">Appellate opinion</a> p. 2 &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=6" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 6">Appellate opinion</a> pp. 6&ndash;7</p>
+                        <p class="note-src"><a class="cite-doc" href="https://civilinquiry.jud.ct.gov/DocumentInquiry/DocumentInquiry.aspx?DocumentNo=17176095#page=9" target="_blank" rel="noopener" aria-label="The transcript of Judge Bellis’s ruling, June 18, 2019, opens the document at page 8">Jun 18, 2019 ruling p. 8</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=165" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 109">Default ruling p. 109</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=169" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 113">113</a>, <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25-268/373909/20250905173307097_No.%2025-%20Petition.pdf#page=174" target="_blank" rel="noopener" aria-label="Judge Bellis’s default ruling of November 15, 2021, as reprinted in Jones’s petition to the U.S. Supreme Court, opens the document at page 118">118&ndash;119</a> &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=2" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 2">Appellate opinion p. 2</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=6" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 6">6&ndash;7</a></p>
                     </div>
                     <div class="note">
                         <h3>The money and the appeal</h3>
                         <p>On October 12, 2022, the jury awarded the families $965 million in <a class="term" href="#t-compensatory" data-term="t-compensatory" title="Compensatory damages: Money meant to make up for the harm done.">compensatory damages</a>. On November 10, 2022, Judge Bellis added $321,650,000 in <a class="term" href="#t-punitive" data-term="t-punitive" title="Punitive damages: Money meant to punish. Under Connecticut’s common law, they’re paid as the winners’ lawyers’ fees.">punitive damages</a> in the form of lawyers&rsquo; fees, $1,489,555.94 in costs, and $150 million more in punitive damages under Connecticut&rsquo;s <a class="term" href="#t-cutpa" data-term="t-cutpa" title="Unfair Trade Practices Act: Connecticut’s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.">Unfair Trade Practices Act</a>.</p>
                         <p>The Appellate Court upheld the default and the jury&rsquo;s award: the families&rsquo; testimony about the threats and harassment supported it. But it threw out the unfair-trade-practices claim, and the $150 million with it. Jones spread the lies to sell products to his audience, it said, but the families weren&rsquo;t harmed by how he advertised or sold them, so the lies weren&rsquo;t trade or commerce under that law. Everything else stood.</p>
-                        <p>The Connecticut Supreme Court turned down his <a class="term" href="#t-certification" data-term="t-certification" title="Petition for certification: A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.">petition for certification</a> on April 8, 2025. The U.S. Supreme Court turned down his <a class="term" href="#t-certiorari" data-term="t-certiorari" title="Petition for certiorari: A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.">petition for certiorari</a> on October 14, 2025.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=7" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 7">Appellate opinion</a> p. 7 &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion</a> p. 3 &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=51" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 51">Appellate opinion</a> p. 51 &middot; <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=62" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 62">Appellate opinion</a> p. 62 &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=22" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s order of April 8, 2025, as reprinted in Jones’s application to the U.S. Supreme Court, opens the document at page 22">Conn. Sup. Ct. order</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-268.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 25-268, Jones v. Lafferty, opens in a new tab">U.S. Sup. Ct. No. 25-268</a></p>
+                        <p>The Connecticut Supreme Court turned down his <a class="term" href="#t-certification" data-term="t-certification" title="Petition for certification: A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.">petition for certification</a> on April 8, 2025. The U.S. Supreme Court turned down his <a class="term" href="#t-certiorari" data-term="t-certiorari" title="Petition for certiorari: A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.">petition for certiorari</a> on October 14, 2025. Some news reports still give a total of $1.4 billion or more. They&rsquo;re counting the $150 million that was taken off, or the Texas cases, or both.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=3" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 3">Appellate opinion p. 3</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=7" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 7">7</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=51" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 51">51</a>, <a class="cite-doc" href="https://www.jud.ct.gov/external/supapp/Cases/AROap/AP229/AP229.332.pdf#page=62" target="_blank" rel="noopener" aria-label="The Connecticut Appellate Court’s opinion of December 10, 2024, opens the document at page 62">62</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=22" target="_blank" rel="noopener" aria-label="The Connecticut Supreme Court’s order of April 8, 2025, as reprinted in Jones’s application to the U.S. Supreme Court, opens the document at page 22">Conn. Sup. Ct. order</a> &middot; <a class="cite-doc" href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-268.html" target="_blank" rel="noopener" aria-label="The U.S. Supreme Court’s docket for No. 25-268, Jones v. Lafferty, opens in a new tab">U.S. Sup. Ct. No. 25-268</a></p>
                     </div>
                     <div class="note">
                         <h3>Collecting it</h3>
-                        <p>Winning a judgment isn&rsquo;t the same as being paid. Jones and Free Speech Systems have both been through bankruptcy court, and in August 2026 the Associated Press reported that Jones still hadn&rsquo;t made any payments on the judgments against him. These pages haven&rsquo;t read the bankruptcy records.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://www.supremecourt.gov/DocketPDF/25/25A411/378979/20251007142229031_25-268%20Application.pdf#page=16" target="_blank" rel="noopener" aria-label="Jones’s application to the U.S. Supreme Court, October 7, 2025, opens the document at page 16">Jones application</a> p. 16 &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/court-slashes-50m-judgment-against-alex-jones-over-falsely-calling-sandy-hook-shooting-a-hoax" target="_blank" rel="noopener" aria-label="Associated Press report of August 21, 2026, on PBS News, opens in a new tab">AP, Aug 21, 2026</a></p>
+                        <p>Winning a judgment isn&rsquo;t the same as being paid. Jones filed for bankruptcy in December 2022. The <a class="term" href="#t-bankruptcy-court" data-term="t-bankruptcy-court" title="Bankruptcy court: A federal court where people and companies who can’t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.">bankruptcy court</a> ruled the next year that the jury&rsquo;s $965 million can&rsquo;t be wiped out that way, because it&rsquo;s for harm done on purpose. The lawyers&rsquo; fees and costs are different. In July 2025 the families stopped arguing that those have to survive, though they can still claim them alongside his other debts.</p>
+                        <p>In August 2026 the Associated Press reported that Jones hadn&rsquo;t paid anything on the judgments against him. A Texas court put a <a class="term" href="#t-receiver" data-term="t-receiver" title="Receiver: Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.">receiver</a> in charge of his company in 2025, but an appeals court there stopped it, and in September 2026 the Texas Supreme Court refused to step in.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=15" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 15">Bankruptcy ruling p. 15</a>, <a class="cite-doc" href="https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-03037/pdf/USCOURTS-txsb-4_23-ap-03037-0.pdf#page=17" target="_blank" rel="noopener" aria-label="The bankruptcy court’s ruling of October 19, 2023, opens the document at page 17">17&ndash;18</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.txsb.461616/gov.uscourts.txsb.461616.135.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The families’ notice in the bankruptcy court, July 14, 2025, opens the document at page 2">Families&rsquo; notice, Jul 14, 2025 pp. 2&ndash;4</a> &middot; <a class="cite-doc" href="https://www.pbs.org/newshour/nation/court-slashes-50m-judgment-against-alex-jones-over-falsely-calling-sandy-hook-shooting-a-hoax" target="_blank" rel="noopener" aria-label="Associated Press report of August 21, 2026, on PBS News, opens in a new tab">AP, Aug 21, 2026</a> &middot; <a class="cite-doc" href="https://www.law360.com/articles/2472653/" target="_blank" rel="noopener" aria-label="Law360’s report of September 9, 2026, on the Texas Supreme Court, opens in a new tab">Law360, Sep 9, 2026</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
                         <p>Not legal advice. Jones&rsquo;s liability was decided by default, as a penalty, not by a jury weighing evidence. The jury decided only the damages, and these pages say which was which.</p>
+                        <p>The shooting happened, and the people who died in it were real. The false things Jones said are quoted only where the case doesn&rsquo;t make sense without them, and always marked as false. Nothing here links to a broadcast.</p>
                         <p>Suits by other Sandy Hook parents against Jones in Texas are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
@@ -410,7 +389,7 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">Checked against the record on <span class="mono">December 16, 2026</span>. Nothing filed after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
@@ -424,10 +403,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. This list is the case page's. The
-             four views still carry the skeleton's short one, and take this
-             one when they are written. A term goes in when the text first
-             uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -441,40 +418,92 @@
                 <dl class="gloss-l">
                     <div><dt id="t-superior-court">Superior Court</dt><dd>Connecticut&rsquo;s trial court. This case was heard in its Complex Litigation Docket in Waterbury, a part of the court for large, complicated cases.</dd></div>
                     <div><dt id="t-appellate-court">Appellate Court</dt><dd>Connecticut&rsquo;s middle court of appeals, between the trial court and the state Supreme Court.</dd></div>
+                    <div><dt id="t-bankruptcy-court">Bankruptcy court</dt><dd>A federal court where people and companies who can&rsquo;t pay what they owe go to sort out who gets what. Jones and his company went to the one in Houston.</dd></div>
                 </dl>
 
                 <p class="gloss-s">The paperwork</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-opinion">Opinion</dt><dd>A court&rsquo;s written decision, with its reasons.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-affidavit">Affidavit</dt><dd>A written statement signed under oath.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>A word-for-word record of what was said in court.</dd></div>
                     <div><dt id="t-protective-order">Protective order</dt><dd>A court order limiting what a side may do with material it gets from the other side, such as keeping it confidential.</dd></div>
+                </dl>
+
+                <p class="gloss-s">What the families sued for</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-defamation">Defamation</dt><dd>A false statement of fact that hurts somebody&rsquo;s reputation. Saying it out loud is slander, writing it down is libel, and broadcasting counts too.</dd></div>
+                    <div><dt id="t-false-light">False light</dt><dd>Making somebody look like something they aren&rsquo;t, in public, in a way most people would find highly offensive. It protects your feelings and your privacy where defamation protects your name.</dd></div>
+                    <div><dt id="t-emotional-distress">Infliction of emotional distress</dt><dd>Behavior so outrageous that it causes somebody severe suffering. The families sued over the version where it&rsquo;s done on purpose. They also sued over a careless version, and dropped it during the trial.</dd></div>
+                    <div><dt id="t-cutpa">Unfair Trade Practices Act</dt><dd>Connecticut&rsquo;s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.</dd></div>
+                    <div><dt id="t-actual-malice">Actual malice</dt><dd>Saying something you know is false, or not caring whether it&rsquo;s true. It has nothing to do with being mean. Public figures who sue for defamation have to prove it.</dd></div>
+                    <div><dt id="t-public-figure">Public figure</dt><dd>Somebody famous, or somebody who stepped into a public fight. They have a harder time winning a defamation case, because the law gives people more room to talk about them.</dd></div>
                 </dl>
 
                 <p class="gloss-s">How the case moved</p>
                 <dl class="gloss-l">
+                    <div><dt id="t-anti-slapp">Anti-SLAPP law</dt><dd>A law that lets somebody who&rsquo;s sued over speech ask a judge to throw the case out at the start. SLAPP stands for a lawsuit meant to scare people out of speaking up. Connecticut calls the request a special motion to dismiss.</dd></div>
+                    <div><dt id="t-removal">Removal</dt><dd>Moving a case from state court to federal court. If it doesn&rsquo;t belong there, the federal judge sends it back, which is called a remand.</dd></div>
                     <div><dt id="t-discovery">Discovery</dt><dd>The stage of a lawsuit where each side has to hand over the evidence the other asks for.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Answering a lawyer&rsquo;s questions under oath, usually in an office and on video, before any trial. It can be played for a jury later.</dd></div>
+                    <div><dt id="t-corporate-rep">Corporate representative</dt><dd>Somebody a company picks to answer questions under oath on its behalf. The company has to prepare them, and it&rsquo;s stuck with what they say.</dd></div>
                     <div><dt id="t-sanction">Sanction</dt><dd>A penalty a court puts on a party for breaking its rules or orders.</dd></div>
                     <div><dt id="t-default">Default</dt><dd>A ruling against a party without a trial on the facts. The claims against it are treated as proved, and only the damages are left to decide.</dd></div>
-                    <div><dt id="t-certification">Petition for certification</dt><dd>A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.</dd></div>
-                    <div><dt id="t-certiorari">Petition for certiorari</dt><dd>A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.</dd></div>
+                    <div><dt id="t-motion-to-strike">Motion to strike</dt><dd>In Connecticut, a request to throw out a claim because it wouldn&rsquo;t be a real legal claim even if every word of it were true.</dd></div>
+                    <div><dt id="t-contempt">Contempt</dt><dd>Disobeying a court&rsquo;s order. A judge can fine somebody, or lock them up, until they do what they were told. Doing it is called purging the contempt.</dd></div>
+                    <div><dt id="t-hearing-in-damages">Hearing in damages</dt><dd>A trial about money only. Who&rsquo;s responsible has already been decided, so the only question is how much it should cost.</dd></div>
+                    <div><dt id="t-in-limine">Motion in limine</dt><dd>A request, made before a trial, for the judge to decide what the jury can and can&rsquo;t hear.</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions for a witness from the side that didn&rsquo;t call them.</dd></div>
+                    <div><dt id="t-jury-charge">Jury charge</dt><dd>The judge&rsquo;s instructions to the jury about the law, read out loud before they start deliberating.</dd></div>
+                    <div><dt id="t-fifth-amendment">Fifth Amendment</dt><dd>The right not to be made a witness against yourself. In a civil case the jury may be allowed to hold it against you if you use it.</dd></div>
+                    <div><dt id="t-mistrial">Mistrial</dt><dd>A trial that&rsquo;s stopped and thrown out before it&rsquo;s finished, usually because something went wrong that can&rsquo;t be fixed.</dd></div>
                 </dl>
 
                 <p class="gloss-s">The money</p>
                 <dl class="gloss-l">
                     <div><dt id="t-compensatory">Compensatory damages</dt><dd>Money meant to make up for the harm done.</dd></div>
                     <div><dt id="t-punitive">Punitive damages</dt><dd>Money meant to punish. Under Connecticut&rsquo;s common law, they&rsquo;re paid as the winners&rsquo; lawyers&rsquo; fees.</dd></div>
-                    <div><dt id="t-cutpa">Unfair Trade Practices Act</dt><dd>Connecticut&rsquo;s law against unfair or deceptive acts in trade or commerce, known as CUTPA. It allows punitive damages of its own.</dd></div>
+                    <div><dt id="t-remittitur">Remittitur</dt><dd>A judge&rsquo;s order cutting a jury&rsquo;s award because it&rsquo;s too high.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The appeals</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-stay">Stay</dt><dd>A pause. A higher court can put a ruling on hold while an appeal goes on.</dd></div>
+                    <div><dt id="t-certification">Petition for certification</dt><dd>A request to the Connecticut Supreme Court to hear an appeal. It chooses which ones it takes.</dd></div>
+                    <div><dt id="t-certiorari">Petition for certiorari</dt><dd>A request to the U.S. Supreme Court to hear an appeal. It turns down almost all of them.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Collecting</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-dischargeable">Dischargeable</dt><dd>A debt that bankruptcy can wipe out. Some kinds can&rsquo;t be, and one of them is a debt for hurting somebody on purpose.</dd></div>
+                    <div><dt id="t-trustee">Trustee</dt><dd>The person a bankruptcy court puts in charge of what&rsquo;s left, to sell it and split the money among everybody who&rsquo;s owed.</dd></div>
+                    <div><dt id="t-receiver">Receiver</dt><dd>Somebody a court puts in charge of a business or property to keep it safe or sell it, usually so people who are owed money can be paid.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ruling stamps</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-sanctioned">Sanctioned</dt><dd>The judge punished a side for how it behaved in the case.</dd></div>
+                    <div><dt id="t-affirmed">Affirmed</dt><dd>A higher court agreed with the judge below.</dd></div>
+                    <div><dt id="t-defaulted">Defaulted</dt><dd>The judge ruled against a side without a trial, as a penalty.</dd></div>
+                    <div><dt id="t-in-contempt">In contempt</dt><dd>The judge found that somebody willfully disobeyed an order.</dd></div>
+                    <div><dt id="t-fines-returned">Fines returned</dt><dd>He did what he was told, so he got the money back.</dd></div>
+                    <div><dt id="t-verdict">Verdict</dt><dd>What the jury decided.</dd></div>
+                    <div><dt id="t-affirmed-in-part">Affirmed in part</dt><dd>A higher court agreed with some of the ruling and threw out the rest.</dd></div>
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-turned-down">Turned down</dt><dd>A higher court said no without hearing the case. That isn&rsquo;t a ruling on who was right.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
