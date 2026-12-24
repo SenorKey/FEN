@@ -717,3 +717,203 @@ body::after {
    Its link sits inside the rail's list item, which has no box of its
    own, so the volume is laid out on the rail as the unwritten ones are. */
 .rs-li { display: contents; }
+
+/* ═══════════════════════════════════════════════
+   The three letters
+
+   Everything restricted.js adds. It lets one letter out of each of three
+   words in the paragraph, the way the homepage does: take hold of one
+   and three places for them show on the wall under the lantern.
+
+   A letter and its place both carry data-is, which is where that letter
+   is: home, held, returning, landing or set. Everything below is drawn
+   from that. The lantern burns a step brighter for each one set, which is
+   data-lit, and --lit is registered so that all of it changes together.
+   ═══════════════════════════════════════════════ */
+
+@property --lit { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.rs-stacks { transition: --lit 0.8s ease-out; }
+.rs-stacks[data-lit="1"] { --lit: 1; }
+.rs-stacks[data-lit="2"] { --lit: 2; }
+.rs-stacks[data-lit="3"] { --lit: 3; }
+
+/* A second, warmer light over the first, on the wall behind the shelf. */
+.rs-glow {
+  position: absolute;
+  left: var(--lx);
+  top: calc(var(--cord) + var(--lamp-w) * 0.925 - var(--pad-top));
+  z-index: -1;
+  width: 1900px;
+  height: 1500px;
+  margin: -750px 0 0 -950px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 212, 140, 0.42) 0, rgba(255, 190, 104, 0.24) 22%, rgba(236, 160, 78, 0.12) 48%, rgba(200, 124, 54, 0) 82%);
+  opacity: calc(var(--lit) / 3);
+}
+
+.rs-lamp-flame { scale: calc(1 + 0.12 * var(--lit)); }
+.rs-lamp::after { scale: calc(1 + 0.14 * var(--lit)); }
+
+/* A little of it reaches the bindings. */
+.rs-stacks[data-lit] .bk-old .sp {
+  filter: brightness(calc(1 + 0.09 * var(--lit))) drop-shadow(-7px 5px 7px rgba(0, 0, 0, 0.6));
+}
+
+/* ── a letter, in its word and in the hand ── */
+
+.rs-l {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  transition: color 0.2s;
+}
+
+.rs-l:hover { color: var(--gilt); }
+.rs-l:active { cursor: grabbing; }
+
+/* More to take hold of than ten pixels of type. */
+.rs-l::after { content: ''; position: absolute; inset: -5px -4px; }
+@media (pointer: coarse) {
+  .rs-l::after { inset: -13px -12px; }
+}
+
+.rs-l:not([data-is="home"]) { color: transparent; }
+.rs-l[data-is="set"] { cursor: inherit; pointer-events: none; }
+
+.rs-chip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  margin: -17px 0 0 -15px;
+  width: 30px;
+  height: 34px;
+  background: #ece1ca;
+  border: 1px solid rgba(26, 18, 11, 0.3);
+  color: #1a120b;
+  font: 500 1.1rem/31px var(--body);
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 200, 118, 0.3);
+  pointer-events: none;
+  will-change: translate;       /* a layer of its own: moving it redraws nothing under it */
+}
+
+/* ── where they go ── */
+
+.rs-slots {
+  --slot: calc(var(--lamp-w) * 0.25);
+
+  position: absolute;
+  left: var(--lx);
+  top: calc(var(--cord) + var(--lamp-w) * 1.55 - var(--pad-top) + 12px);
+  z-index: 4;
+  display: flex;
+  gap: calc(var(--slot) * 0.36);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.rs-slot {
+  width: var(--slot);
+  height: calc(var(--slot) * 1.3);
+  border-bottom: 2px solid rgba(236, 225, 202, 0.34);
+  color: transparent;
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 40, 'SOFT' 0, 'WONK' 0;
+  font-size: calc(var(--slot) * 0.92);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+
+.rs-slots:has([data-is="held"]) .rs-slot,
+.rs-slot:is([data-is="landing"], [data-is="set"]) { opacity: 1; }
+.rs-slots.is-near .rs-slot,
+.rs-slot:is([data-is="landing"], [data-is="set"]) { border-color: var(--gilt); }
+.rs-slot[data-is="set"] { color: #ffe2a0; text-shadow: 0 0 14px rgba(255, 200, 118, 0.7); }
+
+/* While a letter is in the hand, passing over a volume lights nothing. */
+.rs-stacks:has(.rs-l[data-is="held"]) .shelf-rail { pointer-events: none; }
+
+/* ── what they open ──
+   The paragraph goes dark except for its three words. Those come
+   together where it began, and the way in opens under them, in the room
+   the paragraph already had, so the shelf never moves. */
+.rs-over { position: relative; }
+
+.is-open .plate-rest {
+  color: transparent;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color 0.6s;
+}
+
+.is-open .rs-w { color: var(--ink); }
+.is-open .rs-w .rs-l { color: #ffe2a0; transition: color 0.6s; }
+.is-open .plate-rest .rs-w.is-gone,
+.is-open .plate-rest .rs-w.is-gone .rs-l { color: transparent; transition: none; }
+.is-open .bk-plate { display: none; }
+.is-open .kicker { opacity: 0; transition: opacity 0.6s; }
+
+.rs-login { position: absolute; top: 0; left: 0; width: min(24em, 68%); }
+
+.rs-phrase {
+  font-family: var(--display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 72, 'SOFT' 0, 'WONK' 0;      /* the plain b and k: the other pair reads as "hack" */
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.rs-phrase .rs-w { display: inline-block; color: var(--gilt); }
+.rs-phrase .rs-l { color: #ffe9b8; text-shadow: 0 0 18px rgba(255, 200, 118, 0.75); cursor: inherit; }
+.rs-phrase .rs-l::after { content: none; }
+
+.rs-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s;
+}
+.rs-form.is-shown { opacity: 1; visibility: visible; }
+
+.rs-password {
+  flex: 1 1 8em;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--gilt-dim);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--body);      /* 16px, so iOS does not zoom in on focus */
+  outline: none;
+}
+.rs-password:focus { border-color: var(--gilt); box-shadow: 0 1px 0 var(--gilt); }
+.rs-password::placeholder { color: var(--faint); }
+
+.rs-form button {
+  padding: 8px 16px;
+  border: 1px solid var(--gilt-dim);
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.88rem/1.4 var(--body);
+  cursor: pointer;
+}
+.rs-form button:hover { background: var(--gilt); border-color: var(--gilt); color: #1a120b; }
+
+.rs-said { flex: 1 0 100%; min-height: 1.6em; margin-top: 8px; font-size: 0.86rem; line-height: 1.6; color: var(--muted); }
+
+@media print {
+  .rs-glow,
+  .rs-slots { display: none; }
+}
