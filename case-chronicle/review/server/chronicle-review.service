@@ -1,0 +1,28 @@
+[Unit]
+Description=Case Chronicle review - the dev version of a case's pages, for its owner
+After=network.target
+
+[Service]
+Type=simple
+User=ccreview
+Group=ccreview
+WorkingDirectory=/var/lib/chronicle-review
+Environment=CONFIG_FILE=/etc/chronicle-review/config.env
+# What it writes can be read by the folder's group, which is how the
+# approvals are read from the command line, and by nobody else.
+UMask=0027
+# One worker: the wrong-password counts are kept in memory.
+ExecStart=/usr/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8793 --chdir /var/www/frontendneeded.com/case-chronicle/review/server review:app
+Restart=on-failure
+RestartSec=5
+
+# Hardening: it reads its config, the suggestions and the site, and writes
+# only its database folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/chronicle-review/db
+
+[Install]
+WantedBy=multi-user.target
