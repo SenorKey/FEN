@@ -301,10 +301,9 @@ body::after {
 .site-nav .nav-mark:hover { opacity: 0.74; }
 
 /* On a phone the links run into the middle of the bar, so the mark
-   goes back into the row and takes the middle of what is left between
-   NFL and Hire Me. At 320 wide that is still 21px clear either side.
-   It is a little shorter from 900 down, with the bar; see the foot of
-   this file. */
+   goes back into the row and takes the middle of what is left before
+   Hire Me. It is a little shorter from 900 down, with the bar, and the
+   bar closes up from 430 down; see the foot of this file. */
 @media (width <= 620px) {
   .site-nav .nav-mark { position: static; translate: none; margin-inline: auto; }
   .site-nav .nav-mark + a[href="/hire-me"] { margin-left: 0; }
@@ -9070,4 +9069,15 @@ html.lamp-fade *::after {
 @media print {
   .lamp-mount,
   .lamp-light { display: none; }
+}
+
+/* ── The bar on a phone ──
+   Five links, the mark and Hire Me are more than a small phone is wide
+   at the bar's usual spacing, and Hire Me ran off the edge. The gaps
+   close with the screen, 14px at 390 wide to 7px at 320. */
+@media (width <= 430px) {
+  .site-nav { gap: clamp(7px, calc(10vw - 25px), 14px); padding: 0 12px; }
+  .site-nav a,
+  .nav-dropdown-toggle { letter-spacing: 0.02em; }
+  .site-nav .nav-home { margin-right: 0; }
 }
