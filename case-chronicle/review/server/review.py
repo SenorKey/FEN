@@ -8,10 +8,11 @@ passed over.
 
     POST /login               {password}   signs this browser in
     POST /logout                           signs it out
-    GET  /                                 the list for the first case
+    GET  /                                 the cases, or the list if there is one
     GET  /<case>/list/                     every suggestion for a case
     GET  /<case>/ and /<case>/<view>/      a page as it is now, marked up
     GET  /<case>/suggestions.js            what the list and the marks read
+    GET  /<case>/picks                     what has been decided so far
     PUT  /<case>/picks        {changes}    approvals, wording and passes
     GET  /static/...                       review.css and review.js
 
@@ -19,7 +20,8 @@ Approving a suggestion changes nothing on the site. It is kept here until the
 change is made in the repo and deployed the usual way; once the page says the
 new words, the suggestion shows as applied by itself.
 
-Three things this needs are not in the repo, which is public: the password's
+A case is here as soon as it has a file of suggestions; nothing in this folder
+names one. Three things this needs are not in the repo, which is public: the password's
 hash and the cookie key (CONFIG_FILE, see config.env.example), the suggestions
 (one JSON file for each case in REVIEW_DATA) and the approvals (REVIEW_DB).
 
@@ -42,7 +44,7 @@ import sqlite3
 import sys
 import threading
 import time
-from collections import deque
+from collections import Counter, deque
 from contextlib import contextmanager
 
 import marks
@@ -114,11 +116,86 @@ GROUPS = {'notes': list(PAGES), 'gloss': list(PAGES), 'party': ['case', 'chron']
 SECTIONS = {**{k: v[1] for k, v in PAGES.items()},
             'notes': 'Notes and corrections form', 'gloss': 'Glossary'}
 LEVELS = {'high': 'High', 'med': 'Medium', 'low': 'Low'}
+KINDS = ('text', 'idea')      # new wording for the page, or a change described
 
 
 # ── The suggestions ───────────────────────────────────────────────────────
 
-_files = {}
+_files = {}         # path: (stamp, case, or None if it has never been readable)
+
+
+def page_path(slug, key):
+    return os.path.join(SITE, 'case-chronicle', slug, PAGES[key][0], 'index.html')
+
+
+def data_path(slug):
+    return os.path.join(DATA, f'{slug}.json')
+
+
+def stamp(path):
+    st = os.stat(path)
+    return st.st_mtime_ns, st.st_size
+
+
+def read_case(path):
+    """A case's file, or ValueError saying what is wrong with it. What gets
+    past here is safe to draw, so a slip in one case's file is a message
+    from `check` and never a broken page."""
+    with open(path, encoding='utf-8') as f:
+        case = json.load(f)
+    if not isinstance(case, dict) or not isinstance(case.get('title'), str) or not case['title']:
+        raise ValueError('it has no title')
+    if not isinstance(case.get('items'), list) or not case['items']:
+        raise ValueError('it has no suggestions')
+    if any(len(p) != 3 for p in case.get('patterns', [])):
+        raise ValueError('each of its patterns has to be a tag, a heading and what it means')
+    seen = set()
+    for it in case['items']:
+        n = it.get('n') if isinstance(it, dict) else None
+        if type(n) is not int or n < 1 or n in seen:
+            raise ValueError(f'a suggestion has no number of its own ({n!r})')
+        seen.add(n)
+        for key, allowed in (('sec', SECTIONS), ('level', LEVELS), ('kind', KINDS)):
+            if it.get(key) not in allowed:
+                raise ValueError(f'#{n}: {key} is {it.get(key)!r}, not one of {", ".join(allowed)}')
+        for key in ('where', 'try', 'why'):
+            if not isinstance(it.get(key), str) or not it[key].strip():
+                raise ValueError(f'#{n}: it has no {key!r}')
+        if not isinstance(it.get('tags'), list) or not isinstance(it.get('spots'), list):
+            raise ValueError(f'#{n}: its tags and spots have to be lists')
+        if not it['spots'] and not it.get('dyn'):
+            raise ValueError(f'#{n}: it has no spot on a page')
+        for spot in it['spots']:
+            if spot.get('page') not in PAGES and spot.get('page') not in GROUPS:
+                raise ValueError(f'#{n}: there is no page {spot.get("page")!r}')
+            if spot.get('type') not in ('text', 'attr') or not spot.get('find') \
+                    or (spot['type'] == 'attr' and not spot.get('attr')):
+                raise ValueError(f'#{n}: one of its spots does not say what to find')
+    return case
+
+
+def entry(slug):
+    """(stamp, case) for a case, read again whenever its file changes. A
+    file that can't be used leaves the last good one in place, and a case
+    that has never had a good one is None: not here yet."""
+    path = data_path(slug)
+    try:
+        now = stamp(path)
+    except OSError:
+        return None
+    kept = _files.get(path)
+    if not kept or kept[0] != now:
+        try:
+            case = read_case(path)
+        except (OSError, ValueError, TypeError, AttributeError) as e:
+            print(f'{path} was not used: {e}', file=sys.stderr, flush=True)
+            case = kept[1] if kept else None
+        kept = _files[path] = (now, case)
+    return kept if kept[1] else None
+
+
+def load(slug):
+    return entry(slug)[1]
 
 
 def slugs():
@@ -127,36 +204,7 @@ def slugs():
         names = sorted(f[:-5] for f in os.listdir(DATA) if f.endswith('.json'))
     except OSError:
         return []
-    return [s for s in names if SLUG.match(s) and os.path.isfile(page_path(s, 'case'))]
-
-
-def page_path(slug, key):
-    return os.path.join(SITE, 'case-chronicle', slug, PAGES[key][0], 'index.html')
-
-
-def stamp(path):
-    st = os.stat(path)
-    return st.st_mtime_ns, st.st_size
-
-
-def load(slug):
-    """A case's suggestions, read again whenever the file changes. A file
-    that will not parse leaves the last good one in use."""
-    path = os.path.join(DATA, f'{slug}.json')
-    now = stamp(path)
-    kept = _files.get(path)
-    if kept and kept[0] == now:
-        return kept[1]
-    try:
-        with open(path, encoding='utf-8') as f:
-            case = json.load(f)
-        case['items'][0]['n']
-    except (ValueError, KeyError, IndexError):
-        if not kept:
-            raise
-        return kept[1]
-    _files[path] = (now, case)
-    return case
+    return [s for s in names if SLUG.match(s) and os.path.isfile(page_path(s, 'case')) and entry(s)]
 
 
 def url(slug, key):
@@ -168,15 +216,20 @@ def url(slug, key):
 _surveys = {}
 
 
+def page_files(slug):
+    paths = {key: page_path(slug, key) for key in PAGES}
+    return {key: p for key, p in paths.items() if os.path.isfile(p)}
+
+
 def survey(slug, wording):
     """Every suggestion as it stands against the pages right now, and where
-    each is to be drawn: (rows, {page: wraps}, {page: Page}). Kept until a
-    page, the suggestions or Key's wording changes."""
-    paths = {key: page_path(slug, key) for key in PAGES}
-    paths = {key: p for key, p in paths.items() if os.path.isfile(p)}
-    case = load(slug)
-    sign = (tuple(stamp(p) for p in paths.values()),
-            _files[os.path.join(DATA, f'{slug}.json')][0], tuple(sorted(wording.items())))
+    each is to be drawn: (rows, {page: wraps}, {page: its HTML}). Kept until
+    a page, the suggestions or Key's wording changes. The pages read letter
+    by letter are not kept: they are twenty times the size of the HTML, and
+    quick to make again."""
+    paths = page_files(slug)
+    at, case = entry(slug)
+    sign = (tuple(stamp(p) for p in paths.values()), at, tuple(sorted(wording.items())))
     kept = _surveys.get(slug)
     if kept and kept[0] == sign:
         return kept[1]
@@ -186,8 +239,18 @@ def survey(slug, wording):
             pages[key] = marks.Page(f.read())
     wraps = {key: [] for key in pages}
     rows = [stand(slug, it, wording.get(it['n']), pages, wraps) for it in case['items']]
-    _surveys[slug] = (sign, (rows, wraps, pages))
-    return rows, wraps, pages
+    out = rows, wraps, {key: pg.src for key, pg in pages.items()}
+    _surveys[slug] = (sign, out)
+    return out
+
+
+def revision(slug):
+    """Changes when what a page here is made from does: the case's own
+    pages, its suggestions, or the review's script and stylesheet. A page
+    left open asks for it to find out whether it has gone out of date."""
+    parts = [stamp(p) for p in page_files(slug).values()] + [entry(slug)[0]]
+    parts += [static_v('review.js'), static_v('review.css')]
+    return hashlib.sha256(repr(parts).encode()).hexdigest()[:12]
 
 
 def new_words(it, si, mine):
@@ -299,9 +362,18 @@ def listing(slug, wording):
     meta = {'case': slug, 'title': case['title'], 'written': case.get('exported'),
             'base': PREFIX, 'room': ROOM, 'list': f'{PREFIX}/{slug}/list/',
             'pages': {k: {'label': PAGES[k][1], 'url': url(slug, k)} for k in pages},
-            'sections': SECTIONS, 'levels': LEVELS, 'patterns': case.get('patterns', []),
-            'cases': [{'slug': s, 'title': load(s)['title']} for s in slugs()]}
+            'sections': SECTIONS, 'levels': LEVELS, 'patterns': case.get('patterns', [])}
     return {'meta': meta, 'items': rows}
+
+
+def standing(row, picks):
+    """Where a suggestion has got to, all told. review.js has the same."""
+    if row['status'] in ('applied', 'covered'):
+        return 'applied'
+    if row['status'] == 'moved':
+        return 'moved'
+    pick = picks.get(row['n'])
+    return pick['state'] if pick else 'passed' if row['status'] == 'passed' else 'waiting'
 
 
 # ── What Key has decided ──────────────────────────────────────────────────
@@ -360,25 +432,57 @@ def wording_in(picks):
     return {n: p['wording'] for n, p in picks.items() if p['wording']}
 
 
-def clean_changes(raw, known):
-    """The changes as they will be kept, or ValueError."""
-    if not isinstance(raw, list) or not 0 < len(raw) <= MAX_CHANGES:
-        raise ValueError('changes must be a list')
-    out = []
-    for c in raw:
-        n = c.get('n') if isinstance(c, dict) else None
-        if not isinstance(n, int) or isinstance(n, bool) or n not in known:
-            raise ValueError('no such suggestion')
-        state, wording = c.get('state'), c.get('wording')
-        if state not in STATES:
-            raise ValueError('no such state')
-        if wording is not None:
-            if not isinstance(wording, str) or len(wording) > MAX_WORDING:
+def clean_change(c, known):
+    """One change as (n, what to set), or ValueError. It says only what was
+    changed, a state or a wording, so a page left open since before the
+    other one was changed can't undo it."""
+    n = c.get('n') if isinstance(c, dict) else None
+    if type(n) is not int or n not in known:
+        raise ValueError('there is no such suggestion now')
+    to = {}
+    if 'state' in c:
+        if c['state'] not in STATES:
+            raise ValueError('there is no such state')
+        to['state'] = c['state']
+    if 'wording' in c:
+        w = c['wording']
+        if w is not None:
+            if not isinstance(w, str):
+                raise ValueError('that is not wording')
+            if len(w) > MAX_WORDING:
                 raise ValueError('that wording is too long')
-            lines = wording.replace('\r\n', '\n').replace('\r', '\n').split('\n')
-            wording = '\n'.join(l.rstrip() for l in lines).strip() or None
-        out.append((n, state, wording))
-    return out
+            w = '\n'.join(l.rstrip() for l in re.split(r'\r\n|\r|\n', w)).strip() or None
+        to['wording'] = w
+    if not to:
+        raise ValueError('nothing was changed')
+    return n, to
+
+
+def save_changes(slug, raw):
+    """Write the changes down. Returns {n: how it stands now} for the ones
+    kept and {n: why not} for the rest: one that can't be kept never holds
+    up the others."""
+    start = {it['n']: 'passed' if it.get('passed') else 'waiting' for it in load(slug)['items']}
+    good, refused = [], {}
+    for c in raw:
+        try:
+            good.append(clean_change(c, start))
+        except ValueError as e:
+            refused[str(c.get('n')) if isinstance(c, dict) else '?'] = str(e)
+    now, at = {}, now_iso()
+    with _db_lock, db(write=True) as conn:
+        for n, to in good:
+            row = conn.execute('SELECT state, wording FROM picks WHERE slug = ? AND n = ?', (slug, n)).fetchone()
+            pick = {**(dict(row) if row else {'state': start[n], 'wording': None}), **to}
+            if pick == {'state': start[n], 'wording': None}:        # back to how it started
+                conn.execute('DELETE FROM picks WHERE slug = ? AND n = ?', (slug, n))
+            else:
+                conn.execute('INSERT OR REPLACE INTO picks (slug, n, state, wording, at) VALUES (?, ?, ?, ?, ?)',
+                             (slug, n, pick['state'], pick['wording'], at))
+            conn.execute('INSERT INTO log (slug, n, state, wording, at) VALUES (?, ?, ?, ?, ?)',
+                         (slug, n, pick['state'], pick['wording'], at))
+            now[n] = pick
+    return now, refused
 
 
 # ── The page, marked up ───────────────────────────────────────────────────
@@ -402,7 +506,7 @@ def as_js(value):
 
 
 def scripts(slug, page, picks):
-    mine = {'page': page, 'csrf': csrf_token(), 'picks': picks}
+    mine = {'page': page, 'csrf': csrf_token(), 'rev': revision(slug), 'picks': picks}
     return (f'    <script>window.RV_MINE = {as_js(mine)};</script>\n'
             f'    <script src="{PREFIX}/{slug}/suggestions.js" defer></script>\n'
             f'    <script src="{PREFIX}/static/review.js?v={static_v("review.js")}" defer></script>\n')
@@ -422,7 +526,7 @@ def marked_page(slug, key, picks):
     rows, wraps, pages = survey(slug, wording_in(picks))
     decided = {r['n']: 'passed' for r in rows if r['status'] == 'passed'}
     decided |= {n: p['state'] for n, p in picks.items()}
-    page = marks.draw(pages[key].src, sorted(wraps[key], key=lambda w: (decided.get(w[2]) == 'passed', w)), decided)
+    page = marks.draw(pages[key], sorted(wraps[key], key=lambda w: (decided.get(w[2]) == 'passed', w)), decided)
     page = ANALYTICS.sub('', page).replace('googletagmanager.com', 'invalid')
     folders = '|'.join(re.escape(f) for f, _ in PAGES.values() if f)
     page = re.sub(rf'\b(href|data-chronology)="/case-chronicle/{slug}/((?:{folders})?)(?=["#?])',
@@ -434,13 +538,9 @@ def marked_page(slug, key, picks):
     return page[:end] + scripts(slug, key, picks) + page[end:]
 
 
-def list_page(slug, picks):
-    """The list, in the site's own frame: its nav, its stylesheet and its
-    light are lifted from the case page, so they never fall behind it.
-    review.js fills it in."""
-    _, _, pages = survey(slug, wording_in(picks))
-    src, title = pages['case'].src, html.escape(load(slug)['title'])
-
+def framed(src, title, crumbs, heading, lede, body, after=''):
+    """A page of the review's own in the site's frame: its nav, stylesheet
+    and light are lifted from a case's page, so they never fall behind it."""
     def lift(pattern):
         m = re.search(pattern, src, re.S)
         return m.group(0) if m else ''
@@ -458,7 +558,7 @@ def list_page(slug, picks):
     {lift(r'<link rel="stylesheet" href="/case-chronicle/chronicle[.]css[^>]*>')}
     {lift(r'<link[^>]*fonts[.]googleapis[.]com/css2[^>]*>')}
 {style()}    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Review · {title}</title>
+    <title>Review · {html.escape(title)}</title>
 </head>
 
 <body class="rv-index" data-rv-page="list">
@@ -467,17 +567,46 @@ def list_page(slug, picks):
     <main id="main-content">
         <header class="masthead rvx-head">
             <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/{slug}/">&larr;&nbsp; {title}, as readers see it</a></p>
-                <h1 class="masthead-title">Suggestions</h1>
-                <p class="rvx-lede" data-rvx="lede"></p>
+                {crumbs}
+                <h1 class="masthead-title">{html.escape(heading)}</h1>
+                <p class="rvx-lede" data-rvx="lede">{html.escape(lede)}</p>
             </div>
         </header>
-        <div class="wrap" data-rvx="body"><noscript>This page needs JavaScript.</noscript></div>
+        <div class="wrap" data-rvx="body">{body}</div>
     </main>
-{scripts(slug, "list", picks)}</body>
+{after}</body>
 
 </html>
 '''
+
+
+def list_page(slug, picks):
+    """One case's suggestions. review.js fills it in."""
+    _, _, pages = survey(slug, wording_in(picks))
+    title = load(slug)['title']
+    ways = [(f'{PREFIX}/', 'All cases')] if len(slugs()) > 1 else []
+    ways.append((f'/case-chronicle/{slug}/', 'The case page as readers see it'))
+    crumbs = ' '.join(f'<a href="{href}">&larr;&nbsp; {words}</a>' for href, words in ways)
+    return framed(pages['case'], title, f'<p class="crumb rvx-ways">{crumbs}</p>', title, '',
+                  '<noscript>This page needs JavaScript.</noscript>', scripts(slug, 'list', picks))
+
+
+def cases_page(found):
+    """Every case with suggestions, and how many are waiting in each."""
+    doors, total, src = [], 0, ''
+    for slug in found:
+        picks = picks_for(slug)
+        rows, _, pages = survey(slug, wording_in(picks))
+        src = src or pages['case']
+        n = Counter(standing(r, picks) for r in rows)
+        total += n['waiting']
+        said = [f'{n["waiting"]} waiting'] + [f'{n[k]} {words}' for k, words in
+                (('approved', 'approved'), ('applied', 'on the pages'), ('moved', 'to look at again')) if n[k]]
+        doors.append(f'<li><a href="{PREFIX}/{slug}/list/"><b>{html.escape(load(slug)["title"])}</b> '
+                     f'<span>{" · ".join(said)}</span></a></li>')
+    lede = f'{total} waiting for you across {len(found)} cases.' if total else 'Nothing is waiting for you.'
+    return framed(src, 'every case', '', 'Suggestions', lede,
+                  f'<ul class="rvx-all">{"".join(doors)}</ul>')
 
 
 # ── Who is asking ─────────────────────────────────────────────────────────
@@ -527,10 +656,17 @@ def csrf_ok():
     return hmac.compare_digest(request.headers.get('X-Review-CSRF', '').encode(), csrf_token().encode())
 
 
+def password_mark():
+    """Goes in the cookie in place of a plain yes, and is different for a
+    different password, so a new one signs out every browser that used the
+    old one."""
+    return hmac.new(app.secret_key.encode(), app.config['OWNER_HASH'].encode(), hashlib.sha256).hexdigest()[:24]
+
+
 def signed_in():
     """Signed in, and heard from lately. The time last heard from is
     written back every few minutes, which is what keeps a sitting going."""
-    if session.get('owner') is not True:
+    if not hmac.compare_digest(str(session.get('owner', '')).encode(), password_mark().encode()):
         return False
     now, seen = int(time.time()), session.get('seen', 0)
     if now - seen > SESSION_HOURS * 3600:
@@ -555,12 +691,11 @@ def locked_out(ip):
     now = time.time()
     with _fails_lock:
         _prune(_fails_all, now)
-        q = _fails_by_ip.get(ip)
-        if q is not None:
-            _prune(q, now)
-            if not q:
-                del _fails_by_ip[ip]
-        return len(_fails_all) >= LOGIN_FAILS_GLOBAL or (q is not None and len(q) >= LOGIN_FAILS_PER_IP)
+        for other in list(_fails_by_ip):        # so an address that gave up is forgotten
+            _prune(_fails_by_ip[other], now)
+            if not _fails_by_ip[other]:
+                del _fails_by_ip[other]
+        return len(_fails_all) >= LOGIN_FAILS_GLOBAL or len(_fails_by_ip.get(ip, ())) >= LOGIN_FAILS_PER_IP
 
 
 def note_fail(ip):
@@ -583,12 +718,13 @@ def routes():
     @app.before_request
     def guard():
         """Everything but signing in and out is the owner's. A page sends
-        anyone else to the room; a script or a save is told no."""
+        anyone else to the room; what a page asks for itself is told no."""
         if request.endpoint in ('login', 'logout') or signed_in():
             return None
-        if request.method in ('GET', 'HEAD') and not request.path.endswith(('.js', '.css')):
-            return redirect(ROOM)
-        return jsonify(error='signed out'), 401
+        if request.endpoint in ('suggestions', 'get_picks', 'put_picks', 'static_file') \
+                or request.method not in ('GET', 'HEAD'):
+            return jsonify(error='signed out'), 401
+        return redirect(ROOM)
 
     @app.after_request
     def headers(response):
@@ -596,6 +732,8 @@ def routes():
         response.headers.setdefault('X-Robots-Tag', 'noindex, nofollow')
         response.headers.setdefault('X-Content-Type-Options', 'nosniff')
         response.headers.setdefault('X-Frame-Options', 'DENY')
+        response.headers.setdefault('Content-Security-Policy',
+                                    "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
         response.headers.setdefault('Referrer-Policy', 'same-origin')
         return response
 
@@ -626,7 +764,7 @@ def routes():
             time.sleep(0.5)     # one wrong guess costs time too
             return jsonify(error='wrong password'), 401
         session.clear()
-        session['owner'] = True
+        session['owner'] = password_mark()
         session['seen'] = int(time.time())
         app.logger.info('owner signed in from %s', ip)
         return jsonify(owner=True, next=f'{PREFIX}/')
@@ -644,7 +782,7 @@ def routes():
         if not found:
             return ('<!DOCTYPE html><meta charset="utf-8"><title>Review</title>'
                     '<p>You’re in, but no suggestions have been sent over from the Mac yet.</p>')
-        return redirect(f'{PREFIX}/{found[0]}/list/')
+        return cases_page(found) if len(found) > 1 else redirect(f'{PREFIX}/{found[0]}/list/')
 
     @app.get('/static/<name>')
     def static_file(name):
@@ -675,29 +813,23 @@ def routes():
         response.add_etag()
         return response.make_conditional(request)
 
+    @app.get('/<slug>/picks')
+    def get_picks(slug):
+        """For a page that has been away: anything decided meanwhile, and
+        whether the page itself is out of date."""
+        known(slug)
+        return jsonify(picks=picks_for(slug), rev=revision(slug))
+
     @app.put('/<slug>/picks')
     def put_picks(slug):
         if not same_origin() or not csrf_ok():
-            return jsonify(error='bad origin'), 403
+            return jsonify(error='not from a page of the review'), 403
         known(slug)
-        items = load(slug)['items']
-        start = {it['n']: 'passed' if it.get('passed') else 'waiting' for it in items}     # with nothing decided
-        try:
-            changes = clean_changes(body_json().get('changes'), start)
-        except ValueError as e:
-            return jsonify(error=str(e)), 400
-        at = now_iso()
-        with _db_lock, db(write=True) as conn:
-            for n, state, wording in changes:
-                if state == start[n] and wording is None:       # back to how it started
-                    conn.execute('DELETE FROM picks WHERE slug = ? AND n = ?', (slug, n))
-                else:
-                    conn.execute('INSERT INTO picks (slug, n, state, wording, at) VALUES (?, ?, ?, ?, ?) '
-                                 'ON CONFLICT (slug, n) DO UPDATE SET state = excluded.state, '
-                                 'wording = excluded.wording, at = excluded.at', (slug, n, state, wording, at))
-                conn.execute('INSERT INTO log (slug, n, state, wording, at) VALUES (?, ?, ?, ?, ?)',
-                             (slug, n, state, wording, at))
-        return jsonify(saved_at=at, saved=len(changes))
+        changes = body_json().get('changes')
+        if not isinstance(changes, list) or not 0 < len(changes) <= MAX_CHANGES:
+            abort(400)
+        picks, refused = save_changes(slug, changes)
+        return jsonify(picks=picks, refused=refused)
 
 
 def known(slug):
@@ -712,7 +844,16 @@ if Flask:
 # ── Command line ──────────────────────────────────────────────────────────
 
 def check(slug):
-    """Say which suggestions the pages no longer have. 1 if any."""
+    """Say what is wrong with a case's file, and which suggestions the pages
+    no longer have. 1 if anything."""
+    try:
+        read_case(data_path(slug))
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        print(f'{slug}: this file can\'t be used, and won\'t be: {e}')
+        return 1
+    if not os.path.isfile(page_path(slug, 'case')):
+        print(f'{slug}: there is no such case on the site')
+        return 1
     rows, wraps, _ = survey(slug, {})
     gone_by = {r['n'] for r in rows if r['status'] == 'passed'}
     count = {}
@@ -735,12 +876,14 @@ def check(slug):
 
 def show_picks(slug, as_json):
     """The approvals still to be made on the pages, for whoever makes them."""
+    if not entry(slug):
+        sys.exit(f'There are no suggestions for {slug} here.')
     picks = picks_for(slug)
     rows, _, _ = survey(slug, wording_in(picks))
     out = [{'n': r['n'], 'where': r['where'], 'pages': [PAGES[p][1] for p in r['pages']], 'kind': r['kind'],
             'status': r['status'], 'now': r['now'], 'approved': picks[r['n']]['wording'] or r['try'],
             'whose': 'Key' if picks[r['n']]['wording'] else 'as suggested', 'why': r['why'], 'note': r['note']}
-           for r in rows if picks.get(r['n'], {}).get('state') == 'approved' and r['status'] not in ('applied', 'covered')]
+           for r in rows if picks.get(r['n'], {}).get('state') == 'approved' and standing(r, picks) != 'applied']
     if as_json:
         print(json.dumps(out, ensure_ascii=False, indent=1))
         return
@@ -811,7 +954,8 @@ def main(argv):
         show_picks(names[0], '--json' in argv)
         return
     if cmd == 'check':
-        sys.exit(max([check(s) for s in (names or slugs())], default=0))
+        every = sorted(f[:-5] for f in os.listdir(DATA) if f.endswith('.json') and not f.startswith('.'))
+        sys.exit(max([check(s) for s in (names or every)], default=0))
     if cmd == 'dev':
         port = int(os.environ.get('PORT', '8793'))
         home = os.path.expanduser('~/fen-review')

@@ -29,7 +29,13 @@ Browser ──/case-chronicle/review/──> Apache ──proxy──> review.py
   twelve hours with nothing happening. Five wrong passwords from one address,
   or thirty from everyone, lock sign-in for fifteen minutes.
 - **Saving** needs that cookie, a token written into the page, and a request
-  from the site itself. Every change is also kept in a log, in order.
+  from the site itself. A change says only what was changed, the decision or
+  the wording, so a page left open since yesterday can't undo the other one.
+  Each is kept or refused on its own. Every change is also kept in a log, in
+  order.
+- **A page left open** asks what it missed when it is looked at again: it
+  takes up what was decided on another device, and says so when the case has
+  been deployed since and it needs reloading.
 
 ## What is not in the repo
 
@@ -67,29 +73,44 @@ again. By hand, it is:
 
 The suggestions come over from the Mac afterward.
 
+## Another case
+
+Nothing here names a case. One is in the review as soon as
+`suggestions/<case>.json` is there, `<case>` being its folder on the site;
+there is nothing to restart. With more than one, signing in opens a page of
+cases with what is waiting in each.
+
+A file with something wrong in it is not used, and the other cases carry on:
+if that case was already here, its last good version stays. `check` says what
+the matter is, and the service's log does too.
+
 ## Day to day
 
 ```bash
-# After a pull that changes review.py or marks.py (pages need nothing)
+# After a pull that changes review.py or marks.py (pages, review.js and
+# review.css need nothing)
 sudo systemctl restart chronicle-review
 
 # Its log, sign-ins included
 sudo journalctl -u chronicle-review -e
 
-# What is approved and not on the pages yet, and what no longer matches them
+# What is approved and not on the pages yet; then, for every case, whether
+# its file can be used and what no longer matches its pages
 cd /var/www/frontendneeded.com/case-chronicle/review/server
 python3 -B review.py picks doe-v-bonnell
 python3 -B review.py check
 ```
 
-**A new password:** run this, then restart the service.
+**A new password:** run this, then restart the service. Every browser that
+signed in with the old one is signed out.
 
 ```bash
 sudo python3 -B review.py write-config /etc/chronicle-review/config.env
 ```
 
-**Sign every browser out:** empty the `REVIEW_SECRET_KEY=` line in the config,
-run the command above, and restart.
+**Sign every browser out and keep the password:** empty the
+`REVIEW_SECRET_KEY=` line in the config, run the command above with the same
+password, and restart.
 
 **Back it up:** the approvals are the only thing here that exists nowhere else.
 
