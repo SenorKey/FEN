@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224d">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Musk v. Altman as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Musk v. Altman as a TLDR case flow: each question on the way to a jury deciding that Elon Musk sued OpenAI too late, the questions nobody answered, and what’s still waiting.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/musk-v-altman/flow/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/musk-v-altman/flow/">
-    <meta property="og:title" content="Musk v. Altman, the TLDR &mdash; Case Chronicle">
+    <meta property="og:title" content="Musk v. Altman, the TLDR — Case Chronicle">
     <meta property="og:description"
-        content="Musk v. Altman as a TLDR case flow: what has to be decided, in what order, and where each answer leads. This view is under construction.">
+        content="Musk v. Altman as a TLDR case flow: each question on the way to a jury deciding that Elon Musk sued OpenAI too late, the questions nobody answered, and what’s still waiting.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Musk v. Altman, the TLDR &mdash; Case Chronicle</title>
+    <title>Musk v. Altman, the TLDR — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="musk-v-altman">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,58 +89,57 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/musk-v-altman/">&larr;&nbsp; Musk v. Altman</a></p>
-                <p class="eyebrow">N.D. Cal. &middot; No. 4:24&#8209;cv&#8209;04722&#8209;YGR</p>
-                <h1 class="masthead-title">Musk <em>v.</em> Altman</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/musk-v-altman/">&larr;&nbsp; Musk v. Altman</a></p>
+                        <p class="eyebrow">N.D. Cal. &middot; No. 4:24&#8209;cv&#8209;04722&#8209;YGR</p>
+                        <h1 class="masthead-title">Musk <em>v.</em> Altman</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" aria-current="page" href="/case-chronicle/musk-v-altman/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/musk-v-altman/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/musk-v-altman/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/musk-v-altman/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" aria-current="page" href="/case-chronicle/musk-v-altman/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/musk-v-altman/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/musk-v-altman/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/musk-v-altman/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
              Case flow
 
-             Under construction: the frame of the map is in place, with
-             one starting card. The questions of the case replace it.
-
-             On a written case every card in the chain is a question,
-             and every way out of it is an answer, written on the line.
-             Where the case stands is said in three places and kept in
-             step by hand: the line at the top, is-done on every step
-             the case has been along, and is-here with its flag on the
-             step it is waiting at. chronicle.css says at the head of
+             The logic of the case as a map: what had to be answered, in the
+             order it was, and where each answer leads. Markup only.
+             chronicle.css draws every line from it, and says at the head of
              its own block what each class is for.
 
+             Every card in the chain is a question, and every way out of it is
+             an answer, written on the line. A thing that is not a question has
+             no card of its own: it is the strip across the head of the question
+             it leads to.
+
              Every card ships open. The script shuts them and shows the
-             controls, so with no JavaScript the whole map is written
-             out and nothing sits behind a dead button.
+             controls, so with no JavaScript the whole map is written out and
+             nothing sits behind a dead button.
              ═══════════════════════════════════════════════ -->
         <section class="band band-tree" id="tree" aria-labelledby="tree-h">
             <div class="wrap">
                 <h2 class="vh" id="tree-h">TLDR Case Flow</h2>
 
                 <div class="cf">
-                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>Under construction. The questions this case turns on have not been written yet.</p>
+                    <p class="cf-now"><span class="cf-now-l">Where it stands</span>The jury found on May 18, 2026 that Musk sued too late, and the judge agreed. Nobody decided if he was right. The rest of the case is with a mediator, and no appeal has been filed. As of December 24, 2026.</p>
                     <div class="cf-head">
                         <ul class="cf-key" aria-hidden="true">
                             <li class="cf-key-p">Musk</li>
@@ -156,8 +148,7 @@
                             <li class="cf-key-open">Still open</li>
                             <li class="cf-key-line">How far the case has gotten</li>
                         </ul>
-                        <!-- Enhancement only, like the one over the ledger in the Side
-                             by Side View: every card opens on its own, and with no
+                        <!-- Enhancement only: every card opens on its own, and with no
                              JavaScript none is shut. -->
                         <button type="button" class="depth-all cf-all" hidden aria-expanded="false">
                             <span class="da-i" aria-hidden="true"></span>
@@ -165,19 +156,361 @@
                         </button>
                     </div>
                     <ol class="cf-flow cf-sides">
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Before any trial &middot; Mar 4, 2025</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The first thing Musk asked for</p>
+                                </div></div>
+                                <h3 class="cf-h">Can OpenAI&rsquo;s plans be frozen while they fight?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can OpenAI’s plans be frozen while they fight?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Gonzalez Rogers: no &middot; Mar 4, 2025</span></p>
+                                    <p class="cf-b">Elon Musk helped start OpenAI as a <a class="term" href="#t-nonprofit" data-term="t-nonprofit" title="Nonprofit: An organization with a stated public purpose and no owners. Whatever it earns has to go to that purpose. Lawyers call the main kind a 501(c)(3), after the section of the tax law.">nonprofit</a> and gave it about $38 million. Now it was worth a fortune and getting ready to change its structure, and he said that was exactly what he&rsquo;d been promised wouldn&rsquo;t happen. So he asked the judge to <a class="term" href="#t-injunction" data-term="t-injunction" title="Preliminary injunction: A court order that stops something while a case goes on, before the court has decided it.">stop everything</a> until the case was over.</p>
+                                    <p class="cf-b">That&rsquo;s a big ask, and you only get it if you&rsquo;ll probably win. The judge looked at the emails and couldn&rsquo;t say he would. There was no contract, just friendly messages from ten years ago, and she called the main question &ldquo;a toss-up.&rdquo; But she did think it mattered to the public, so she offered him something else, which was a fast trial.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Everything stops</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Everything stops"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Until there&rsquo;s a verdict</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">OpenAI couldn&rsquo;t have finished turning its business into a new kind of company in October 2025.</p>
+                                            <p class="cf-b">She said no.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Who gets to complain &middot; Jan 15, 2026</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">The question that could&rsquo;ve ended it early</p>
+                                </div></div>
+                                <h3 class="cf-h">Can somebody who gave money even sue over this?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can somebody who gave money even sue over this?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Gonzalez Rogers: yes &middot; Jan 15, 2026</span></p>
+                                    <p class="cf-b">If you give to a charity and don&rsquo;t like what it does later, you usually can&rsquo;t sue. That&rsquo;s a job for the state attorney general. OpenAI said that rule fit here, and it had another point too. Most of Musk&rsquo;s money didn&rsquo;t come straight from him. It went through funds at Vanguard and Fidelity, and once it was in there it wasn&rsquo;t his anymore.</p>
+                                    <p class="cf-b">The judge didn&rsquo;t buy it. If you give money for a particular purpose, she said, you&rsquo;ve got a real interest in it being used that way, and it doesn&rsquo;t matter much which account it went through. No appeals court has looked at that yet.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The case is over</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The case is over"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Only a state could bring it</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A jury would never have seen the emails or the journal.</p>
+                                            <p class="cf-b">She said he could sue.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">Emails, texts and a journal &middot; Jan 15, 2026</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Past the point of no return</p>
+                                </div></div>
+                                <h3 class="cf-h">Is there enough here for a trial?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Is there enough here for a trial?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Gonzalez Rogers: yes &middot; Jan 15, 2026</span></p>
+                                    <p class="cf-b">This is where a lot of cases quietly end. OpenAI said there was no promise in writing anywhere, and that even if there was one, Musk had known what was going on for years. The judge said both of those were things people could honestly disagree about, and that&rsquo;s what juries are for.</p>
+                                    <p class="cf-b">By then the case had gotten smaller. At its biggest it had 26 claims. She&rsquo;d thrown some out, he&rsquo;d dropped others, and the ones about <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust: The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.">competition</a> were waiting for later. What was left was mostly one idea, that he gave the money <a class="term" href="#t-charitable-trust" data-term="t-charitable-trust" title="Charitable trust: A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.">for a purpose</a> and they used it for something else.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Thrown out without a trial</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Thrown out without a trial"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">On paper</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Musk, Altman and the rest would never have had to face a jury.</p>
+                                            <p class="cf-b">It went to a jury.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The verdict &middot; May 18, 2026</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">The only question the jury answered</p>
+                                    </div></div>
+                                    <h3 class="cf-h">Did he sue in time?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did he sue in time?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-done">Jury: no, 9 to 0 &middot; May 18, 2026</span></p>
+                                        <p class="cf-b">You can&rsquo;t wait forever to sue. For this kind of claim you get three years, and he filed on August 5, 2024. So the line on the calendar was August 5, 2021. If the harm came before that, he was late, unless he had no way of knowing.</p>
+                                        <p class="cf-b">OpenAI had a pile of things from before the line. There was a four-page plan Altman emailed him in 2018, with &ldquo;$10 billion plus&rdquo; on it. There was the 2019 announcement, which he saw early. And there was his own post in 2020, that OpenAI was &ldquo;essentially captured by Microsoft.&rdquo; Musk said those were worries, and that the real thing happened in 2023, when Microsoft put in $10 billion.</p>
+                                        <p class="cf-b">After three weeks of trial, the jury took less than two hours on the morning it came back.</p>
+                                        <p class="cf-who"><span class="cf-l">What each side said</span>Musk said, &ldquo;Thinking that someone might steal your car is not the same as if someone has stolen your car.&rdquo; OpenAI&rsquo;s lawyer said, &ldquo;We know he did suspect way back in 2017.&rdquo;</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="or">
+                                    <p class="cf-rule">A yes on either one would&rsquo;ve kept the case alive</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">When it happened</p>
+                                        <h4 class="cf-h">Did the harm come after August 5, 2021?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did the harm come after August 5, 2021?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">He pointed to the $10 billion. They pointed to everything that came before it.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">or</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">What he knew</p>
+                                        <h4 class="cf-h">If it came before, was there no way he could&rsquo;ve known?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: If it came before, was there no way he could’ve known?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-done">No</span></p>
+                                            <p class="cf-b">This part was <a class="term" href="#t-burden" data-term="t-burden" title="Burden of proof: Which side has to prove something. If neither one persuades the jury, the side with the burden loses.">on him to prove</a>. &ldquo;I did not read the fine prints,&rdquo; he told them about the 2018 plan.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans" data-answer="yes">If yes</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">On to the real question</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: On to the real question"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Did they break a promise?</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">The jury would&rsquo;ve gone to the next page of the form.</p>
+                                            <p class="cf-b">All nine said it was too late.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">A few minutes later &middot; May 18, 2026</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">She didn&rsquo;t have to</p>
+                                </div></div>
+                                <h3 class="cf-h">Does the judge agree?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Does the judge agree?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-done">Judge Gonzalez Rogers: yes &middot; May 18, 2026</span></p>
+                                    <p class="cf-b">This surprises people. For claims like these the judge is the one who decides, and the jury was only there to <a class="term" href="#t-advisory-jury" data-term="t-advisory-jury" title="Advisory jury: A jury whose verdict doesn’t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury’s view first, then adopt it or not.">tell her what it thought</a>. She could&rsquo;ve gone her own way. But she&rsquo;d told everybody ten days before the trial that if the jury said it was too late, she&rsquo;d very likely go along.</p>
+                                    <p class="cf-b">She did it right there on the spot. It was &ldquo;the quintessential factual finding,&rdquo; she said, and there was &ldquo;a substantial amount of evidence&rdquo; for it. The part about Microsoft helping went too, because you can&rsquo;t help break something nobody&rsquo;s been found to have broken.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done">
+                                <p class="cf-ans">If yes</p>
+                            </div>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">She decides it herself</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: She decides it herself"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">From the same evidence</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">She&rsquo;d have had to write up her own reasons for going against nine people.</p>
+                                            <p class="cf-b">She adopted it as her own.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                        </li>
+                        <li class="cf-step is-done">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">What the verdict doesn&rsquo;t say</p>
+                                <div class="cf-own">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">The question everybody came for</p>
+                                    </div></div>
+                                    <h3 class="cf-h">So did OpenAI break a promise?</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: So did OpenAI break a promise?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-stamp"><span class="cf-st cf-st-open">Nobody has decided</span></p>
+                                        <p class="cf-b">You&rsquo;ll hear that Musk lost and OpenAI won, and that&rsquo;s true. But it isn&rsquo;t true that anybody decided he was wrong. The jury stopped at the calendar, so it never got to this part. Too late isn&rsquo;t the same as wrong.</p>
+                                    </div></div>
+                                </div>
+                                <div class="cf-parts" data-logic="and">
+                                    <p class="cf-rule">He would&rsquo;ve needed a yes on both</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The beginning</p>
+                                        <h4 class="cf-h">Was there a promise?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Was there a promise?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Never decided</span></p>
+                                            <p class="cf-b">Musk has the emails, like Altman writing that he&rsquo;s &ldquo;enthusiastic about the non-profit structure!&rdquo; OpenAI says nobody but Musk remembers a promise, not even people who work for him.</p>
+                                        </div></div>
+                                    </div>
+                                    <p class="cf-op">and</p>
+                                    <div class="cf-part">
+                                        <p class="cf-ban cf-ban-p">The end</p>
+                                        <h4 class="cf-h">Did they break it?</h4>
+                                        <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Did they break it?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-stamp"><span class="cf-st cf-st-open">Never decided</span></p>
+                                            <p class="cf-b">He says the for-profit swallowed the charity. They say the charity still runs it, and has about $200 billion to show for it.</p>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="cf-way cf-way-d is-done cf-dash">
+                                <p class="cf-ans">Either way</p>
+                            </div>
+                        </li>
+                        <li class="cf-step is-here">
+                            <article class="cf-card cf-c cf-q">
+                                <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The mediator &middot; since Jul 1, 2026</p>
+                                <p class="cf-here">The case is here</p>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-k">Everything that wasn&rsquo;t in the trial</p>
+                                </div></div>
+                                <h3 class="cf-h">Can they settle what&rsquo;s left?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Can they settle what’s left?"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <div class="cf-x"><div class="cf-x-in">
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Nothing public yet</span></p>
+                                    <p class="cf-b">There&rsquo;s a whole other half of this case that nobody&rsquo;s tried. Musk and his company xAI say OpenAI and Microsoft are shutting out rivals. OpenAI says Musk has spent years trying to wreck it, including with a fake $97 billion offer. He says that&rsquo;s not true.</p>
+                                    <p class="cf-b">The judge doesn&rsquo;t sound excited about any of it. She&rsquo;s said she has &ldquo;concerns&rdquo; about Musk&rsquo;s half, because there&rsquo;s so much competition in AI already. So she picked a <a class="term" href="#t-mediator" data-term="t-mediator" title="Mediator: A neutral person who helps the two sides try to settle. A mediator decides nothing.">mediator</a>, a former federal judge named R. David Proctor, to try to get everybody to make a deal. The record doesn&rsquo;t say how that&rsquo;s going.</p>
+                                </div></div>
+                            </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">The verdict stays put</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: The verdict stays put"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And nobody appeals, probably</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">A deal usually covers everything, so both sides would drop whatever they had left.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-d">
+                                <p class="cf-ans">If no</p>
+                            </div>
+                        </li>
                         <li class="cf-step">
                             <article class="cf-card cf-c cf-q">
                                 <span class="cf-pin" aria-hidden="true"></span>
+                                <p class="cf-ban">The appeal &middot; not filed yet</p>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-k">The starting card</p>
+                                    <p class="cf-k">The last word on &ldquo;too late&rdquo;</p>
                                 </div></div>
-                                <h3 class="cf-h">Under construction</h3>
-                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Under construction"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                <h3 class="cf-h">Will the verdict hold up?</h3>
+                                <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: Will the verdict hold up?"><span class="cf-more-i" aria-hidden="true"></span></button>
                                 <div class="cf-x"><div class="cf-x-in">
-                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Not written yet</span></p>
-                                    <p class="cf-b">This view will set out what has to be decided in the case, in what order, and where each answer leads. Each question will get a card like this one, and each card will open to explain the question in plain words.</p>
+                                    <p class="cf-stamp"><span class="cf-st cf-st-open">Waiting</span></p>
+                                    <p class="cf-b">&ldquo;Our intention is to appeal,&rdquo; Musk&rsquo;s lawyer said about an hour after the verdict. But you usually can&rsquo;t until the whole case is finished. He asked to go early, OpenAI said no, and the judge has never answered.</p>
+                                    <p class="cf-b">When it does happen, watch for one thing. Musk wanted the jury told that every new day of breaking a promise starts a new clock. The judge said the law doesn&rsquo;t work like that here. If an appeals court disagrees, that could change everything.</p>
                                 </div></div>
                             </article>
+                            <div class="cf-way cf-way-r">
+                                <p class="cf-ans">If yes</p>
+                                <article class="cf-card cf-out cf-d">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">It&rsquo;s over</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: It’s over"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">And the real question never gets answered</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">Too late would be the last word.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
+                            <div class="cf-way cf-way-l">
+                                <p class="cf-ans">If no</p>
+                                <article class="cf-card cf-out cf-p">
+                                    <div class="cf-x"><div class="cf-x-in">
+                                        <p class="cf-k">Outcome</p>
+                                    </div></div>
+                                    <h3 class="cf-h">It comes back</h3>
+                                    <button class="cf-more" type="button" hidden aria-expanded="false" aria-label="More on: It comes back"><span class="cf-more-i" aria-hidden="true"></span></button>
+                                    <div class="cf-then">
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-k">Then</p>
+                                        </div></div>
+                                        <h4 class="cf-h">Probably with another trial</h4>
+                                        <div class="cf-x"><div class="cf-x-in">
+                                            <p class="cf-b">This time somebody would have to decide if there was a promise.</p>
+                                        </div></div>
+                                    </div>
+                                </article>
+                            </div>
                         </li>
                     </ol>
                 </div>
@@ -193,13 +526,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -208,25 +535,38 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the whole trial transcript, 14 volumes and 2,702 pages; the exhibits the jury saw, which are the emails, texts and journal pages quoted here; the judge&rsquo;s orders; both sides&rsquo; main filings; and the <a class="term" href="#t-deposition" data-term="t-deposition" title="Deposition: Testimony given under oath before trial, outside the courtroom. It can be played for a jury on video.">video testimony</a> played at trial. The last thing on the docket these pages could see is from September 29, 2026.</p>
+                        <p>The transcript prints everything in capitals. Quotations here are put into ordinary case.</p>
+                        <p>Two things rest on news reports, and are marked that way: what Musk and OpenAI&rsquo;s lawyer said outside court after the verdict, and what professors and others have said about it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69013420/musk-v-altman/" target="_blank" rel="noopener" aria-label="The court’s docket for Musk v. Altman, No. 4:24-cv-04722-YGR, on CourtListener, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.583.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The trial transcript of April 27, 2026, picking the jury, opens the document at page 1">Tr. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document">Jan 2026 order</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document">Jury instructions</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens the document">Verdict form</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf" target="_blank" rel="noopener" aria-label="The order of May 20, 2026, adopting the verdict, opens the document">Post-trial order</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the jury&rsquo;s <a class="term" href="#t-verdict" data-term="t-verdict" title="Verdict: A jury’s answers to the questions the judge put to it.">verdict</a> of May 18, 2026, and the court&rsquo;s orders around it. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf" target="_blank" rel="noopener" aria-label="Musk v. Altman, the jury&rsquo;s verdict form of May 18, 2026, opens as a PDF">ECF No. 572</a></p>
+                        <h3>What Musk claimed</h3>
+                        <p>Musk filed his <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> on August 5, 2024, in federal court in Oakland. By 2025 it ran to 26 claims, and the judge split them into <a class="term" href="#t-phases" data-term="t-phases" title="Two phases: The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.">two phases</a>. First would come the claims about OpenAI&rsquo;s turn from a nonprofit. Claims that OpenAI and Microsoft broke the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust: The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.">antitrust</a> laws would wait.</p>
+                        <p>The first phase came down to a <a class="term" href="#t-charitable-trust" data-term="t-charitable-trust" title="Charitable trust: A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.">charitable trust</a>. Musk said he gave for a stated purpose, a nonprofit developing AI for the public, and that Altman, Brockman and the nonprofit broke it. He also claimed <a class="term" href="#t-unjust-enrichment" data-term="t-unjust-enrichment" title="Unjust enrichment: A claim that someone gained at another’s expense in a way the law says is unfair to keep, so they should give it back.">unjust enrichment</a>, and that Microsoft was <a class="term" href="#t-aiding-abetting" data-term="t-aiding-abetting" title="Aiding and abetting: Knowingly helping someone else do a wrong.">aiding and abetting</a> the breach. He dropped his fraud claims himself, just before trial.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0_1.pdf" target="_blank" rel="noopener" aria-label="Musk’s complaint of August 5, 2024, opens the document">Complaint</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of March 4, 2025, refusing to freeze OpenAI’s plans, opens the document at page 1">Mar 2025 order p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 8">Jan 2026 order pp. 8&ndash;9</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=16" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 16">16&ndash;17</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.313.0_2.pdf#page=2" target="_blank" rel="noopener" aria-label="The filing of October 9, 2025, choosing unjust enrichment, opens the document at page 2">Order on Musk&rsquo;s choice p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.497.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of April 24, 2026, dismissing the fraud claims, opens the document at page 1">Order on the fraud claims p. 1</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The trial</h3>
+                        <p>It ran from April 27 to May 18, 2026, before Judge Yvonne Gonzalez Rogers. The nine jurors were an <a class="term" href="#t-advisory-jury" data-term="t-advisory-jury" title="Advisory jury: A jury whose verdict doesn’t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury’s view first, then adopt it or not.">advisory jury</a>: claims like these are for the judge to decide, and she asked for the jury&rsquo;s view first. She had told both sides in advance that on the deadline she&rsquo;d very likely follow it.</p>
+                        <p>What decided it was the <a class="term" href="#t-statute-of-limitations" data-term="t-statute-of-limitations" title="Statute of limitations: The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn’t know, and couldn’t have found out, that they’d been harmed.">statute of limitations</a>. The claims came too late if the harm happened before August 5, 2021, for the charitable trust, or August 5, 2022, for unjust enrichment, unless Musk showed he hadn&rsquo;t known of it and couldn&rsquo;t have found out.</p>
+                        <p>On May 18 the jury unanimously found both claims barred, so it never reached whether anyone broke a promise to Musk. The judge adopted the <a class="term" href="#t-verdict" data-term="t-verdict" title="Verdict: A jury’s answers to the questions the judge put to it.">verdict</a> from the bench, and on May 20 put in writing that it stood as her own <a class="term" href="#t-findings" data-term="t-findings" title="Findings of fact and conclusions of law: A judge’s written decision of what happened and what the law makes of it, after a trial with no binding jury.">findings of fact and conclusions of law</a>.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.477.0_4.pdf#page=1" target="_blank" rel="noopener" aria-label="Trial Order No. 4 of April 17, 2026, opens the document at page 1">Trial Order No. 4 p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=12" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 12">Jury instructions p. 12</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=71" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2688">Tr. 2688&ndash;2690</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2694">2694</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of May 20, 2026, adopting the verdict, opens the document at page 1">Post-trial order p. 1</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What&rsquo;s left</h3>
+                        <p>Musk&rsquo;s lawyer said in court that he means to appeal. No appeal has been filed, because there&rsquo;s no <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last word on every claim in a case. Usually nothing can be appealed until it comes.">final judgment</a> yet. Musk asked the judge to let him go early, OpenAI objected, and she hasn&rsquo;t ruled.</p>
+                        <p>Still to be decided are nine antitrust and related claims by Musk and xAI against OpenAI and Microsoft, which the judge says she has &ldquo;concerns&rdquo; about &ldquo;given the fierce competition in the AI field.&rdquo; So are OpenAI&rsquo;s <a class="term" href="#t-counterclaim" data-term="t-counterclaim" title="Counterclaim: A claim the side being sued brings back against the side that sued it, in the same case.">counterclaims</a>, that Musk has been waging a campaign against it. He denies them.</p>
+                        <p>On July 1, 2026, the judge appointed a <a class="term" href="#t-mediator" data-term="t-mediator" title="Mediator: A neutral person who helps the two sides try to settle. A mediator decides nothing.">mediator</a>, R. David Proctor, to try to settle everything that&rsquo;s left. No result is public.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=79" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2696">Tr. 2696</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.577.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk’s filing of May 19, 2026, asking to appeal now, opens the document at page 2">Musk&rsquo;s request pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.578.0.pdf#page=2" target="_blank" rel="noopener" aria-label="OpenAI’s response of May 20, 2026, opens the document at page 1">OpenAI&rsquo;s response p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.602.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of June 10, 2026, on the remaining claims, opens the document at page 1">Order of Jun 10, 2026 p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.605.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Both sides’ list of the remaining claims, June 30, 2026, opens the document at page 1">List of what&rsquo;s left p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0_39.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s claims, opens the document at page 1">Musk&rsquo;s answer pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.606.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of July 1, 2026, appointing a mediator, opens the document at page 1">Mediator order pp. 1&ndash;3</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice. The jury and the judge decided only that Musk sued too late, not whether OpenAI broke a promise to him or did anything wrong.</p>
+                        <p>Other suits between Musk&rsquo;s companies and OpenAI, and the state attorneys general&rsquo;s reviews of OpenAI&rsquo;s structure, are left out except where this case turned on them. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -287,8 +627,7 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
@@ -302,9 +641,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -312,24 +650,72 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case is in federal court in Oakland, California.</p>
 
-                <p class="gloss-s">The paperwork</p>
+                <p class="gloss-s">How the case moved</p>
                 <dl class="gloss-l">
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-phases">Two phases</dt><dd>The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.</dd></div>
+                    <div><dt id="t-injunction">Preliminary injunction</dt><dd>A court order that stops something while a case goes on, before the court has decided it.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, which a judge can give when the key facts aren&rsquo;t in dispute. Here the judge refused it, so the claims went to trial.</dd></div>
+                    <div><dt id="t-counterclaim">Counterclaim</dt><dd>A claim the side being sued brings back against the side that sued it, in the same case.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The company</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-nonprofit">Nonprofit</dt><dd>An organization with a stated public purpose and no owners. Whatever it earns has to go to that purpose. Lawyers call the main kind a 501(c)(3), after the section of the tax law.</dd></div>
+                    <div><dt id="t-capped-profit">Capped profit</dt><dd>OpenAI&rsquo;s name for a company that could pay its investors only up to a limit, with anything over that going to the nonprofit.</dd></div>
+                    <div><dt id="t-term-sheet">Term sheet</dt><dd>A short paper listing the main terms of a deal before the contracts are written.</dd></div>
+                    <div><dt id="t-pbc">Public benefit corporation</dt><dd>A for-profit company that also promises to pursue a public purpose. The founders called one a B-corp.</dd></div>
+                    <div><dt id="t-agi">Artificial general intelligence</dt><dd>A computer system that could outdo people at most kinds of work. It&rsquo;s usually called AGI. Building it safely was OpenAI&rsquo;s stated goal.</dd></div>
+                    <div><dt id="t-open-source">Open source</dt><dd>Software whose code is published, so anybody can use it.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The claims</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-charitable-trust">Charitable trust</dt><dd>A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.</dd></div>
+                    <div><dt id="t-unjust-enrichment">Unjust enrichment</dt><dd>A claim that someone gained at another&rsquo;s expense in a way the law says is unfair to keep, so they should give it back.</dd></div>
+                    <div><dt id="t-aiding-abetting">Aiding and abetting</dt><dd>Knowingly helping someone else do a wrong.</dd></div>
+                    <div><dt id="t-antitrust">Antitrust</dt><dd>The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.</dd></div>
+                    <div><dt id="t-standing">Standing</dt><dd>The right to bring a claim to court at all. Here, the question was if a donor has it.</dd></div>
+                    <div><dt id="t-disgorgement">Disgorgement</dt><dd>Making somebody hand over what they gained from doing wrong.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-statute-of-limitations">Statute of limitations</dt><dd>The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn&rsquo;t know, and couldn&rsquo;t have found out, that they&rsquo;d been harmed.</dd></div>
+                    <div><dt id="t-advisory-jury">Advisory jury</dt><dd>A jury whose verdict doesn&rsquo;t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury&rsquo;s view first, then adopt it or not.</dd></div>
+                    <div><dt id="t-burden">Burden of proof</dt><dd>Which side has to prove something. If neither one persuades the jury, the side with the burden loses.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Testimony given under oath before trial, outside the courtroom. It can be played for a jury on video.</dd></div>
                     <div><dt id="t-verdict">Verdict</dt><dd>A jury&rsquo;s answers to the questions the judge put to it.</dd></div>
+                    <div><dt id="t-findings">Findings of fact and conclusions of law</dt><dd>A judge&rsquo;s written decision of what happened and what the law makes of it, after a trial with no binding jury.</dd></div>
+                </dl>
+
+                <p class="gloss-s">After the trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last word on every claim in a case. Usually nothing can be appealed until it comes.</dd></div>
+                    <div><dt id="t-mediator">Mediator</dt><dd>A neutral person who helps the two sides try to settle. A mediator decides nothing.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-to-a-jury">To a jury</dt><dd>The judge said there was enough for a trial.</dd></div>
+                    <div><dt id="t-too-late">Too late</dt><dd>The jury found that the deadline for the claims had passed.</dd></div>
+                    <div><dt id="t-dismissed">Dismissed</dt><dd>The judge ended the claims that were tried.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

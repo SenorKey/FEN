@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224d">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="Musk v. Altman, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Musk v. Altman, question by question: what Musk said, what OpenAI and Microsoft said, what the jury and the judge decided, and the long list of things nobody did.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/musk-v-altman/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/musk-v-altman/argument/">
-    <meta property="og:title" content="Musk v. Altman, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="Musk v. Altman, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="Musk v. Altman, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="Musk v. Altman, question by question: what Musk said, what OpenAI and Microsoft said, what the jury and the judge decided, and the long list of things nobody did.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>Musk v. Altman, the arguments &mdash; Case Chronicle</title>
+    <title>Musk v. Altman, the arguments — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="musk-v-altman">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,45 +89,36 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/musk-v-altman/">&larr;&nbsp; Musk v. Altman</a></p>
-                <p class="eyebrow">N.D. Cal. &middot; No. 4:24&#8209;cv&#8209;04722&#8209;YGR</p>
-                <h1 class="masthead-title">Musk <em>v.</em> Altman</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/musk-v-altman/">&larr;&nbsp; Musk v. Altman</a></p>
+                        <p class="eyebrow">N.D. Cal. &middot; No. 4:24&#8209;cv&#8209;04722&#8209;YGR</p>
+                        <h1 class="masthead-title">Musk <em>v.</em> Altman</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/musk-v-altman/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/musk-v-altman/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/musk-v-altman/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/musk-v-altman/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/musk-v-altman/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/musk-v-altman/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/musk-v-altman/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/musk-v-altman/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
-
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
-
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             The ledger: each side's argument on every question, side by side
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +126,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Plaintiffs: Elon Musk and xAI</span>
-                        <span class="lk lk-d">Defendants: Sam Altman, OpenAI and Microsoft</span>
+                        <span class="lk lk-p">Musk</span>
+                        <span class="lk lk-d">OpenAI</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -155,16 +139,955 @@
                 </div>
 
                 <div class="ledger" id="ledger">
-                <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
-
-                    <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Plaintiffs</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendants</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                    <div class="ledger-part" id="part-the-calendar">
+                        <p class="lp-k">The calendar</p>
+                        <h3 class="lp-h">The one thing that got decided</h3>
+                        <p class="lp-n">A jury decided one question in this case, and it was about time. Everything else on this page is either a ruling along the way or a question that&rsquo;s still open.</p>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
-                </article>
+                    <article class="row" id="q1">
+                        <h4 class="row-q"><span class="row-n">1</span>Was it too late?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>No. The promise was broken in 2023, and he sued in 2024.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>Yes. He knew by 2020, and he said so in public.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>The jury, 9 to 0: too late. The judge agreed, and threw the claims out the same morning.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 432">Tr. 432</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=72" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 457">457&ndash;458</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=183" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2555">2555</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=224" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2596">2596&ndash;2597</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=71" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2688">2688&ndash;2690</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2694">2694</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=12" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 12">Jury instructions p. 12</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He trusted them, then he had doubts, and then in late 2022 he found out. You can&rsquo;t sue somebody because you&rsquo;ve got a bad feeling. The deals in 2019 and 2021 had real limits on them. The $10 billion in 2023 didn&rsquo;t, and that&rsquo;s the one he sued over.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His text to Altman in October 2022. That isn&rsquo;t somebody &ldquo;who knew what was going on,&rdquo; his lawyer said.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 432">Tr. 432</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=60" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 445">445</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=72" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 457">457&ndash;458</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=62" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2434">2434&ndash;2435</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=224" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2596">2596&ndash;2598</a> &middot; <a class="cite-doc" href="https://media.mts-in.com/PX-296.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 296: Musk and Altman, October 23, 2022, opens the document">Texts of Oct 23, 2022</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rule that the clock doesn&rsquo;t start until you know, or should know, that you&rsquo;ve been harmed.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He wrote in 2020 that OpenAI was &ldquo;essentially captured by Microsoft.&rdquo; And before trial he&rsquo;d said he quit paying that year because &ldquo;they broke the deal.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-251.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 251: Musk’s post of September 24, 2020, opens the document">Musk&rsquo;s post, Sep 24, 2020</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=219" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 604">Tr. 604</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He got the plan in 2018, the announcement in 2019, and calls and texts about Microsoft in 2020. It was all right there. He didn&rsquo;t sue, because nothing was wrong. Then ChatGPT came out, he started his own company, and suddenly there was a promise.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>A four-page plan with &ldquo;$10 billion plus&rdquo; on it that landed in his inbox six years before he sued.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=82" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 279">Tr. 279&ndash;281</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=89" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 286">286&ndash;288</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=175" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2547">2547&ndash;2557</a> &middot; <a class="cite-doc" href="https://media.mts-in.com/PX-236.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 236: Altman’s email of August 31, 2018, with the term sheet, opens the document">Term sheet</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A <a class="term" href="#t-statute-of-limitations" data-term="t-statute-of-limitations" title="Statute of limitations: The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn’t know, and couldn’t have found out, that they’d been harmed.">statute of limitations</a> is there because memories fade. OpenAI&rsquo;s team counted 150 to 200 times somebody said they couldn&rsquo;t remember.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>When he finally did complain, Altman didn&rsquo;t say &ldquo;you knew about this.&rdquo; He wrote, &ldquo;I agree this feels bad.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-296.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 296: Musk and Altman, October 23, 2022, opens the document">Texts of Oct 23, 2022</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=225" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2597">Tr. 2597</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">When did he know, or when should he have?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Late 2022. Before that, it was only worries.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">&ldquo;The opposite of open,&rdquo; 2020</p>
+                                        <p class="arm-t">A worry.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">&ldquo;The opposite of open,&rdquo; 2020</p>
+                                        <p class="arm-t">An accusation.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">By 2020 at the latest, and really by 2018.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">It&rsquo;s &ldquo;the quintessential factual finding,&rdquo; the judge said, and there was plenty of evidence for it.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For OpenAI.</b> This is the whole verdict.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q2">
+                        <h4 class="row-q"><span class="row-n">2</span>Does every new day of breaking a promise start the clock over?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Yes. They&rsquo;re still doing it, so he&rsquo;s still in time.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>No. If that were the rule, nobody would ever be too late.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Gonzalez Rogers: no. The jury wasn&rsquo;t told about it.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=25" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 25">Mar 2026 conference pp. 25&ndash;26</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=30" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 30">30&ndash;34</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.456.0_2.pdf#page=5" target="_blank" rel="noopener" aria-label="Trial Order No. 3 of March 31, 2026, on money and the deadline, opens the document at page 5">Trial Order No. 3 pp. 5&ndash;7</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Think about a movie theater that shows your film every day without paying you. Each showing is a new wrong. OpenAI had a duty to stay a nonprofit, and it broke it again every single day.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Cases where each new act gets its own deadline.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=27" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 27">Mar 2026 conference pp. 27&ndash;31</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.456.0_2.pdf#page=7" target="_blank" rel="noopener" aria-label="Trial Order No. 3 of March 31, 2026, on money and the deadline, opens the document at page 7">Trial Order No. 3 p. 7</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A California Supreme Court case called <em>Aryeh</em>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge said it to his lawyer&rsquo;s face. &ldquo;This theory of yours makes no sense to me.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=34" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 34">Mar 2026 conference p. 34</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>That rule is for things that come around on a schedule, like rent or a monthly bill. This was one decision, to have a for-profit, and one relationship, with Microsoft. It keeps having effects, but it only happened once.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Cases saying a duty has to be split into separate, repeating pieces.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 28">Mar 2026 conference pp. 28&ndash;33</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.456.0_2.pdf#page=6" target="_blank" rel="noopener" aria-label="Trial Order No. 3 of March 31, 2026, on money and the deadline, opens the document at page 6">Trial Order No. 3 pp. 6&ndash;7</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The same line of cases, read the other way.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Microsoft did invest more than once, and each time the terms were different.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=7" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 7">Jan 2026 order pp. 7&ndash;8</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is this one broken promise or a new one every day?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">A new one every day.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">One, if there was any.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">&ldquo;We have a statute of limitations for a reason,&rdquo; she said.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For OpenAI.</b> Watch this one on appeal, because it could undo the verdict.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q3">
+                        <h4 class="row-q"><span class="row-n">3</span>What did the 2018 plan tell him?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>To think of it as a donation. That&rsquo;s what it said at the top.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>Everything. A for-profit, big investors, and billions of dollars.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Nobody answered it by itself. It was part of what the jury weighed.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://media.mts-in.com/PX-236.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 236: Altman’s email of August 31, 2018, with the term sheet, opens the document">Term sheet</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=82" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 279">Tr. 279&ndash;280</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=56" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 441">441&ndash;443</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=175" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 560">560&ndash;562</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=178" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2550">2550</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Altman put a warning in a purple box, in bold, that any investment should be seen &ldquo;in the spirit of a donation.&rdquo; In the email he said he wouldn&rsquo;t take any shares himself. Why would you read the rest?</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The email and the box.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=56" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 441">Tr. 441&ndash;442</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=177" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 562">562</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You&rsquo;re allowed to believe what somebody tells you.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It&rsquo;s four pages, and two of his own people were copied on the email.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-236.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 236: Altman’s email of August 31, 2018, with the term sheet, opens the document">Term sheet</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=177" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 562">Tr. 562</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He had a chance to read it, and that&rsquo;s what counts. It says there&rsquo;ll be a first round of $500 million and a second one of &ldquo;$10 billion plus,&rdquo; with shares for the staff. He never wrote back to say no.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The document itself, page by page, with him on the stand.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=82" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 279">Tr. 279&ndash;280</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=175" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 560">560&ndash;562</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The deadline runs from when a reasonable person would&rsquo;ve looked into it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It was still a plan and not a done deal. Altman&rsquo;s email asks for feedback.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-236.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 236: Altman’s email of August 31, 2018, with the term sheet, opens the document">Term sheet</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is it enough that it was in his inbox?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Not if the top of it says not to worry.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">&ldquo;In the spirit of a donation&rdquo;</p>
+                                        <p class="arm-t">Nobody&rsquo;s getting rich.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">&ldquo;In the spirit of a donation&rdquo;</p>
+                                        <p class="arm-t">You might lose your money.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">Yes. &ldquo;It&rsquo;s a four-page document, right, Mr. Musk?&rdquo;</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">He &ldquo;had an opportunity to read this,&rdquo; the judge said during trial, &ldquo;and he was on notice of what is in here.&rdquo;</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Probably with OpenAI.</b> The jury didn&rsquo;t give reasons.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-the-promise">
+                        <p class="lp-k">The promise</p>
+                        <h3 class="lp-h">The questions nobody answered</h3>
+                        <p class="lp-n">The jury never got to any of these. Both sides spent most of three weeks on them anyway.</p>
+                    </div>
+
+                    <article class="row" id="q4">
+                        <h4 class="row-q"><span class="row-n">4</span>Was there a promise?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Yes. It&rsquo;s in the emails, in the papers OpenAI filed, and in why he gave the money.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>No. Nobody but Musk remembers one, and nobody wrote one down.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided. In 2025 the judge called it &ldquo;a toss-up.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf#page=12" target="_blank" rel="noopener" aria-label="The order of March 4, 2025, refusing to freeze OpenAI’s plans, opens the document at page 12">Mar 2025 order pp. 12&ndash;15</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=16" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 16">Jan 2026 order pp. 16&ndash;17</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=76" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 273">Tr. 273</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=46" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2418">2418&ndash;2424</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=99" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2471">2471</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Agree on all,&rdquo; he wrote back in 2015, about a lab whose technology would be &ldquo;owned by the foundation.&rdquo; He asked about control before he paid a dime. When it looked like they might go for-profit in 2017, he said he&rsquo;d stop paying unless they made &ldquo;a firm commitment to stay.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Emails from 2015 and 2017, and OpenAI&rsquo;s founding papers, &ldquo;not organized for the private gain of any person.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-5.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 5: Altman and Musk, June 24 and 25, 2015, opens the document">Emails of June 2015</a> &middot; <a class="cite-doc" href="https://media.mts-in.com/PX-157.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 157: Sutskever and Musk, September 20, 2017, opens the document">Emails of Sep 20, 2017</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf#page=12" target="_blank" rel="noopener" aria-label="The order of March 4, 2025, refusing to freeze OpenAI’s plans, opens the document at page 12">Mar 2025 order pp. 12&ndash;14</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=43" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 428">Tr. 428</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=46" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2418">2418&ndash;2424</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The law on <a class="term" href="#t-charitable-trust" data-term="t-charitable-trust" title="Charitable trust: A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.">charitable trusts</a>. It doesn&rsquo;t take a contract.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>In November 2015 he wrote that it was &ldquo;[p]robably better to have a standard C corp,&rdquo; a regular company, with a nonprofit on the side.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-25.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 25: Musk to Altman, November 20, 2015, opens the document">Email of Nov 20, 2015</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Sixty or so gifts, and not one letter saying what they were for. His own money manager couldn&rsquo;t point to an agreement. Shivon Zilis, one of his own advisers, couldn&rsquo;t back him up either. If you want strings on a gift, you have to tie them.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What isn&rsquo;t there. &ldquo;This is a dog that doesn&rsquo;t bark.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=76" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 273">Tr. 273</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=117" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 761">761</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=209" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 853">853</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.590.0.pdf#page=84" target="_blank" rel="noopener" aria-label="The trial transcript of May 6, 2026, Shivon Zilis, opens the document at page 1484">1484</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=99" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2471">2471&ndash;2472</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.327.0_5.pdf#page=11" target="_blank" rel="noopener" aria-label="OpenAI’s motion to end the case without a trial, fall 2025, opens the document at page 1">OpenAI&rsquo;s motion pp. 1&ndash;2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A gift with no conditions is just a gift.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Altman wrote that he was &ldquo;enthusiastic about the non-profit structure!&rdquo; the morning after Musk demanded a commitment.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-158.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 158: Altman to Musk, September 21, 2017, opens the document">Altman&rsquo;s email of Sep 21, 2017</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">If somebody gives to a nonprofit because it&rsquo;s a nonprofit, is that a condition?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Of course. What else would he be giving to?</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">Not unless somebody says so.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Giving to a place that already does what you want can count, the judge wrote, but whether it did here was for a jury.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> The jury stopped before it got here.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q5">
+                        <h4 class="row-q"><span class="row-n">5</span>What does Brockman&rsquo;s journal show?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>That they were lying to Musk, and knew it.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>A man thinking out loud about a hard choice.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided. The judge said it could be read as showing that he meant to mislead.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://media.mts-in.com/PX-161.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 161: Greg Brockman’s journal, November 6, 2017, opens the document">Brockman&rsquo;s journal, Nov 6, 2017</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 4">Jan 2026 order pp. 4&ndash;5</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=18" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 18">18</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.588.0.pdf#page=130" target="_blank" rel="noopener" aria-label="The trial transcript of May 4, 2026, Stuart Russell and Greg Brockman, opens the document at page 1083">Tr. 1083&ndash;1086</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.589.0.pdf#page=84" target="_blank" rel="noopener" aria-label="The trial transcript of May 5, 2026, Greg Brockman, opens the document at page 1271">1271&ndash;1274</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He wrote that if they went for-profit in three months, &ldquo;then it was a lie.&rdquo; He wrote that it&rsquo;d be &ldquo;wrong to steal the non-profit from him.&rdquo; You don&rsquo;t write that unless you know what you owe somebody.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His own words, in his own journal, when nobody was looking.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.588.0.pdf#page=130" target="_blank" rel="noopener" aria-label="The trial transcript of May 4, 2026, Stuart Russell and Greg Brockman, opens the document at page 1083">Tr. 1083&ndash;1086</a> &middot; <a class="cite-doc" href="https://media.mts-in.com/PX-161.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 161: Greg Brockman’s journal, November 6, 2017, opens the document">Brockman&rsquo;s journal, Nov 6, 2017</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>What people write for themselves is some of the best evidence there is.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>&ldquo;Cannot say that we are committed&rdquo; could also be somebody making sure he <em>doesn&rsquo;t</em> lie.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=4" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 4">Jan 2026 order p. 4</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He was going back and forth over whether to go on with Musk or without him, and both of those were for-profits. He wrote down his worst thoughts and then didn&rsquo;t do them. OpenAI stayed a nonprofit through all of 2018.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His testimony, and the rest of the entries.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.589.0.pdf#page=84" target="_blank" rel="noopener" aria-label="The trial transcript of May 5, 2026, Greg Brockman, opens the document at page 1271">Tr. 1271&ndash;1274</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can&rsquo;t be sued for what you think about doing.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>&ldquo;Financially, what will take me to $1B?&rdquo; And his share is worth close to $30 billion.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-151.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 151: Greg Brockman’s journal, August 21, 2017, opens the document">Brockman&rsquo;s journal, Aug 21, 2017</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.588.0.pdf#page=78" target="_blank" rel="noopener" aria-label="The trial transcript of May 4, 2026, Stuart Russell and Greg Brockman, opens the document at page 1031">Tr. 1031</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is it a confession or a diary?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Read it out loud and see.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">&ldquo;It was a lie&rdquo;</p>
+                                        <p class="arm-t">He knew what he was doing.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">&ldquo;It was a lie&rdquo;</p>
+                                        <p class="arm-t">So let&rsquo;s not say it.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">Read the whole thing.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> It&rsquo;s what everybody remembers from the trial, and the verdict didn&rsquo;t turn on it.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q6">
+                        <h4 class="row-q"><span class="row-n">6</span>Who wanted the for-profit?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>He was fine with a small one that worked for the charity.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>He did, and he wanted to run it.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=69" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 266">Tr. 266&ndash;268</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=30" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 415">415&ndash;424</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=100" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 485">485</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You can have a for-profit that helps the nonprofit, he says, like a museum with a gift shop. What you can&rsquo;t do is &ldquo;have your cake and eat it, too,&rdquo; and let the shop take over the museum. As for control, he only wanted it at the start, because he was the one who knew how to build a company.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His own testimony. &ldquo;It can&rsquo;t become the main thing.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=43" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 240">Tr. 240</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=23" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 408">408</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=30" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 415">415&ndash;416</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=35" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 420">420&ndash;424</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Charities own businesses all the time.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>His staff drew up tables where he owned 51 or 55 percent, and he later wanted OpenAI folded into Tesla.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=70" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 267">Tr. 267</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=33" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 418">418</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 3">Jan 2026 order p. 3</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>It&rsquo;s &ldquo;a tale of two Elons,&rdquo; OpenAI&rsquo;s lawyer said. When he thought he&rsquo;d be in charge, he had somebody go set up the company. When they said no, he walked, and years later he remembered a promise.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The ownership tables, and an email where he says he&rsquo;d &ldquo;unequivocally have initial control.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=69" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 266">Tr. 266&ndash;272</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=88" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 285">285</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=110" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 495">495</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can&rsquo;t sue over something you wanted yourself.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He says that company never went anywhere, and that he told them to stay a nonprofit in the end.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=31" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 416">Tr. 416</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.585.0.pdf#page=43" target="_blank" rel="noopener" aria-label="The trial transcript of April 29, 2026, Elon Musk, opens the document at page 428">428</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">If he was okay with a for-profit in 2017, what&rsquo;s he mad about?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">The size of it, and who got rich.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">That it isn&rsquo;t his.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> He helped OpenAI here himself. A for-profit that serves the nonprofit &ldquo;is not breaking the promise,&rdquo; he testified.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q7">
+                        <h4 class="row-q"><span class="row-n">7</span>Did the for-profit swallow the nonprofit?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Yes. They moved out everything that mattered, and insiders got rich.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>No. The nonprofit&rsquo;s in charge, and it&rsquo;s one of the richest charities in the world.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=48" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 245">Tr. 245</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.593.0.pdf#page=50" target="_blank" rel="noopener" aria-label="The trial transcript of May 12, 2026, Sam Altman, opens the document at page 2012">2012</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=62" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2434">2434&ndash;2437</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=148" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2520">2520&ndash;2522</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=6" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 6">Jan 2026 order p. 6</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>By 2019 the staff and &ldquo;substantially all&rdquo; of the technology were gone from the nonprofit. In 2023 the profit limit stopped meaning much. An expert said OpenAI would have to make about $275 billion before the charity saw anything extra.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The deals themselves, and how much some of the insiders&rsquo; shares are worth.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=6" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 6">Jan 2026 order p. 6</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=62" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2434">Tr. 2434&ndash;2437</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=226" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2598">2598</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Money given to a charity has to stay with its purpose.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>His own lawyer told the jury the 2019 and 2021 deals were fine.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=62" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2434">Tr. 2434</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Sixty million dollars&rsquo; worth of ideas turned into a stake of about $200 billion. The gift shop&rsquo;s a bad comparison, OpenAI&rsquo;s expert said, because here the shop does the museum&rsquo;s work. You can&rsquo;t build this on donations.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What the foundation owns now, and who picks the board.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.593.0.pdf#page=50" target="_blank" rel="noopener" aria-label="The trial transcript of May 12, 2026, Sam Altman, opens the document at page 2012">Tr. 2012</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.594.0.pdf#page=125" target="_blank" rel="noopener" aria-label="The trial transcript of May 13, 2026, opens the document at page 2306">2306</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=148" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2520">2520&ndash;2522</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The founding papers don&rsquo;t say it can&rsquo;t own a company.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>When the nonprofit&rsquo;s board tried to fire the chief executive, he was back in days and most of the board was gone.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=85" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 282">Tr. 282</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.592.0.pdf#page=182" target="_blank" rel="noopener" aria-label="The trial transcript of May 11, 2026, Satya Nadella and Ilya Sutskever, opens the document at page 1911">1911</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Who works for whom?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">The charity works for the investors now.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">The investors are paying for the charity&rsquo;s mission.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> This is the real argument under the whole case, and it&rsquo;s still going on outside it.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q8">
+                        <h4 class="row-q"><span class="row-n">8</span>Did Altman tell his board the truth?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>No. Five people said under oath that he didn&rsquo;t.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>It was a management mess, and it has nothing to do with a promise from 2015.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>The judge let Musk ask about it, and kept out a law firm&rsquo;s report on it. Nobody had to decide.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2410">Tr. 2410</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=155" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2527">2527&ndash;2529</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.452.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Trial Order No. 2, on what the jury could hear, opens the document at page 2">Trial Order No. 2 p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.601.2.pdf#page=10" target="_blank" rel="noopener" aria-label="Mira Murati’s video testimony, played for the jury, opens the document at page 10">Murati&rsquo;s testimony p. 10</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.601.4.pdf#page=7" target="_blank" rel="noopener" aria-label="Tasha McCauley’s video testimony, played for the jury, opens the document at page 7">McCauley&rsquo;s testimony pp. 7&ndash;8</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>His own board fired him for not being &ldquo;consistently candid.&rdquo; His technology chief said he wasn&rsquo;t always straight with her. If the people closest to him couldn&rsquo;t trust him, why should you believe him about this?</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Sutskever&rsquo;s memo, and three people who testified on video.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.592.0.pdf#page=140" target="_blank" rel="noopener" aria-label="The trial transcript of May 11, 2026, Satya Nadella and Ilya Sutskever, opens the document at page 1869">Tr. 1869</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2410">2410</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.601.2.pdf#page=10" target="_blank" rel="noopener" aria-label="Mira Murati’s video testimony, played for the jury, opens the document at page 10">Murati&rsquo;s testimony p. 10</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.601.4.pdf#page=7" target="_blank" rel="noopener" aria-label="Tasha McCauley’s video testimony, played for the jury, opens the document at page 7">McCauley&rsquo;s testimony pp. 7&ndash;8</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.601.3.pdf#page=16" target="_blank" rel="noopener" aria-label="Helen Toner’s video testimony, played for the jury, opens the document at page 16">Toner&rsquo;s testimony p. 16</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A jury can think about whether a witness tells the truth.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>One of the five is Musk.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=38" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2410">Tr. 2410</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Sutskever signed the petition to bring him back. So did almost everybody else. The new board looked into it and kept him. And all of this happened three years after Musk&rsquo;s last check.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What happened the week after.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.592.0.pdf#page=148" target="_blank" rel="noopener" aria-label="The trial transcript of May 11, 2026, Satya Nadella and Ilya Sutskever, opens the document at page 1877">Tr. 1877</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=155" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2527">2527&ndash;2529</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The case is about what was promised to Musk, not how to run a board.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>On the stand he was asked if he&rsquo;s completely trustworthy, and it took him two tries.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.593.0.pdf#page=120" target="_blank" rel="noopener" aria-label="The trial transcript of May 12, 2026, Sam Altman, opens the document at page 2082">Tr. 2082</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Does it matter to this case if he misled his board?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">It tells you who you&rsquo;re dealing with.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">It&rsquo;s a different story about different people.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Fair to ask about, she said, but the outside report stays out.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> She&rsquo;d told both sides it could only go so far.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q9">
+                        <h4 class="row-q"><span class="row-n">9</span>What did Microsoft know?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Enough. It had the nonprofit&rsquo;s papers in its hands and paid anyway.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>Nothing about Musk. It looked, it asked, and nobody said a word.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>The judge said there was enough for a jury. It was dismissed when the main claim was, without an answer.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=24" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 24">Jan 2026 order pp. 24&ndash;26</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.352.0_1.pdf#page=12" target="_blank" rel="noopener" aria-label="Musk’s opposition to Microsoft’s motion, November 7, 2025, opens the document at page 5">Musk&rsquo;s answer to Microsoft pp. 5&ndash;7</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.352.0_1.pdf#page=18" target="_blank" rel="noopener" aria-label="Musk’s opposition to Microsoft’s motion, November 7, 2025, opens the document at page 11">11</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 291">Tr. 291&ndash;292</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=73" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2690">2690</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Before it paid the first billion, Microsoft had papers saying OpenAI wasn&rsquo;t for anybody&rsquo;s private gain. Reid Hoffman sat on both companies&rsquo; boards and voted for the deals. And in 2018 its own technology chief wondered if &ldquo;the big OpenAI donors&rdquo; knew.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Microsoft&rsquo;s emails and notes. Most of them are blacked out in the public copy.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=25" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 25">Jan 2026 order p. 25</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.352.0_1.pdf#page=12" target="_blank" rel="noopener" aria-label="Musk’s opposition to Microsoft’s motion, November 7, 2025, opens the document at page 5">Musk&rsquo;s answer to Microsoft pp. 5&ndash;7</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can be on the hook for helping somebody break a trust if you knew about it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>That email wasn&rsquo;t about Musk, its author testified. He meant his friend Reid Hoffman.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.594.0.pdf#page=33" target="_blank" rel="noopener" aria-label="The trial transcript of May 13, 2026, opens the document at page 2214">Tr. 2214&ndash;2215</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Not a single page&rdquo; of what OpenAI handed over mentioned any conditions, its lawyer said. OpenAI promised in writing that the deal wouldn&rsquo;t break anybody&rsquo;s rights. And Musk had Nadella&rsquo;s phone number and never called.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What it checked before it invested.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.584.0.pdf#page=94" target="_blank" rel="noopener" aria-label="The trial transcript of April 28, 2026, openings and Elon Musk, opens the document at page 291">Tr. 291&ndash;292</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.592.0.pdf#page=46" target="_blank" rel="noopener" aria-label="The trial transcript of May 11, 2026, Satya Nadella and Ilya Sutskever, opens the document at page 1775">1775</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.594.0.pdf#page=67" target="_blank" rel="noopener" aria-label="The trial transcript of May 13, 2026, opens the document at page 2248">2248&ndash;2250</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.329.0_1.pdf#page=3" target="_blank" rel="noopener" aria-label="Microsoft’s motion to end the case without a trial, fall 2025, opens the document at page 3">Microsoft&rsquo;s motion p. 3</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can&rsquo;t knowingly help with something you don&rsquo;t know about.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge pointed to notes from 2020 where Microsoft&rsquo;s people talk about &ldquo;effectively owning&rdquo; OpenAI and about what Musk might think.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=25" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 25">Jan 2026 order p. 25</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Would a careful investor have asked about the donors?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">One of them did, in 2018, in an email.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">It asked OpenAI. That&rsquo;s who&rsquo;d know.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Dismissed along with the main claim, because there was nothing left to have helped with.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For Microsoft,</b> without an answer.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-rules-along-the-way">
+                        <p class="lp-k">Rules along the way</p>
+                        <h3 class="lp-h">What the judge decided before and during the trial</h3>
+                    </div>
+
+                    <article class="row" id="q10">
+                        <h4 class="row-q"><span class="row-n">10</span>Can a donor even sue?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Yes. He gave it for a purpose, so he gets to protect it.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>No. That&rsquo;s the attorney general&rsquo;s job, and it wasn&rsquo;t even his money by then.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Gonzalez Rogers: yes, on both.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.327.0_5.pdf#page=18" target="_blank" rel="noopener" aria-label="OpenAI’s motion to end the case without a trial, fall 2025, opens the document at page 8">OpenAI&rsquo;s motion pp. 8&ndash;13</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.350.0_2.pdf#page=18" target="_blank" rel="noopener" aria-label="Musk’s opposition to ending the case without a trial, November 2025, opens the document at page 10">Musk&rsquo;s opposition pp. 10&ndash;16</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=10" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 10">Jan 2026 order pp. 10&ndash;16</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The attorney general can&rsquo;t watch every charity. California courts have let donors step in before. And every dollar in those funds was his, went where he told it to go, and got there.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>A 2005 case where a donor sued UCLA over how it used a gift.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.350.0_2.pdf#page=18" target="_blank" rel="noopener" aria-label="Musk’s opposition to ending the case without a trial, November 2025, opens the document at page 10">Musk&rsquo;s opposition pp. 10&ndash;16</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The modern books on trust law, which say the person who set up a trust can enforce it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>When you give through one of those funds, you sign away control. That&rsquo;s how you get the tax break.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 3">Jan 2026 order p. 3</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>If every unhappy donor could sue, charities would spend all their money on lawyers. And most of this came from Vanguard and Fidelity, which is what the paperwork says.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Cases saying that once it&rsquo;s in the fund, it isn&rsquo;t yours.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.327.0_5.pdf#page=18" target="_blank" rel="noopener" aria-label="OpenAI’s motion to end the case without a trial, fall 2025, opens the document at page 8">OpenAI&rsquo;s motion pp. 8&ndash;13</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A federal case called <em>Pinkert</em>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nobody could name a single time one of those funds said no to him.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=3" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 3">Jan 2026 order p. 3</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Who gets to speak up when a charity changes?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">The people who paid for it.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">The state.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Shutting donors out would leave a lot of trusts with nobody to protect them, she wrote.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For Musk.</b> No appeals court has looked at it.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q11">
+                        <h4 class="row-q"><span class="row-n">11</span>Is he asking for money?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Not for himself. It would all go to the charity.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>He&rsquo;s asking for $134 billion. That&rsquo;s money.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Gonzalez Rogers: he&rsquo;s asking for money.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.459.0_4.pdf#page=1" target="_blank" rel="noopener" aria-label="Musk’s amended notice of remedies, April 7, 2026, opens the document at page 1">Musk&rsquo;s list of remedies pp. 1&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.477.0_4.pdf#page=3" target="_blank" rel="noopener" aria-label="Trial Order No. 4 of April 17, 2026, opens the document at page 3">Trial Order No. 4 pp. 3&ndash;4</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=81" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2453">Tr. 2453&ndash;2456</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He wants OpenAI&rsquo;s people to give back what they took, and give it to OpenAI&rsquo;s own nonprofit. He signed a paper saying he won&rsquo;t take a cent.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What he filed three weeks before trial.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.459.0_4.pdf#page=1" target="_blank" rel="noopener" aria-label="Musk’s amended notice of remedies, April 7, 2026, opens the document at page 1">Musk&rsquo;s list of remedies pp. 1&ndash;3</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><a class="term" href="#t-disgorgement" data-term="t-disgorgement" title="Disgorgement: Making somebody hand over what they gained from doing wrong.">Giving back</a> what you gained isn&rsquo;t the same as paying damages.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>For most of the case he&rsquo;d been asking for his own $38 million back.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=23" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 23">Mar 2026 conference p. 23</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He changed what he wanted at the last minute so he&rsquo;d look good to a jury. And whoever it goes to, a win would&rsquo;ve crippled a company he competes with.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The timing, and what his lawyer told the jury.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=23" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 23">Mar 2026 conference p. 23</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=81" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2453">Tr. 2453&ndash;2454</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can&rsquo;t tell a jury it isn&rsquo;t about money and then have a hearing about billions.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge told him to promise that under oath, and he did.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.477.0_4.pdf#page=4" target="_blank" rel="noopener" aria-label="Trial Order No. 4 of April 17, 2026, opens the document at page 4">Trial Order No. 4 p. 4</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/69013420/musk-v-altman/?entry_gte=484&amp;entry_lte=484" target="_blank" rel="noopener" aria-label="ECF No. 484, opens the docket entry on CourtListener">ECF No. 484</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">If you ask for billions and give it all away, are you asking for money?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Not in any way that matters.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">Yes.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">&ldquo;That is actually not true,&rdquo; she told his lawyer. &ldquo;You slipped it in nicely.&rdquo;</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For OpenAI.</b> She corrected it for the jury herself.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q12">
+                        <h4 class="row-q"><span class="row-n">12</span>How much would it have been?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>As much as $134 billion, because his money is what got it started.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>Close to nothing. His gifts were spent years ago, on what they were for.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Never decided. She&rsquo;d ruled that it was up to her and not the jury.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.456.0_2.pdf#page=1" target="_blank" rel="noopener" aria-label="Trial Order No. 3 of March 31, 2026, on money and the deadline, opens the document at page 1">Trial Order No. 3 pp. 1&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=168" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2540">Tr. 2540</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=17" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2634">2634</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=26" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2643">2643</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=31" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2648">2648</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Early money is worth more than late money. An expert looked at how startups pay their first backers and figured that $65 billion to $109 billion of OpenAI&rsquo;s value came from Musk, and $13 billion to $25 billion of Microsoft&rsquo;s.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>C. Paul Wazzan&rsquo;s math.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=31" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2648">Tr. 2648</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rule that nobody should get to keep what they gained from doing wrong.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge had said a jury would see &ldquo;that he is pulling these numbers out of the air.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=141" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 141">Mar 2026 conference p. 141</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Their accountant followed the money. Every dollar Musk gave was gone by September 2020, and it went to salaries, computers and rent. The people who built the thing are why it&rsquo;s worth something.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The books.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.595.0.pdf#page=168" target="_blank" rel="noopener" aria-label="The trial transcript of May 14, 2026, closing arguments, opens the document at page 2540">Tr. 2540</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can only give back what you got.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Without his name and his money, there might not have been an OpenAI.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.350.0_2.pdf#page=9" target="_blank" rel="noopener" aria-label="Musk’s opposition to ending the case without a trial, November 2025, opens the document at page 1">Musk&rsquo;s opposition p. 1</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What&rsquo;s a $38 million gift worth ten years later?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">Whatever it grew into.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">What it was spent on.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">&ldquo;Your analysis seems to be devoid of connection,&rdquo; she told the expert. Then the verdict came in.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere.</b> She never had to pick a number.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q13">
+                        <h4 class="row-q"><span class="row-n">13</span>Can the jury hear that AI might kill everybody?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>Yes. That&rsquo;s why OpenAI was started.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>No. It&rsquo;s just there to scare them.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Gonzalez Rogers: no.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.452.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Trial Order No. 2, on what the jury could hear, opens the document at page 4">Trial Order No. 2 pp. 4&ndash;6</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=17" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 661">Tr. 661&ndash;663</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You can&rsquo;t understand why a nonprofit mattered if you don&rsquo;t know what everybody was afraid of. &ldquo;We all could die,&rdquo; his lawyer told her.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>An expert on AI risk, and what the founders wrote in 2015.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=17" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 661">Tr. 661&ndash;662</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A jury should get to hear what the promise was for.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The expert&rsquo;s numbers on extinction came from other people&rsquo;s guesses.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.445.0.pdf#page=111" target="_blank" rel="noopener" aria-label="The transcript of March 13, 2026, opens the document at page 111">Mar 2026 conference pp. 111&ndash;113</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The case is about a gift and what happened to it. Once you&rsquo;ve told nine people the world might end, they aren&rsquo;t thinking about a deadline anymore.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The rule that evidence can&rsquo;t be more upsetting than useful.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.452.0.pdf#page=4" target="_blank" rel="noopener" aria-label="Trial Order No. 2, on what the jury could hear, opens the document at page 4">Trial Order No. 2 pp. 4&ndash;6</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The federal rules on evidence.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The word &ldquo;safely&rdquo; is all over OpenAI&rsquo;s own promises.</p><p class="dp-cite"><a class="cite-doc" href="https://media.mts-in.com/PX-236.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 236: Altman’s email of August 31, 2018, with the term sheet, opens the document">Term sheet</a> &middot; <a class="cite-doc" href="https://media.mts-in.com/PX-5.pdf" target="_blank" rel="noopener" aria-label="Plaintiffs’ Exhibit 5: Altman and Musk, June 24 and 25, 2015, opens the document">Emails of June 2015</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is it background, or is it a scare?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">It&rsquo;s the whole reason for the place.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">It&rsquo;s a scare.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">&ldquo;This is not a trial on the safety risks of artificial intelligence.&rdquo; She added that his client was building it too.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For OpenAI.</b> The jury still heard Musk say it once.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q14">
+                        <h4 class="row-q"><span class="row-n">14</span>Was the $97 billion offer a sham?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Musk</p><p>No. It was a real offer, and they should&rsquo;ve taken it seriously.</p></div>
+                            <div class="side side-d"><p class="side-tag">OpenAI</p><p>Yes. It was a stunt to scare off investors.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Gonzalez Rogers: OpenAI can try to prove it. Still waiting.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.229.0_1.pdf#page=17" target="_blank" rel="noopener" aria-label="OpenAI’s amended claims against Musk, August 15, 2025, opens the document at page 16">OpenAI&rsquo;s claims pp. 16&ndash;17</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.228.0_1.pdf#page=3" target="_blank" rel="noopener" aria-label="The order of August 12, 2025, on OpenAI’s claims against Musk, opens the document at page 3">Aug 2025 order pp. 3&ndash;6</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0_39.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s claims, opens the document at page 1">Musk&rsquo;s answer pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 691">Tr. 691</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Musk</p>
+                                <div class="dp-block"><h5>The argument</h5><p>If the nonprofit was going to sell what it owned, it should&rsquo;ve gone to whoever would pay the most. &ldquo;They were trying to steal a charity and we were trying to stop them.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The letter, signed by real investors.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.586.0.pdf#page=47" target="_blank" rel="noopener" aria-label="The trial transcript of April 30, 2026, Elon Musk and Jared Birchall, opens the document at page 691">Tr. 691</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0_39.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s claims, opens the document at page 1">Musk&rsquo;s answer pp. 1&ndash;2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Letters between lawyers in a lawsuit are usually protected.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It went to a newspaper the same day.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.228.0_1.pdf#page=3" target="_blank" rel="noopener" aria-label="The order of August 12, 2025, on OpenAI’s claims against Musk, opens the document at page 3">Aug 2025 order p. 3</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.228.0_1.pdf#page=5" target="_blank" rel="noopener" aria-label="The order of August 12, 2025, on OpenAI’s claims against Musk, opens the document at page 5">5</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">OpenAI</p>
+                                <div class="dp-block"><h5>The argument</h5><p>There was no proof of the money, nobody had looked at the books, and it was on the front page before the board could read it. The point was to put a price on OpenAI that would make its plans harder.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>How it was done.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.229.0_1.pdf#page=17" target="_blank" rel="noopener" aria-label="OpenAI’s amended claims against Musk, August 15, 2025, opens the document at page 16">OpenAI&rsquo;s claims pp. 16&ndash;17</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.229.0_1.pdf#page=21" target="_blank" rel="noopener" aria-label="OpenAI’s amended claims against Musk, August 15, 2025, opens the document at page 20">20</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>California&rsquo;s law against unfair business practices.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge said the letter itself did have something to do with the lawsuit. It&rsquo;s the publicity that isn&rsquo;t protected.</p><p class="dp-cite"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.228.0_1.pdf#page=5" target="_blank" rel="noopener" aria-label="The order of August 12, 2025, on OpenAI’s claims against Musk, opens the document at page 5">Aug 2025 order pp. 5&ndash;6</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did he mean it?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Musk</span>
+                                <p class="cn-t">He put his name on it.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">OpenAI</span>
+                                <p class="cn-t">He put it in the paper.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Undecided.</b> It&rsquo;s one of the things the <a class="term" href="#t-mediator" data-term="t-mediator" title="Mediator: A neutral person who helps the two sides try to settle. A mediator decides nothing.">mediator</a> is trying to settle.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-outside-the-courtroom">
+                        <p class="lp-k">Outside the courtroom</p>
+                        <h3 class="lp-h">What people still argue about</h3>
+                        <p class="lp-n">No court has ruled on these three. They&rsquo;re here because they come up any time people talk about this case.</p>
+                    </div>
+
+                    <article class="row row-off" id="q15">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">15</span>Is &ldquo;too late&rdquo; just a technicality?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Elon Musk</p><p>Yes. He called it a &ldquo;calendar technicality&rdquo; online, and said the only question is <em>when</em> they did it.</p></div>
+                            <div class="side side-d"><p class="side-tag">William Savitt, OpenAI&rsquo;s lawyer</p><p>No. &ldquo;It&rsquo;s not a technical decision, it&rsquo;s a substantive one,&rdquo; he told reporters.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>The deadline was a real part of the trial. OpenAI had to prove the harm came before the line, and then Musk had to prove he couldn&rsquo;t have known. The jury found against him on it, all nine of them. And it didn&rsquo;t answer anything else on the form.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.cnbc.com/2026/05/18/musk-altman-openai-trial-verdict.html" target="_blank" rel="noopener" aria-label="CNBC’s report of May 18, 2026, on the verdict, opens in a new tab">CNBC, May 18, 2026</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=12" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 12">Jury instructions p. 12</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens the document at page 2">Verdict form p. 2</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q16">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">16</span>Did the verdict settle anything about OpenAI?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Two law professors</p><p>No. Writing for the University of Auckland, Alexandra Andhov and Ian Murray say &ldquo;the key question at the core of the case remains unanswered.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">William Savitt, OpenAI&rsquo;s lawyer</p><p>Yes. He says the jury saw the suit as &ldquo;nothing more than an after-the-fact contrivance that bears no relationship to reality.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>The verdict form had one question on each claim, whether it was too late. The jury answered two of them and left the third blank. Nothing on it says if there was a promise or if the story was made up.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.auckland.ac.nz/en/news/2026/05/25/musk-loses-case-but-openai-questions-remain.html" target="_blank" rel="noopener" aria-label="An analysis published by the University of Auckland, May 25, 2026, opens in a new tab">University of Auckland, May 25, 2026</a> &middot; <a class="cite-doc" href="https://techcrunch.com/2026/05/18/elon-musk-has-lost-his-lawsuit-against-sam-altman-and-openai/" target="_blank" rel="noopener" aria-label="TechCrunch’s report of May 18, 2026, on the verdict, opens in a new tab">TechCrunch, May 18, 2026</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens the document at page 2">Verdict form p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=71" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2688">Tr. 2688&ndash;2689</a></p>
+                    </article>
+
+                    <article class="row row-off" id="q17">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">17</span>Who should keep an eye on a charity like this?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Philanthropy Roundtable</p><p>Donors too. In too many cases &ldquo;the donor had no right to be in the room,&rdquo; says Claudia Cummings, who speaks for the group. Its report brings up this case.</p></div>
+                            <div class="side side-d"><p class="side-tag">Jill Horwitz, a law professor at Northwestern</p><p>The state. &ldquo;The idea that Elon Musk can sue because he was a donor or used to be on the board is pretty puzzling,&rdquo; she says.</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>The judge let Musk sue. The attorneys general of California and Delaware looked at OpenAI&rsquo;s new structure in 2025 and didn&rsquo;t stop it, and the jury wasn&rsquo;t told that. The law that group wants only covers gifts with written conditions, and Musk&rsquo;s didn&rsquo;t have any.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.philanthropyroundtable.org/new-philanthropy-roundtable-report-donors-who-give-with-written-conditions-often-have-no-way-to-enforce-them/" target="_blank" rel="noopener" aria-label="The Philanthropy Roundtable’s report of September 16, 2026, opens in a new tab">Philanthropy Roundtable, Sep 16, 2026</a> &middot; <a class="cite-doc" href="https://www.technologyreview.com/2026/04/27/1136466/elon-musk-and-sam-altman-are-going-to-court-over-openais-future/" target="_blank" rel="noopener" aria-label="MIT Technology Review’s report of April 27, 2026, opens in a new tab">MIT Technology Review, Apr 27, 2026</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=10" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 10">Jan 2026 order pp. 10&ndash;16</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.452.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Trial Order No. 2, on what the jury could hear, opens the document at page 1">Trial Order No. 2 pp. 1&ndash;2</a></p>
+                    </article>
                 </div>
 
                 <div class="sect-nav">
@@ -178,13 +1101,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -193,25 +1110,38 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the whole trial transcript, 14 volumes and 2,702 pages; the exhibits the jury saw, which are the emails, texts and journal pages quoted here; the judge&rsquo;s orders; both sides&rsquo; main filings; and the <a class="term" href="#t-deposition" data-term="t-deposition" title="Deposition: Testimony given under oath before trial, outside the courtroom. It can be played for a jury on video.">video testimony</a> played at trial. The last thing on the docket these pages could see is from September 29, 2026.</p>
+                        <p>The transcript prints everything in capitals. Quotations here are put into ordinary case.</p>
+                        <p>Two things rest on news reports, and are marked that way: what Musk and OpenAI&rsquo;s lawyer said outside court after the verdict, and what professors and others have said about it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/69013420/musk-v-altman/" target="_blank" rel="noopener" aria-label="The court’s docket for Musk v. Altman, No. 4:24-cv-04722-YGR, on CourtListener, opens in a new tab">Docket</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.583.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The trial transcript of April 27, 2026, picking the jury, opens the document at page 1">Tr. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document">Jan 2026 order</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document">Jury instructions</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf" target="_blank" rel="noopener" aria-label="The jury’s verdict form of May 18, 2026, opens the document">Verdict form</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf" target="_blank" rel="noopener" aria-label="The order of May 20, 2026, adopting the verdict, opens the document">Post-trial order</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the jury&rsquo;s <a class="term" href="#t-verdict" data-term="t-verdict" title="Verdict: A jury’s answers to the questions the judge put to it.">verdict</a> of May 18, 2026, and the court&rsquo;s orders around it. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://archive.org/download/gov.uscourts.cand.433688/gov.uscourts.cand.433688.572.0.pdf" target="_blank" rel="noopener" aria-label="Musk v. Altman, the jury&rsquo;s verdict form of May 18, 2026, opens as a PDF">ECF No. 572</a></p>
+                        <h3>What Musk claimed</h3>
+                        <p>Musk filed his <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: who is suing whom, for what, and why.">complaint</a> on August 5, 2024, in federal court in Oakland. By 2025 it ran to 26 claims, and the judge split them into <a class="term" href="#t-phases" data-term="t-phases" title="Two phases: The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.">two phases</a>. First would come the claims about OpenAI&rsquo;s turn from a nonprofit. Claims that OpenAI and Microsoft broke the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust: The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.">antitrust</a> laws would wait.</p>
+                        <p>The first phase came down to a <a class="term" href="#t-charitable-trust" data-term="t-charitable-trust" title="Charitable trust: A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.">charitable trust</a>. Musk said he gave for a stated purpose, a nonprofit developing AI for the public, and that Altman, Brockman and the nonprofit broke it. He also claimed <a class="term" href="#t-unjust-enrichment" data-term="t-unjust-enrichment" title="Unjust enrichment: A claim that someone gained at another’s expense in a way the law says is unfair to keep, so they should give it back.">unjust enrichment</a>, and that Microsoft was <a class="term" href="#t-aiding-abetting" data-term="t-aiding-abetting" title="Aiding and abetting: Knowingly helping someone else do a wrong.">aiding and abetting</a> the breach. He dropped his fraud claims himself, just before trial.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0_1.pdf" target="_blank" rel="noopener" aria-label="Musk’s complaint of August 5, 2024, opens the document">Complaint</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of March 4, 2025, refusing to freeze OpenAI’s plans, opens the document at page 1">Mar 2025 order p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=8" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 8">Jan 2026 order pp. 8&ndash;9</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.390.0.pdf#page=16" target="_blank" rel="noopener" aria-label="The order of January 15, 2026, sending the case to trial, opens the document at page 16">16&ndash;17</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.313.0_2.pdf#page=2" target="_blank" rel="noopener" aria-label="The filing of October 9, 2025, choosing unjust enrichment, opens the document at page 2">Order on Musk&rsquo;s choice p. 2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.497.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of April 24, 2026, dismissing the fraud claims, opens the document at page 1">Order on the fraud claims p. 1</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The trial</h3>
+                        <p>It ran from April 27 to May 18, 2026, before Judge Yvonne Gonzalez Rogers. The nine jurors were an <a class="term" href="#t-advisory-jury" data-term="t-advisory-jury" title="Advisory jury: A jury whose verdict doesn’t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury’s view first, then adopt it or not.">advisory jury</a>: claims like these are for the judge to decide, and she asked for the jury&rsquo;s view first. She had told both sides in advance that on the deadline she&rsquo;d very likely follow it.</p>
+                        <p>What decided it was the <a class="term" href="#t-statute-of-limitations" data-term="t-statute-of-limitations" title="Statute of limitations: The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn’t know, and couldn’t have found out, that they’d been harmed.">statute of limitations</a>. The claims came too late if the harm happened before August 5, 2021, for the charitable trust, or August 5, 2022, for unjust enrichment, unless Musk showed he hadn&rsquo;t known of it and couldn&rsquo;t have found out.</p>
+                        <p>On May 18 the jury unanimously found both claims barred, so it never reached whether anyone broke a promise to Musk. The judge adopted the <a class="term" href="#t-verdict" data-term="t-verdict" title="Verdict: A jury’s answers to the questions the judge put to it.">verdict</a> from the bench, and on May 20 put in writing that it stood as her own <a class="term" href="#t-findings" data-term="t-findings" title="Findings of fact and conclusions of law: A judge’s written decision of what happened and what the law makes of it, after a trial with no binding jury.">findings of fact and conclusions of law</a>.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.477.0_4.pdf#page=1" target="_blank" rel="noopener" aria-label="Trial Order No. 4 of April 17, 2026, opens the document at page 1">Trial Order No. 4 p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.574.0.pdf#page=12" target="_blank" rel="noopener" aria-label="The jury instructions, filed May 14, 2026, opens the document at page 12">Jury instructions p. 12</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=71" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2688">Tr. 2688&ndash;2690</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=77" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2694">2694</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of May 20, 2026, adopting the verdict, opens the document at page 1">Post-trial order p. 1</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What&rsquo;s left</h3>
+                        <p>Musk&rsquo;s lawyer said in court that he means to appeal. No appeal has been filed, because there&rsquo;s no <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last word on every claim in a case. Usually nothing can be appealed until it comes.">final judgment</a> yet. Musk asked the judge to let him go early, OpenAI objected, and she hasn&rsquo;t ruled.</p>
+                        <p>Still to be decided are nine antitrust and related claims by Musk and xAI against OpenAI and Microsoft, which the judge says she has &ldquo;concerns&rdquo; about &ldquo;given the fierce competition in the AI field.&rdquo; So are OpenAI&rsquo;s <a class="term" href="#t-counterclaim" data-term="t-counterclaim" title="Counterclaim: A claim the side being sued brings back against the side that sued it, in the same case.">counterclaims</a>, that Musk has been waging a campaign against it. He denies them.</p>
+                        <p>On July 1, 2026, the judge appointed a <a class="term" href="#t-mediator" data-term="t-mediator" title="Mediator: A neutral person who helps the two sides try to settle. A mediator decides nothing.">mediator</a>, R. David Proctor, to try to settle everything that&rsquo;s left. No result is public.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.596.0.pdf#page=79" target="_blank" rel="noopener" aria-label="The trial transcript of May 18, 2026, the verdict, opens the document at page 2696">Tr. 2696</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.577.0.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk’s filing of May 19, 2026, asking to appeal now, opens the document at page 2">Musk&rsquo;s request pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.578.0.pdf#page=2" target="_blank" rel="noopener" aria-label="OpenAI’s response of May 20, 2026, opens the document at page 1">OpenAI&rsquo;s response p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.602.0_1.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of June 10, 2026, on the remaining claims, opens the document at page 1">Order of Jun 10, 2026 p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.605.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Both sides’ list of the remaining claims, June 30, 2026, opens the document at page 1">List of what&rsquo;s left p. 1</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.609.0_39.pdf#page=2" target="_blank" rel="noopener" aria-label="Musk and xAI’s answer of August 10, 2026, to OpenAI’s claims, opens the document at page 1">Musk&rsquo;s answer pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.606.0.pdf#page=1" target="_blank" rel="noopener" aria-label="The order of July 1, 2026, appointing a mediator, opens the document at page 1">Mediator order pp. 1&ndash;3</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice. The jury and the judge decided only that Musk sued too late, not whether OpenAI broke a promise to him or did anything wrong.</p>
+                        <p>Other suits between Musk&rsquo;s companies and OpenAI, and the state attorneys general&rsquo;s reviews of OpenAI&rsquo;s structure, are left out except where this case turned on them. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,14 +1202,13 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
+                <p><a href="/">frontendneeded.com</a></p>
                 <p class="foot-cite">Musk v. Altman, No. 4:24-cv-04722-YGR (N.D. Cal.)</p>
             </div>
         </footer>
@@ -287,9 +1216,8 @@
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,24 +1225,72 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case is in federal court in Oakland, California.</p>
 
-                <p class="gloss-s">The paperwork</p>
+                <p class="gloss-s">How the case moved</p>
                 <dl class="gloss-l">
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: who is suing whom, for what, and why.</dd></div>
+                    <div><dt id="t-phases">Two phases</dt><dd>The judge split the case in two, to try some claims first and leave the rest for later. Lawyers call it bifurcation.</dd></div>
+                    <div><dt id="t-injunction">Preliminary injunction</dt><dd>A court order that stops something while a case goes on, before the court has decided it.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>A ruling without a trial, which a judge can give when the key facts aren&rsquo;t in dispute. Here the judge refused it, so the claims went to trial.</dd></div>
+                    <div><dt id="t-counterclaim">Counterclaim</dt><dd>A claim the side being sued brings back against the side that sued it, in the same case.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The company</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-nonprofit">Nonprofit</dt><dd>An organization with a stated public purpose and no owners. Whatever it earns has to go to that purpose. Lawyers call the main kind a 501(c)(3), after the section of the tax law.</dd></div>
+                    <div><dt id="t-capped-profit">Capped profit</dt><dd>OpenAI&rsquo;s name for a company that could pay its investors only up to a limit, with anything over that going to the nonprofit.</dd></div>
+                    <div><dt id="t-term-sheet">Term sheet</dt><dd>A short paper listing the main terms of a deal before the contracts are written.</dd></div>
+                    <div><dt id="t-pbc">Public benefit corporation</dt><dd>A for-profit company that also promises to pursue a public purpose. The founders called one a B-corp.</dd></div>
+                    <div><dt id="t-agi">Artificial general intelligence</dt><dd>A computer system that could outdo people at most kinds of work. It&rsquo;s usually called AGI. Building it safely was OpenAI&rsquo;s stated goal.</dd></div>
+                    <div><dt id="t-open-source">Open source</dt><dd>Software whose code is published, so anybody can use it.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The claims</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-charitable-trust">Charitable trust</dt><dd>A gift given for a stated charitable purpose, which whoever receives it must use for that purpose. Musk said his donations were given on that condition.</dd></div>
+                    <div><dt id="t-unjust-enrichment">Unjust enrichment</dt><dd>A claim that someone gained at another&rsquo;s expense in a way the law says is unfair to keep, so they should give it back.</dd></div>
+                    <div><dt id="t-aiding-abetting">Aiding and abetting</dt><dd>Knowingly helping someone else do a wrong.</dd></div>
+                    <div><dt id="t-antitrust">Antitrust</dt><dd>The laws against unfair ways of limiting competition, such as deals between companies to keep rivals out.</dd></div>
+                    <div><dt id="t-standing">Standing</dt><dd>The right to bring a claim to court at all. Here, the question was if a donor has it.</dd></div>
+                    <div><dt id="t-disgorgement">Disgorgement</dt><dd>Making somebody hand over what they gained from doing wrong.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-statute-of-limitations">Statute of limitations</dt><dd>The deadline the law sets for bringing a claim. A claim filed too late is barred, whatever its merits. The clock can start late for someone who didn&rsquo;t know, and couldn&rsquo;t have found out, that they&rsquo;d been harmed.</dd></div>
+                    <div><dt id="t-advisory-jury">Advisory jury</dt><dd>A jury whose verdict doesn&rsquo;t bind the judge. Some claims are for a judge to decide, and the judge can ask a jury&rsquo;s view first, then adopt it or not.</dd></div>
+                    <div><dt id="t-burden">Burden of proof</dt><dd>Which side has to prove something. If neither one persuades the jury, the side with the burden loses.</dd></div>
+                    <div><dt id="t-deposition">Deposition</dt><dd>Testimony given under oath before trial, outside the courtroom. It can be played for a jury on video.</dd></div>
                     <div><dt id="t-verdict">Verdict</dt><dd>A jury&rsquo;s answers to the questions the judge put to it.</dd></div>
+                    <div><dt id="t-findings">Findings of fact and conclusions of law</dt><dd>A judge&rsquo;s written decision of what happened and what the law makes of it, after a trial with no binding jury.</dd></div>
+                </dl>
+
+                <p class="gloss-s">After the trial</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last word on every claim in a case. Usually nothing can be appealed until it comes.</dd></div>
+                    <div><dt id="t-mediator">Mediator</dt><dd>A neutral person who helps the two sides try to settle. A mediator decides nothing.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-to-a-jury">To a jury</dt><dd>The judge said there was enough for a trial.</dd></div>
+                    <div><dt id="t-too-late">Too late</dt><dd>The jury found that the deadline for the claims had passed.</dd></div>
+                    <div><dt id="t-dismissed">Dismissed</dt><dd>The judge ended the claims that were tried.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
