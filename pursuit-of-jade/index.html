@@ -36,7 +36,9 @@
   --jade: #1f7560;
   --jade-soft: #8fc4ae;
   --jade-mist: #d3e6da;
-  --page: #e8f1ea;
+  --on-deep: #f2f8f1;       /* text on the green page */
+  --on-deep-2: #bcd8cb;     /* quieter text on it */
+  --deep-line: #28604f;
   --card: #f9fcf8;
   --line: #bcd5c7;
   --ink: #12302a;
@@ -54,19 +56,27 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--deep);
+  color: var(--on-deep);
   font: 17px/1.45 var(--body);
   font-variant-numeric: lining-nums;
 }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--blossom); outline-offset: 2px; border-radius: 4px; }
+/* The page is deep green; whatever holds the trees, lists and map is a light panel on it */
+.family, .place-side, .map-side, .person-chip, .finder select, #sheet { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus, #f6a6bd); outline-offset: 2px; border-radius: 4px; }
 .zh { font-family: var(--hanzi); font-weight: 400; color: var(--ink-2); white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .flower { display: block; overflow: visible; }
 #flower-defs { position: absolute; }
+.family, .place-side, .map-side, #sheet { --focus: var(--blossom); }
+
+/* ---------- Snow and petals ----------
+   One canvas the size of the window, under everything. Panels cover it. */
+#weather { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }   /* lvh: a phone's address bar coming and going doesn't resize it */
+@media print { #weather { display: none; } }
 
 /* ---------- Site nav ----------
    Ported from /assets/css/styles.css and re-tinted, as on the other scrolling
@@ -98,16 +108,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip-link:focus { top: 8px; }
 
 /* ---------- Masthead ---------- */
-.masthead {
-  position: relative;
-  overflow: hidden;
-  background: var(--deep);
-  color: #f2f8f1;
-}
-.branch { position: absolute; right: 0; top: 0; height: 100%; width: 55%; overflow: hidden; }
-.branch svg { position: absolute; right: 0; top: 0; height: 100%; width: 100%; }
+.masthead { --branch: min(70vw, 1080px, (100vw - 505px) * 1.2); position: relative; display: grid; align-items: center; min-height: calc(var(--branch) * .36); }
+/* The branch comes in from the right edge. The scenery script draws and grows it. */
+.branch { position: absolute; top: 0; right: 0; width: var(--branch); aspect-ratio: 900 / 390; pointer-events: none; }
 .masthead-inner {
   position: relative;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   padding: 34px var(--gutter) 40px;
@@ -125,7 +131,7 @@ h1 { font: 700 clamp(34px, 5vw, 54px)/1.02 var(--display); letter-spacing: -0.01
 .tagline { margin-top: 8px; font-size: 19px; color: #cfe3d8; max-width: 44ch; }
 
 /* ---------- Bead strand ---------- */
-.strand-wrap { background: var(--deep); padding: 0 var(--gutter) 20px; color: #f2f8f1; }
+.strand-wrap { position: relative; padding: 0 var(--gutter) 20px; }
 .strand-wrap h2 { max-width: calc(1280px - 2 * var(--gutter)); margin: 0 auto 8px; font: 500 17px/1.3 var(--body); color: #cfe3d8; }
 .strand {
   max-width: calc(1280px - 2 * var(--gutter));
@@ -181,26 +187,34 @@ h1 { font: 700 clamp(34px, 5vw, 54px)/1.02 var(--display); letter-spacing: -0.01
   justify-content: space-between;
   gap: 10px 24px;
   padding: 10px max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter)));
-  background: var(--card);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--deep-line);
+}
+/* Solid while it is stuck to the top. Before that, where the browser can tell
+   the difference, the snow and petals show through. */
+.toolbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--deep); }
+@supports (container-type: scroll-state) {
+  .toolbar { container-type: scroll-state; }
+  .toolbar::before { opacity: 0; }
+  @container scroll-state(stuck: top) { .toolbar::before { opacity: 1; } }
 }
 .stepper { display: flex; align-items: center; gap: 4px; }
 .stepper output { font: 700 21px/1 var(--display); min-width: 108px; text-align: center; white-space: nowrap; }
 .stepper button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
-.stepper button:hover:not(:disabled) { background: var(--jade-mist); }
+.stepper button:hover:not(:disabled) { background: var(--deep-2); }
 .stepper button:disabled { opacity: .3; cursor: default; }
 .stepper svg, .close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tabs { display: flex; background: var(--jade-mist); border-radius: 22px; padding: 3px; }
-.tabs button { min-height: 38px; padding: 0 20px; border-radius: 19px; font-weight: 700; color: var(--deep); white-space: nowrap; }
-.tabs button:hover { background: #e6f1ea; }
-.tabs button[aria-selected=true] { background: var(--jade); color: #fff; }
+.tabs { display: flex; background: #072a23; border-radius: 22px; padding: 3px; }
+.tabs button { min-height: 38px; padding: 0 20px; border-radius: 19px; font-weight: 700; color: #d5e8de; white-space: nowrap; }
+.tabs button:hover { background: var(--deep-2); }
+.tabs button[aria-selected=true] { background: #a5d8c0; color: #06281f; }
+.switches { display: flex; gap: 22px; }
 .switch { display: flex; align-items: center; gap: 9px; cursor: pointer; white-space: nowrap; min-height: 40px; }
 .switch input { position: absolute; opacity: 0; }
-.track { width: 38px; height: 22px; border-radius: 11px; background: #a3bdb1; position: relative; transition: background .15s; }
-.track::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; left: 3px; top: 3px; transition: transform .15s; }
-.switch input:checked + .track { background: var(--jade); }
-.switch input:checked + .track::after { transform: translateX(16px); }
-.switch input:focus-visible + .track { outline: 3px solid var(--blossom); outline-offset: 2px; }
+.track { width: 38px; height: 22px; border-radius: 11px; background: #3a6a5c; position: relative; transition: background .15s; }
+.track::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; left: 3px; top: 3px; transition: transform .15s, background .15s; }
+.switch input:checked + .track { background: #a5d8c0; }
+.switch input:checked + .track::after { transform: translateX(16px); background: var(--deep); }
+.switch input:focus-visible + .track { outline: 3px solid #f6a6bd; outline-offset: 2px; }
 
 main { max-width: 1280px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
 
@@ -242,17 +256,19 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
 .changes h2 { font: 700 26px/1.2 var(--display); margin-bottom: 12px; }
 .change-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 36px; }
 .changes h3, .ties h3, .fallen, .sheet-body h3 { font: 700 16px/1.3 var(--body); color: var(--jade); }
-.changes h3 { margin-bottom: 8px; }
+.changes h3 { margin-bottom: 8px; color: #a5d8c0; }
 .changes li { padding: 5px 0; line-height: 1.35; }
-.changes .detail { display: block; color: var(--ink-2); }
+.changes .detail { display: block; color: var(--on-deep-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .person-chip { display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 5px 14px 5px 5px; border-radius: 20px; background: var(--card); font-weight: 500; text-align: left; line-height: 1.15; }
 .person-chip:hover { background: #fff; box-shadow: 0 0 0 2px var(--jade-soft); }
-.quiet, .view-note { color: var(--ink-2); }
+.quiet, .view-note { color: var(--on-deep-2); }
+.map-side .quiet, .place-side .quiet { color: var(--ink-2); }
 .nb { white-space: nowrap; }
 .view-note { max-width: 100ch; margin-bottom: 18px; }
 .link { font-weight: 700; color: #155a49; text-decoration: underline; text-decoration-color: var(--jade-soft); text-underline-offset: 3px; }
 .link:hover { text-decoration-color: currentColor; }
+.changes .link, .finder .link { color: #dff2e8; text-decoration-color: #5fa88d; }
 
 /* ---------- Finder ---------- */
 .finder { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; scroll-margin-top: 84px; }
@@ -323,8 +339,8 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
 
 /* ---------- Map ---------- */
 .atlas { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 24px; align-items: start; }
-.map-side { position: sticky; top: 76px; }
-.map-scroll { border-radius: 14px; overflow-x: auto; background: #dfe6e2; }
+.map-side { position: sticky; top: 76px; background: var(--card); border-radius: 14px; padding: 14px 14px 18px; }
+.map-scroll { border-radius: 8px; overflow-x: auto; background: #dfe6e2; }
 .map { display: block; width: 100%; height: auto; }
 .beyond rect { fill: #dfe6e2; }
 .snow { fill: #ccd6d6; }
@@ -362,7 +378,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
 .mark:focus-visible .hit { stroke: var(--blossom); stroke-width: 2.5; rx: 8; }
 .land:focus-visible path { stroke: var(--blossom); stroke-width: 4; }
 .off-map { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.off-map button { min-height: 40px; padding: 0 16px; border-radius: 20px; background: var(--card); font-weight: 700; }
+.off-map button { min-height: 40px; padding: 0 16px; border-radius: 20px; background: #e7f2ea; font-weight: 700; }
 .off-map button:hover { box-shadow: 0 0 0 2px var(--jade-soft); }
 .off-map button.selected { background: var(--blossom-mist); color: #8d1c42; box-shadow: 0 0 0 2px var(--blossom); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 8px; color: var(--ink-2); font-size: 16px; }
@@ -438,7 +454,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
 .jumps button { min-height: 40px; padding: 0 16px; border-radius: 20px; background: var(--jade); color: #fff; font-weight: 700; }
 .jumps button:hover { background: var(--deep-2); }
 
-footer { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) 48px; color: var(--ink-2); }
+footer { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) 48px; color: var(--on-deep-2); }
 footer p { max-width: 75ch; }
 
 /* ---------- Narrower screens ---------- */
@@ -447,7 +463,13 @@ footer p { max-width: 75ch; }
   .atlas { grid-template-columns: minmax(0, 1fr); }
   .map-side { position: static; }
 }
-@media (max-width: 860px) {
+/* The branch hangs above the title instead of beside it. The scenery script
+   shortens its lower limbs at the same width. */
+@media (max-width: 999px) {
+  .masthead { --branch: max(75vw, 480px); min-height: 0; }
+  .masthead-inner { padding-top: calc(var(--branch) * .255); }
+}
+@media (max-width: 980px) {
   .toolbar { flex-wrap: wrap; justify-content: space-between; padding-block: 8px; }
   .tabs { order: 3; width: 100%; }
   .tabs button { flex: 1; padding: 0 8px; }
@@ -472,11 +494,8 @@ footer p { max-width: 75ch; }
 }
 @media (max-width: 699px) {
   .strand { grid-template-columns: repeat(10, 1fr); }
-  .masthead-inner { padding: 24px var(--gutter) 26px; gap: 14px; }
+  .masthead-inner { padding-bottom: 26px; gap: 14px; }
   .brush { font-size: 58px; }
-  .branch { width: clamp(76px, calc(100vw - 300px), 300px); }
-  .branch { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px); mask-image: linear-gradient(90deg, transparent, #000 34px); }
-  .branch svg { width: 320px; height: 130px; }
   .tagline { font-size: 17px; max-width: 24ch; }
   .family { padding: 18px 14px 16px; }
   .map { width: 600px; }
@@ -501,6 +520,13 @@ footer p { max-width: 75ch; }
   .stepper { gap: 0; margin-left: -10px; }
   .stepper output { min-width: 88px; font-size: 19px; }
   .switch { gap: 7px; }
+}
+/* The switches take a row of their own, which scrolls away: the bar sticks
+   46px up, leaving the episode and the tabs on screen */
+@media (max-width: 620px) {
+  .toolbar { top: -46px; }
+  .switches { order: -1; width: 100%; justify-content: space-between; gap: 12px; }
+  .stepper { margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -537,8 +563,10 @@ footer p { max-width: 75ch; }
 
   <svg id="flower-defs" width="0" height="0" aria-hidden="true" focusable="false"></svg>
 
+  <canvas id="weather" aria-hidden="true"></canvas>
+
   <header class="masthead">
-    <div class="branch"><svg viewBox="0 0 640 260" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" id="branch"></svg></div>
+    <svg class="branch" id="branch" viewBox="0 0 900 390" aria-hidden="true"></svg>
     <div class="masthead-inner">
       <p class="brush" lang="zh" aria-hidden="true">逐玉</p>
       <div>
@@ -570,11 +598,18 @@ footer p { max-width: 75ch; }
       <button type="button" role="tab" id="tab-families" aria-controls="view" data-tab="families">Family trees</button>
       <button type="button" role="tab" id="tab-places" aria-controls="view" data-tab="places">Places</button>
     </div>
-    <label class="switch">
-      <input type="checkbox" id="minor">
-      <span class="track" aria-hidden="true"></span>
-      <span>Minor characters</span>
-    </label>
+    <div class="switches">
+      <label class="switch">
+        <input type="checkbox" id="minor">
+        <span class="track" aria-hidden="true"></span>
+        <span>Minor characters</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="deaths">
+        <span class="track" aria-hidden="true"></span>
+        <span>Show deaths</span>
+      </label>
+    </div>
   </div>
 
   <main id="main-content">
@@ -588,7 +623,7 @@ footer p { max-width: 75ch; }
   </main>
 
   <footer>
-    <p>Nothing past the selected episode is shown. Character details come from the episode summaries on
+    <p>Nothing past the selected episode is shown, and anyone who dies during the show looks alive until you turn on “Show deaths”. Character details come from the episode summaries on
       TVmao, Wikipedia and Cho Na Writes, so a first appearance can be off by an episode. Avoid those pages if you're still watching.
       Photo credits are in each character's details.</p>
   </footer>
@@ -633,6 +668,16 @@ footer p { max-width: 75ch; }
 
 const LAST_EPISODE = 40;
 
+/* ---------- Facts that give away a death ----------
+   death(fact, instead) can stand in for any entry in any list below, except
+   "fate". While "Show deaths" is off, the page reads "instead" in its place,
+   or nothing if there is no "instead". Both have the list's usual shape.
+
+   A "dead" entry in a "fate" list needs no marking. It is left out by itself,
+   unless the character is in the "past" group and died before episode 1.
+*/
+const death = (fact, instead = null) => ({ fact, instead });
+
 /* ---------- What can happen to a character ----------
    Every status, its label, and which statuses may follow it. The page checks
    each character's "fate" list against this when it loads.
@@ -657,10 +702,10 @@ const GROUPS = [
     head: [[3, "qisheng"], [40, "baoer"]], loose: "Outside the official line" },
   { id: "marquis", names: [[1, "The Marquis's Army", "谢家军"]], about: [[1, "Troops loyal to the Marquis of Wu'an."], [9, "Troops loyal to the Marquis of Wu'an, based in Yanzhou."]],
     head: [[1, "xiezheng"]], cap: [[3, "qisheng"], [40]], loose: "Outside the chain of command" },
-  { id: "jizhou",  names: [[1, "The Jizhou Army", "霁州军"]], about: [[1, "The provincial army that covers Lin'an Town."], [31, "The provincial army that covers Lin'an Town, now under joint command."], [40, "The provincial army that covers Lin'an Town."]],
-    head: [[9, "hejingyuan"], [30], [31, "huaian", "changyu"], [40]], cap: [[9, "qisheng"], [40, "baoer"]], loose: "Outside the chain of command" },
+  { id: "jizhou",  names: [[1, "The Jizhou Army", "霁州军"]], about: [[1, "The provincial army that covers Lin'an Town."], death([31, "The provincial army that covers Lin'an Town, now under joint command."]), [40, "The provincial army that covers Lin'an Town."]],
+    head: [[9, "hejingyuan"], death([30]), death([31, "huaian", "changyu"]), death([40])], cap: [[9, "qisheng"], [40, "baoer"]], loose: "Outside the chain of command" },
   { id: "rebels",  names: [[1, "Prince Changxin's Rebels", "崇州叛军"]], about: [[1, "The rebel forces that hold Chongzhou."]],
-    head: [[9, "changxin"], [30, "yuanqing"], [33]], loose: "Outside the chain of command" },
+    head: [[9, "changxin"], death([30, "yuanqing"]), death([33])], loose: "Outside the chain of command" },
   { id: "qi",      names: [[1, "The Grain Buyers", "米商"], [13, "Qi Min's Circle", "齐旻一党"]], about: [[1, "Outsiders buying up rice around Jizhou."], [13, "Qi Min and the people who serve him privately."]],
     head: [[11, "qimin"], [19], [28, "qimin"], [39]], loose: "No longer loyal" },
   { id: "county",  names: [[1, "The County Office", "县衙"], [5, "Qingping County Office", "清平县衙"]], about: [[1, "The local government above Lin'an Town."]],
@@ -680,9 +725,9 @@ const ANSWERS_TO = {
   weiyan: [[3, "qisheng"], [39]],
   lixing: [[3, "qisheng"], [40]],
   taoyi: [[21, "tangpeiyi"], [22, "qisheng"], [40, "baoer"]],
-  lixiang: [[31, "qisheng"]],
+  lixiang: [[31, "qisheng"], [40]],
   songyan: [[35, "qisheng"], [36]],
-  weixuan: [[9, "weiyan"]],
+  weixuan: [[9, "weiyan"], [39]],
   ladywei: [[17, "weiyan"], [39]],
   weisheng: [[18, "weiyan"], [39]],
   huaiqin: [[33, "lixing"], [40]],
@@ -698,30 +743,30 @@ const ANSWERS_TO = {
   xieshiyi: [[24, "xiewu"]],
   xiejiu: [[25, "xiewu"]],
   /* the Jizhou army */
-  huaian: [[9, "hejingyuan"], [31]],
+  huaian: [[9, "hejingyuan"], death([31]), [40]],
   tangpeiyi: [[9, "hejingyuan"]],
   zhuoran: [[11, "huaian"], [40]],
   mrzhao: [[17, "hejingyuan"], [29]],
   kangdan: [[29, "hejingyuan"], [31, "huaian"], [40]],
-  changyu: [[21, "tangpeiyi"], [23, "hejingyuan"], [31], [40, "baoer"]],
+  changyu: [[21, "tangpeiyi"], [23, "hejingyuan"], death([31]), [40, "baoer"]],
   jinyuanbao: [[6, "changyu"], [17, "hejingyuan"], [21, "tangpeiyi"], [23, "changyu"]],
   mandi: [[2, "jinyuanbao"], [23, "changyu"]],
   mancang: [[2, "jinyuanbao"], [23, "changyu"]],
   manwu: [[2, "jinyuanbao"], [23, "changyu"]],
   /* the rebels and Qi Min */
-  yuanqing: [[16, "changxin"], [30]],
-  princesschangxin: [[29, "changxin"], [30]],
-  shiyue: [[23, "changxin"], [30, "yuanqing"]],
+  yuanqing: [[16, "changxin"], death([30])],
+  princesschangxin: [[29, "changxin"], death([30])],
+  shiyue: [[23, "changxin"], death([30, "yuanqing"])],
   shihu: [[26, "changxin"]],
   qimin: [[19, "changxin"], [28]],
   zhaoxun: [[11, "qimin"], [22], [28, "xiezheng"]],
-  nannylan: [[14, "qimin"]],
+  nannylan: [[14, "qimin"], [39]],
   zisu: [[35, "qimin"], [36]],
   /* county, town and bandits */
   secretaryguo: [[7, "magistratecui"]],
   constablewang: [[5, "magistratecui"]],
   misscui: [[5, "magistratecui"]],
-  lideqin: [[8, "qianqian"]],
+  lideqin: [[8, "qianqian"], [40]],
   fuling: [[14, "qianqian"]],
   secondmaster: [[18, "sanniang"]],
 };
@@ -753,7 +798,7 @@ const PLACE_KINDS = { capital: "Capital", city: "City", town: "Town or village",
 
 const PLACES = {
   linan:     { in: 1, name: "Lin'an Town", cn: "临安镇", kind: "town", region: "jizhou", at: [462, 392],
-    about: [[1, "Home of the Fan family, who live on Xigu Lane."], [8, "Home of the Fan family and of Yixiang Restaurant."], [19, "Attacked by bandits. About half the townspeople were killed."]] },
+    about: [[1, "Home of the Fan family, who live on Xigu Lane."], [8, "Home of the Fan family and of Yixiang Restaurant."], death([19, "Attacked by bandits. About half the townspeople were killed."], [19, "Home of the Fan family and of Yixiang Restaurant. Attacked by bandits."])] },
   chongzhou: { in: 1, name: "Chongzhou", cn: "崇州", kind: "city", region: "chongzhou", at: [100, 372],
     about: [[1, "{xiezheng} claims to be a refugee from here."], [9, "Held by {changxin}, who is expected to rebel."]] },
   capital:   { in: 3, name: "The Capital", cn: "京城", kind: "capital", region: "capital", at: [598, 520],
@@ -773,7 +818,7 @@ const PLACES = {
   camp:      { in: 17, name: "Yanzhou camp", cn: "燕州军营", kind: "camp", region: "yanzhou", at: [120, 222],
     about: [[17, "Base of the Marquis's army."]] },
   lucheng:   { in: 17, name: "Lucheng", cn: "卢城", kind: "city", region: "jizhou", at: [266, 456],
-    about: [[17, "A walled city in the rebels' path."], [28, "{changxin}'s main army is gathering outside its walls."], [30, "The rebels were stopped here, and {hejingyuan} died defending it."]] },
+    about: [[17, "A walled city in the rebels' path."], [28, "{changxin}'s main army is gathering outside its walls."], death([30, "The rebels were stopped here, and {hejingyuan} died defending it."], [30, "The rebels were stopped here."])] },
   baxia:     { in: 19, name: "Baxia", cn: "霸下", kind: "estate", region: "chongzhou", at: [180, 322],
     about: [[19, "The Sui family estate, on low-lying land that belongs to {yuanqing}."], [22, "Drowned when the dam above it was broken."]] },
   quarry:    { in: 21, name: "Dam works", cn: "采石营地", kind: "camp", region: "jizhou", at: [286, 290],
@@ -816,14 +861,14 @@ const CHARACTERS = [
       [1, "Orphaned when bandits killed her parents. Raises her sister {changning} by butchering pigs, and carries home a half-dead stranger, {xiezheng}, from the snow."],
       [2, "Needs a live-in husband to keep the family house from going to her uncle {daniu}. {xiezheng} agrees."],
       [4, "Marries {xiezheng}, whom she knows only as Yan Zheng, in an arrangement meant to be temporary."],
-      [7, "Arrested over her uncle's death, then cleared."],
+      death([7, "Arrested over her uncle's death, then cleared."], [7, "Arrested, then cleared in court."]),
       [17, "Turns down {xiezheng}'s request to wait a year for him, and they part."],
       [18, "Leads {yuanqing} away from the hidden townspeople and jumps from a cliff to escape him."],
       [20, "Searches for {changning} and frees many abducted children along the way."],
       [22, "Becomes a pupil of {taoyi} and stops the enemy scouts from giving away the flood plan."],
-      [26, "Takes her husband's place in battle, kills {shihu}, and learns that Yan Zheng is the Marquis of Wu'an."],
+      death([26, "Takes her husband's place in battle, kills {shihu}, and learns that Yan Zheng is the Marquis of Wu'an."], [26, "Takes her husband's place in battle, and learns that Yan Zheng is the Marquis of Wu'an."]),
       [28, "Becomes {taoyi}'s goddaughter and receives a pair of blades forged by {xiezheng}."],
-      [30, "Kills {changxin} in battle. A letter shows her that her father was {erniu}, a man the empire calls a traitor."],
+      death([30, "Kills {changxin} in battle. A letter shows her that her father was {erniu}, a man the empire calls a traitor."], [30, "A letter shows her that her father was {erniu}, a man the empire calls a traitor."]),
       [31, "Promoted for her part in the victory. She and {huaian} each hold half of the Jizhou army."],
       [34, "Welcomed into the capital with a parade, and stands up to both court camps."],
       [38, "Beats the petition drum to have her father's case reopened."],
@@ -890,7 +935,7 @@ const CHARACTERS = [
     fate: [[6, "dead", "Found murdered on the day of the court hearing"]],
     notes: [
       [2, "Wants the Fan house for himself and brings debt collectors to look for the deed."],
-      [6, "His body is carried into court just as the case is being decided."],
+      death([6, "His body is carried into court just as the case is being decided."]),
       [15, "He had burned the letter his brother left behind."],
     ],
   },
@@ -904,7 +949,7 @@ const CHARACTERS = [
     fate: [[19, "dead", "Killed in the attack on Lin'an"]],
     notes: [
       [5, "Spies on the newlyweds with her husband, sure the marriage is fake."],
-      [7, "Accuses {changyu} of murdering her husband."],
+      death([7, "Accuses {changyu} of murdering her husband."], [7, "Accuses {changyu} before the magistrate."]),
       [15, "Caught mistreating {grandfan}."],
     ],
   },
@@ -999,7 +1044,7 @@ const CHARACTERS = [
     who: [[17, "{xiezheng}'s aunt by marriage, the wife of {weiyan}."]],
     names: [[17, "Lady Wei", "魏夫人", "夫"]],
     house: [[17, "xie"]],
-    ranks: [[17, "court", 4, "Wife of the Prime Minister", "丞相夫人"], [40, "court", 9, "Widow of the former Prime Minister", ""]],
+    ranks: [[17, "court", 4, "Wife of the Prime Minister", "丞相夫人"], death([40, "court", 9, "Widow of the former Prime Minister", ""], [40, "court", 9, "Wife of the former Prime Minister", ""])],
     places: [[17, "capital"]],
     notes: [
       [17, "{weixuan}'s mother. Slaps him for insulting {weiyan}."],
@@ -1033,7 +1078,7 @@ const CHARACTERS = [
     names: [[18, "Wei Sheng", "魏胜", "胜"]],
     ranks: [[18, "court", 6, "Aide to the Prime Minister", ""]],
     places: [[18, "camp"], [36, "capital"]],
-    notes: [[18, "Reports to {weiyan} on what {xiezheng} is doing."], [39, "Fires the arrow that kills {weixuan}."]],
+    notes: [[18, "Reports to {weiyan} on what {xiezheng} is doing."], death([39, "Fires the arrow that kills {weixuan}."], [39, "Fires an arrow at {xiezheng}."])],
   },
 
   /* ===== The Marquis's people ===== */
@@ -1120,7 +1165,7 @@ const CHARACTERS = [
       [16, "Arrives with the Jizhou army in time to stop the rebels in the forest."],
       [20, "Says {erniu} was his old comrade."],
       [29, "Spars with {changyu} and gives her a suit of armour. He helped choose her name when she was born."],
-      [30, "Leaves her a letter written by her father."],
+      death([30, "Leaves her a letter written by her father."], [30, "Passes {changyu} a letter written by her father."]),
     ],
   },
   {
@@ -1142,7 +1187,7 @@ const CHARACTERS = [
       [9, "Saves {changyu} from assassins and suspects her husband is the Marquis."],
       [14, "Meets {qishu} as an arranged match. Neither wants it."],
       [30, "Knocked out by {changyu} so she can lead his troops, and furious about it."],
-      [31, "Takes over from {hejingyuan}, sharing command with {changyu}."],
+      death([31, "Takes over from {hejingyuan}, sharing command with {changyu}."], [31, "Shares command of the Jizhou army with {changyu}."]),
       [32, "Declares {changyu} his sworn sister. He is also secretly dealing with {qimin} for his family's sake."],
       [37, "Takes the blame at the palace and ruins {lixing}'s trap."],
       [39, "Leads troops into the palace and rescues {qisheng}."],
@@ -1266,10 +1311,10 @@ const CHARACTERS = [
       [13, "Recognises {xiezheng} and offers him an alliance."],
       [14, "Learns that {baoer} is his son."],
       [19, "Turns out to be the elder brother of {yuanqing}. Takes {qianqian} and {baoer} captive."],
-      [23, "Kills {nannylan}, who raised him, for helping {baoer} escape."],
+      death([23, "Kills {nannylan}, who raised him, for helping {baoer} escape."], [23, "Turns on {nannylan}, who raised him, for helping {baoer} escape."]),
       [28, "He is really the grandson of the late emperor, saved from the Eastern Palace fire."],
-      [32, "Kills {princesschangxin} and fakes his death with a double."],
-      [33, "Stabs {yuanqing}."],
+      death([32, "Kills {princesschangxin} and fakes his death with a double."], [32, "Fakes his own death with a double."]),
+      death([33, "Stabs {yuanqing}."], [33, "Turns on {yuanqing}."]),
       [38, "Storms the palace with {lixing}'s help."],
       [39, "Lets go so that {qianqian} can live."],
     ],
@@ -1342,7 +1387,7 @@ const CHARACTERS = [
   /* ===== Sui family and rebels ===== */
   {
     id: "changxin", in: 9, actor: "Tan Kai",
-    who: [[9, "The rebel prince {xiezheng}'s army is up against."], [16, "The rebel prince {xiezheng}'s army is up against, and {yuanqing}'s father."], [30, "{yuanqing}'s father, and the rebel leader {changyu} kills in battle."]],
+    who: [[9, "The rebel prince {xiezheng}'s army is up against."], [16, "The rebel prince {xiezheng}'s army is up against, and {yuanqing}'s father."], death([30, "{yuanqing}'s father, and the rebel leader {changyu} kills in battle."], [30, "{yuanqing}'s father, and the rebel leader {changyu} faces in battle."])],
     names: [[9, "Prince Changxin", "长信王", "信"]],
     alias: [[30, "Sui Tuo", "随拓"]],
     house: [[9, "sui"]],
@@ -1396,7 +1441,7 @@ const CHARACTERS = [
       [16, "Poses as a grain official to stir up a riot at the county seat."],
       [18, "Leads the bandits in a massacre at Lin'an while hunting for {changyu}."],
       [22, "Uses {changning} as bait, and loses his army to the flood."],
-      [30, "Swears revenge on {changyu} for his father's death."],
+      death([30, "Swears revenge on {changyu} for his father's death."], [30, "Swears revenge on {changyu}."]),
       [33, "Leaves a tiger tally with {sanniang}."],
     ],
   },
@@ -1410,7 +1455,7 @@ const CHARACTERS = [
   },
   {
     id: "shihu", in: 26, actor: "Tong Hu",
-    who: [[26, "{shiyue}'s brother, a rebel general killed by {changyu}."]],
+    who: [death([26, "{shiyue}'s brother, a rebel general killed by {changyu}."], [26, "{shiyue}'s brother, a rebel general who fights {changyu}."])],
     names: [[26, "Shi Hu", "石虎", "虎"]],
     ranks: [[26, "rebels", 4, "General under Prince Changxin", ""]],
     places: [[26, "beigu"]],
@@ -1432,7 +1477,7 @@ const CHARACTERS = [
       [11, "Introduces {qimin} to {qianqian}."],
       [13, "Offers {xiezheng} an alliance and speaks of the Jinzhou case."],
       [22, "Son of {nannylan}."],
-      [23, "Runs with {baoer} after his mother is killed."],
+      death([23, "Runs with {baoer} after his mother is killed."], [23, "Runs with {baoer} to keep him safe."]),
       [28, "Tells {xiezheng} who {qimin} really is."],
     ],
   },
@@ -1475,7 +1520,7 @@ const CHARACTERS = [
       [29, "Gets away with the help of {changyu} and {hejingyuan}. She was once {qimin}'s concubine."],
       [36, "Steals {qimin}'s tiger tally and sends it to {changyu}."],
       [38, "Learns that {qimin} let her take the tally as part of his own plan."],
-      [40, "Gives {qimin} his last meal, and governs on behalf of her son."],
+      death([40, "Gives {qimin} his last meal, and governs on behalf of her son."], [40, "Governs on behalf of her son."]),
     ],
   },
   {
@@ -1624,7 +1669,7 @@ const CHARACTERS = [
   },
   {
     id: "grannykang", in: 1, actor: "Jia Ni",
-    who: [[1, "{changyu}'s neighbour, who gossips about her."], [18, "{changyu}'s neighbour, who dies protecting {changning}."]],
+    who: [[1, "{changyu}'s neighbour, who gossips about her."], death([18, "{changyu}'s neighbour, who dies protecting {changning}."], [18, "{changyu}'s neighbour, who protects {changning} from the bandits."])],
     names: [[1, "Granny Kang", "康婆子", "康"]],
     ranks: [[1, "town", 10, "Neighbour and town gossip", ""]],
     places: [[1, "linan"]],
@@ -1632,7 +1677,7 @@ const CHARACTERS = [
     notes: [
       [1, "Spreads talk about {changyu} and her family."],
       [13, "Sheepishly asks {xiezheng} for New Year couplets."],
-      [18, "Hides {changning} and her own grandson, at the cost of her life."],
+      death([18, "Hides {changning} and her own grandson, at the cost of her life."], [18, "Hides {changning} and her own grandson from the bandits."]),
     ],
   },
   {
@@ -1649,7 +1694,7 @@ const CHARACTERS = [
     names: [[29, "Kang Xiaodan'er", "康小胆儿", "胆"]],
     ranks: [[29, "jizhou", 7, "Soldier from Lin'an", ""]],
     places: [[29, "lucheng"]],
-    notes: [[29, "{grannykang}'s elder grandson. Grateful to {changyu} for burying her."], [30, "Reads {changyu} the letter about her father."]],
+    notes: [death([29, "{grannykang}'s elder grandson. Grateful to {changyu} for burying her."], [29, "{grannykang}'s elder grandson. Grateful to {changyu}."]), [30, "Reads {changyu} the letter about her father."]],
   },
   {
     id: "songyan", in: 1, actor: "Zhu Zanjin / He Changxi",
@@ -1762,13 +1807,13 @@ const CHARACTERS = [
     notes: [
       [18, "Saves {yuanqing}, loses a duel to him, and falls for him."],
       [19, "Kind to {changning} while holding her captive."],
-      [33, "Told by the dying {yuanqing} that he never loved her."],
+      death([33, "Told by the dying {yuanqing} that he never loved her."], [33, "Told by {yuanqing} that he never loved her."]),
       [38, "Brings {changyu} the tiger tally that {yuanqing} left with her."],
     ],
   },
   {
     id: "secondmaster", in: 18, minor: true, actor: "Zhou Qihang",
-    who: [[18, "The bandit who chases {changyu}, and is killed by her."], [19, "{sanniang}'s brother, killed by {changyu}."]],
+    who: [death([18, "The bandit who chases {changyu}, and is killed by her."], [18, "The bandit who chases {changyu} out of Lin'an."]), death([19, "{sanniang}'s brother, killed by {changyu}."], [19, "{sanniang}'s brother, who chased {changyu} out of Lin'an."])],
     names: [[18, "The Second Master", "二当家", "二"]],
     ranks: [[18, "bandits", 2, "Second in command", "二当家"]],
     places: [[18, "qingfeng"]],
@@ -1950,9 +1995,11 @@ const FAMILIES = [
 <script>
 /* ============================================================
    STORY: what is known at the end of one episode.
-   Read-only. storyAt(episode, includeMinor) works everything out from
-   the data above and never changes anything, so the page can only show
-   facts dated at or before the chosen episode.
+   Read-only. storyAt({ ep, minor, deaths }) works everything out from the
+   data above and never changes anything, so the page can only show facts
+   dated at or before the chosen episode. read() is the one place that
+   knows whether deaths are shown. With them off, nothing past this point
+   can tell that anyone died during the show.
    ============================================================ */
 const storyAt = (() => {
   const flowerOf = Object.fromEntries(FAMILIES.map(f => [f.id, f.flower]));
@@ -1967,14 +2014,11 @@ const storyAt = (() => {
     }
   }
 
-  function build(ep, minor) {
-    const at = list => {
-      let found = null;
-      for (const entry of list || []) if (entry[0] <= ep) found = entry;
-      return found;
-    };
-    const upTo = list => (list || []).filter(e => e[0] <= ep);
-    const isNow = list => (list || []).some(e => e[0] === ep);
+  function build(ep, minor, deaths) {
+    const read = list => (list || []).map(e => (e.fact ? (deaths ? e.fact : e.instead) : e)).filter(Boolean);
+    const upTo = list => read(list).filter(e => e[0] <= ep);
+    const at = list => upTo(list).pop() || null;
+    const isNow = list => read(list).some(e => e[0] === ep);
     const known = x => x.in <= ep;
     const active = x => (x.from || 0) <= ep && ep <= (x.until || LAST_EPISODE);
 
@@ -1984,14 +2028,15 @@ const storyAt = (() => {
       if (!known(c)) continue;
       const [, name, cn, mark] = at(c.names);
       const [, group, order, title] = at(c.ranks);
-      const fate = at(c.fate), house = at(c.house), place = at(c.places);
+      const fates = upTo(c.fate).filter(f => deaths || f[1] !== "dead" || group === "past");
+      const fate = fates[fates.length - 1], house = at(c.house), place = at(c.places);
       const status = fate ? fate[1] : "free";
       const dead = status === "dead", isNew = c.in === ep;
       people.set(c.id, {
-        id: c.id, data: c, name, cn, mark, group, order, title, status, dead, isNew,
+        id: c.id, data: c, name, cn, mark, group, order, title, status, dead, isNew, fates,
         who: at(c.who)[1],
         statusText: fate ? fate[2] : "",
-        statusChanged: isNow(c.fate),
+        statusChanged: fates.some(f => f[0] === ep),
         hasNewRole: !isNew && !dead && isNow(c.ranks),
         justMoved: !isNew && isNow(c.places),
         place: place ? place[1] : null,
@@ -2092,16 +2137,16 @@ const storyAt = (() => {
     const once = make => { let made; return () => (made = made || make()); };
 
     return Object.freeze({
-      ep, minor, at, upTo, known, cast, met, shown, peopleAt, placesIn,
+      ep, minor, deaths, at, upTo, known, cast, met, shown, peopleAt, placesIn,
       person: id => people.get(id),
       rankTrees: once(rankTrees),
       familyTrees: once(familyTrees),
     });
   }
 
-  return (ep, minor) => {
-    const key = `${ep}/${minor}`;
-    if (!cache.has(key)) cache.set(key, build(ep, minor));
+  return ({ ep, minor, deaths }) => {
+    const key = `${ep}/${minor}/${deaths}`;
+    if (!cache.has(key)) cache.set(key, build(ep, minor, deaths));
     return cache.get(key);
   };
 })();
@@ -2113,6 +2158,7 @@ const storyAt = (() => {
    {
      ep         1..40                      last episode finished
      minor      true | false               include minor characters
+     deaths     true | false               show who dies during the show
      tab        "ranks" | "families" | "places"
      selection  { kind: "all" }            what the picker is set to
                 { kind: "tree", id }         one rank group or family (not on Places)
@@ -2156,7 +2202,7 @@ const Model = (() => {
 
   /* Apply the rules above */
   function settle(s) {
-    const story = storyAt(s.ep, s.minor), offer = choices(story, s.tab);
+    const story = storyAt(s), offer = choices(story, s.tab);
     let { selection, place, sheet } = s;
     if (selection.kind === "tree" && !offer.trees.some(t => t.id === selection.id)) selection = EVERYTHING;
     if (selection.kind === "person" && !offer.people.includes(selection.id)) selection = EVERYTHING;
@@ -2172,6 +2218,7 @@ const Model = (() => {
     switch (event.type) {
       case "episode":    return settle({ ...s, ep: clampEpisode(event.ep) });
       case "minor":      return settle({ ...s, minor: event.on });
+      case "deaths":     return settle({ ...s, deaths: event.on });
       /* A chosen tree belongs to its tab. A chosen person carries over. */
       case "tab":        return settle({ ...s, tab: event.tab, selection: s.selection.kind === "tree" ? EVERYTHING : s.selection });
       case "select":     return settle({ ...s, selection: event.selection });
@@ -2190,6 +2237,7 @@ const Model = (() => {
     return settle({
       ep: clampEpisode(Number(saved.ep)),
       minor: saved.minor === "1",
+      deaths: saved.deaths === "1",
       tab: TABS.includes(saved.tab) ? saved.tab : "ranks",
       selection: EVERYTHING,
       place: (kind === "place" || kind === "region") && id ? { kind, id } : HOME,
@@ -2198,7 +2246,7 @@ const Model = (() => {
   }
 
   /* What is worth remembering between visits */
-  const toSave = s => ({ ep: String(s.ep), minor: s.minor ? "1" : "0", tab: s.tab, place: `${s.place.kind}:${s.place.id}` });
+  const toSave = s => ({ ep: String(s.ep), minor: s.minor ? "1" : "0", deaths: s.deaths ? "1" : "0", tab: s.tab, place: `${s.place.kind}:${s.place.id}` });
 
   const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
 
@@ -2269,27 +2317,241 @@ const PORTRAITS = {
 
   window.flower = (kind, cls = "") => `<svg class="flower ${cls}" aria-hidden="true"><use href="#f-${kind}"/></svg>`;
 
-  /* Plum branch in the masthead */
-  const bloom = (x, y, s, a = 0) => `<use href="#f-plum" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" transform="translate(${x} ${y}) rotate(${a})"/>`;
-  const bud = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e8809d"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.4}" fill="#f9c7d4"/>`;
-  document.getElementById("branch").innerHTML = `
-    <g fill="none" stroke="#061f1a" stroke-linecap="round" stroke-linejoin="round">
-      <path stroke-width="15" d="M660 40C612 52 588 78 548 84"/>
-      <path stroke-width="10" d="M548 84C506 90 486 72 446 88C414 101 398 126 362 128"/>
-      <path stroke-width="6" d="M362 128C326 130 304 112 270 122C246 129 232 146 206 146"/>
-      <path stroke-width="3" d="M206 146C182 146 166 134 142 138"/>
-      <path stroke-width="6" d="M510 86C494 118 500 142 476 168C462 184 440 186 430 204"/>
-      <path stroke-width="3" d="M430 204C424 216 408 220 398 232"/>
-      <path stroke-width="5" d="M446 88C434 62 408 58 398 34"/>
-      <path stroke-width="3" d="M398 34C394 22 382 16 376 6"/>
-      <path stroke-width="3.5" d="M320 118C312 92 290 88 284 66"/>
-      <path stroke-width="3" d="M270 122C258 150 262 164 246 182"/>
-      <path stroke-width="3.5" d="M476 168C492 186 512 188 522 206"/>
-    </g>
-    ${bloom(548, 74, 62, 12)}${bloom(500, 130, 46, 40)}${bloom(446, 82, 54, 70)}${bloom(404, 50, 40, 20)}
-    ${bloom(362, 132, 50, 5)}${bloom(286, 72, 38, 33)}${bloom(268, 128, 42, 58)}${bloom(434, 200, 44, 15)}
-    ${bloom(592, 44, 44, 48)}${bloom(206, 148, 30, 22)}${bloom(520, 204, 34, 64)}
-    ${bud(376, 8, 6)}${bud(398, 232, 6)}${bud(246, 184, 5.5)}${bud(142, 138, 5)}${bud(318, 106, 5)}${bud(172, 140, 4)}${bud(466, 178, 5)}`;
+  /* The outline of one plum petal, for the petals that fall */
+  window.flower.petal = petal(42, 44);
+})();
+</script>
+<script>
+/* ============================================================
+   SCENERY: the plum branch, the petals it drops, and the snow.
+   Decoration only. It knows nothing about the story or the page's state.
+
+   Everything here is a formula of the time since the page was first seen.
+   A snowflake or a petal is a number, and that number and the clock give its
+   place, so nothing is carried from one frame to the next.
+   ============================================================ */
+(function () {
+  "use strict";
+  const svg = document.getElementById("branch"), canvas = document.getElementById("weather"), pen = canvas.getContext("2d");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const above = window.matchMedia("(max-width: 999px)");       // the branch hangs over the title, not beside it
+
+  const TAU = Math.PI * 2;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+  const wrap = (v, size) => ((v % size) + size) % size;
+  /* A fixed "random" number from 0 to 1 for thing i. Each use has its own salt. */
+  const chance = (i, salt) => wrap(Math.sin(i * 127.1 + salt * 311.7) * 43758.5453, 1);
+
+  /* ---------- The branch ----------
+     Limbs are curves through points in a 900 x 390 box. "from" is the limb it
+     grows out of and how far along; that spot is its first point.
+     wide: thickness at the base and at the tip. hangs: drawn shorter when the
+     branch is above the title, to stay clear of it. */
+  const LIMBS = [
+    { through: [[925, 20], [858, 50], [786, 98], [704, 108], [628, 84], [546, 92], [470, 134], [388, 158], [300, 136], [222, 140], [150, 176]], wide: [34, 3] },
+    { from: [0, 0.27], through: [[668, 158], [662, 214], [612, 254], [588, 306], [548, 338]], wide: [15, 2.4], hangs: true },
+    { from: [0, 0.13], through: [[806, 150], [826, 206], [800, 256], [812, 312], [790, 352]], wide: [15, 2.4], hangs: true },
+    { from: [0, 0.46], through: [[520, 58], [474, 48], [446, 14]], wide: [9, 2.2] },
+    { from: [0, 0.6], through: [[424, 196], [434, 240], [402, 276], [398, 318]], wide: [9, 2.2], hangs: true },
+    { from: [0, 0.76], through: [[270, 100], [232, 84], [214, 48]], wide: [7, 2] },
+    { from: [0, 0.8], through: [[262, 178], [264, 218], [236, 246]], wide: [6, 2], hangs: true },
+    { from: [1, 0.36], through: [[700, 236], [716, 274], [704, 312]], wide: [6, 2], hangs: true },
+    { from: [2, 0.45], through: [[852, 268], [868, 300]], wide: [6, 2], hangs: true },
+    { from: [0, 0.35], through: [[650, 50], [612, 30], [600, 6]], wide: [8, 2.2] },
+  ];
+
+  /* Blossoms and buds: [limb, how far along, size, turn, sideways] */
+  const BLOSSOMS = [
+    [0, 0.08, 62, 20, 14], [0, 0.2, 76, 48, -10], [0, 0.31, 56, 5, 12], [0, 0.42, 68, 30, -8], [0, 0.53, 58, 64, 12], [0, 0.64, 70, 12, -6], [0, 0.74, 48, 40, 10], [0, 0.85, 56, 22, -6], [0, 0.95, 40, 55, 6],
+    [1, 0.22, 52, 33, 10], [1, 0.48, 66, 8, -6], [1, 0.72, 50, 50, 8], [1, 0.93, 40, 26, -4],
+    [2, 0.24, 48, 15, -10], [2, 0.5, 64, 42, 6], [2, 0.75, 46, 66, -8], [2, 0.96, 38, 10, 2],
+    [3, 0.5, 48, 18, 6], [3, 0.92, 34, 44, 0], [4, 0.35, 44, 28, -8], [4, 0.72, 52, 60, 4],
+    [5, 0.5, 42, 12, -4], [6, 0.62, 44, 38, 4], [7, 0.55, 46, 24, 4], [8, 0.7, 42, 52, 2], [9, 0.55, 46, 36, -6],
+  ];
+  const BUDS = [[0, 0.36, 7, 0, -20], [0, 0.58, 7, 0, -16], [0, 0.69, 6, 0, 18], [0, 0.8, 6, 0, -14], [0, 1, 7, 0, 0], [1, 0.35, 6, 0, -14], [1, 0.6, 6, 0, 14], [1, 1, 6, 0, 0],
+    [2, 0.36, 6, 0, 13], [2, 0.63, 6, 0, 13], [3, 1, 5, 0, -2], [4, 0.53, 5, 0, 10], [4, 1, 6, 0, 0], [5, 1, 6, 0, 0], [6, 1, 6, 0, 0], [7, 1, 6, 0, 0], [8, 1, 5, 0, 0], [9, 0.95, 5, 0, 0]];
+  /* Snow lying along the top of a limb: [limb, start, end, depth] */
+  const DRIFTS = [[0, 0.03, 0.12, 6], [0, 0.23, 0.36, 7], [0, 0.44, 0.52, 5], [0, 0.55, 0.61, 4], [0, 0.66, 0.8, 5], [0, 0.87, 0.93, 3], [1, 0.52, 0.66, 3], [3, 0.25, 0.7, 3], [5, 0.3, 0.75, 2.5]];
+
+  /* A smooth curve through the points, as evenly described spots along it */
+  function curve(points) {
+    const at = i => points[clamp(i, 0, points.length - 1)], spots = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], last = i === points.length - 2;
+      for (let k = 0; k < (last ? 11 : 10); k++) {
+        const t = k / 10;
+        spots.push([0, 1].map(n => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t * t * t)));
+      }
+    }
+    let run = 0;
+    const far = spots.map((p, i) => (run += i ? Math.hypot(p[0] - spots[i - 1][0], p[1] - spots[i - 1][1]) : 0));
+    return spots.map(([x, y], i) => {
+      const p = spots[Math.max(0, i - 1)], q = spots[Math.min(spots.length - 1, i + 1)], len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      return { x, y, nx: (q[1] - p[1]) / len, ny: -(q[0] - p[0]) / len, at: far[i] / run };
+    });
+  }
+  const spotOn = (limb, at) => limb.spots.find(p => p.at >= at) || limb.spots[limb.spots.length - 1];
+
+  /* When each limb starts and how long it takes, in seconds. A limb slows as it
+     grows: reach() is how much of it is out, and passes() is when it gets to a point. */
+  const reach = (limb, t) => 1 - (1 - clamp((t - limb.starts) / limb.lasts)) ** 2;
+  const passes = (limb, at) => limb.starts + limb.lasts * (1 - Math.sqrt(1 - at));
+
+  /* Work out the whole tree: where everything is and when it appears */
+  const SETTLING = 6;
+  function plant() {
+    const limbs = [];
+    for (const { from, through, wide, hangs } of LIMBS) {
+      const parent = from && limbs[from[0]], root = parent && spotOn(parent, from[1]), drop = hangs && above.matches ? 0.4 : 1;
+      const spots = curve(root ? [[root.x, root.y], ...through.map(([x, y]) => [x, mix(root.y, y, drop)])] : through);
+      limbs.push({ spots, wide, starts: parent ? passes(parent, from[1]) : 0.25, lasts: parent ? 1.5 : 2.6 });
+    }
+    const place = ([on, at, size, turn, aside], i) => {
+      const p = spotOn(limbs[on], at), up = p.ny <= 0 ? 1 : -1;
+      return { x: p.x + p.nx * up * aside, y: p.y + p.ny * up * aside, size, turn, opens: passes(limbs[on], at) + 0.25 + chance(i, 1) * 0.5 };
+    };
+    const blossoms = BLOSSOMS.map(place), grown = Math.max(...blossoms.map(b => b.opens)) + 1;
+    return { limbs, blossoms, buds: BUDS.map(place), grown, settled: grown + SETTLING };
+  }
+
+  /* The outline of a limb with this much of it out: thin at the growing tip, and thickening behind it */
+  const r1 = n => Math.round(n * 10) / 10;
+  function outline({ spots, wide }, out) {
+    if (out <= 0.01) return "";
+    const shown = spots.filter(p => p.at <= out), body = mix(0.45, 1, out);
+    const half = p => 0.5 * mix(wide[1], wide[0] * body, (1 - p.at / out) ** 0.8) * (1 + 0.1 * Math.sin(p.at * 47));
+    const side = (p, s) => `${r1(p.x + p.nx * half(p) * s)} ${r1(p.y + p.ny * half(p) * s)}`;
+    return `M${shown.map(p => side(p, 1)).join("L")}L${[...shown].reverse().map(p => side(p, -1)).join("L")}Z`;
+  }
+  function drift(limbs, [on, a, b, deep]) {
+    const { spots, wide } = limbs[on], lying = spots.filter(p => p.at >= a && p.at <= b);
+    const edge = (p, lift) => { const up = p.ny <= 0 ? 1 : -1, h = 0.5 * mix(wide[1], wide[0], (1 - p.at) ** 0.8) - 1.5 + lift; return `${r1(p.x + p.nx * up * h)} ${r1(p.y + p.ny * up * h)}`; };
+    return `<path d="M${lying.map(p => edge(p, deep * Math.sin(Math.PI * (p.at - a) / (b - a)) ** 0.6)).join("L")}L${[...lying].reverse().map(p => edge(p, 0)).join("L")}Z"/>`;
+  }
+
+  /* The parts of the drawing, back to front. paintBranch() gives them their shape. */
+  const group = (n, cls, inside) => Array.from({ length: n }, () => `<g class="${cls}">${inside}</g>`).join("");
+  svg.innerHTML = `<defs><linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a31"/><stop offset=".5" stop-color="#2b201b"/><stop offset="1" stop-color="#17110f"/></linearGradient></defs>
+    <g fill="url(#bark)">${LIMBS.map(() => `<path class="limb"/>`).join("")}</g><g class="drifts" fill="#f4faf8"></g>
+    ${group(BUDS.length, "bud", `<circle r="1" fill="#e8809d"/><circle cx="-.3" cy="-.3" r=".4" fill="#f9c7d4"/>`)}
+    ${group(BLOSSOMS.length, "blossom", `<use href="#f-plum" x="-50" y="-50" width="100" height="100"/>`)}`;
+  const parts = cls => [...svg.querySelectorAll("." + cls)];
+  const drawn = { limbs: parts("limb").reverse(), drifts: parts("drifts")[0], buds: parts("bud"), blossoms: parts("blossom") };   // the main limb goes on top
+
+  /* Opens a little past full size, then settles */
+  const spring = t => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+  function paintBranch(tree, t) {
+    const pose = (el, p, turn, size) => el.setAttribute("transform", `translate(${r1(p.x)} ${r1(p.y)}) rotate(${r1(turn)}) scale(${size.toFixed(3)})`);
+    tree.limbs.forEach((limb, i) => drawn.limbs[i].setAttribute("d", outline(limb, reach(limb, t))));
+    tree.blossoms.forEach((b, i) => {
+      const open = clamp((t - b.opens) / 0.9);
+      pose(drawn.blossoms[i], b, b.turn - 70 * (1 - open) ** 2, open && spring(open) * b.size / 100);
+    });
+    tree.buds.forEach((b, i) => pose(drawn.buds[i], b, 0, clamp((t - b.opens) / 0.5) * b.size));
+    const lying = clamp((t - tree.grown) / SETTLING);
+    drawn.drifts.innerHTML = lying ? DRIFTS.map(d => drift(tree.limbs, d)).join("") : "";
+    drawn.drifts.setAttribute("opacity", lying.toFixed(3));
+  }
+
+  /* ---------- What the weather needs to know about the page ----------
+     Measured when something changes size, never while drawing. */
+  function measure() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2), box = svg.getBoundingClientRect(), w = canvas.clientWidth, h = canvas.clientHeight;
+    const pixels = [Math.round(w * ratio), Math.round(h * ratio)];
+    if (canvas.width !== pixels[0] || canvas.height !== pixels[1]) [canvas.width, canvas.height] = pixels;   // setting a size wipes the canvas
+    return { ratio, w, h, bottom: document.body.offsetHeight, branch: { x: box.left, y: box.top + window.scrollY, scale: box.width / 900 } };
+  }
+
+  const picture = (size, draw) => { const c = document.createElement("canvas"); c.width = c.height = size; draw(c.getContext("2d")); return c; };
+  const FLAKE = picture(32, p => {
+    const soft = p.createRadialGradient(16, 16, 0, 16, 16, 16);
+    soft.addColorStop(0, "#fff"); soft.addColorStop(0.45, "rgb(255 255 255 / .9)"); soft.addColorStop(1, "rgb(255 255 255 / 0)");
+    p.fillStyle = soft; p.fillRect(0, 0, 32, 32);
+  });
+  const PETALS = [["#f0a0b7", "#fbd5de"], ["#f6b7c8", "#ffe9ee"], ["#e888a5", "#f7bfce"]].map(([base, tip]) => picture(64, p => {
+    p.translate(32, 60); p.scale(1.27, 1.27);
+    const shade = p.createLinearGradient(0, 0, 0, -42);
+    shade.addColorStop(0, base); shade.addColorStop(1, tip);
+    p.fillStyle = shade; p.fill(new Path2D(window.flower.petal));
+  }));
+
+  /* How far the breeze has carried things by time t: slow swells, never a jump */
+  const breeze = t => 26 * Math.sin(t * 0.21) + 15 * Math.sin(t * 0.47 + 1.3) + 6 * Math.sin(t * 1.1 + 4);
+
+  /* ---------- Snow: light, slow, and further away than it is near ---------- */
+  function paintSnow(view, t) {
+    const count = clamp(Math.round(view.w * view.h / 11000), 34, 150), pad = 20;
+    for (let i = 0; i < count; i++) {
+      const near = chance(i, 11) ** 2, size = mix(1.5, 5.4, near) * mix(0.85, 1.15, chance(i, 12));
+      const x = chance(i, 13) * 4000 + breeze(t) * mix(0.35, 1.3, near) - t * mix(2, 7, near) + mix(5, 14, near) * Math.sin(t * mix(0.4, 0.9, chance(i, 14)) + i);
+      const y = chance(i, 15) * 4000 + t * mix(15, 46, near) - window.scrollY * mix(0.12, 0.6, near);
+      pen.globalAlpha = mix(0.3, 0.85, near) * clamp(t / 2);
+      pen.drawImage(FLAKE, wrap(x, view.w + 2 * pad) - pad - size, wrap(y, view.h + 2 * pad) - pad - size, 2 * size, 2 * size);
+    }
+  }
+
+  /* ---------- Petals: each one leaves a blossom, then drifts down and away ----------
+     They keep to the page, not the window, so scrolling follows them down.
+     The first few go in a flurry, then it is one every half second or so. */
+  const FLURRY = 14, EVERY = 0.48;
+  const leaves = k => (k < FLURRY ? k * 0.16 : FLURRY * 0.16 + (k - FLURRY + chance(k, 21)) * EVERY);
+  const SLOWEST = 30;
+
+  function paintPetals(view, { blossoms, grown }, now) {
+    const t = now - grown + 0.4;
+    const newest = Math.floor((t - leaves(FLURRY)) / EVERY) + FLURRY + 1;
+    const longest = (view.bottom - view.branch.y) / SLOWEST;
+    for (let k = Math.max(0, newest - Math.ceil(longest / EVERY)); k <= newest; k++) {
+      const age = t - leaves(k);
+      if (age <= 0) continue;
+      const b = blossoms[Math.floor(chance(k, 22) * blossoms.length)], { x, y, scale } = view.branch;
+      const near = chance(k, 23), spread = clamp(view.w / 1100, 0.4, 1.3);
+      const falling = age - 1.4 * (1 - Math.exp(-age / 1.4));                       // lets go gently, then falls steadily
+      const top = y + b.y * scale + falling * mix(SLOWEST + 4, 62, near) + 7 * Math.sin(age * 1.7 + k);
+      const down = top - window.scrollY;
+      if (down < -30 || down > view.h + 30 || top > view.bottom) continue;
+      const outward = mix(-68, 16, chance(k, 24)) * spread * falling;                // the branch comes from the right, so mostly left
+      const left = x + b.x * scale + outward + (breeze(now) - breeze(now - age)) * mix(0.5, 1.1, near) + mix(10, 26, chance(k, 25)) * Math.sin(age * mix(0.8, 1.5, chance(k, 26)));
+      const turn = chance(k, 27) * TAU + age * mix(-0.9, 0.9, chance(k, 28)) + 0.5 * Math.sin(age * 1.3 + k);
+      const tilt = Math.cos(age * mix(0.9, 2.1, chance(k, 29)) + k), size = mix(0.26, 0.48, near) * clamp(view.w / 1000, 0.74, 1) * view.ratio;
+      const c = Math.cos(turn) * size, s = Math.sin(turn) * size, lean = Math.sign(tilt || 1) * Math.max(0.16, Math.abs(tilt));
+      pen.globalAlpha = clamp(age / 0.5) * mix(0.72, 1, near);
+      pen.setTransform(c * lean, s * lean, -s, c, left * view.ratio, down * view.ratio);
+      pen.drawImage(PETALS[k % PETALS.length], -32, -32);
+    }
+  }
+
+  function paintWeather(view, tree, t) {
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    if (still.matches) return;
+    pen.setTransform(view.ratio, 0, 0, view.ratio, 0, 0);
+    pen.imageSmoothingQuality = "high";
+    paintSnow(view, t);
+    paintPetals(view, tree, t);
+    pen.globalAlpha = 1;
+  }
+
+  /* ---------- Start ----------
+     The clock starts with the first frame, so in a tab opened behind others the
+     branch waits to be seen. With motion turned down it is simply there.
+     The only things that ever change are these two, and only with the window. */
+  let tree = plant(), view = measure();
+  above.addEventListener("change", () => { tree = plant(); });
+  new ResizeObserver(() => { view = measure(); }).observe(document.body);
+  window.addEventListener("resize", () => { view = measure(); });
+
+  window.requestAnimationFrame(first => {
+    /* finished: the tree that needs no more drawing, once it has settled */
+    (function frame(now, finished) {
+      const t = (now - first) / 1000, seen = still.matches ? tree.settled : t;
+      if (finished !== tree) paintBranch(tree, seen);
+      paintWeather(view, tree, t);
+      const done = seen >= tree.settled ? tree : null;
+      window.requestAnimationFrame(next => frame(next, done));
+    })(first, null);
+  });
 })();
 </script>
 <script>
@@ -2461,7 +2723,7 @@ const PORTRAITS = {
 
   function treeHtml(state, story, family, tree, G) {
     const t = layout(tree, G), pad = 6;
-    const minX = t.min - pad, minY = Math.min(...t.nodes.map(n => n.y)) - pad;
+    const minX = t.min - pad, minY = Math.min(0, ...t.nodes.map(n => n.y)) - pad;
     let maxY = Math.max(...t.nodes.map(n => n.y + G.H)) + pad;
 
     /* Side links, drawn as a bracket under two cards */
@@ -2494,7 +2756,7 @@ const PORTRAITS = {
   function familiesHtml(state, story, families) {
     const G = phone.matches ? NARROW : WIDE, person = state.selection.kind === "person" ? state.selection.id : null;
     return `<p class="view-note">Solid lines are family by blood or marriage. Dashed lines skip a generation or aren't by blood.
-        A white chrysanthemum marks someone who has died.</p>
+        A white chrysanthemum marks someone who ${story.deaths ? "has died" : "died before the story began"}.</p>
       <div class="families">${families.map(f => `<section class="family">
         <header>${flower(f.flower)}<div><h2>${esc(f.name)} ${zh(f.cn)}</h2><p>${esc(f.flowerName[0])} ${zh(f.flowerName[1])}</p></div></header>
         <div class="trees">${f.roots.filter(r => !person || r.members.has(person)).map(r => treeHtml(state, story, f, r.tree, G)).join("")}</div>
@@ -2638,7 +2900,7 @@ const PORTRAITS = {
 
   /* ---------- Character sheet ---------- */
   function sheetHtml(story, id) {
-    const p = story.person(id), c = p.data, alias = story.upTo(c.alias), fates = story.upTo(c.fate);
+    const p = story.person(id), c = p.data, alias = story.upTo(c.alias);
     const lines = (list, text) => list.map(e => `<li><span class="ep">Ep ${e[0]}</span><span>${text(e)}</span></li>`).join("");
     const latestFirst = (list, text) => lines(story.upTo(list).reverse(), text);
     const places = when(c.places, latestFirst(c.places, e => `${esc(PLACES[e[1]].name)} ${zh(PLACES[e[1]].cn)}`));
@@ -2662,7 +2924,7 @@ const PORTRAITS = {
         <h3>Rank or role</h3><ul class="history">${latestFirst(c.ranks, e => `${esc(e[3])} ${zh(e[4])}`)}</ul>
         ${when(places, `<h3>Location</h3><ul class="history">${places}</ul>`)}
         <h3>The story so far</h3><ul class="history plain">${lines(story.upTo(c.notes), e => rich(story, e[1]))}</ul>
-        ${fates.length > 1 ? `<h3>Fate</h3><ul class="history">${latestFirst(c.fate, e => rich(story, e[2]))}</ul>` : ""}
+        ${when(p.fates.length > 1, `<h3>Fate</h3><ul class="history">${lines([...p.fates].reverse(), e => rich(story, e[2]))}</ul>`)}
         ${photoCredit(id)}
       </div></div>`;
   }
@@ -2678,7 +2940,7 @@ const PORTRAITS = {
 
   /* ---------- Painting: redraw only the parts whose inputs changed ---------- */
   const store = {
-    read() { try { return Object.fromEntries(["ep", "minor", "tab", "place"].map(k => [k, localStorage.getItem("poj-" + k)])); } catch { return {}; } },
+    read() { try { return Object.fromEntries(["ep", "minor", "deaths", "tab", "place"].map(k => [k, localStorage.getItem("poj-" + k)])); } catch { return {}; } },
     write(values) { try { for (const [k, v] of Object.entries(values)) localStorage.setItem("poj-" + k, v); } catch { /* storage unavailable */ } },
   };
 
@@ -2720,12 +2982,13 @@ const PORTRAITS = {
 
   function paint(before, state) {
     const changed = (...keys) => !before || keys.some(k => !Model.same(before[k], state[k]));
-    const story = storyAt(state.ep, state.minor);
+    const story = storyAt(state);
     if (changed("ep")) paintEpisode(state);
     if (changed("minor")) $("minor").checked = state.minor;
+    if (changed("deaths")) $("deaths").checked = state.deaths;
     if (changed("tab")) paintTabs(state);
-    if (changed("ep", "minor")) $("changes").innerHTML = changesHtml(story);
-    if (changed("ep", "minor", "tab", "selection", "place")) paintView(state, story);
+    if (changed("ep", "minor", "deaths")) $("changes").innerHTML = changesHtml(story);
+    if (changed("ep", "minor", "deaths", "tab", "selection", "place")) paintView(state, story);
     if (changed("sheet")) paintSheet(state, story);
   }
 
@@ -2750,7 +3013,7 @@ const PORTRAITS = {
     const again = document.querySelector(`.map-side [data-place="${value}"]`);
     if (again) again.focus({ preventScroll: true });
     const { id: at, kind: what } = state.place;
-    $("announce").textContent = what === "region" ? regionTitle(at) : `${PLACES[at].name}, ${count(storyAt(state.ep, state.minor).peopleAt(at).length)}`;
+    $("announce").textContent = what === "region" ? regionTitle(at) : `${PLACES[at].name}, ${count(storyAt(state).peopleAt(at).length)}`;
     if (oneColumn.matches) $("place-side").scrollIntoView({ block: "nearest" });
   }
 
@@ -2766,6 +3029,7 @@ const PORTRAITS = {
   $("prev").addEventListener("click", () => dispatch({ type: "episode", ep: state.ep - 1 }));
   $("next").addEventListener("click", () => dispatch({ type: "episode", ep: state.ep + 1 }));
   $("minor").addEventListener("change", e => dispatch({ type: "minor", on: e.target.checked }));
+  $("deaths").addEventListener("change", e => dispatch({ type: "deaths", on: e.target.checked }));
   $("focus").addEventListener("change", e => dispatch({ type: "select", selection: fromValue(e.target.value) }));
   $("focus-clear").addEventListener("click", () => { dispatch({ type: "select", selection: Model.EVERYTHING }); $("focus").focus(); });
 
@@ -2795,7 +3059,7 @@ const PORTRAITS = {
   /* Esc closes the dialog by itself; this keeps the state in step */
   $("sheet").addEventListener("close", () => dispatch({ type: "closeSheet" }));
   /* Family cards have a phone size, so redraw when crossing that width */
-  phone.addEventListener("change", () => { if (state.tab === "families") paintView(state, storyAt(state.ep, state.minor)); });
+  phone.addEventListener("change", () => { if (state.tab === "families") paintView(state, storyAt(state)); });
 
   paint(null, state);
 })();
