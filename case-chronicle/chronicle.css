@@ -2110,6 +2110,69 @@ body::after {
   background-repeat: no-repeat;
 }
 
+/* XVII. Trump v. Barbara. A case about babies in the hour they are born,
+   so the volume is bound in the flannel a hospital wraps one in: off
+   white, pink and blue bands down the edges, and lettered in the blue. */
+.cover-barbara {
+  --bind: #ece4d6;
+  --letter-rgb: 38 58 92;
+}
+
+.cover-barbara .sp {
+  --stamp: rgb(var(--letter-rgb));
+  background-image: var(--round),
+    url("/case-chronicle/covers/barbara-blanket.svg?v=20261224a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.cover-barbara .sp-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
+
+.cover-barbara .sp-vol { color: rgb(var(--letter-rgb) / 0.82); }
+
+/* XVIII. United States v. Abrego Garcia. Agents closed a file and sixteen
+   days later opened it again, and why is the whole case. The volume is
+   that file: red accordion board, its string wound at the head and come
+   undone on the way down. */
+.cover-abrego { --bind: #7b3a28; }
+
+.cover-abrego .sp {
+  --stamp: rgba(252, 236, 216, 0.95);
+  --stamp-dim: rgba(252, 236, 216, 0.72);
+  background-image: var(--round),
+    url("/case-chronicle/covers/abrego-file.svg?v=20261224b");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* XIX. Musk v. Altman. The jury decided one thing, that he was too late:
+   a box for every month from the start of OpenAI to the lawsuit, and a
+   red thread where the deadline fell. */
+.cover-musk { --bind: #1d2740; }
+
+.cover-musk .sp {
+  --stamp: rgba(236, 241, 248, 0.95);
+  --stamp-dim: rgba(236, 241, 248, 0.7);
+  background-image: var(--round),
+    url("/case-chronicle/covers/musk-calendar.svg?v=20261224b");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* XX. State v. Robinson. The mountains over Orem, where it happened, and
+   Provo, where it will be tried, at dusk. Nothing of the day itself is on
+   it. */
+.cover-robinson { --bind: #4b3f63; }
+
+.cover-robinson .sp {
+  --stamp: rgba(252, 238, 226, 0.95);
+  --stamp-dim: rgba(252, 238, 226, 0.74);
+  background-image: var(--round),
+    url("/case-chronicle/covers/robinson-ridges.svg?v=20261224b");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
 /* ── the plate, once there is room beside the shelf ──
 
    The plate takes the rest of the row: on the wall, its first line a
@@ -2397,6 +2460,22 @@ body::after {
 
 @media (1024px <= width < 1100px) {
   .shelf-tiers > .shelf-rail { --bk-scale: 0.84; }
+}
+
+/* The second shelf's ten are all written, and written volumes are thicker:
+   1043px between them at full size, against 911 on the shelf above. So
+   that shelf is a size smaller at every width, or the tenth hangs off the
+   end of its board. */
+@media (width >= 1024px) {
+  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.92; }
+}
+
+@media (1024px <= width < 1180px) {
+  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.84; }
+}
+
+@media (1024px <= width < 1100px) {
+  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.77; }
 }
 
 @media (prefers-reduced-motion: reduce) {
