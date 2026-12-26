@@ -17,7 +17,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261225a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261226a">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,9 +116,53 @@
             <div class="wrap">
                 <h2 class="kicker" id="cases-h">The cases</h2>
 
-                <!-- The shelf. Ten volumes in two tiers of five: end to end on one
-                     board where there is room, one over the other where there
-                     is not.
+                <!-- The stacks: one volume face out on a stand, and to the right
+                     of it the shelves. Where there is no room for the two side
+                     by side the stand goes over the shelves. chronicle.css,
+                     under "the stacks", has where. -->
+                <div class="stacks">
+
+                <!-- The Best Seller: the case with the most visits over the
+                     last four weeks, shown face out in a cover of its own.
+
+                     Which case it is comes from the server. A timer there runs
+                     case-chronicle/server/best_seller.py, which counts the web
+                     server's own log and writes the case's folder name into the
+                     file data-from names. chronicle.js reads that file and, if
+                     it names another case, takes the name, the link and the
+                     cover from that case's volume on the shelves below.
+
+                     The case written here is only the one shown when there is no
+                     such file, and it is said three times over: the cover
+                     class, the link and the name. To pick a case by hand,
+                     write the file (server/DEPLOYMENT.md). Every written
+                     volume has a front, covers/front-<case>.svg, from
+                     ~/fen-chronicle-shelf/fronts.py. -->
+                <aside class="best" aria-labelledby="best-h" data-from="/case-chronicle/best-seller.json">
+                    <h3 class="best-sign" id="best-h">Best Seller</h3>
+                    <a class="best-book cover-doe" href="/case-chronicle/doe-v-bonnell/">
+                        <span class="fc">
+                            <span class="fc-name">Doe <em>v.</em> Bonnell</span>
+                            <span class="fc-imprint" aria-hidden="true">Case Chronicle</span>
+                        </span>
+                    </a>
+                    <p class="best-why">The case readers are opening the most.</p>
+                </aside>
+
+                <div class="stacks-shelves">
+
+                <!-- The shelves. Two of ten volumes, in one alphabetical run by
+                     the case's name: it starts at the head of the first shelf
+                     and ends at the foot of the second. A leading "The" does
+                     not count, so The Gambia v. Myanmar is under G. The number
+                     on a spine is its place in that run, so a new volume goes
+                     in where its name falls and every number after it moves up
+                     one. ~/chronic-builder does all of that for a case it
+                     builds.
+
+                     A shelf is ten volumes in two tiers of five: end to end on
+                     one board where there is room, one over the other where
+                     there is not.
 
                      Each volume carries its own plate, and every plate lands in
                      the one box: over the shelf where it is one board, between
@@ -166,22 +210,39 @@
                         <!-- The first five: the upper board, where there are two. -->
                         <div class="shelf-tier">
 
-                            <a class="bk cover-doe" href="/case-chronicle/doe-v-bonnell/" aria-describedby="bk-doe-t bk-doe-s"
-                                style="--bk-w: 92px; --bk-h: 346px; --wear: 0.25; --wear-x: -53px; --wear-y: -182px; --rub-1: 0px; --rub-2: 0px; --rub-3: 5.4px; --rub-4: 3.4px;">
+                            <a class="bk cover-clancy" href="/case-chronicle/commonwealth-v-clancy/" aria-describedby="bk-clancy-t bk-clancy-s"
+                                style="--bk-w: 90px; --bk-h: 354px; --wear: 0.50; --wear-x: -101px; --wear-y: -260px; --rub-1: 0px; --rub-2: 5.9px; --rub-3: 4.1px; --rub-4: 5.3px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">S.D. Fla. &middot; No. 1:25-cv-20757-JB</span>
-                                    <span class="bk-plate-n">Doe <em>v.</em> Bonnell</span>
-                                    <span class="bk-plate-t" id="bk-doe-t">A civil suit over an intimate video, recorded with
-                                        consent and later shared. A third party put it online years afterward; in
-                                        court, almost all of it turns on one date.</span>
-                                    <span class="bk-plate-s" id="bk-doe-s"><span class="pip pip-open"></span>Filed Feb 18, 2025
-                                        &middot; Undecided</span>
+                                    <span class="bk-plate-court">Mass. Super. Ct., Plymouth Cty. &middot; No.
+                                        2383CR00199</span>
+                                    <span class="bk-plate-n">Commonwealth <em>v.</em> Clancy</span>
+                                    <span class="bk-plate-t" id="bk-clancy-t">A prosecution in which the defense disputed almost
+                                        none of the facts and contested only criminal responsibility. A mistrial
+                                        decides nothing, and nothing was decided.</span>
+                                    <span class="bk-plate-s" id="bk-clancy-s"><span class="pip pip-open"></span>Tried Jul 20, 2026
+                                        &middot; Mistrial</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Doe <em>v.</em>&nbsp;Bonnell</span>
+                                    <span class="sp-name">Commonwealth <em>v.</em>&nbsp;Clancy</span>
                                     <span class="sp-vol" aria-hidden="true">I</span>
+                                </span>
+                            </a>
+
+                            <a class="bk cover-read" href="/case-chronicle/commonwealth-v-read/" aria-describedby="bk-read-t bk-read-s"
+                                style="--bk-w: 108px; --bk-h: 328px; --wear: 0.62; --wear-x: -32px; --wear-y: -187px; --rub-1: 0px; --rub-2: 7px; --rub-3: 6.3px; --rub-4: 0px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">Mass. Super. Ct., Norfolk Cty.</span>
+                                    <span class="bk-plate-n">Commonwealth <em>v.</em> Read</span>
+                                    <span class="bk-plate-t" id="bk-read-t">Tried twice over the death of her boyfriend, a Boston police officer. The first jury could not agree. The second acquitted her of murder and convicted her only of drunk driving.</span>
+                                    <span class="bk-plate-s" id="bk-read-s"><span class="pip pip-closed"></span>Arrested Feb 1, 2022 &middot; Acquitted of murder</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">Commonwealth <em>v.</em>&nbsp;Read</span>
+                                    <span class="sp-vol" aria-hidden="true">II</span>
                                 </span>
                             </a>
 
@@ -200,27 +261,114 @@
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
                                     <span class="sp-name">Depp <em>v.</em>&nbsp;Heard</span>
-                                    <span class="sp-vol" aria-hidden="true">II</span>
+                                    <span class="sp-vol" aria-hidden="true">III</span>
                                 </span>
                             </a>
 
-                            <a class="bk cover-clancy" href="/case-chronicle/commonwealth-v-clancy/" aria-describedby="bk-clancy-t bk-clancy-s"
-                                style="--bk-w: 90px; --bk-h: 354px; --wear: 0.50; --wear-x: -101px; --wear-y: -260px; --rub-1: 0px; --rub-2: 5.9px; --rub-3: 4.1px; --rub-4: 5.3px;">
+                            <a class="bk cover-doe" href="/case-chronicle/doe-v-bonnell/" aria-describedby="bk-doe-t bk-doe-s"
+                                style="--bk-w: 92px; --bk-h: 346px; --wear: 0.25; --wear-x: -53px; --wear-y: -182px; --rub-1: 0px; --rub-2: 0px; --rub-3: 5.4px; --rub-4: 3.4px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Mass. Super. Ct., Plymouth Cty. &middot; No.
-                                        2383CR00199</span>
-                                    <span class="bk-plate-n">Commonwealth <em>v.</em> Clancy</span>
-                                    <span class="bk-plate-t" id="bk-clancy-t">A prosecution in which the defense disputed almost
-                                        none of the facts and contested only criminal responsibility. A mistrial
-                                        decides nothing, and nothing was decided.</span>
-                                    <span class="bk-plate-s" id="bk-clancy-s"><span class="pip pip-open"></span>Tried Jul 20, 2026
-                                        &middot; Mistrial</span>
+                                    <span class="bk-plate-court">S.D. Fla. &middot; No. 1:25-cv-20757-JB</span>
+                                    <span class="bk-plate-n">Doe <em>v.</em> Bonnell</span>
+                                    <span class="bk-plate-t" id="bk-doe-t">A civil suit over an intimate video, recorded with
+                                        consent and later shared. A third party put it online years afterward; in
+                                        court, almost all of it turns on one date.</span>
+                                    <span class="bk-plate-s" id="bk-doe-s"><span class="pip pip-open"></span>Filed Feb 18, 2025
+                                        &middot; Undecided</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Commonwealth <em>v.</em>&nbsp;Clancy</span>
-                                    <span class="sp-vol" aria-hidden="true">III</span>
+                                    <span class="sp-name">Doe <em>v.</em>&nbsp;Bonnell</span>
+                                    <span class="sp-vol" aria-hidden="true">IV</span>
+                                </span>
+                            </a>
+
+                            <a class="bk cover-gambia" href="/case-chronicle/gambia-v-myanmar/" aria-describedby="bk-gambia-t bk-gambia-s"
+                                style="--bk-w: 103px; --bk-h: 318px; --wear: 1.00; --wear-x: -22px; --wear-y: -178px; --rub-1: 9.5px; --rub-2: 12.6px; --rub-3: 12.3px; --rub-4: 3.6px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">Int&rsquo;l Ct. of Justice &middot; General List No. 178</span>
+                                    <span class="bk-plate-n">The Gambia <em>v.</em> Myanmar</span>
+                                    <span class="bk-plate-t" id="bk-gambia-t">The Gambia accused Myanmar of genocide against
+                                        the Rohingya. The court agreed, nine votes to six: the first time it has found a
+                                        state committed genocide.</span>
+                                    <span class="bk-plate-s" id="bk-gambia-s"><span class="pip pip-open"></span>Filed Nov 11, 2019
+                                        &middot; Reparation to come</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">The Gambia <em>v.</em>&nbsp;Myanmar</span>
+                                    <span class="sp-vol" aria-hidden="true">V</span>
+                                </span>
+                            </a>
+
+                        </div>
+
+                        <!-- The second five: the lower board, where there are two. -->
+                        <div class="shelf-tier">
+
+                            <a class="bk cover-graham" href="/case-chronicle/graham-v-umg/" aria-describedby="bk-graham-t bk-graham-s"
+                                style="--bk-w: 101px; --bk-h: 337px; --wear: 0.25; --wear-x: -75px; --wear-y: -530px; --rub-1: 0px; --rub-2: 4.3px; --rub-3: 0px; --rub-4: 3.4px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:25-cv-00399-JAV &middot; and 2d Cir.</span>
+                                    <span class="bk-plate-n">Graham <em>v.</em> UMG</span>
+                                    <span class="bk-plate-t" id="bk-graham-t">Drake, under his legal name, sued his own record company for defamation over Kendrick Lamar&rsquo;s &ldquo;Not Like Us.&rdquo; The judge ruled the lyrics were opinion, not fact. The appeal was argued December 4, 2026.</span>
+                                    <span class="bk-plate-s" id="bk-graham-s"><span class="pip pip-open"></span>Filed Jan 15, 2025 &middot; Awaiting appeal ruling</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">Graham <em>v.</em>&nbsp;UMG</span>
+                                    <span class="sp-vol" aria-hidden="true">VI</span>
+                                </span>
+                            </a>
+
+                            <a class="bk cover-lafferty" href="/case-chronicle/lafferty-v-jones/" aria-describedby="bk-jones-t bk-jones-s"
+                                style="--bk-w: 107px; --bk-h: 359px; --wear: 1.00; --wear-x: -15px; --wear-y: -89px; --rub-1: 11.6px; --rub-2: 7.5px; --rub-3: 13.6px; --rub-4: 6.7px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">Conn. Super. Ct., Waterbury</span>
+                                    <span class="bk-plate-n">Lafferty <em>v.</em> Jones</span>
+                                    <span class="bk-plate-t" id="bk-jones-t">Alex Jones was held liable to the Sandy Hook families with no trial on it, as a penalty for withholding records. Only the damages were tried, and none of the billion-dollar award has been paid.</span>
+                                    <span class="bk-plate-s" id="bk-jones-s"><span class="pip pip-closed"></span>Filed May 23, 2018 &middot; Judgment final</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">Lafferty <em>v.</em>&nbsp;Jones</span>
+                                    <span class="sp-vol" aria-hidden="true">VII</span>
+                                </span>
+                            </a>
+
+                            <a class="bk cover-lively" href="/case-chronicle/lively-v-wayfarer/" aria-describedby="bk-lively-t bk-lively-s"
+                                style="--bk-w: 108px; --bk-h: 371px; --wear: 0.37; --wear-x: -79px; --wear-y: -382px; --rub-1: 0px; --rub-2: 0px; --rub-3: 3.3px; --rub-4: 0px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:24-cv-10049-LJL</span>
+                                    <span class="bk-plate-n">Lively <em>v.</em> Wayfarer</span>
+                                    <span class="bk-plate-t" id="bk-lively-t">Blake Lively and Justin Baldoni sued each other over the making of &ldquo;It Ends With Us.&rdquo; His suit was dismissed, most of hers was too, and the rest settled two weeks before trial.</span>
+                                    <span class="bk-plate-s" id="bk-lively-s"><span class="pip pip-closed"></span>Filed Dec 31, 2024 &middot; Settled</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">Lively <em>v.</em>&nbsp;Wayfarer</span>
+                                    <span class="sp-vol" aria-hidden="true">VIII</span>
+                                </span>
+                            </a>
+
+                            <a class="bk cover-musk" href="/case-chronicle/musk-v-altman/" aria-describedby="bk-musk-t bk-musk-s"
+                                style="--bk-w: 99px; --bk-h: 340px; --wear: 0.37; --wear-x: -21px; --wear-y: -177px; --rub-1: 0px; --rub-2: 6.7px; --rub-3: 3px; --rub-4: 5.9px;">
+                                <span class="bk-plate" aria-hidden="true">
+                                    <span class="bk-plate-court">N.D. Cal. &middot; No. 4:24-cv-04722-YGR</span>
+                                    <span class="bk-plate-n">Musk <em>v.</em> Altman</span>
+                                    <span class="bk-plate-t" id="bk-musk-t">Elon Musk accused OpenAI and Sam Altman of abandoning the nonprofit he helped start. After three weeks of trial, a jury found in under two hours that he had sued too late.</span>
+                                    <span class="bk-plate-s" id="bk-musk-s"><span class="pip pip-open"></span>Filed Aug 5, 2024 &middot; Other claims in mediation</span>
+                                    <span class="bk-plate-go">Open the case &rarr;</span>
+                                </span>
+                                <span class="sp">
+                                    <span class="sp-head" aria-hidden="true"></span>
+                                    <span class="sp-name">Musk <em>v.</em>&nbsp;Altman</span>
+                                    <span class="sp-vol" aria-hidden="true">IX</span>
                                 </span>
                             </a>
 
@@ -240,38 +388,29 @@
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
                                     <span class="sp-name">People <em>v.</em>&nbsp;Mangione</span>
-                                    <span class="sp-vol" aria-hidden="true">IV</span>
-                                </span>
-                            </a>
-
-                            <!-- Bound before it is written. The case page behind it is
-                                 still under construction and says so, and the volume
-                                 keeps the thinnest spine until shelf.py measures the
-                                 written pages. -->
-                            <a class="bk cover-chauvin" href="/case-chronicle/state-v-chauvin/" aria-describedby="bk-chauvin-t bk-chauvin-s"
-                                style="--bk-w: 76px; --bk-h: 318px; --wear: 0.87; --wear-x: -87px; --wear-y: -84px; --rub-1: 8.4px; --rub-2: 8.6px; --rub-3: 3.8px; --rub-4: 8.1px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Hennepin Cty. Dist. Ct., Minn. &middot; and D.
-                                        Minn.</span>
-                                    <span class="bk-plate-n">State <em>v.</em> Chauvin</span>
-                                    <span class="bk-plate-t" id="bk-chauvin-t">Prosecuted twice over the same nine minutes, once by a
-                                        state and once by the federal government, and convicted both times.</span>
-                                    <span class="bk-plate-s" id="bk-chauvin-s"><span class="pip pip-closed"></span>Charged May 29, 2020
-                                        &middot; Convicted</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">State <em>v.</em>&nbsp;Chauvin</span>
-                                    <span class="sp-vol" aria-hidden="true">V</span>
+                                    <span class="sp-vol" aria-hidden="true">X</span>
                                 </span>
                             </a>
 
                         </div>
 
-                        <!-- The second five: the lower board, where there are two. All
-                             five are written and bound like the volumes before them;
-                             VIII and IX were bound on Dec 17, 2026. -->
+                    </div>
+                </div>
+
+                <!-- The second shelf, under the first, and the rest of the
+                     alphabet. It is the same as the first in every way, with a
+                     resting line of its own, so a plate from here lands over (or
+                     between) these boards and not the first shelf's. -->
+                <div class="shelf shelf-tiers">
+
+                    <div class="shelf-plate">
+                        <p class="plate-rest">The cases run from A to Z, and the rest of the alphabet is down
+                            here.</p>
+                    </div>
+
+                    <div class="shelf-rail">
+
+                        <!-- Eleven to fifteen. -->
                         <div class="shelf-tier">
 
                             <a class="bk cover-duterte" href="/case-chronicle/prosecutor-v-duterte/" aria-describedby="bk-duterte-t bk-duterte-s"
@@ -289,7 +428,7 @@
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
                                     <span class="sp-name">Prosecutor <em>v.</em>&nbsp;Duterte</span>
-                                    <span class="sp-vol" aria-hidden="true">VI</span>
+                                    <span class="sp-vol" aria-hidden="true">XI</span>
                                 </span>
                             </a>
 
@@ -308,122 +447,29 @@
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
                                     <span class="sp-name">South Africa <em>v.</em>&nbsp;Israel</span>
-                                    <span class="sp-vol" aria-hidden="true">VII</span>
+                                    <span class="sp-vol" aria-hidden="true">XII</span>
                                 </span>
                             </a>
 
-                            <!-- Bound Dec 17, 2026: the case page and its four views are
-                                 written. Width from shelf.py. -->
-                            <a class="bk cover-combs" href="/case-chronicle/united-states-v-combs/" aria-describedby="bk-combs-t bk-combs-s"
-                                style="--bk-w: 99px; --bk-h: 362px; --wear: 0.37; --wear-x: -54px; --wear-y: -147px; --rub-1: 0px; --rub-2: 0px; --rub-3: 3.2px; --rub-4: 0px;">
+                            <a class="bk cover-chauvin" href="/case-chronicle/state-v-chauvin/" aria-describedby="bk-chauvin-t bk-chauvin-s"
+                                style="--bk-w: 76px; --bk-h: 318px; --wear: 0.87; --wear-x: -87px; --wear-y: -84px; --rub-1: 8.4px; --rub-2: 8.6px; --rub-3: 3.8px; --rub-4: 8.1px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:24-cr-00542-AS</span>
-                                    <span class="bk-plate-n">United States <em>v.</em> Combs</span>
-                                    <span class="bk-plate-t" id="bk-combs-t">A jury cleared him of racketeering and sex trafficking
-                                        and convicted him on two lesser counts of transporting people for
-                                        prostitution. He was sentenced to fifty months and has appealed.</span>
-                                    <span class="bk-plate-s" id="bk-combs-s"><span class="pip pip-open"></span>Indicted Sept 12, 2024
-                                        &middot; On appeal</span>
+                                    <span class="bk-plate-court">Hennepin Cty. Dist. Ct., Minn. &middot; and D.
+                                        Minn.</span>
+                                    <span class="bk-plate-n">State <em>v.</em> Chauvin</span>
+                                    <span class="bk-plate-t" id="bk-chauvin-t">Prosecuted twice over the same nine minutes, once by a
+                                        state and once by the federal government, and convicted both times.</span>
+                                    <span class="bk-plate-s" id="bk-chauvin-s"><span class="pip pip-closed"></span>Charged May 29, 2020
+                                        &middot; Convicted</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">United States <em>v.</em>&nbsp;Combs</span>
-                                    <span class="sp-vol" aria-hidden="true">VIII</span>
+                                    <span class="sp-name">State <em>v.</em>&nbsp;Chauvin</span>
+                                    <span class="sp-vol" aria-hidden="true">XIII</span>
                                 </span>
                             </a>
 
-                            <!-- Bound Dec 17, 2026: the case page and its four views are
-                                 written. Width from shelf.py. -->
-                            <a class="bk cover-google" href="/case-chronicle/united-states-v-google/" aria-describedby="bk-google-t bk-google-s"
-                                style="--bk-w: 100px; --bk-h: 340px; --wear: 0.87; --wear-x: -176px; --wear-y: -566px; --rub-1: 6.7px; --rub-2: 7.5px; --rub-3: 12.4px; --rub-4: 10.5px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">D.D.C. &middot; No. 1:20-cv-03010-APM &middot; and E.D. Va.</span>
-                                    <span class="bk-plate-n">United States <em>v.</em> Google</span>
-                                    <span class="bk-plate-t" id="bk-google-t">The government sued Google twice, over search and over
-                                        advertising technology, and each judge found an illegal monopoly. Neither
-                                        ordered the company broken up. The search case is on appeal.</span>
-                                    <span class="bk-plate-s" id="bk-google-s"><span class="pip pip-open"></span>Filed Oct 20, 2020
-                                        &middot; On appeal</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">United States <em>v.</em>&nbsp;Google</span>
-                                    <span class="sp-vol" aria-hidden="true">IX</span>
-                                </span>
-                            </a>
-
-                            <!-- Bound before it was written, and written on Oct 23,
-                                 2026. The volume keeps the thinnest spine until the
-                                 width shelf.py measures for it is settled: at 105px
-                                 it puts the lower tier over the two-board limit. -->
-                            <a class="bk cover-tiktok" href="/case-chronicle/tiktok-v-garland/" aria-describedby="bk-tiktok-t bk-tiktok-s"
-                                style="--bk-w: 76px; --bk-h: 322px; --wear: 0.37; --wear-x: -177px; --wear-y: -495px; --rub-1: 0px; --rub-2: 5.2px; --rub-3: 6.4px; --rub-4: 0px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">U.S. Supreme Ct. &middot; No. 24-656 &middot; and D.C. Cir.</span>
-                                    <span class="bk-plate-n">TikTok <em>v.</em> Garland</span>
-                                    <span class="bk-plate-t" id="bk-tiktok-t">Congress told TikTok&rsquo;s parent company to sell the
-                                        app or see it shut out of the United States. The Supreme Court heard the
-                                        challenge and upheld the law within a week, two days before the deadline.</span>
-                                    <span class="bk-plate-s" id="bk-tiktok-s"><span class="pip pip-closed"></span>Filed May 7, 2024
-                                        &middot; Law upheld</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">TikTok <em>v.</em>&nbsp;Garland</span>
-                                    <span class="sp-vol" aria-hidden="true">X</span>
-                                </span>
-                            </a>
-
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- The second shelf, under the first: ten cases added Dec 15,
-                     2026. XI to XVI are written and bound; the other four are in
-                     plain boards and none is a link. When one is, it
-                     becomes an a.bk with a cover of its own, where it stands,
-                     the way those did. It is the same shelf as the first in every way,
-                     with a resting line of its own, so a plate from here lands
-                     over (or between) these boards and not the first shelf's.
-                     data-case names the folder each will have. -->
-                <div class="shelf shelf-tiers">
-
-                    <div class="shelf-plate">
-                        <p class="plate-rest">More cases, and all ten of them are written now.</p>
-                    </div>
-
-                    <div class="shelf-rail">
-
-                        <div class="shelf-tier">
-
-                            <!-- Bound Dec 18, 2026: the case page and its four views are
-                                 written. Width from shelf.py. -->
-                            <a class="bk cover-gambia" href="/case-chronicle/gambia-v-myanmar/" aria-describedby="bk-gambia-t bk-gambia-s"
-                                style="--bk-w: 103px; --bk-h: 318px; --wear: 1.00; --wear-x: -22px; --wear-y: -178px; --rub-1: 9.5px; --rub-2: 12.6px; --rub-3: 12.3px; --rub-4: 3.6px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Int&rsquo;l Ct. of Justice &middot; General List No. 178</span>
-                                    <span class="bk-plate-n">The Gambia <em>v.</em> Myanmar</span>
-                                    <span class="bk-plate-t" id="bk-gambia-t">The Gambia accused Myanmar of genocide against
-                                        the Rohingya. The court agreed, nine votes to six: the first time it has found a
-                                        state committed genocide.</span>
-                                    <span class="bk-plate-s" id="bk-gambia-s"><span class="pip pip-open"></span>Filed Nov 11, 2019
-                                        &middot; Reparation to come</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">The Gambia <em>v.</em>&nbsp;Myanmar</span>
-                                    <span class="sp-vol" aria-hidden="true">XI</span>
-                                </span>
-                            </a>
-
-                            <!-- Bound Dec 22, 2026: the case page and three of its four
-                                 views are written (the Courtroom View is not yet). Width from
-                                 shelf.py, wear from wear.py. -->
                             <a class="bk cover-murdaugh" href="/case-chronicle/state-v-murdaugh/" aria-describedby="bk-murdaugh-t bk-murdaugh-s"
                                 style="--bk-w: 106px; --bk-h: 367px; --wear: 0.62; --wear-x: -124px; --wear-y: -491px; --rub-1: 7.1px; --rub-2: 6.5px; --rub-3: 3.3px; --rub-4: 9.4px;">
                                 <span class="bk-plate" aria-hidden="true">
@@ -440,74 +486,46 @@
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
                                     <span class="sp-name">State <em>v.</em>&nbsp;Murdaugh</span>
-                                    <span class="sp-vol" aria-hidden="true">XII</span>
-                                </span>
-                            </a>
-
-                            <a class="bk cover-read" href="/case-chronicle/commonwealth-v-read/" aria-describedby="bk-read-t bk-read-s"
-                                style="--bk-w: 108px; --bk-h: 328px; --wear: 0.62; --wear-x: -32px; --wear-y: -187px; --rub-1: 0px; --rub-2: 7px; --rub-3: 6.3px; --rub-4: 0px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Mass. Super. Ct., Norfolk Cty.</span>
-                                    <span class="bk-plate-n">Commonwealth <em>v.</em> Read</span>
-                                    <span class="bk-plate-t" id="bk-read-t">Tried twice over the death of her boyfriend, a Boston police officer. The first jury could not agree. The second acquitted her of murder and convicted her only of drunk driving.</span>
-                                    <span class="bk-plate-s" id="bk-read-s"><span class="pip pip-closed"></span>Arrested Feb 1, 2022 &middot; Acquitted of murder</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Commonwealth <em>v.</em>&nbsp;Read</span>
-                                    <span class="sp-vol" aria-hidden="true">XIII</span>
-                                </span>
-                            </a>
-
-                            <a class="bk cover-graham" href="/case-chronicle/graham-v-umg/" aria-describedby="bk-graham-t bk-graham-s"
-                                style="--bk-w: 101px; --bk-h: 337px; --wear: 0.25; --wear-x: -75px; --wear-y: -530px; --rub-1: 0px; --rub-2: 4.3px; --rub-3: 0px; --rub-4: 3.4px;">
-                                <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:25-cv-00399-JAV &middot; and 2d Cir.</span>
-                                    <span class="bk-plate-n">Graham <em>v.</em> UMG</span>
-                                    <span class="bk-plate-t" id="bk-graham-t">Drake, under his legal name, sued his own record company for defamation over Kendrick Lamar&rsquo;s &ldquo;Not Like Us.&rdquo; The judge ruled the lyrics were opinion, not fact. The appeal was argued December 4, 2026.</span>
-                                    <span class="bk-plate-s" id="bk-graham-s"><span class="pip pip-open"></span>Filed Jan 15, 2025 &middot; Awaiting appeal ruling</span>
-                                    <span class="bk-plate-go">Open the case &rarr;</span>
-                                </span>
-                                <span class="sp">
-                                    <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Graham <em>v.</em>&nbsp;UMG</span>
                                     <span class="sp-vol" aria-hidden="true">XIV</span>
                                 </span>
                             </a>
 
-                            <a class="bk cover-lafferty" href="/case-chronicle/lafferty-v-jones/" aria-describedby="bk-jones-t bk-jones-s"
-                                style="--bk-w: 107px; --bk-h: 359px; --wear: 1.00; --wear-x: -15px; --wear-y: -89px; --rub-1: 11.6px; --rub-2: 7.5px; --rub-3: 13.6px; --rub-4: 6.7px;">
+                            <a class="bk cover-robinson" href="/case-chronicle/state-v-robinson/" aria-describedby="bk-robinson-t bk-robinson-s"
+                                style="--bk-w: 99px; --bk-h: 349px; --wear: 0.25; --wear-x: -137px; --wear-y: -480px; --rub-1: 0px; --rub-2: 0px; --rub-3: 0px; --rub-4: 5.3px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Conn. Super. Ct., Waterbury</span>
-                                    <span class="bk-plate-n">Lafferty <em>v.</em> Jones</span>
-                                    <span class="bk-plate-t" id="bk-jones-t">Alex Jones was held liable to the Sandy Hook families with no trial on it, as a penalty for withholding records. Only the damages were tried, and none of the billion-dollar award has been paid.</span>
-                                    <span class="bk-plate-s" id="bk-jones-s"><span class="pip pip-closed"></span>Filed May 23, 2018 &middot; Judgment final</span>
+                                    <span class="bk-plate-court">Utah 4th Dist. Ct., Provo</span>
+                                    <span class="bk-plate-n">State <em>v.</em> Robinson</span>
+                                    <span class="bk-plate-t" id="bk-robinson-t">Charged with aggravated murder in the shooting of Charlie Kirk, and prosecutors are seeking the death penalty. He has pleaded not guilty, and the trial is set to begin on June 21, 2028.</span>
+                                    <span class="bk-plate-s" id="bk-robinson-s"><span class="pip pip-open"></span>Charged Sep 16, 2025 &middot; Awaiting trial</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Lafferty <em>v.</em>&nbsp;Jones</span>
+                                    <span class="sp-name">State <em>v.</em>&nbsp;Robinson</span>
                                     <span class="sp-vol" aria-hidden="true">XV</span>
                                 </span>
                             </a>
 
                         </div>
 
+                        <!-- Sixteen to twenty. -->
                         <div class="shelf-tier">
 
-                            <a class="bk cover-lively" href="/case-chronicle/lively-v-wayfarer/" aria-describedby="bk-lively-t bk-lively-s"
-                                style="--bk-w: 108px; --bk-h: 371px; --wear: 0.37; --wear-x: -79px; --wear-y: -382px; --rub-1: 0px; --rub-2: 0px; --rub-3: 3.3px; --rub-4: 0px;">
+                            <a class="bk cover-tiktok" href="/case-chronicle/tiktok-v-garland/" aria-describedby="bk-tiktok-t bk-tiktok-s"
+                                style="--bk-w: 76px; --bk-h: 322px; --wear: 0.37; --wear-x: -177px; --wear-y: -495px; --rub-1: 0px; --rub-2: 5.2px; --rub-3: 6.4px; --rub-4: 0px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:24-cv-10049-LJL</span>
-                                    <span class="bk-plate-n">Lively <em>v.</em> Wayfarer</span>
-                                    <span class="bk-plate-t" id="bk-lively-t">Blake Lively and Justin Baldoni sued each other over the making of &ldquo;It Ends With Us.&rdquo; His suit was dismissed, most of hers was too, and the rest settled two weeks before trial.</span>
-                                    <span class="bk-plate-s" id="bk-lively-s"><span class="pip pip-closed"></span>Filed Dec 31, 2024 &middot; Settled</span>
+                                    <span class="bk-plate-court">U.S. Supreme Ct. &middot; No. 24-656 &middot; and D.C. Cir.</span>
+                                    <span class="bk-plate-n">TikTok <em>v.</em> Garland</span>
+                                    <span class="bk-plate-t" id="bk-tiktok-t">Congress told TikTok&rsquo;s parent company to sell the
+                                        app or see it shut out of the United States. The Supreme Court heard the
+                                        challenge and upheld the law within a week, two days before the deadline.</span>
+                                    <span class="bk-plate-s" id="bk-tiktok-s"><span class="pip pip-closed"></span>Filed May 7, 2024
+                                        &middot; Law upheld</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Lively <em>v.</em>&nbsp;Wayfarer</span>
+                                    <span class="sp-name">TikTok <em>v.</em>&nbsp;Garland</span>
                                     <span class="sp-vol" aria-hidden="true">XVI</span>
                                 </span>
                             </a>
@@ -544,34 +562,40 @@
                                 </span>
                             </a>
 
-                            <a class="bk cover-musk" href="/case-chronicle/musk-v-altman/" aria-describedby="bk-musk-t bk-musk-s"
-                                style="--bk-w: 99px; --bk-h: 340px; --wear: 0.37; --wear-x: -21px; --wear-y: -177px; --rub-1: 0px; --rub-2: 6.7px; --rub-3: 3px; --rub-4: 5.9px;">
+                            <a class="bk cover-combs" href="/case-chronicle/united-states-v-combs/" aria-describedby="bk-combs-t bk-combs-s"
+                                style="--bk-w: 99px; --bk-h: 362px; --wear: 0.37; --wear-x: -54px; --wear-y: -147px; --rub-1: 0px; --rub-2: 0px; --rub-3: 3.2px; --rub-4: 0px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">N.D. Cal. &middot; No. 4:24-cv-04722-YGR</span>
-                                    <span class="bk-plate-n">Musk <em>v.</em> Altman</span>
-                                    <span class="bk-plate-t" id="bk-musk-t">Elon Musk accused OpenAI and Sam Altman of abandoning the nonprofit he helped start. After three weeks of trial, a jury found in under two hours that he had sued too late.</span>
-                                    <span class="bk-plate-s" id="bk-musk-s"><span class="pip pip-open"></span>Filed Aug 5, 2024 &middot; Other claims in mediation</span>
+                                    <span class="bk-plate-court">S.D.N.Y. &middot; No. 1:24-cr-00542-AS</span>
+                                    <span class="bk-plate-n">United States <em>v.</em> Combs</span>
+                                    <span class="bk-plate-t" id="bk-combs-t">A jury cleared him of racketeering and sex trafficking
+                                        and convicted him on two lesser counts of transporting people for
+                                        prostitution. He was sentenced to fifty months and has appealed.</span>
+                                    <span class="bk-plate-s" id="bk-combs-s"><span class="pip pip-open"></span>Indicted Sept 12, 2024
+                                        &middot; On appeal</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">Musk <em>v.</em>&nbsp;Altman</span>
+                                    <span class="sp-name">United States <em>v.</em>&nbsp;Combs</span>
                                     <span class="sp-vol" aria-hidden="true">XIX</span>
                                 </span>
                             </a>
 
-                            <a class="bk cover-robinson" href="/case-chronicle/state-v-robinson/" aria-describedby="bk-robinson-t bk-robinson-s"
-                                style="--bk-w: 99px; --bk-h: 349px; --wear: 0.25; --wear-x: -137px; --wear-y: -480px; --rub-1: 0px; --rub-2: 0px; --rub-3: 0px; --rub-4: 5.3px;">
+                            <a class="bk cover-google" href="/case-chronicle/united-states-v-google/" aria-describedby="bk-google-t bk-google-s"
+                                style="--bk-w: 100px; --bk-h: 340px; --wear: 0.87; --wear-x: -176px; --wear-y: -566px; --rub-1: 6.7px; --rub-2: 7.5px; --rub-3: 12.4px; --rub-4: 10.5px;">
                                 <span class="bk-plate" aria-hidden="true">
-                                    <span class="bk-plate-court">Utah 4th Dist. Ct., Provo</span>
-                                    <span class="bk-plate-n">State <em>v.</em> Robinson</span>
-                                    <span class="bk-plate-t" id="bk-robinson-t">Charged with aggravated murder in the shooting of Charlie Kirk, and prosecutors are seeking the death penalty. He has pleaded not guilty, and the trial is set to begin on June 21, 2028.</span>
-                                    <span class="bk-plate-s" id="bk-robinson-s"><span class="pip pip-open"></span>Charged Sep 16, 2025 &middot; Awaiting trial</span>
+                                    <span class="bk-plate-court">D.D.C. &middot; No. 1:20-cv-03010-APM &middot; and E.D. Va.</span>
+                                    <span class="bk-plate-n">United States <em>v.</em> Google</span>
+                                    <span class="bk-plate-t" id="bk-google-t">The government sued Google twice, over search and over
+                                        advertising technology, and each judge found an illegal monopoly. Neither
+                                        ordered the company broken up. The search case is on appeal.</span>
+                                    <span class="bk-plate-s" id="bk-google-s"><span class="pip pip-open"></span>Filed Oct 20, 2020
+                                        &middot; On appeal</span>
                                     <span class="bk-plate-go">Open the case &rarr;</span>
                                 </span>
                                 <span class="sp">
                                     <span class="sp-head" aria-hidden="true"></span>
-                                    <span class="sp-name">State <em>v.</em>&nbsp;Robinson</span>
+                                    <span class="sp-name">United States <em>v.</em>&nbsp;Google</span>
                                     <span class="sp-vol" aria-hidden="true">XX</span>
                                 </span>
                             </a>
@@ -579,6 +603,9 @@
                         </div>
 
                     </div>
+                </div>
+
+                </div>
                 </div>
             </div>
         </section>
@@ -671,7 +698,7 @@
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261226a" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 

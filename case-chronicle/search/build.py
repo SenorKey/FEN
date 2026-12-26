@@ -255,8 +255,8 @@ def shelf_order():
     """Cases in the order the hub's shelf stands them."""
     hub = (CHRONICLE / 'index.html').read_text(encoding='utf-8')
     seen = []
-    for slug in re.findall(r'href="/case-chronicle/([a-z0-9-]+)/"', hub):
-        if slug not in seen and slug != 'restricted-section':
+    for slug in re.findall(r'<a class="bk[^"]*" href="/case-chronicle/([a-z0-9-]+)/"', hub):
+        if slug not in seen:
             seen.append(slug)
     for d in sorted(CHRONICLE.iterdir()):
         if (d / 'index.html').exists() and d.name not in seen and d.name != 'restricted-section':

@@ -1778,31 +1778,43 @@ body::after {
   background: var(--orn, none) center / contain no-repeat;
 }
 
-/* I. Doe v. Bonnell. A civil suit over a video: blue cloth, film
-   running down both edges in pink, a camera lens at the head. */
-.cover-doe { --bind: #2f4468; }
-
-.cover-doe .sp {
-  --stamp: rgba(251, 228, 235, 0.9);
-  --stamp-dim: rgba(251, 228, 235, 0.62);
-  --orn: url("/case-chronicle/covers/doe-lens.svg?v=20261223a");
-  --orn-w: 40px;
-  background-image: var(--round),
-    url("/case-chronicle/covers/doe-film.svg?v=20261221a"),
-    url("/case-chronicle/covers/doe-film.svg?v=20261221a");
-  background-size: 100% 100%,
-    calc(12px * var(--u)) calc(16px * var(--u)),
-    calc(12px * var(--u)) calc(16px * var(--u));
-  background-position: 0 0,
-    left calc(5px * var(--u)) top 0,
-    right calc(5px * var(--u)) top 0;
-  background-repeat: no-repeat, no-repeat round, no-repeat round;
+/* Doe v. Bonnell. An intimate video, sent on once and years later put
+   online for everyone: a censor's mosaic, one pink square at the head
+   and more going down until they cover the foot, where the number is
+   lettered in ink. The video itself is never shown, here or anywhere. */
+.cover-doe {
+  --bind: #2a3f6a;
+  --front: url("/case-chronicle/covers/front-doe.svg?v=20261226a");
+  --front-ink: #fff0f5;
+  --front-size: 19.5;
+  --front-top: 24;
 }
 
-/* II. Depp v. Heard. Each said the other cost them a part: a pirate
+.cover-doe .sp {
+  --stamp: rgba(255, 240, 245, 0.97);
+  background-image: var(--round),
+    url("/case-chronicle/covers/doe-mosaic.svg?v=20261226a");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.cover-doe .sp-name {
+  text-shadow: 0 1px 0 rgba(14, 22, 44, 0.75),
+               0 0 calc(5px * var(--u)) rgba(14, 22, 44, 0.55);
+}
+
+.cover-doe .sp-vol { color: rgba(28, 34, 58, 0.9); }
+
+/* Depp v. Heard. Each said the other cost them a part: a pirate
    captain's, and a part in a film set under the sea. So: ship's
    planking, and kelp rising from the foot. */
-.cover-depp { --bind: #6b4529; }
+.cover-depp {
+  --bind: #6b4529;
+  --front: url("/case-chronicle/covers/front-depp.svg?v=20261226a");
+  --front-ink: #f6e6c4;
+  --front-size: 21;
+  --front-top: 20;
+}
 
 .cover-depp .sp {
   --stamp: rgba(246, 230, 196, 0.9);
@@ -1822,10 +1834,16 @@ body::after {
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
-/* III. Commonwealth v. Clancy. The defense contested only her state of
+/* Commonwealth v. Clancy. The defense contested only her state of
    mind, so the cover is the test a psychologist might show: an ink
    blot, black on dark cloth, whatever the reader makes of it. */
-.cover-clancy { --bind: #2c2431; }
+.cover-clancy {
+  --bind: #2c2431;
+  --front: url("/case-chronicle/covers/front-clancy.svg?v=20261226a");
+  --front-ink: #efe9dc;
+  --front-size: 12.2;
+  --front-top: 35;
+}
 
 .cover-clancy .sp {
   background-image: var(--round),
@@ -1834,9 +1852,15 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* IV. People v. Mangione. A killing over health insurance: hospital
+/* People v. Mangione. A killing over health insurance: hospital
    green, a scatter of medical crosses, and one of them in the sights. */
-.cover-mangione { --bind: #2a5653; }
+.cover-mangione {
+  --bind: #2a5653;
+  --front: url("/case-chronicle/covers/front-mangione.svg?v=20261226a");
+  --front-ink: #efe9dc;
+  --front-size: 17;
+  --front-top: 46;
+}
 
 .cover-mangione .sp {
   --orn: url("/case-chronicle/covers/mangione-reticle.svg?v=20261223a");
@@ -1848,9 +1872,15 @@ body::after {
   background-repeat: no-repeat, repeat;
 }
 
-/* V. State v. Chauvin. A police officer, tried twice: uniform navy, a
+/* State v. Chauvin. A police officer, tried twice: uniform navy, a
    shield, and the two stripes of a uniform trouser down the edges. */
-.cover-chauvin { --bind: #1e2b48; }
+.cover-chauvin {
+  --bind: #1e2b48;
+  --front: url("/case-chronicle/covers/front-chauvin.svg?v=20261226a");
+  --front-ink: #e2e7ef;
+  --front-size: 19;
+  --front-top: 47;
+}
 
 .cover-chauvin .sp {
   --stamp: rgba(226, 231, 239, 0.88);
@@ -1871,13 +1901,17 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* VI. Prosecutor v. Duterte. The Philippine flag, hung down the spine
+/* Prosecutor v. Duterte. The Philippine flag, hung down the spine
    the way the flag law (R.A. 8491, sec. 10) hangs it in time of war:
    sun and stars at the head, red on the viewer's left. In peace the
    blue is there. The war here is the one he declared on drugs. */
 .cover-duterte {
   --bind: #263d79;
   --flag-red-rgb: 155 42 46;
+  --front: url("/case-chronicle/covers/front-duterte.svg?v=20261226a");
+  --front-ink: #f4ecda;
+  --front-size: 15;
+  --front-top: 60;
 }
 
 .cover-duterte .sp {
@@ -1891,11 +1925,17 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* VII. South Africa v. Israel. Israel's flag at the head, Palestine's
+/* South Africa v. Israel. Israel's flag at the head, Palestine's
    at the foot, both torn; olive drab between them, which is also the
    colour of an olive branch. The number stands on the white of the
    Palestinian flag. */
-.cover-gaza { --bind: #4b4a32; }
+.cover-gaza {
+  --bind: #4b4a32;
+  --front: url("/case-chronicle/covers/front-gaza.svg?v=20261226a");
+  --front-ink: #efe9dc;
+  --front-size: 14.4;
+  --front-top: 36;
+}
 
 .cover-gaza .sp {
   background-image: var(--round),
@@ -1908,12 +1948,16 @@ body::after {
 
 .cover-gaza .sp-vol { color: rgba(29, 27, 25, 0.8); }
 
-/* VIII. United States v. Combs. Black cloth, gold lettering, and oil
+/* United States v. Combs. Black cloth, gold lettering, and oil
    run down from the head: the agents who searched his homes counted
    more than a thousand bottles of it. */
 .cover-combs {
   --bind: #1a1512;
   --foil-rgb: 211 180 108;
+  --front: url("/case-chronicle/covers/front-combs.svg?v=20261226a");
+  --front-ink: #d3b46c;
+  --front-size: 13.4;
+  --front-top: 54;
 }
 
 .cover-combs .sp {
@@ -1931,7 +1975,7 @@ body::after {
                0 -1px 0 rgba(255, 238, 196, 0.18);
 }
 
-/* IX. United States v. Google. A monopoly case, so the edge of a
+/* United States v. Google. A monopoly case, so the edge of a
    property-trading board: pale board green, a run of squares, each
    with its colour bar, and the bars in the order of the company's own
    letters: blue, red, yellow, blue, green, red. The only pale cloth
@@ -1939,6 +1983,13 @@ body::after {
 .cover-google {
   --bind: #d5e4cf;
   --letter-rgb: 30 33 28;
+  --front: url("/case-chronicle/covers/front-google.svg?v=20261226a");
+  --front-ink: #1e211c;
+  --front-size: 11.4;
+  --front-top: 37;
+  --front-foot: 13.5;
+  --front-left: 16%;
+  --front-right: 15%;
 }
 
 .cover-google .sp {
@@ -1953,11 +2004,18 @@ body::after {
 
 .cover-google .sp-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
 
-/* X. TikTok v. Garland. A ban on an app, so the volume is the phone it
+/* TikTok v. Garland. A ban on an app, so the volume is the phone it
    runs on: black, its screen in place of the bands, a camera in its
    cut-out, a home bar at the foot, and the name split into
    the app's two colours the way its logo is. */
-.cover-tiktok { --bind: #121214; }
+.cover-tiktok {
+  --bind: #121214;
+  --front: url("/case-chronicle/covers/front-tiktok.svg?v=20261226a");
+  --front-ink: #f6f6f6;
+  --front-size: 17.5;
+  --front-top: 26;
+  --front-foot: 8;
+}
 
 /* A phone, not a book: rounder at every corner, and no joints, so it
    keeps the plain round every volume had before them. */
@@ -2003,10 +2061,16 @@ body::after {
                calc(1.4px * var(--u)) 0 rgba(254, 44, 85, 0.9);
 }
 
-/* XI. The Gambia v. Myanmar. Myanmar's flag at the head and The
+/* The Gambia v. Myanmar. Myanmar's flag at the head and The
    Gambia's at the foot, the number on its blue; slate between them. Laid out as South Africa v. Israel is,
    the other genocide case before the same court. */
-.cover-gambia { --bind: #2f3a48; }
+.cover-gambia {
+  --bind: #2f3a48;
+  --front: url("/case-chronicle/covers/front-gambia.svg?v=20261226a");
+  --front-ink: #efe9dc;
+  --front-size: 14.4;
+  --front-top: 36;
+}
 
 .cover-gambia .sp {
   background-image: var(--round),
@@ -2017,13 +2081,17 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XII. State v. Murdaugh. The Lowcountry, where the family ran the
+/* State v. Murdaugh. The Lowcountry, where the family ran the
    local prosecutor's office for almost a century: marsh-green cloth,
    and Spanish moss hung from the head and thickest down the edges.
    Nothing of the night itself, and no gun. */
 .cover-murdaugh {
   --bind: #2f3b2e;
   --moss-rgb: 232 235 220;
+  --front: url("/case-chronicle/covers/front-murdaugh.svg?v=20261226a");
+  --front-ink: #e8ebdc;
+  --front-size: 17.5;
+  --front-top: 46;
 }
 
 .cover-murdaugh .sp {
@@ -2035,7 +2103,7 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XIII. Commonwealth v. Read. How the taillight of her SUV was broken
+/* Commonwealth v. Read. How the taillight of her SUV was broken
    is what both trials kept coming back to, so the volume is that
    taillight: a red lens moulded in prisms, a corner of it gone at the
    head and cracks running on from there, and pieces of it in the snow
@@ -2044,6 +2112,10 @@ body::after {
 .cover-read {
   --bind: #7d161c;
   --lamp-rgb: 255 238 226;
+  --front: url("/case-chronicle/covers/front-read.svg?v=20261226a");
+  --front-ink: #ffeee2;
+  --front-size: 12.2;
+  --front-top: 38;
 }
 
 .cover-read .sp {
@@ -2057,13 +2129,17 @@ body::after {
 
 .cover-read .sp-vol { color: rgba(29, 27, 25, 0.8); }
 
-/* XIV. Graham v. UMG. A fight over one song, so the volume is a record:
+/* Graham v. UMG. A fight over one song, so the volume is a record:
    black, its grooves risen from the foot of the spine, a track for each
    of the nine songs in the feud, and the number on the label. */
 .cover-graham {
   --bind: #131315;
   --foil-rgb: 222 190 112;
   --letter-rgb: 34 24 8;
+  --front: url("/case-chronicle/covers/front-graham.svg?v=20261226a");
+  --front-ink: #debe70;
+  --front-size: 13.5;
+  --front-top: 4;
 }
 
 .cover-graham .sp {
@@ -2081,10 +2157,18 @@ body::after {
 
 .cover-graham .sp-vol { color: rgb(var(--letter-rgb) / 0.82); }
 
-/* XV. Lafferty v. Jones. What was broadcast, and who it was about:
+/* Lafferty v. Jones. What was broadcast, and who it was about:
    static coming in from the head and the right, and down the left the
    green ribbon people wore for Sandy Hook. */
-.cover-lafferty { --bind: #20262a; }
+.cover-lafferty {
+  --bind: #20262a;
+  --front: url("/case-chronicle/covers/front-lafferty.svg?v=20261226a");
+  --front-ink: #f0f3f0;
+  --front-size: 16;
+  --front-top: 38;
+  --front-left: 21%;
+  --front-right: 9%;
+}
 
 .cover-lafferty .sp {
   --stamp: rgba(240, 243, 240, 0.94);
@@ -2095,10 +2179,16 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XVI. Lively v. Wayfarer. She played a woman who owns a flower shop,
+/* Lively v. Wayfarer. She played a woman who owns a flower shop,
    in the film the two of them fell out over: a floral print, whole at
    the head and coming loose going down, its petals along the foot. */
-.cover-lively { --bind: #35525a; }
+.cover-lively {
+  --bind: #35525a;
+  --front: url("/case-chronicle/covers/front-lively.svg?v=20261226a");
+  --front-ink: #fcf0e6;
+  --front-size: 17.5;
+  --front-top: 37;
+}
 
 .cover-lively .sp {
   --stamp: rgba(252, 240, 230, 0.95);
@@ -2109,12 +2199,16 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XVII. Trump v. Barbara. A case about babies in the hour they are born,
+/* Trump v. Barbara. A case about babies in the hour they are born,
    so the volume is bound in the flannel a hospital wraps one in: off
    white, pink and blue bands down the edges, and lettered in the blue. */
 .cover-barbara {
   --bind: #ece4d6;
   --letter-rgb: 38 58 92;
+  --front: url("/case-chronicle/covers/front-barbara.svg?v=20261226a");
+  --front-ink: #263a5c;
+  --front-size: 15.4;
+  --front-top: 36;
 }
 
 .cover-barbara .sp {
@@ -2129,11 +2223,18 @@ body::after {
 
 .cover-barbara .sp-vol { color: rgb(var(--letter-rgb) / 0.82); }
 
-/* XVIII. United States v. Abrego Garcia. Agents closed a file and sixteen
+/* United States v. Abrego Garcia. Agents closed a file and sixteen
    days later opened it again, and why is the whole case. The volume is
    that file: red accordion board, its string wound at the head and come
    undone on the way down. */
-.cover-abrego { --bind: #7b3a28; }
+.cover-abrego {
+  --bind: #7b3a28;
+  --front: url("/case-chronicle/covers/front-abrego.svg?v=20261226a");
+  --front-ink: #fcecd8;
+  --front-size: 13.4;
+  --front-top: 37;
+  --front-right: 13%;
+}
 
 .cover-abrego .sp {
   --stamp: rgba(252, 236, 216, 0.95);
@@ -2144,10 +2245,16 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XIX. Musk v. Altman. The jury decided one thing, that he was too late:
+/* Musk v. Altman. The jury decided one thing, that he was too late:
    a box for every month from the start of OpenAI to the lawsuit, and a
    red thread where the deadline fell. */
-.cover-musk { --bind: #1d2740; }
+.cover-musk {
+  --bind: #1d2740;
+  --front: url("/case-chronicle/covers/front-musk.svg?v=20261226a");
+  --front-ink: #ecf1f8;
+  --front-size: 16;
+  --front-top: 6.5;
+}
 
 .cover-musk .sp {
   --stamp: rgba(236, 241, 248, 0.95);
@@ -2158,10 +2265,16 @@ body::after {
   background-repeat: no-repeat;
 }
 
-/* XX. State v. Robinson. The mountains over Orem, where it happened, and
+/* State v. Robinson. The mountains over Orem, where it happened, and
    Provo, where it will be tried, at dusk. Nothing of the day itself is on
    it. */
-.cover-robinson { --bind: #4b3f63; }
+.cover-robinson {
+  --bind: #4b3f63;
+  --front: url("/case-chronicle/covers/front-robinson.svg?v=20261226a");
+  --front-ink: #fceee2;
+  --front-size: 19;
+  --front-top: 14;
+}
 
 .cover-robinson .sp {
   --stamp: rgba(252, 238, 226, 0.95);
@@ -2275,7 +2388,8 @@ body::after {
    place in the markup. */
 
 .shelf-tiers {
-  --plate-h: 236px;     /* the room held for the longest plate */
+  --plate-h: 14.75rem;     /* the room held for the longest plate, in rem because
+                           a reader's larger text makes it longer */
   --tier-gap: calc(var(--plate-h) + 2 * (var(--board) + var(--plate-gap)));
 }
 
@@ -2318,12 +2432,16 @@ body::after {
 .shelf-tiers .bk-plate { top: calc(50% - var(--plate-h) / 2); }
 
 @media (width <= 620px) {
-  .shelf-tiers { --plate-h: 264px; }
+  .shelf-tiers { --plate-h: 16.5rem; }
   .shelf-tier { gap: 5px; padding-left: 8px; }
 }
 
+@media (width < 414px) {
+  .shelf-tiers { --plate-h: 17.75rem; }
+}
+
 @media (width < 390px) {
-  .shelf-tiers { --plate-h: 320px; }
+  .shelf-tiers { --plate-h: 20rem; }
 }
 
 /* Five written volumes are wider than five in plain boards, so on a
@@ -2372,7 +2490,7 @@ body::after {
   /* One column, the whole width of the page: the board runs to the
      edge the plate is set to, so the two end together. */
   .shelf-tiers {
-    --plate-h: 88px;
+    --plate-h: 6.375rem;
     --plate-gap: 22px;    /* plate to the heads of the volumes */
 
     grid-template-columns: minmax(0, 1fr);
@@ -2450,31 +2568,330 @@ body::after {
   .shelf-tiers .bk-plate-go { grid-column: 1; grid-row: 3; margin-top: 8px; }
 }
 
-/* Ten have to fit the page with a scroll bar taken out of it, and on a
-   narrower page what a case is about takes a third line. */
-@media (1024px <= width < 1180px) {
-  .shelf-tiers { --plate-h: 102px; }
-  .shelf-tiers > .shelf-rail { --bk-scale: 0.92; }
+/* ── the stacks ──
+
+   The hub's Best Seller, and the shelves (since Dec 26, 2026). One
+   volume stands face out, under a card that says so, and which one is
+   the readers' doing: see the note over it in the page. It is drawn from
+   its own front, --front, which every cover names above, and lettered by
+   the page, so the name is real text at any size.
+
+   The stand is to the left of the shelves, and its ledge is level with
+   the first shelf's board, so the two read as one piece of furniture. On
+   a wide page that takes more than the column everything else is set in,
+   so this band alone is let out toward the edges, and the volumes give
+   up a little of their size until the page is wide enough for both.
+   Where there is no room beside the shelves the stand is over them, the
+   card beside the book. */
+
+.stacks { --fc-w: 148px; }
+
+.best {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 30px;
+  row-gap: 12px;
+  align-items: end;
+  margin: 26px 0;
 }
 
-@media (1024px <= width < 1100px) {
-  .shelf-tiers > .shelf-rail { --bk-scale: 0.84; }
+.best-sign {
+  justify-self: start;
+  margin: 0;
+  padding: 9px 18px 10px;
+  border: 1px solid var(--court);
+  outline: 1px solid var(--court);
+  outline-offset: 2px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 48, 'SOFT' 0, 'WONK' 1;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--court);
 }
 
-/* The second shelf's ten are all written, and written volumes are thicker:
-   1043px between them at full size, against 911 on the shelf above. So
-   that shelf is a size smaller at every width, or the tenth hangs off the
-   end of its board. */
-@media (width >= 1024px) {
-  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.92; }
+.best-why {
+  align-self: start;
+  margin: 0;
+  max-width: 24em;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-2);
 }
 
-@media (1024px <= width < 1180px) {
-  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.84; }
+.best-book {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: block;
+  width: var(--fc-w);
+  text-decoration: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: best-in 0.3s 0.7s both;
 }
 
-@media (1024px <= width < 1100px) {
-  .shelf-tiers + .shelf-tiers > .shelf-rail { --bk-scale: 0.77; }
+/* Which case it is has to be asked for, so the stand is empty for the
+   moment that takes, and a reader never sees one book turn into another.
+   The script says when it knows, by putting data-settled on .best. A
+   script that never runs, or a slow answer, holds the book back for the
+   0.7s above and no longer. */
+@keyframes best-in { from { opacity: 0; } }
+
+.best[data-settled] .best-book { animation-delay: 0s; }
+
+/* The pages, a sliver of them past the edge of the board. */
+.best-book::before {
+  content: '';
+  position: absolute;
+  top: 1.2%;
+  bottom: 1%;
+  right: -5px;
+  width: 9px;
+  border-radius: 0 2px 2px 0;
+  background: repeating-linear-gradient(90deg, #efe6d2 0 1px, #cdbfa3 1px 2px);
+  box-shadow: 0 10px 20px rgb(var(--shade-rgb) / 0.2);
+}
+
+.fc {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 2px 5px 5px 2px;
+  background: var(--bind) var(--front, none) center / 100% 100% no-repeat;
+  box-shadow: 0 12px 24px rgb(var(--shade-rgb) / 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.16),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.34);
+}
+
+/* The board's own light: the spine turning away at the left, the groove
+   it opens on, and a fall-off to the far edge. */
+.fc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.36) 0,
+      rgba(255, 255, 255, 0.12) 1.6%,
+      rgba(0, 0, 0, 0.03) 4%,
+      rgba(0, 0, 0, 0.4) 5.4% 6.2%,
+      rgba(255, 255, 255, 0.2) 6.6% 7.2%,
+      rgba(255, 255, 255, 0.05) 10%,
+      rgba(255, 255, 255, 0.06) 45%,
+      rgba(0, 0, 0, 0.12) 100%);
+}
+
+/* The tooth of the cloth, as the spines have it. */
+.fc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Set in parts of the board, so a front is the same at any size. The
+   name takes a line for each party and one for the "v.". */
+.fc-name,
+.fc-imprint {
+  position: absolute;
+  z-index: 3;
+  left: var(--front-left, 9%);
+  right: var(--front-right, 4%);
+  text-align: center;
+  color: var(--front-ink, #efe9dc);
+}
+
+.fc-name {
+  top: calc(var(--front-top, 30) * 1cqh);
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 72, 'SOFT' 0, 'WONK' 0;
+  font-size: calc(var(--front-size, 16) * 1cqw);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.fc-name em {
+  display: block;
+  font-size: 0.72em;
+  line-height: 1.16;
+  font-style: italic;
+  font-variation-settings: 'opsz' 48, 'SOFT' 0, 'WONK' 1;
+}
+
+.fc-imprint {
+  bottom: calc(var(--front-foot, 4.2) * 1cqh);
+  font-family: var(--mono);
+  font-size: 3.5cqw;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+/* Ink on a pale board has the light under it, not a shadow. */
+.cover-google .fc-name,
+.cover-barbara .fc-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
+
+.cover-read .fc-imprint { color: rgba(29, 27, 25, 0.86); }
+
+.cover-tiktok .fc-name {
+  text-shadow: -0.055em 0 rgba(37, 244, 238, 0.9),
+               0.055em 0 rgba(254, 44, 85, 0.9);
+}
+
+.best-book:hover,
+.best-book:focus-visible { transform: translateY(-8px); }
+
+.best-book:focus-visible {
+  outline: 2px solid var(--court);
+  outline-offset: 6px;
+}
+
+/* From a tablet up the volumes' size is the stacks' to say, in the one
+   place, and not the narrow steps the rail has further up. Ten have to
+   fit the page with a scroll bar taken out of it. The two shelves hold
+   much the same, 984px of volumes and 970, so one size does for both. */
+@media (width >= 760px) {
+  .stacks { --bk-scale: 0.78; }
+  .stacks .shelf-rail { --bk-scale: inherit; }
+}
+
+@media (width >= 861px) { .stacks { --bk-scale: 0.88; } }
+@media (width >= 1024px) { .stacks { --bk-scale: 0.81; } }
+@media (width >= 1100px) { .stacks { --bk-scale: 0.89; } }
+@media (width >= 1180px) { .stacks { --bk-scale: 0.72; } }    /* the stand comes alongside */
+@media (width >= 1240px) { .stacks { --bk-scale: 0.78; } }
+@media (width >= 1280px) { .stacks { --bk-scale: 0.81; } }
+@media (width >= 1340px) { .stacks { --bk-scale: 0.87; } }
+@media (width >= 1400px) { .stacks { --bk-scale: 0.93; } }
+@media (width >= 1440px) { .stacks { --bk-scale: 0.97; } }
+@media (width >= 1476px) { .stacks { --bk-scale: 0.99; } }
+
+/* Side by side: wherever there is a column to spare to the left of the
+   shelves, which is on a wide page, and again on a tablet, where a shelf
+   is two short boards. In between, a shelf is one long board and wants
+   the whole width. */
+@media (width >= 1180px), (760px <= width < 1024px) {
+  .stacks {
+    display: grid;
+    grid-template-columns: var(--fc-w) minmax(0, 1fr);
+  }
+
+  .stacks-shelves { display: contents; }
+  .stacks .shelf { grid-column: 2; }
+
+  .best {
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    margin: 0;
+  }
+
+  .best-sign { align-self: center; }
+
+  /* The ledge, the shelves' own board. */
+  .best::after {
+    content: '';
+    position: absolute;
+    left: -10px;
+    right: -14px;
+    top: 100%;
+    height: 15px;
+    background: linear-gradient(180deg, #c9bda4 0, #ab9c80 42%, #8e7f66 100%);
+    box-shadow: 0 14px 26px rgb(var(--shade-rgb) / 0.24),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .best-why {
+    position: absolute;
+    top: calc(100% + 40px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+/* A shelf's first board is halfway down it here, so the stand is given
+   the height that board is at: the shelf's own 44px, and the tallest a
+   volume is ever made. The boards are held to that height too, whatever
+   happens to stand on them, or the ledge would drift from the board the
+   day the tallest volume moved to another shelf. */
+@media (760px <= width < 1024px) {
+  .stacks {
+    --bk-tall: calc(375px * var(--bk-scale));
+    --fc-w: 172px;
+    column-gap: 38px;
+    align-items: start;
+  }
+
+  .stacks .shelf-tier { min-height: var(--bk-tall); }
+  .best { height: calc(44px + var(--bk-tall)); }
+}
+
+@media (861px <= width < 1024px) {
+  .stacks { --fc-w: 196px; }
+}
+
+/* One board to a shelf, so the stand and the first shelf only have to end
+   at the same line. */
+@media (width >= 1180px) {
+  .stacks {
+    --fc-w: 224px;
+    column-gap: 48px;
+    align-items: end;
+  }
+
+  /* Let out toward the edges, the heading over it included. */
+  .band > .wrap:has(> .stacks) {
+    --wrap: 1476px;
+    --gut: 48px;
+  }
+
+  /* The lamp hangs in the corner over the first shelf. */
+  .stacks .shelf-tiers:first-child .shelf-plate { margin-right: 92px; }
+  .stacks .shelf-tiers:first-child .bk-plate { right: 92px; }
+}
+
+@media (width >= 1476px) {
+  .stacks { --fc-w: 236px; }
+}
+
+/* The shelf is at its shortest here, so what a case is about gets more of
+   it than its name does, and a line more to run to. */
+@media (1180px <= width < 1340px) {
+  .stacks .shelf-tiers { --plate-h: 7.5rem; }
+
+  .stacks .bk-plate {
+    grid-template-columns: 13.5em minmax(0, 1fr) auto;
+    column-gap: 26px;
+  }
+
+  .stacks .bk-plate-n { font-size: 1.45rem; }
+  .stacks .bk-plate-t { font-size: 0.92rem; line-height: 1.5; }
+}
+
+@media (width <= 620px) {
+  .stacks { --fc-w: 118px; }
+  .best { column-gap: 22px; }
+  .best-sign { padding: 7px 13px 8px; font-size: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2485,12 +2902,17 @@ body::after {
   .bk:hover .sp,
   .bk:focus-visible .sp,
   .bk.is-picked .sp { transform: none; }
+  .best-book { transition: none; animation-duration: 1ms; }
+  .best-book:hover,
+  .best-book:focus-visible { transform: none; }
 }
 
 /* On paper there is no pointer and no shelf worth the ink. The volumes
    go, and every plate is set out in turn under the resting line, which
    is the whole of what this page has to say. */
 @media print {
+  .best { display: none; }
+  .stacks,
   .shelf,
   .shelf-rail { display: block; }
   .shelf-rail { padding: 0; }

@@ -2401,6 +2401,44 @@
 })();
 
 
+/* ── the best seller ──
+   The hub shows one volume face out, and the server says which: a small
+   file with the folder of the case that has had the most visits (see the
+   note over .best in the hub, and server/best_seller.py). The page has
+   one written in, so a missing file, or a case with no covered volume on
+   the shelves, leaves that one standing. Everything the front needs is on
+   the case's own volume: its name, its link, and the cover-<case> class
+   that names its drawing.
+
+   The stand is in one of two states, and the page can see which. Until
+   the server has answered, one way or the other, it is asking, and the
+   stylesheet keeps the book back. After that it is settled for good. */
+
+(() => {
+  const best = document.querySelector('.best[data-from]');
+  if (!best) return;
+
+  const cover = (el) => [...el.classList].find((c) => c.startsWith('cover-'));
+
+  const stand = (folder) => {
+    const href = `/case-chronicle/${folder}/`;
+    const volume = [...document.querySelectorAll('.shelf-rail a.bk')].find((bk) => bk.getAttribute('href') === href);
+    if (!volume || !cover(volume)) return;
+
+    const book = best.querySelector('.best-book');
+    book.classList.replace(cover(book), cover(volume));
+    book.setAttribute('href', href);
+    book.querySelector('.fc-name').innerHTML = volume.querySelector('.bk-plate-n').innerHTML;
+  };
+
+  fetch(best.dataset.from, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((said) => { if (said) stand(said.case); })
+    .catch(() => {})
+    .finally(() => { best.dataset.settled = ''; });
+})();
+
+
 /* ── the lamp ──
    A brass wall lamp on the hub, on each case's own page and on a
    case's quiz. Its chain switches the whole Chronicle between Daylight
