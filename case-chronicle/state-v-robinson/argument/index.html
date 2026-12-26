@@ -18,7 +18,7 @@
          far fewer words, and preloading both would have them competing. -->
     <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261216a">
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261224d">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,20 +26,18 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Skeleton page. Under construction, like the case page this view
-         belongs to. Take this comment and the line under it out in the same
-         edit that takes them off the case page. -->
+    <!-- Kept out of search engines. case.txt says "search engines: no". -->
     <meta name="robots" content="noindex">
 
     <meta name="description"
-        content="State v. Robinson, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="State v. Robinson, question by question: what the prosecution said, what the defense said, what the judge decided, and what’s been left for a jury.">
     <link rel="canonical" href="https://frontendneeded.com/case-chronicle/state-v-robinson/argument/">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://frontendneeded.com/case-chronicle/state-v-robinson/argument/">
-    <meta property="og:title" content="State v. Robinson, the arguments &mdash; Case Chronicle">
+    <meta property="og:title" content="State v. Robinson, the arguments — Case Chronicle">
     <meta property="og:description"
-        content="State v. Robinson, question by question: what each side says, and what the court has decided. This view is under construction.">
+        content="State v. Robinson, question by question: what the prosecution said, what the defense said, what the judge decided, and what’s been left for a jury.">
     <meta property="og:image" content="https://frontendneeded.com/assets/images/og-case-chronicle.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -48,7 +46,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <title>State v. Robinson, the arguments &mdash; Case Chronicle</title>
+    <title>State v. Robinson, the arguments — Case Chronicle</title>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
@@ -60,17 +58,12 @@
     </script>
 </head>
 
-<!-- data-case is the whole of what the corrections form needs to know. The
-     service checks the slug against its own allowlist before it believes
-     it, so adding a case here without adding it there gets a 400, not a
-     mislabelled correction. -->
+<!-- Written by Chronic Builder from the case's text files. Change those and
+     build again: an edit made here is one the next build stops at.
+     data-case is all the corrections form needs to know. The service checks
+     it against its own list, so a new case has to be added there too. -->
 <body data-case="state-v-robinson">
     <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- No transcript wash on this page yet. The wash runs each side's own
-         words down its own side of the page, and no transcript in this
-         case has been read for these pages. It goes in with the first one
-         that has. -->
 
     <nav class="site-nav">
         <a href="/" class="nav-home">FEN</a>
@@ -96,45 +89,36 @@
         <!-- ═══════════════════════════════════════════════
              Masthead, cut down
 
-             This page is one view of a case that has its own page, so
-             the masthead only has to say which case and offer the way
-             back. The four views sit side by side underneath as parts
-             of one bar, in the order of the doors on the case page.
+             This page is one view of a case that has its own page, so the
+             masthead only has to say which case and offer the way back. The
+             four views sit side by side underneath, in the order of the doors
+             on the case page.
              ═══════════════════════════════════════════════ -->
-        <header class="masthead masthead-view masthead-books" id="top">
-            <div class="wrap">
-                <p class="crumb"><a href="/case-chronicle/state-v-robinson/">&larr;&nbsp; State v. Robinson</a></p>
-                <p class="eyebrow">Utah 4th Dist. Ct. &middot; Utah County</p>
-                <h1 class="masthead-title">State <em>v.</em> Robinson</h1>
+                <header class="masthead masthead-view masthead-books" id="top">
+                    <div class="wrap">
+                        <p class="crumb"><a href="/case-chronicle/state-v-robinson/">&larr;&nbsp; State v. Robinson</a></p>
+                        <p class="eyebrow">Utah 4th Dist. Ct., Provo &middot; Case No. 251403576</p>
+                        <h1 class="masthead-title">State <em>v.</em> Robinson</h1>
 
-                <nav class="views" aria-label="Views of this case">
-                    <a class="view" href="/case-chronicle/state-v-robinson/flow/">
-                        <span class="view-t">TLDR View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/state-v-robinson/chronology/">
-                        <span class="view-t">Chronological View</span>
-                    </a>
-                    <a class="view" aria-current="page" href="/case-chronicle/state-v-robinson/argument/">
-                        <span class="view-t">Argument View</span>
-                    </a>
-                    <a class="view" href="/case-chronicle/state-v-robinson/courtroom/">
-                        <span class="view-t">Courtroom View</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+                        <nav class="views" aria-label="Views of this case">
+                            <a class="view" href="/case-chronicle/state-v-robinson/flow/">
+                                <span class="view-t">TLDR View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/state-v-robinson/chronology/">
+                                <span class="view-t">Chronological View</span>
+                            </a>
+                            <a class="view" aria-current="page" href="/case-chronicle/state-v-robinson/argument/">
+                                <span class="view-t">Argument View</span>
+                            </a>
+                            <a class="view" href="/case-chronicle/state-v-robinson/courtroom/">
+                                <span class="view-t">Courtroom View</span>
+                            </a>
+                        </nav>
+                    </div>
+                </header>
 
         <!-- ═══════════════════════════════════════════════
-             Side by side
-
-             Under construction: the ledger's head is in place, with one
-             starting row. The questions of the case replace it.
-
-             On a written case each row sets each side's position as
-             that side actually argued it, in its own filing, with the
-             court's line under the two. A row then takes two drawers,
-             details.drawer for the detail and details.drawer-chain for
-             the logic chain, as on Doe v. Bonnell's page.
+             The ledger: each side's argument on every question, side by side
              ═══════════════════════════════════════════════ -->
         <section class="band band-ledger" id="argument" aria-labelledby="sbs-h">
             <div class="wrap">
@@ -142,8 +126,8 @@
 
                 <div class="ledger-head">
                     <div class="ledger-key" aria-hidden="true">
-                        <span class="lk lk-p">Prosecution: State of Utah</span>
-                        <span class="lk lk-d">Defendant: Tyler James Robinson</span>
+                        <span class="lk lk-p">Prosecution</span>
+                        <span class="lk lk-d">Defense</span>
                     </div>
                     <!-- Enhancement only. Every drawer opens on its own without
                          this button, and without any JavaScript at all. -->
@@ -155,16 +139,1108 @@
                 </div>
 
                 <div class="ledger" id="ledger">
-                <article class="row" id="q1">
-                    <h3 class="row-q"><span class="row-n">1</span>Under construction</h3>
-
-                    <div class="row-sum">
-                        <div class="side side-p"><p class="side-tag">Prosecution</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
-                        <div class="side side-d"><p class="side-tag">Defendant</p><p>Not written yet. This column will give this side&rsquo;s answer to each question, taken from its own filings.</p></div>
+                    <div class="ledger-part" id="part-the-death-penalty">
+                        <p class="lp-k">The death penalty</p>
+                        <h3 class="lp-h">One shot, and what it takes</h3>
+                        <p class="lp-n">In Utah, killing somebody on purpose isn&rsquo;t enough for the death penalty. The State has to prove one more thing from a list. It picked one: that he knowingly put somebody besides Kirk at great risk of being killed. If that falls, so does the death penalty.</p>
                     </div>
 
-                    <p class="row-court"><span class="rc-mark">Court</span>Not written yet. This line will say what the court has decided on the question, if it has.</p>
-                </article>
+                    <article class="row" id="q1">
+                        <h4 class="row-q"><span class="row-n">1</span>Can one shot put somebody else at great risk?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. Nobody can fire a rifle into a crowd without doing that.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. There was one bullet, and it hit the person it was meant for.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: enough for a jury to decide. He called the defense&rsquo;s argument &ldquo;substantial.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/b751fcf7-c7dd-447b-bfd8-59b76408afc0.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of July 28, 2026, on sending the case to trial, opens the document at page 11">State&rsquo;s trial brief pp. 11&ndash;17</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief pp. 2&ndash;27</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=13" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 13">Trial ruling pp. 13&ndash;17</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>There was a guard under the tent, two more in front, and a student at the microphone, right in the line of fire. If he&rsquo;d been off by a hair at that distance, it would&rsquo;ve been one of them. &ldquo;Just can&rsquo;t do it. It&rsquo;s common sense.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Where people were standing, and how powerful the rifle was.</p><p class="dp-cite"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=5369s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 1:29:29</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/b751fcf7-c7dd-447b-bfd8-59b76408afc0.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of July 28, 2026, on sending the case to trial, opens the document at page 11">State&rsquo;s trial brief pp. 11&ndash;14</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><em>State v. Sosa-Hurtado</em>, the big Utah case on this. It asks how close other people were in time and in space, and if they were really threatened.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>In that case the gunman had fired at the other man first. Here there was only the one shot.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=13" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 13">Trial ruling pp. 13&ndash;14</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The law says a great risk, and that means likely, not just possible. If a crowd being nearby is enough, then any shooting in public is a death penalty case, and the legislature never said that. Nobody else was aimed at, threatened or hit.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>&ldquo;There is one act. There is one shot. There is one bullet. There is one victim.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=6886s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 1:54:46</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief pp. 2&ndash;27</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The same case, read the other way. All three of its factors come up empty here, they say.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge said there doesn&rsquo;t have to be a second shot in every case.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=14" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 14">Trial ruling p. 14</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Was somebody else likely to be killed, or was it just possible?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Look who was standing there.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">A guard under the tent</p>
+                                        <p class="arm-t">Inches of luck.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">A guard under the tent</p>
+                                        <p class="arm-t">Never in danger.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Look what happened. Nobody else was touched.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">It takes &ldquo;a likelihood or high probability rather than merely a possibility,&rdquo; he wrote. The older case is different in a way that&rsquo;s &ldquo;material but not dispositive.&rdquo;</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, for now.</b> The bar is much higher at trial.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q2">
+                        <h4 class="row-q"><span class="row-n">2</span>Did the person who fired know who was near?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>He&rsquo;d been through there that morning, and he had a scope.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Being able to see something isn&rsquo;t the same as seeing it.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: a fair guess, and that&rsquo;s all this stage takes.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 15">Trial ruling pp. 15&ndash;16</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He scouted it. He walked through, talked to the people running the event, went up toward the roof and came back. Then he looked down at that tent through a scope for 45 seconds.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The campus cameras, and the scope on the rifle.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 5">Trial ruling p. 5</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 15">15&ndash;16</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/b751fcf7-c7dd-447b-bfd8-59b76408afc0.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of July 28, 2026, on sending the case to trial, opens the document at page 11">State&rsquo;s trial brief pp. 11&ndash;14</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>You can prove what somebody knew by what was right in front of them.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nobody&rsquo;s shown how strong the scope was, or what you could see through it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 15">Trial ruling pp. 15&ndash;16</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>A scope narrows what you see. It doesn&rsquo;t widen it. The State is guessing at what he noticed from 415 feet away, and it hasn&rsquo;t pointed to one person it can say he knew about.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What the State&rsquo;s witnesses couldn&rsquo;t say.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief pp. 2&ndash;27</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rule that a judge can&rsquo;t send a case to trial on guesswork.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>At this stage every reasonable guess goes the State&rsquo;s way.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 7">Trial ruling p. 7</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 16">16</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What did he know when he pulled the trigger, if it was him?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">That there were people all around his target.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">We don&rsquo;t know, and neither do they.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, for now.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-was-it-him">
+                        <p class="lp-k">Was it him?</p>
+                        <h3 class="lp-h">The evidence, and what it can and can&rsquo;t say</h3>
+                        <p class="lp-n">The defense hasn&rsquo;t said who else it could have been. What it says is that the State&rsquo;s proof is secondhand and sounds stronger than it is.</p>
+                    </div>
+
+                    <article class="row" id="q3">
+                        <h4 class="row-q"><span class="row-n">3</span>Is there enough to say it was him?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, four times over. Video, DNA, his own words, and everything else.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>It&rsquo;s a lot of secondhand evidence that nobody&rsquo;s been able to question.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: yes, for this stage. The evidence on that is &ldquo;substantial.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=3975s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 1:06:15</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 11">Trial ruling pp. 11&ndash;13</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The cameras follow him from the parking garage to the roof. His DNA is on the rifle. The engraving on the bullets matches a tool from his home. And his own messages say it. Any one of those would do.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Four kinds of proof that all point the same way.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 11">Trial ruling pp. 11&ndash;13</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/b751fcf7-c7dd-447b-bfd8-59b76408afc0.pdf#page=9" target="_blank" rel="noopener" aria-label="The State’s brief of July 28, 2026, on sending the case to trial, opens the document at page 9">State&rsquo;s trial brief pp. 9&ndash;11</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The bar at a <a class="term" href="#t-preliminary-hearing" data-term="t-preliminary-hearing" title="Preliminary hearing: A hearing before a judge, with witnesses and evidence, to decide whether there’s probable cause to send the case to trial.">preliminary hearing</a> is low on purpose.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The most important witness, the roommate, was a recording. So was a lot of the rest.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=10" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 10">Trial ruling p. 10</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The messages came in through somebody who&rsquo;s been promised <a class="term" href="#t-immunity" data-term="t-immunity" title="Immunity: A promise that what somebody tells investigators won’t be used to charge them.">immunity</a> and never had to face a question from the defense. And it was an investigator who said the man on the video is him.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>How each piece got into evidence.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief pp. 2&ndash;3</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to face the witnesses against you.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>That right mostly kicks in at trial. And they haven&rsquo;t offered another explanation.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=9" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 9">Trial ruling p. 9</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Would a reasonable person believe he did it?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Yes, for four different reasons.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Ask again when they&rsquo;ve been cross-examined.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">It&rsquo;s enough &ldquo;to support a reasonable belief,&rdquo; he wrote, and it doesn&rsquo;t &ldquo;determine Defendant&rsquo;s guilt.&rdquo;</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State.</b> This is a much lower bar than a jury will have.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q4">
+                        <h4 class="row-q"><span class="row-n">4</span>What does the DNA show?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>That he handled the rifle, the towel and the screwdriver from the roof.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>That the numbers are big. It doesn&rsquo;t say whose DNA it is, or how it got there.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: together with everything else, &ldquo;substantial.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 11">Trial ruling pp. 11&ndash;12</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-2" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 7, 2026, at Rev, opens in a new tab">Jul 7 transcript</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-5" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 10, 2026, at Rev, opens in a new tab">Jul 10 transcript</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>It&rsquo;s on the trigger, the stock and the grip. For one spot on the rifle it&rsquo;s &ldquo;at least one trillion times more likely&rdquo; if he&rsquo;s part of it. For the screwdriver, the number&rsquo;s over 30 quintillion.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Two federal labs.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 11">Trial ruling pp. 11&ndash;12</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-5" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 10, 2026, at Rev, opens in a new tab">Jul 10 transcript</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Judges let this kind of evidence in all the time.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>His father is a possible match on parts of the rifle too, and by the State&rsquo;s account it belonged to his grandfather.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-5" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 10, 2026, at Rev, opens in a new tab">Jul 10 transcript</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=12" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 12">State on the bullet p. 12</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Even the government&rsquo;s scientists won&rsquo;t say it&rsquo;s his. &ldquo;With forensic evidence, it&rsquo;s impossible to state with 100% certainty anything,&rdquo; one told them. The other agreed that no number is &ldquo;an absolute identification.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The labs&rsquo; own rules, read out loud to the people who work there.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-2" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 7, 2026, at Rev, opens in a new tab">Jul 7 transcript</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-5" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 10, 2026, at Rev, opens in a new tab">Jul 10 transcript</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The scientific standards the labs promise to follow.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>No lab says that about anybody. It&rsquo;s how DNA is always reported.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-5" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 10, 2026, at Rev, opens in a new tab">Jul 10 transcript</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is a number that big the same as a name?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Close enough for anybody.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">No. Ask the people who came up with it.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State at this stage.</b> A jury will hear all of this again.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q5">
+                        <h4 class="row-q"><span class="row-n">5</span>What does the bullet show?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>It&rsquo;s the right kind for that rifle, and the test couldn&rsquo;t rule the rifle out.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>The only test so far can&rsquo;t tie it to that rifle.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf didn&rsquo;t lean on a match. He used the bullet&rsquo;s size and the path it took.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 3">Contempt ruling p. 3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 3">Trial ruling p. 3</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 15">15</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Inconclusive&rdquo; means there weren&rsquo;t enough marks to tell. It doesn&rsquo;t mean it came from some other gun.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The federal examiner&rsquo;s report.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/4af4647b-3b50-4645-a030-f1cf4b1e87ee.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s opposition of April 30, 2026, on contempt, opens the document at page 2">State on contempt pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=12" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 12">Contempt ruling pp. 12&ndash;13</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>What the word means in that lab.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>&ldquo;I&rsquo;m unable to say one way or another,&rdquo; the examiner testified. That&rsquo;s not much help to the State either.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>This is the bullet that killed him, and nobody can say it came from this rifle. A lot of guns share those features.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The same report, and the same examiner.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The State has to prove its case. The defense doesn&rsquo;t have to prove anything.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>&ldquo;Unable to identify&rdquo; leaves out that it couldn&rsquo;t be excluded either. The judge called that &ldquo;highly prone to misinterpretation.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=12" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 12">Contempt ruling p. 12</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What does it mean when a lab says it can&rsquo;t tell?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">That you look at everything else.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">&ldquo;Inconclusive&rdquo;</p>
+                                        <p class="arm-t">Not enough marks.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">&ldquo;Inconclusive&rdquo;</p>
+                                        <p class="arm-t">Not proven.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">That you can&rsquo;t use it to say it was him.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nowhere yet.</b> That&rsquo;s why both sides care so much about testing it again.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q6">
+                        <h4 class="row-q"><span class="row-n">6</span>Who gets to test the bullet?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>The FBI, with better equipment. The defense can have it after.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Our expert first. You can&rsquo;t un-bend metal.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>No ruling yet. The next hearing is January 14, 2027.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=1" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 1">State on the bullet pp. 1&ndash;3</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 11">11&ndash;14</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 1">Defense on the bullet pp. 1&ndash;4</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=20" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 12">12&ndash;22</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 16">Trial date order p. 16</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The FBI can scan it in 3-D and test the metal. A piece of the jacket might have to be folded back, and it might come off, but everything will be photographed and saved. &ldquo;This testing will not consume the evidence.&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Sworn statements from the FBI&rsquo;s examiners.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=1" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 1">State on the bullet pp. 1&ndash;3</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 11">11</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The State gets to test its own evidence as long as it&rsquo;s fair about it.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It admits the test will change the shape of the only piece there is.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=3" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 3">State on the bullet p. 3</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Pliers leave marks. Bend it again and nobody will ever see what it looked like before. The State says its case is strong already, so what&rsquo;s this for? And why can&rsquo;t somebody from our side at least watch?</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Three experts, one of them a retired FBI metals man.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=10" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 2">Defense on the bullet pp. 2&ndash;4</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=20" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 12">12&ndash;13</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Cases saying you can&rsquo;t wreck evidence just to &ldquo;bolster&rdquo; what you already have.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The first lab already bent it once, and the defense&rsquo;s expert can still look at the pictures from before.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 2">State on the bullet p. 2</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is it fair to change the evidence if you write down what you did?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Yes. That&rsquo;s what labs do.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Not when there&rsquo;s only one.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Waiting.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q7">
+                        <h4 class="row-q"><span class="row-n">7</span>What happened to the other two pieces?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Five were recovered. That&rsquo;s what the lab got.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>There were seven. We have the photograph.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Nobody&rsquo;s ruled on it, and nobody&rsquo;s explained it.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 1">Defense on the bullet pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 2">State on the bullet p. 2</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>One piece of the jacket and four pieces of lead came out at the autopsy, the State&rsquo;s brief says. It doesn&rsquo;t mention seven.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What the federal lab received.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 2">State on the bullet p. 2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>None needed. It&rsquo;s a count.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Its own examiner testified that she&rsquo;d been told there might have been seven.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>There&rsquo;s a photo from the autopsy with seven pieces and a photo from the lab with five. The FBI looked into it and couldn&rsquo;t explain the difference. So don&rsquo;t tell us the evidence is safe with you.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The two photographs, and an FBI report from May 2026.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 1">Defense on the bullet pp. 1&ndash;2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The State has a duty to keep evidence.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The defense says it. The court hasn&rsquo;t made any finding about it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 1">Defense on the bullet pp. 1&ndash;2</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">How many pieces were there?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Five.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Seven.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>Nobody knows.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-the-smaller-charges">
+                        <p class="lp-k">The smaller charges</p>
+                        <h3 class="lp-h">A text message, a crowd, and a reason why</h3>
+                    </div>
+
+                    <article class="row" id="q8">
+                        <h4 class="row-q"><span class="row-n">8</span>Was &ldquo;stay silent&rdquo; a crime?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, when you&rsquo;ve just said to delete everything.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. That&rsquo;s somebody telling a person he loves to get a lawyer.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: by itself it&rsquo;s lawful. With the other message, a jury can decide.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=19" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 19">Trial ruling pp. 19&ndash;20</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=33" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 27">Defense&rsquo;s trial brief pp. 27&ndash;29</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>First he says to delete the messages. Then he says to stay quiet. Put those together and he&rsquo;s trying to keep the police from finding out.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>&ldquo;delete this exchange.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=19" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 19">Trial ruling pp. 19&ndash;20</a> &middot; <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=9" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 9">Charges p. 9</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Utah&rsquo;s law on <a class="term" href="#t-tampering" data-term="t-tampering" title="Witness tampering: Trying to get somebody to lie to investigators, or to keep something from them.">witness tampering</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Everybody has the right to a lawyer and to stay silent. It&rsquo;s on every police show.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=20" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 20">Trial ruling p. 20</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Read the whole thing. He says he&rsquo;s going to turn himself in. He says to be polite to the police and make sure they follow the rules. He says &ldquo;you are all I worry about love.&rdquo; That isn&rsquo;t a cover-up.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The rest of the message.</p><p class="dp-cite"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=9086s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 2:31:26</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=34" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 28">Defense&rsquo;s trial brief pp. 28&ndash;29</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The Fifth Amendment.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>He did also say to delete it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=20" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 20">Trial ruling p. 20</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Was he protecting the roommate or himself?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Himself.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">The roommate.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">&ldquo;Standing alone, advising another person to request counsel and remain silent is lawful,&rdquo; he wrote. Both readings are reasonable, and he isn&rsquo;t allowed to pick.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, just barely.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q9">
+                        <h4 class="row-q"><span class="row-n">9</span>Did he know a child was there?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>He looked at that crowd twice, and once through a scope.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>From a roof 415 feet away? They&rsquo;re guessing.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: close, but enough.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=20" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 20">Trial ruling pp. 20&ndash;21</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=35" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 29">Defense&rsquo;s trial brief p. 29</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>There were kids and babies in that courtyard, and you can see them on the videos. He&rsquo;d been planning it for more than a week and walked through twice.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The videos of the crowd.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=21" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 21">Trial ruling p. 21</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Utah&rsquo;s law on violence in front of a child.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The videos show there were children. They don&rsquo;t show that he saw one.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=21" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 21">Trial ruling p. 21</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The law says he had to <em>know</em>. Seeing a big crowd isn&rsquo;t knowing there&rsquo;s a child under 14 in it.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The word &ldquo;knowledge.&rdquo;</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=35" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 29">Defense&rsquo;s trial brief p. 29</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The words of the law.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>You can prove what somebody knew without them saying it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=21" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 21">Trial ruling p. 21</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Is having a chance to see a child the same as seeing one?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">You can figure it out from the rest.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">No.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">The facts &ldquo;permit, but do not compel&rdquo; it.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, just barely.</b> It&rsquo;s a misdemeanor, and the closest call of the seven.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q10">
+                        <h4 class="row-q"><span class="row-n">10</span>Was Kirk chosen for his politics?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. He said so. &ldquo;I had enough of his hatred.&rdquo;</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>That&rsquo;s anger at a person. It isn&rsquo;t the same as his politics.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: enough for a jury, &ldquo;though not compelled.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=17" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 17">Trial ruling p. 17</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=22" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 22">22&ndash;24</a> &middot; <a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=3975s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 1:06:15</a> &middot; <a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=9692s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 2:41:32</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Kirk was famous for one thing, and that&rsquo;s what he said about politics. Robinson &ldquo;shot and killed Charlie Kirk because he disagreed with him.&rdquo; The words engraved on the cartridges fit that too, like &ldquo;Hey Facist [sic]! Catch!&rdquo;</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The message about hatred, and the cartridges.</p><p class="dp-cite"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=3975s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 1:06:15</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a> &middot; <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=6" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 6">Charges p. 6</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/b751fcf7-c7dd-447b-bfd8-59b76408afc0.pdf#page=11" target="_blank" rel="noopener" aria-label="The State’s brief of July 28, 2026, on sending the case to trial, opens the document at page 11">State&rsquo;s trial brief p. 11</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Utah&rsquo;s law on <a class="term" href="#t-enhancement" data-term="t-enhancement" title="Victim-targeting enhancement: A charge that the victim was chosen because of a belief about them, here about Kirk’s political expression. If it’s proved, it weighs against the defendant at sentencing.">picking a victim</a> for what they believe or say.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The roommate had never heard him talk about Kirk. And none of the other engravings says anything about him.</p><p class="dp-cite"><a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-preliminary-hearing-day-4" target="_blank" rel="noopener" aria-label="An unofficial transcript of July 9, 2026, at Rev, opens in a new tab">Jul 9 transcript</a> &middot; <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=6" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 6">Charges p. 6</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Mr. Kirk spoke hatefully of certain groups of people,&rdquo; Novak said. If you hate somebody for being hateful, that&rsquo;s not the same as hating their politics. The State&rsquo;s filling in the gap with guesses about his private life.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What the message says, and what it doesn&rsquo;t.</p><p class="dp-cite"><a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=9692s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording, 2:41:32</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The law says &ldquo;political expression,&rdquo; and that has to mean something.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>What Kirk said about those groups was a big part of his politics.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=22" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 22">Trial ruling pp. 22&ndash;24</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What did &ldquo;his hatred&rdquo; mean?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">His opinions.</p>
+                            </li>
+                            <li class="cn cn-fork">
+                                <div class="fork">
+                                    <div class="arm arm-p">
+                                        <p class="arm-k">&ldquo;I had enough of his hatred&rdquo;</p>
+                                        <p class="arm-t">Of what he stood for.</p>
+                                    </div>
+                                    <div class="arm arm-d">
+                                        <p class="arm-k">&ldquo;I had enough of his hatred&rdquo;</p>
+                                        <p class="arm-t">Of how he treated people.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Him.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">By itself the word is ambiguous, he said. He won&rsquo;t use anybody&rsquo;s beliefs or relationships as proof.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, for now.</b> Kirk&rsquo;s family had an answer of its own that day. &ldquo;Charlie was the opposite of hate,&rdquo; their lawyer said.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-how-the-case-is-run">
+                        <p class="lp-k">How the case is run</p>
+                        <h3 class="lp-h">Shackles, cameras, prosecutors and a calendar</h3>
+                    </div>
+
+                    <article class="row" id="q11">
+                        <h4 class="row-q"><span class="row-n">11</span>Should this office be off the case?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. A daughter in a crowd of thousands doesn&rsquo;t change anything.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes. The man helping run it got a text from his kid while it was happening.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: no.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/da482a5c-24b4-47e2-9faa-98ffd2e82098.pdf#page=3" target="_blank" rel="noopener" aria-label="Robinson’s motion of December 17, 2025, to take the prosecutors off the case, public version, opens the document at page 3">Motion on the prosecutors pp. 3&ndash;9</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/68d7b85b-b45e-4374-9d51-fb7fa5cbc9c1.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s answer of January 10, 2026, on the motion to disqualify, opens the document at page 2">State on the prosecutors pp. 2&ndash;18</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1aaa9b97-b203-47f7-9033-71228f43ed5f.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of February 24, 2026, on the prosecutors, opens the document at page 3">Ruling on the prosecutors pp. 3&ndash;7</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>She didn&rsquo;t see it, she wasn&rsquo;t hurt, and she isn&rsquo;t a witness. The county attorney made the decision himself, and he says she had nothing to do with it.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Gray&rsquo;s testimony, under oath.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/68d7b85b-b45e-4374-9d51-fb7fa5cbc9c1.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s answer of January 10, 2026, on the motion to disqualify, opens the document at page 2">State on the prosecutors p. 2</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/68d7b85b-b45e-4374-9d51-fb7fa5cbc9c1.pdf#page=15" target="_blank" rel="noopener" aria-label="The State’s answer of January 10, 2026, on the motion to disqualify, opens the document at page 15">15</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1aaa9b97-b203-47f7-9033-71228f43ed5f.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of February 24, 2026, on the prosecutors, opens the document at page 2">Ruling on the prosecutors pp. 2&ndash;5</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Prosecutors are allowed to care about victims.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nobody kept Grunander away from the case or from talking about it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1aaa9b97-b203-47f7-9033-71228f43ed5f.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of February 24, 2026, on the prosecutors, opens the document at page 2">Ruling on the prosecutors p. 2</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>This is the biggest decision a prosecutor can make, and it took them six days. The people in that crowd were terrified. One of them was his daughter. You can&rsquo;t un-ring that.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The texts, the timing, and statements from others who were there.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/da482a5c-24b4-47e2-9faa-98ffd2e82098.pdf#page=3" target="_blank" rel="noopener" aria-label="Robinson’s motion of December 17, 2025, to take the prosecutors off the case, public version, opens the document at page 3">Motion on the prosecutors pp. 3&ndash;4</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/da482a5c-24b4-47e2-9faa-98ffd2e82098.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s motion of December 17, 2025, to take the prosecutors off the case, public version, opens the document at page 9">9</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The rule about a lawyer&rsquo;s <a class="term" href="#t-conflict" data-term="t-conflict" title="Conflict of interest: When something in a lawyer’s own life could pull them away from doing the job fairly.">personal conflicts</a>.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>It&rsquo;s a feeling that it might have mattered, with nothing that shows it did.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1aaa9b97-b203-47f7-9033-71228f43ed5f.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of February 24, 2026, on the prosecutors, opens the document at page 5">Ruling on the prosecutors pp. 5&ndash;6</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Did having a daughter there change any decision?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">No, and he swore to it.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">How would you ever know?</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">He looked, and &ldquo;the court finds no such evidence.&rdquo;</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State.</b> Different facts &ldquo;could warrant a different result,&rdquo; he added.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q12">
+                        <h4 class="row-q"><span class="row-n">12</span>Did a prosecutor break the judge&rsquo;s order?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. The story about the bullet was false, and somebody had to say so.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes. He told the whole country our client is guilty.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: fine on the bullet, over the line on &ldquo;ample evidence.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/4af4647b-3b50-4645-a030-f1cf4b1e87ee.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s opposition of April 30, 2026, on contempt, opens the document at page 2">State on contempt pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://www.ksl.com/article/51484643" target="_blank" rel="noopener" aria-label="KSL’s report of April 15, 2026, on the contempt motion, opens in a new tab">KSL, Apr 15, 2026</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=12" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 12">Contempt ruling pp. 12&ndash;15</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>The headlines said the bullet didn&rsquo;t match, and that wasn&rsquo;t true. If they&rsquo;d said &ldquo;no comment,&rdquo; people would&rsquo;ve believed it. Saying you can prove your case is just what charging somebody means.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>A rule that lets lawyers answer bad publicity they didn&rsquo;t start.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/4af4647b-3b50-4645-a030-f1cf4b1e87ee.pdf#page=2" target="_blank" rel="noopener" aria-label="The State’s opposition of April 30, 2026, on contempt, opens the document at page 2">State on contempt pp. 2&ndash;3</a> &middot; <a class="cite-doc" href="https://www.ksl.com/article/51510017" target="_blank" rel="noopener" aria-label="KSL’s report of June 12, 2026, on the contempt hearing, opens in a new tab">KSL, Jun 12, 2026</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Utah&rsquo;s ethics rule for lawyers, 3.6(c).</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The headline was about one test. &ldquo;Ample evidence&rdquo; was about everything.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=14" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 14">Contempt ruling p. 14</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Ample evidence to demonstrate beyond a reasonable doubt&rdquo; is the same as saying &ldquo;guilty,&rdquo; and the judge had told them not to. The jury&rsquo;s going to come from people who read that.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What he said to TMZ.</p><p class="dp-cite"><a class="cite-doc" href="https://www.ksl.com/article/51484643" target="_blank" rel="noopener" aria-label="KSL’s report of April 15, 2026, on the contempt motion, opens in a new tab">KSL, Apr 15, 2026</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 6">Contempt ruling p. 6</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The same rule. It says you can&rsquo;t give an opinion on guilt.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Their own filing is what started it, and it left out half of what the lab said.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=12" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 12">Contempt ruling pp. 12&ndash;13</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">How far can you go to fix a false story?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">As far as saying we&rsquo;ve still got a case.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">To the end of the false story, and no further.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">He meant no harm, the judge said, but it&rsquo;s what a reasonable lawyer would&rsquo;ve known that counts.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the defense, on one of the two.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q13">
+                        <h4 class="row-q"><span class="row-n">13</span>Should that cost the State the death penalty?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>No. That isn&rsquo;t something you can lose over an interview.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Yes. Nothing smaller will make them stop.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: no. &ldquo;Grossly disproportionate.&rdquo;</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5029bac1-305d-49de-9846-a0dcd9deb8ff.pdf#page=1" target="_blank" rel="noopener" aria-label="The State’s objection of June 17, 2026, to losing the death penalty, opens the document at page 1">State on the death penalty p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/81342c31-918e-4a17-92ef-fe92e4591b05.pdf#page=1" target="_blank" rel="noopener" aria-label="Robinson’s reply of June 18, 2026, on losing the death penalty, opens the document at page 1">Defense on the death penalty p. 1</a> &middot; <a class="cite-doc" href="https://www.ksl.com/article/51510017" target="_blank" rel="noopener" aria-label="KSL’s report of June 12, 2026, on the contempt hearing, opens in a new tab">KSL, Jun 12, 2026</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=17" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 17">Contempt ruling pp. 17&ndash;19</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p><a class="term" href="#t-civil-contempt" data-term="t-civil-contempt" title="Civil contempt: Disobeying a court’s order. Civil contempt isn’t a crime. The point is to fix the harm, not to punish.">Civil contempt</a> is for fixing harm. Taking away the death penalty wouldn&rsquo;t fix anything. It&rsquo;d be a punishment.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>What civil contempt is for.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5029bac1-305d-49de-9846-a0dcd9deb8ff.pdf#page=1" target="_blank" rel="noopener" aria-label="The State’s objection of June 17, 2026, to losing the death penalty, opens the document at page 1">State on the death penalty p. 1</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Who gets charged, and with what, is up to the prosecutor.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge did find that the statement could hurt his chance at a fair jury.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 15">Contempt ruling p. 15</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=18" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 18">18</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;I think that the number one remedy in this case is to preclude the state from seeking the death penalty,&rdquo; Novak told him. When a man&rsquo;s life is at stake, the State has to be extra careful, and it wasn&rsquo;t.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>How much is at stake.</p><p class="dp-cite"><a class="cite-doc" href="https://www.ksl.com/article/51510017" target="_blank" rel="noopener" aria-label="KSL’s report of June 12, 2026, on the contempt hearing, opens in a new tab">KSL, Jun 12, 2026</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A judge&rsquo;s power to protect a fair trial.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The judge said the law doesn&rsquo;t let him do that over civil contempt.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=17" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 17">Contempt ruling pp. 17&ndash;18</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">What does it take to undo what he said?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">More questions for the jurors.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Take away what makes it so dangerous.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">A bigger jury pool if it&rsquo;s needed, and the State pays the defense&rsquo;s costs.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q14">
+                        <h4 class="row-q"><span class="row-n">14</span>Can the State use secondhand evidence?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes, at this stage. The state constitution says so.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>A man&rsquo;s facing death, and nobody he can question has to show up.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: yes, at this stage. The roommate didn&rsquo;t have to come either.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/c7495909-6729-4da8-8af8-2aef91f6e81e.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 22, 2026, on hearsay, opens the document at page 1">Ruling on secondhand evidence pp. 1&ndash;3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/6a2ad9e9-f51c-49e7-9f4d-e415319b953d.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s order of June 22, 2026, on calling the roommate, opens the document at page 4">Ruling on the roommate pp. 4&ndash;10</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 8">Trial ruling pp. 8&ndash;10</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Utah changed its constitution in 1995 to allow exactly this, so that victims wouldn&rsquo;t have to go through everything twice. All the judge needs to know now is if there&rsquo;s enough to go on.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The 1995 amendment.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 8">Trial ruling pp. 8&ndash;9</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p><em>State v. Timmerman</em>, a Utah Supreme Court case.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Almost everything important came in that way.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief p. 2</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You can&rsquo;t <a class="term" href="#t-cross-examination" data-term="t-cross-examination" title="Cross-examination: Questions from the other side’s lawyer, after a witness has testified for their own side.">cross-examine</a> a recording. The roommate has a deal with the state and another with the federal government. Somebody should get to ask about that before this goes any further.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The Sixth Amendment.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/6a2ad9e9-f51c-49e7-9f4d-e415319b953d.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Graf’s order of June 22, 2026, on calling the roommate, opens the document at page 7">Ruling on the roommate p. 7</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1d3ce795-67cd-4dcb-bb72-a78e64551a42.pdf#page=8" target="_blank" rel="noopener" aria-label="Robinson’s brief of August 11, 2026, on sending the case to trial, opens the document at page 2">Defense&rsquo;s trial brief p. 2</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to face the people who accuse you.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>That&rsquo;s for trial, where they&rsquo;ll get to do it.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=9" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 9">Trial ruling pp. 9&ndash;10</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Do you get to question the witnesses before there&rsquo;s a trial?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Not all of them.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">The important ones, at least.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Questions about whether to believe the roommate are for a jury, he said.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State.</b> The defense took it to the Utah Supreme Court, and these pages found no answer.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q15">
+                        <h4 class="row-q"><span class="row-n">15</span>Should cameras be in the courtroom?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. It&rsquo;s the best answer to all the rumors.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>No. It&rsquo;s turning him into a TV show.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: yes, at the back, one request at a time.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 1">Camera ruling p. 1</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 5">5&ndash;8</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/60eb1df1-a978-4716-95db-13f04011b4c3.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 30, 2026, on cameras at the preliminary hearing, opens the document at page 1">Second camera ruling pp. 1&ndash;3</a> &middot; <a class="cite-doc" href="https://www.kuer.org/politics-government/2026-04-17/defense-in-charlie-kirk-case-says-courtroom-cameras-are-unfairly-tilting-the-case" target="_blank" rel="noopener" aria-label="KUER’s report of April 17, 2026, on the cameras hearing, opens in a new tab">KUER, Apr 17, 2026</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>&ldquo;Mischief lurks in the dark or in secret,&rdquo; Grunander said. &ldquo;Let&rsquo;s shine a light on these proceedings.&rdquo; Kirk&rsquo;s family and the press agree with the State on this one.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The conspiracy theories that were going around anyway.</p><p class="dp-cite"><a class="cite-doc" href="https://www.kuer.org/politics-government/2026-04-17/defense-in-charlie-kirk-case-says-courtroom-cameras-are-unfairly-tilting-the-case" target="_blank" rel="noopener" aria-label="KUER’s report of April 17, 2026, on the cameras hearing, opens in a new tab">KUER, Apr 17, 2026</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Courts are supposed to be open.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Nobody has a constitutional right to film in one.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 4">Camera ruling p. 4</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>In their survey 64 percent already thought he was guilty. Every hearing gets chopped up and talked over by people who weren&rsquo;t there. And cameras have already caught his shackles once.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Two experts, and a stack of clips.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 1">Camera ruling pp. 1&ndash;4</a> &middot; <a class="cite-doc" href="https://www.kuer.org/politics-government/2026-04-17/defense-in-charlie-kirk-case-says-courtroom-cameras-are-unfairly-tilting-the-case" target="_blank" rel="noopener" aria-label="KUER’s report of April 17, 2026, on the cameras hearing, opens in a new tab">KUER, Apr 17, 2026</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to a fair jury.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>Most of those clips weren&rsquo;t from the courtroom at all.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 2">Camera ruling p. 2</a> &middot; <a class="cite-doc" href="https://www.kuer.org/politics-government/2026-04-17/defense-in-charlie-kirk-case-says-courtroom-cameras-are-unfairly-tilting-the-case" target="_blank" rel="noopener" aria-label="KUER’s report of April 17, 2026, on the cameras hearing, opens in a new tab">KUER, Apr 17, 2026</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Do cameras make a fair trial harder or easier?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Easier. People can see for themselves.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Harder. What they see is somebody else&rsquo;s version of it.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State and the press.</b> The state&rsquo;s high court wouldn&rsquo;t step in.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q16">
+                        <h4 class="row-q"><span class="row-n">16</span>Does he have to wear restraints?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>Yes. It&rsquo;s about keeping the room safe.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>Not unless somebody can say why <em>he&rsquo;s</em> dangerous.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: yes, but out of sight, and in his own clothes.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/ded1002f-6589-455b-82c4-d4493cd3def9.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of October 27, 2025, on clothes and restraints, opens the document at page 4">Shackles ruling pp. 4&ndash;7</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e1561109-a74b-4ab8-b52f-909b93c338b4.pdf#page=1" target="_blank" rel="noopener" aria-label="The Utah Supreme Court’s order of January 2, 2026, opens the document at page 1">High court, Jan 2, 2026 p. 1</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>People feel strongly about this case, and he&rsquo;s charged with murder. Court rules in Utah say somebody in custody is restrained unless the judge says otherwise.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Security, for him as much as for anybody.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/ded1002f-6589-455b-82c4-d4493cd3def9.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of October 27, 2025, on clothes and restraints, opens the document at page 4">Shackles ruling pp. 4&ndash;7</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>Utah&rsquo;s court rules.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>The State told the judge it hadn&rsquo;t given him anything about Robinson in particular, because it didn&rsquo;t have to.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/fb25b527-dd12-4b5b-9194-33ee893ef346.pdf#page=69" target="_blank" rel="noopener" aria-label="The transcript of the closed hearing of October 24, 2025, with cuts, opens the document at page 69">Closed hearing transcript p. 69</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>He&rsquo;s got no record and he&rsquo;s never caused a problem. If you&rsquo;re going to chain somebody who&rsquo;s presumed innocent, you should have to give a reason that&rsquo;s about him.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>His clean record.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/ded1002f-6589-455b-82c4-d4493cd3def9.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of October 27, 2025, on clothes and restraints, opens the document at page 6">Shackles ruling p. 6</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>A U.S. Supreme Court case on shackling people in front of a jury.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>There&rsquo;s no jury yet, and that case was about one.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/ded1002f-6589-455b-82c4-d4493cd3def9.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of October 27, 2025, on clothes and restraints, opens the document at page 4">Shackles ruling p. 4</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">Do you need a reason to chain somebody in court?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Being charged with this is the reason.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">Yes, and it has to be about him.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>For the State, mostly.</b> They&rsquo;ve said they&rsquo;ll bring it up again in 2027.</p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <article class="row" id="q17">
+                        <h4 class="row-q"><span class="row-n">17</span>How soon should there be a trial?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Prosecution</p><p>January 2028. The State will be ready.</p></div>
+                            <div class="side side-d"><p class="side-tag">Defense</p><p>The summer of 2029. There are eight million pieces of digital evidence.</p></div>
+                        </div>
+
+                        <p class="row-court"><span class="rc-mark">Court</span>Judge Graf: June 21, 2028.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/552b9e6c-be31-4e53-8db9-876b8a31ee40.pdf#page=3" target="_blank" rel="noopener" aria-label="The State’s scheduling memorandum of October 21, 2026, opens the document at page 3">State on the schedule p. 3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/c4afa076-4c2f-4435-b96f-11ae0ee5b075.pdf#page=1" target="_blank" rel="noopener" aria-label="Robinson’s scheduling memorandum of October 21, 2026, opens the document at page 1">Defense on the schedule p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/51f2103e-ac5f-4326-b141-81a3f4d983dd.pdf#page=1" target="_blank" rel="noopener" aria-label="The Kirk family’s motion of October 22, 2026, on the trial date, opens the document at page 1">Kirk family on the date pp. 1&ndash;2</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 2">Trial date order pp. 2&ndash;7</a></p>
+
+                        <details class="drawer">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Detail</span><span class="dw-n">the argument, what it rests on, where it is weak</span></summary>
+                        <div class="dw-body">
+                        <div class="dp-grid">
+                            <div class="dp dp-p">
+                                <p class="dp-tag">Prosecution</p>
+                                <div class="dp-block"><h5>The argument</h5><p>Seventeen weeks, starting after the holidays. Pick a date and stick to it, so witnesses can plan.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>Its own count of the days it needs.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/552b9e6c-be31-4e53-8db9-876b8a31ee40.pdf#page=3" target="_blank" rel="noopener" aria-label="The State’s scheduling memorandum of October 21, 2026, opens the document at page 3">State on the schedule p. 3</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 2">Trial date order p. 2</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 4">4</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The public wants this decided too.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>One of the defense lawyers already had a federal trial that month.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=4" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 4">Trial date order p. 4</a></p></div>
+                            </div>
+                            <div class="dp dp-d">
+                                <p class="dp-tag">Defense</p>
+                                <div class="dp-block"><h5>The argument</h5><p>You don&rsquo;t get to do a death penalty case over. They&rsquo;ve gone through about a quarter of the first batch of evidence, and there&rsquo;s a list of steps that have to happen in order.</p></div>
+                                <div class="dp-block"><h5>Rests on</h5><p>The numbers. 49 deliveries, about 31,000 files, and more after that.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 2">Trial date order p. 2</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 5">5</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/c4afa076-4c2f-4435-b96f-11ae0ee5b075.pdf#page=1" target="_blank" rel="noopener" aria-label="Robinson’s scheduling memorandum of October 21, 2026, opens the document at page 1">Defense on the schedule p. 1</a></p></div>
+                                <div class="dp-block"><h5>Authority</h5><p>The right to a lawyer who&rsquo;s ready.</p></div>
+                                <div class="dp-block dp-weak"><h5>Where it is weak</h5><p>When the judge asked, nobody could name something that needed the extra year.</p><p class="dp-cite"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 5">Trial date order p. 5</a></p></div>
+                            </div>
+                        </div>
+                        </div>
+                        </details>
+
+                        <details class="drawer drawer-chain">
+                            <summary><span class="dw-i" aria-hidden="true"></span><span class="dw-l">Logic chain</span><span class="dw-n">how the reasoning runs, and where it breaks</span></summary>
+                        <div class="dw-body">
+                        <ol class="chain">
+                            <li class="cn cn-test">
+                                <span class="cn-k">Test</span>
+                                <p class="cn-t">How long is long enough?</p>
+                            </li>
+                            <li class="cn cn-p">
+                                <span class="cn-k">Prosecution</span>
+                                <p class="cn-t">Two and a half years from when he was charged.</p>
+                            </li>
+                            <li class="cn cn-d">
+                                <span class="cn-k">Defense</span>
+                                <p class="cn-t">As long as it takes to do it right.</p>
+                            </li>
+                            <li class="cn cn-court">
+                                <span class="cn-k">Court</span>
+                                <p class="cn-t">Kirk&rsquo;s family wanted October 2027, and the judge said no to that too. The jury could&rsquo;ve ended up deciding at Christmas.</p>
+                            </li>
+                            <li class="cn cn-out">
+                                <span class="cn-k">Where it lands</span>
+                                <p class="cn-t"><b>In between.</b></p>
+                            </li>
+                        </ol>
+                        </div>
+                        </details>
+                    </article>
+
+                    <div class="ledger-part" id="part-outside-the-courtroom">
+                        <p class="lp-k">Outside the courtroom</p>
+                        <h3 class="lp-h">What people still argue about</h3>
+                        <p class="lp-n">This one comes up any time people talk about the case. A judge has only said there&rsquo;s enough to let a jury decide it.</p>
+                    </div>
+
+                    <article class="row row-off" id="q18">
+                        <p class="row-label">Not argued in court</p>
+                        <h4 class="row-q"><span class="row-n">18</span>Is this really a death penalty case?</h4>
+
+                        <div class="row-sum">
+                            <div class="side side-p"><p class="side-tag">Paul Cassell, a law professor at the University of Utah</p><p>Probably. Prosecutors have &ldquo;a strong argument&rdquo; that it put somebody else at great risk, he wrote the day the charges were filed.</p></div>
+                            <div class="side side-d"><p class="side-tag">Peter S. Christiansen, a defense lawyer who isn&rsquo;t in the case</p><p>It isn&rsquo;t clear. &ldquo;Was Kirk the only person really in the line of fire?&rdquo; he asked <em>Newsweek</em>. &ldquo;Sounds like splitting hairs, but legally it&rsquo;s a big deal.&rdquo;</p></div>
+                        </div>
+
+                        <p class="row-court row-record"><span class="rc-mark">On the record</span>The judge said the State has shown enough for a jury to decide it, and no more than that. He also said his ruling isn&rsquo;t a rule for other shootings in public places. The defense has said it will ask him to look at it again.</p>
+                        <p class="row-src"><a class="cite-doc" href="https://reason.com/volokh/2025/09/16/why-charlie-kirks-murderer-is-death-eligible-under-utahs-death-penalty-statute/" target="_blank" rel="noopener" aria-label="Paul Cassell’s article of September 16, 2025, opens in a new tab">Cassell, Volokh Conspiracy</a> &middot; <a class="cite-doc" href="https://www.newsweek.com/charlie-kirk-murder-tyler-robinson-court-12387954" target="_blank" rel="noopener" aria-label="Newsweek’s report of September 2026 on the one-shot question, opens in a new tab">Newsweek, Sep 2026</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 16">Trial ruling pp. 16&ndash;17</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=16" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 16">Trial date order p. 16</a></p>
+                    </article>
                 </div>
 
                 <div class="sect-nav">
@@ -178,13 +1254,7 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════
-             Notes
-
-             The case page's notes, copied whole with the
-             corrections form, so a correction can be sent from
-             any of the four views. It still files against the
-             case, from data-case on <body>. Change the notes on
-             the case page and its four views together.
+             Notes, the same on all five of the case's pages
              ═══════════════════════════════════════════════ -->
         <section class="band band-notes" id="notes" aria-labelledby="notes-h">
             <div class="wrap">
@@ -193,25 +1263,44 @@
 
                 <div class="notes-grid">
                     <div class="note">
-                        <h3>Under construction</h3>
-                        <p>Only the top of the case page is written. Each of the four views behind its doors
-                            holds one starting card and nothing else yet.</p>
-                        <p>The description at the top of the case page is a temporary one. It comes from a
-                            quick look at the record, and it will be rewritten once the record has been read
-                            in full.</p>
+                        <h3>Source</h3>
+                        <p>Built from the judge&rsquo;s signed rulings, both sides&rsquo; briefs, and recordings and transcripts of the hearings. The court&rsquo;s own docket is only in Utah&rsquo;s paid records system. Most of the papers linked here are copies that a lawyer, Andrea Burkhart, bought from it and posted.</p>
+                        <p>The transcripts of July 7, 9 and 10 and September 1 are unofficial and made by machine. What&rsquo;s quoted from September 1 was checked against a second recording. What the courtroom looked like in July comes from news reports, and is marked that way.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 1">Trial ruling p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 2">Contempt ruling p. 2</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 1">Trial date order p. 1</a> &middot; <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=2" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 2">Charges p. 2</a> &middot; <a class="cite-doc" href="https://www.youtube.com/watch?v=7L_ZBc9Knyo&amp;t=3975s" target="_blank" rel="noopener" aria-label="a recording of the hearing of September 1, 2026, on YouTube, starts at that moment">Sep 1 recording</a> &middot; <a class="cite-doc" href="https://www.rev.com/transcripts/ut-v-tyler-robinson-final-preliminary-hearing" target="_blank" rel="noopener" aria-label="An unofficial transcript of September 1, 2026, at Rev, opens in a new tab">Sep 1 transcript</a></p>
                     </div>
                     <div class="note">
-                        <h3>Source</h3>
-                        <p>The names, numbers and dates at the top of the case page come from the <a class="term" href="#t-information" data-term="t-information" title="Information: The formal charges a prosecutor files in court, with the facts said to support them.">charges</a> the prosecutors filed on September 16, 2025, and from news reports of the hearings since. Nothing else has been read for these pages yet.</p>
-                        <p class="note-src"><a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf" target="_blank" rel="noopener" aria-label="State v. Robinson, the charging Information of September 16, 2025, opens as a PDF">Information</a></p>
+                        <h3>What these pages call things</h3>
+                        <p>Everything here about what happened on September 10 and 11, 2025, is what the prosecution says, or what a judge found good enough for a trial. No jury has heard any of it.</p>
+                        <p>The judge&rsquo;s rulings name Robinson&rsquo;s roommate, who was also his partner. The charges don&rsquo;t. These pages say &ldquo;the roommate,&rdquo; because that person isn&rsquo;t accused of anything.</p>
+                        <p>The charges quote a note as saying &ldquo;I&rsquo;m going to take it.&rdquo; The note itself, as the judge and both sides quote it, says &ldquo;and I took it.&rdquo; These pages use the note.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=2" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 2">Trial ruling p. 2</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 5">5</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=12" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 12">12</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=25" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 25">25</a> &middot; <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=3" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 3">Charges pp. 3&ndash;9</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The charges</h3>
+                        <p>Seven counts. The first is <a class="term" href="#t-aggravated-murder" data-term="t-aggravated-murder" title="Aggravated murder: In Utah, murder with one of a list of added circumstances set by law. It’s the only crime there that can carry the death penalty.">aggravated murder</a>, a <a class="term" href="#t-capital" data-term="t-capital" title="Capital case: A case where the punishment could be death.">capital</a> crime, with the <a class="term" href="#t-aggravating" data-term="t-aggravating" title="Aggravating circumstance: The added fact that makes a murder aggravated murder. Here, prosecutors charge that the shooter knowingly created a great risk of death to someone besides Kirk.">aggravating circumstance</a> that the shooter knowingly created a great risk of death to someone other than Kirk. The others are firing a gun and causing serious injury; two counts of <a class="term" href="#t-obstruction" data-term="t-obstruction" title="Obstruction of justice: Getting in the way of an investigation, for example by hiding evidence.">obstruction of justice</a>, for the rifle and the clothes; two of <a class="term" href="#t-tampering" data-term="t-tampering" title="Witness tampering: Trying to get somebody to lie to investigators, or to keep something from them.">witness tampering</a>, for telling his roommate to delete messages and to stay silent; and committing a violent offense in front of a child. A <a class="term" href="#t-enhancement" data-term="t-enhancement" title="Victim-targeting enhancement: A charge that the victim was chosen because of a belief about them, here about Kirk’s political expression. If it’s proved, it weighs against the defendant at sentencing.">victim-targeting enhancement</a> is charged as well: that Kirk was chosen because of his political expression.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=2" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 2">Charges pp. 2&ndash;3</a>, <a class="cite-doc" href="https://atty.utahcounty.gov/cms/uploads/TJR_Information_49872215e3.pdf#page=6" target="_blank" rel="noopener" aria-label="The Information, the charges filed September 16, 2025, as posted by the Utah County Attorney’s Office, opens the document at page 6">6</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 1">Trial ruling p. 1</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=17" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 17">17</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=22" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 22">22&ndash;23</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>Before the preliminary hearing</h3>
+                        <p>In the first nine months the judge let Robinson wear his own clothes but kept his restraints on, refused to take the county&rsquo;s prosecutors off the case, refused to ban cameras, and let the State use <a class="term" href="#t-hearsay" data-term="t-hearsay" title="Hearsay: Something said outside court, offered to prove it’s true. It’s mostly kept out of trials, but Utah allows reliable hearsay at a preliminary hearing.">hearsay</a> at the <a class="term" href="#t-preliminary-hearing" data-term="t-preliminary-hearing" title="Preliminary hearing: A hearing before a judge, with witnesses and evidence, to decide whether there’s probable cause to send the case to trial.">preliminary hearing</a>. He also held one prosecutor in <a class="term" href="#t-civil-contempt" data-term="t-civil-contempt" title="Civil contempt: Disobeying a court’s order. Civil contempt isn’t a crime. The point is to fix the harm, not to punish.">civil contempt</a>, and refused to take away the death penalty over it. The Utah Supreme Court turned down requests to step in on the restraints and on cameras. Another request, on hearsay and the roommate, was filed on June 26, 2026, and these pages found no answer to it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/ded1002f-6589-455b-82c4-d4493cd3def9.pdf#page=5" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of October 27, 2025, on clothes and restraints, opens the document at page 5">Shackles ruling pp. 5&ndash;7</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/1aaa9b97-b203-47f7-9033-71228f43ed5f.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of February 24, 2026, on the prosecutors, opens the document at page 1">Ruling on the prosecutors pp. 1&ndash;7</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/eae0b483-1222-4fd2-b202-d40ed3c227d3.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of May 8, 2026, on cameras, opens the document at page 7">Camera ruling pp. 7&ndash;8</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/c7495909-6729-4da8-8af8-2aef91f6e81e.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 22, 2026, on hearsay, opens the document at page 1">Ruling on secondhand evidence p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e593804e-bb33-419a-8232-98198a25c65d.pdf#page=13" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of June 26, 2026, on contempt, opens the document at page 13">Contempt ruling pp. 13&ndash;18</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/e1561109-a74b-4ab8-b52f-909b93c338b4.pdf#page=1" target="_blank" rel="noopener" aria-label="The Utah Supreme Court’s order of January 2, 2026, opens the document at page 1">High court, Jan 2, 2026 p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5f16994-9faf-4549-821e-ef5885137f0b.pdf#page=1" target="_blank" rel="noopener" aria-label="The Utah Supreme Court’s order of July 2, 2026, opens the document at page 1">High court, Jul 2, 2026 p. 1</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The preliminary hearing</h3>
+                        <p>It ran from July 6 to July 10, 2026, with closing arguments on September 1. The judge found <a class="term" href="#t-probable-cause" data-term="t-probable-cause" title="Probable cause: Evidence enough to support a reasonable belief that a crime was committed and that the defendant committed it. Far less than proof beyond a reasonable doubt.">probable cause</a> on every count, so the case was <a class="term" href="#t-bound-over" data-term="t-bound-over" title="Bound over: Sent to trial, after a judge finds probable cause at a preliminary hearing.">bound over</a> for trial and the death penalty stays possible. He called the defense&rsquo;s argument against it &ldquo;substantial.&rdquo; Robinson pleaded not guilty the same day.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 1">Trial ruling pp. 1&ndash;2</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=11" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 11">11&ndash;17</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=19" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 19">19&ndash;21</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/f1bcada6-904e-4977-9d16-594d1f50b257.pdf#page=24" target="_blank" rel="noopener" aria-label="Judge Graf’s ruling of September 1, 2026, sending the case to trial, opens the document at page 24">24&ndash;25</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What&rsquo;s next</h3>
+                        <p>Jury selection is set for June 21, 2028, in Provo, with time set aside through November 21, 2028. The next hearing is January 14, 2027, when the judge will hear the first round of motions. The one most likely to come up is who gets to test the bullet, and how. He hasn&rsquo;t ruled on it.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 1">Trial date order p. 1</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=7" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 7">7</a>, <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/d5b29c93-2ce8-4f97-bbfd-b0d10fc23481.pdf#page=15" target="_blank" rel="noopener" aria-label="Judge Graf’s order of November 9, 2026, setting the trial, opens the document at page 15">15&ndash;16</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/5415e4d2-0a7a-4684-989f-f80087776211.pdf#page=1" target="_blank" rel="noopener" aria-label="The State’s brief of November 16, 2026, on testing the bullet, opens the document at page 1">State on the bullet p. 1</a> &middot; <a class="cite-doc" href="https://andreaburkhart.substack.com/api/v1/file/0469a58f-a493-4b35-8e2b-ac2c7a1070b4.pdf#page=9" target="_blank" rel="noopener" aria-label="Robinson’s reply of December 16, 2026, on testing the bullet, opens the document at page 1">Defense on the bullet pp. 1&ndash;4</a></p>
                     </div>
                     <div class="note">
                         <h3>What this is not</h3>
-                        <p>Not legal advice, not a finding, and not a verdict. Where the record does not
-                            reach, these pages say so and stop.</p>
+                        <p>Not legal advice, and not a finding of guilt. Robinson is presumed innocent. At a preliminary hearing the judge has to read the evidence the prosecution&rsquo;s way, and his ruling was for that purpose only.</p>
+                        <p>The reaction to the shooting, any related cases, and anything said about this case outside the courtroom are left out, except where a ruling turned on them. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
                     </div>
                 </div>
-
 
                 <!-- Corrections intake. Posts to /api/suggest/case, which is the
                      same service and the same gates as the Preside by Side
@@ -272,24 +1361,22 @@
                         address and your browser string, to make abuse traceable and for nothing else.</p>
                 </div>
 
-                <p class="notes-updated">The lines at the top of the case page were checked on
-                    <span class="mono">December 16, 2026</span>. Nothing after that date is reflected here.</p>
+                <p class="notes-updated">Checked against the record on <span class="mono">December 24, 2026</span>. Nothing filed after that date is reflected here.</p>
             </div>
         </section>
 
         <footer class="page-foot">
             <div class="wrap">
-                <p><a href="/case-chronicle/">Case Chronicle</a> &middot; <a href="/">frontendneeded.com</a></p>
-                <p class="foot-cite">State v. Robinson (Utah 4th Dist. Ct., Utah County)</p>
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">State of Utah v. Tyler James Robinson, No. 251403576 (Utah 4th Dist. Ct., Utah County)</p>
             </div>
         </footer>
 
         <!-- The glossary. A <details>, so the button is a real button, the
              keyboard works, and it opens with no JavaScript at all - the
              reader who most needs this is the least likely to have a reason
-             to trust a script with it. The same short list is on all five
-             of this case's pages for now. It grows with the pages: a term
-             goes in when the text first uses it. -->
+             to trust a script with it. The same list is on all five of this
+             case's pages. -->
         <details class="gloss">
             <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
                 <span class="gloss-b-i" aria-hidden="true">?</span>
@@ -297,24 +1384,65 @@
             </summary>
             <div class="gloss-p" role="group" aria-label="Plain-English glossary">
                 <p class="gloss-h">Plain English</p>
-                <p class="gloss-n">Words these pages use because the court uses them. Nothing here is
-                    special to this case.</p>
+                <p class="gloss-n">Words these pages use because the court uses them. The case is in Utah&rsquo;s Fourth District Court, in Provo.</p>
 
-                <p class="gloss-s">The paperwork</p>
+                <p class="gloss-s">The charges</p>
                 <dl class="gloss-l">
-                    <div><dt id="t-information">Information</dt><dd>The formal charges a prosecutor files in court, with the facts said to support them.</dd></div>
+                    <div><dt id="t-information">Information</dt><dd>The formal charges a prosecutor files in court, with the facts said to support them. Each charge is called a count.</dd></div>
+                    <div><dt id="t-aggravated-murder">Aggravated murder</dt><dd>In Utah, murder with one of a list of added circumstances set by law. It&rsquo;s the only crime there that can carry the death penalty.</dd></div>
+                    <div><dt id="t-aggravating">Aggravating circumstance</dt><dd>The added fact that makes a murder aggravated murder. Here, prosecutors charge that the shooter knowingly created a great risk of death to someone besides Kirk.</dd></div>
+                    <div><dt id="t-capital">Capital case</dt><dd>A case where the punishment could be death.</dd></div>
+                    <div><dt id="t-obstruction">Obstruction of justice</dt><dd>Getting in the way of an investigation, for example by hiding evidence.</dd></div>
+                    <div><dt id="t-tampering">Witness tampering</dt><dd>Trying to get somebody to lie to investigators, or to keep something from them.</dd></div>
+                    <div><dt id="t-enhancement">Victim-targeting enhancement</dt><dd>A charge that the victim was chosen because of a belief about them, here about Kirk&rsquo;s political expression. If it&rsquo;s proved, it weighs against the defendant at sentencing.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Before the preliminary hearing</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-gag">Publicity order</dt><dd>An order limiting what lawyers in a case can say in public. It&rsquo;s often called a gag order.</dd></div>
+                    <div><dt id="t-civil-contempt">Civil contempt</dt><dd>Disobeying a court&rsquo;s order. Civil contempt isn&rsquo;t a crime. The point is to fix the harm, not to punish.</dd></div>
+                    <div><dt id="t-disqualify">Motion to disqualify</dt><dd>A request that a lawyer, or a whole office, be taken off a case, usually over a conflict of interest.</dd></div>
+                    <div><dt id="t-conflict">Conflict of interest</dt><dd>When something in a lawyer&rsquo;s own life could pull them away from doing the job fairly.</dd></div>
+                    <div><dt id="t-hearsay">Hearsay</dt><dd>Something said outside court, offered to prove it&rsquo;s true. It&rsquo;s mostly kept out of trials, but Utah allows reliable hearsay at a preliminary hearing.</dd></div>
+                    <div><dt id="t-subpoena">Subpoena</dt><dd>An order to come and testify, or to hand something over.</dd></div>
+                    <div><dt id="t-interlocutory">Interlocutory appeal</dt><dd>An appeal in the middle of a case, before it&rsquo;s over. In Utah it needs the appeals court&rsquo;s permission.</dd></div>
+                    <div><dt id="t-victim-representative">Victim representative</dt><dd>Somebody who stands in for a victim in court. In Utah that person has rights of their own in the case, including one to a speedy trial.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The preliminary hearing</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-preliminary-hearing">Preliminary hearing</dt><dd>A hearing before a judge, with witnesses and evidence, to decide whether there&rsquo;s probable cause to send the case to trial.</dd></div>
+                    <div><dt id="t-probable-cause">Probable cause</dt><dd>Evidence enough to support a reasonable belief that a crime was committed and that the defendant committed it. Far less than proof beyond a reasonable doubt.</dd></div>
+                    <div><dt id="t-bound-over">Bound over</dt><dd>Sent to trial, after a judge finds probable cause at a preliminary hearing.</dd></div>
+                    <div><dt id="t-immunity">Immunity</dt><dd>A promise that what somebody tells investigators won&rsquo;t be used to charge them.</dd></div>
+                    <div><dt id="t-likelihood-ratio">Likelihood ratio</dt><dd>A number that says how much better the DNA fits one explanation than another. It doesn&rsquo;t say whose DNA it is.</dd></div>
+                    <div><dt id="t-inconclusive">Inconclusive</dt><dd>A lab&rsquo;s answer when it can&rsquo;t say yes or no. It doesn&rsquo;t mean &ldquo;didn&rsquo;t match.&rdquo;</dd></div>
+                    <div><dt id="t-cross-examination">Cross-examination</dt><dd>Questions from the other side&rsquo;s lawyer, after a witness has testified for their own side.</dd></div>
+                    <div><dt id="t-arraignment">Arraignment</dt><dd>The hearing where the defendant is formally given the charges and answers them with a plea.</dd></div>
+                    <div><dt id="t-presumed-innocent">Presumption of innocence</dt><dd>The rule that a person is treated as not guilty until a jury says otherwise.</dd></div>
+                    <div><dt id="t-beyond-reasonable-doubt">Beyond a reasonable doubt</dt><dd>How sure a jury has to be to convict. It&rsquo;s the highest standard in the law, and the burden is on the prosecution, never the defendant.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted-in-part">Granted in part</dt><dd>The court gave the side asking some of what it wanted, with limits.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-in-contempt">In contempt</dt><dd>The judge found that a lawyer had broken his order.</dd></div>
+                    <div><dt id="t-to-trial">To trial</dt><dd>The judge found enough evidence to send the charges to a jury. It isn&rsquo;t a finding of guilt.</dd></div>
+                    <div><dt id="t-heard">Heard</dt><dd>The judge listened that day and ruled later.</dd></div>
+                    <div><dt id="t-set">Set</dt><dd>The court set a date. Nothing was decided.</dd></div>
                 </dl>
             </div>
         </details>
 
         <a class="to-top" href="#top" aria-label="Back to top" hidden>
-            <span class="to-top-a" aria-hidden="true">&uarr;</span>
-            <span class="to-top-l">Back to top</span>
-        </a>
+                    <span class="to-top-a" aria-hidden="true">&uarr;</span>
+                    <span class="to-top-l">Back to top</span>
+                </a>
 
     </main>
 
-    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/chronicle.js?v=20261223b" defer></script>
     <script src="/case-chronicle/search.js?v=20261124c" defer></script>
 </body>
 
