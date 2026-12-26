@@ -1,0 +1,11 @@
+[Unit]
+Description=Pick the Case Chronicle's Best Seller once a day
+
+[Timer]
+OnCalendar=*-*-* 05:10
+RandomizedDelaySec=10min
+# Runs on the next start if the machine was off at the time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
