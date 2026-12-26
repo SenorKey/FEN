@@ -37,7 +37,8 @@ Live at [frontendneeded.com](https://frontendneeded.com)
 - `/preside-by-side/` — Side-by-side presidential misconduct comparison app
 - `/fresh-pull/` — One-click browsing data cleaner for Chrome
 - `/pursuit-of-jade/` — Who's who in the show *Pursuit of Jade*, by episode: ranks, family trees
-  and a map of places, showing nothing past the episode picked. One self-contained `index.html`.
+  and a map of places, showing nothing past the episode picked. `index.html` and the
+  painted title, `title.webp`.
   **Its data holds the whole story**, so read the page, not the source, if you're still watching
 - `/trtbench/` — YOLOv8n object-detection benchmarks across PyTorch, ONNX Runtime, and TensorRT
 - `/case-chronicle/` — Court cases read end to end, built from the public docket. A hub listing

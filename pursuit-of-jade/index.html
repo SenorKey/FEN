@@ -28,7 +28,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%80%90%E7%8E%89&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=Pursuit%20of%20Jade&display=swap" rel="stylesheet">
 <style>
 /* Palette: deep jade, polished jade, mutton-fat jade white, plum-blossom pink, red silk cord */
 :root {
@@ -122,7 +121,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip-link:focus { top: 8px; }
 
 /* ---------- Masthead ---------- */
-.masthead { --branch: min(70vw, 1080px, (100vw - 505px) * 1.2); position: relative; display: grid; align-items: center; min-height: calc(var(--branch) * .36); }
+/* --title is the painted title's width. The branch gives way so its tip stays clear of it. */
+.masthead { --title: clamp(290px, 29vw, 370px); --branch: min(70vw, 1080px, (59.6vw - 39px) * 1.2, (50vw + 89px) * 1.2); position: relative; display: grid; align-items: center; min-height: calc(var(--branch) * .36); }
 /* The branch comes in from the right edge. The scenery script draws and grows it. */
 .branch { position: absolute; top: 0; right: 0; width: var(--branch); aspect-ratio: 900 / 390; pointer-events: none; }
 .masthead-inner {
@@ -135,23 +135,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   align-items: flex-start;
   gap: 24px;
 }
-/* The two characters stand as tall as the two lines of the title */
+/* The two characters stand as tall as the title */
 .brush {
-  font: 400 clamp(74px, 6.6vw, 85px)/1 "Ma Shan Zheng", "Kaiti SC", "STKaiti", var(--hanzi);
+  font: 400 calc(var(--title) * .255)/1 "Ma Shan Zheng", "Kaiti SC", "STKaiti", var(--hanzi);
   color: #cfe9d9;
   writing-mode: vertical-rl;
   letter-spacing: .08em;
   margin: .08em 0 -.08em;
 }
-/* Long Cang is drawn from Chinese running script. It comes in one light weight,
-   so an outline in the same colour loads the brush to match 逐玉. */
-h1 {
-  font: 400 clamp(84px, 7.5vw, 96px)/.62 "Long Cang", "Ma Shan Zheng", "Brush Script MT", var(--display);
-  word-spacing: -.26em; white-space: nowrap; padding-top: .1em;
-  -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; stroke-linejoin: round;
-}
-h1 span { display: block; font-size: 1.62em; }
-.tagline { margin-top: 20px; font-size: 19px; color: #cfe3d8; max-width: 44ch; }
+/* Painted for this page, stroke by stroke: ~/fen-jade-og/title */
+h1 img { display: block; width: var(--title); height: auto; }
+.tagline { margin-top: 12px; font-size: 19px; color: #cfe3d8; max-width: 44ch; }
 
 /* ---------- Bead strand ---------- */
 .strand-wrap { position: relative; padding: 0 var(--gutter) 20px; }
@@ -507,7 +501,7 @@ footer p { max-width: 75ch; }
 /* The branch hangs above the title instead of beside it. The scenery script
    shortens its lower limbs at the same width. */
 @media (max-width: 999px) {
-  .masthead { --branch: max(75vw, 480px); min-height: 0; }
+  .masthead { --title: 370px; --branch: max(75vw, 480px); min-height: 0; }
   .masthead-inner { padding-top: calc(var(--branch) * .255); }
 }
 @media (max-width: 980px) {
@@ -536,9 +530,9 @@ footer p { max-width: 75ch; }
 @media (max-width: 699px) {
   .strand { grid-template-columns: repeat(10, 1fr); }
   .masthead-inner { padding-bottom: 26px; gap: 14px; }
-  .brush { font-size: clamp(54px, 17vw, 74px); }
   .tagline { font-size: 17px; max-width: 24ch; }
-  h1 { font-size: clamp(64px, 20.5vw, 88px); }
+  .masthead { --title: min(370px, (100vw - 2 * var(--gutter) - 14px) / 1.255); }
+  .masthead-inner { padding-top: calc(var(--branch) * .29); }
   .family, .place-side, .map-side { border-image-width: 62px; }
   .family { padding: 24px 20px 22px; }
   .place-side { padding: 24px 14px; }
@@ -615,7 +609,7 @@ footer p { max-width: 75ch; }
     <div class="masthead-inner">
       <p class="brush" lang="zh" aria-hidden="true">逐玉</p>
       <div>
-        <h1>Pursuit of <span>Jade</span></h1>
+        <h1><img src="/pursuit-of-jade/title.webp?v=20261226" alt="Pursuit of Jade" width="1110" height="603" fetchpriority="high"></h1>
         <p class="tagline">Who's who, up to the episode you've watched.</p>
       </div>
     </div>
@@ -639,8 +633,8 @@ footer p { max-width: 75ch; }
       </button>
     </div>
     <div class="tabs" role="tablist" aria-label="View">
-      <button type="button" role="tab" id="tab-ranks" aria-controls="view" data-tab="ranks">Ranks</button>
       <button type="button" role="tab" id="tab-families" aria-controls="view" data-tab="families">Family trees</button>
+      <button type="button" role="tab" id="tab-ranks" aria-controls="view" data-tab="ranks">Ranks</button>
       <button type="button" role="tab" id="tab-places" aria-controls="view" data-tab="places">Places</button>
     </div>
     <div class="switches">
@@ -2206,7 +2200,7 @@ const storyAt = (() => {
      ep         1..40                      last episode finished
      minor      true | false               include minor characters
      deaths     true | false               show who dies during the show
-     tab        "ranks" | "families" | "places"
+     tab        "families" | "ranks" | "places"
      selection  { kind: "all" }            what the picker is set to
                 { kind: "tree", id }         one rank group or family (not on Places)
                 { kind: "person", id }       one character
@@ -2223,7 +2217,7 @@ const storyAt = (() => {
      - an open sheet belongs to someone already introduced
    ============================================================ */
 const Model = (() => {
-  const TABS = ["ranks", "families", "places"];
+  const TABS = ["families", "ranks", "places"];       // in the order shown; the first is where a new visitor starts
   const EVERYTHING = Object.freeze({ kind: "all" });
   const HOME = Object.freeze({ kind: "place", id: "linan" });
 
@@ -2285,7 +2279,7 @@ const Model = (() => {
       ep: clampEpisode(Number(saved.ep)),
       minor: saved.minor === "1",
       deaths: saved.deaths === "1",
-      tab: TABS.includes(saved.tab) ? saved.tab : "ranks",
+      tab: TABS.includes(saved.tab) ? saved.tab : TABS[0],
       selection: EVERYTHING,
       place: (kind === "place" || kind === "region") && id ? { kind, id } : HOME,
       sheet: null,
