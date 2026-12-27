@@ -60,8 +60,11 @@ Live at [frontendneeded.com](https://frontendneeded.com)
 
 - `/match-analysis/` — Live tactical scouting React app (`noindex,nofollow`)
 - `/my-kings-cadence/` — NFL schedules, scores and standings (`noindex,nofollow`): the current
-  week's slate in the reader's own time zone, any team's season, and the AFC/NFC tables. Any
+  week's slate in the reader's own time zone, any team's season, the AFC/NFC tables, and the
+  playoff picture (2020 on): a bracket, and a card for each team with its path into it. Any
   season back to 2002 — the first year of the current eight-division shape — can be browsed.
+  `playoff-odds.js` works out the chances in the browser from ESPN's chance for each game.
+  The three scripts and the stylesheet carry a `?v=` in `index.html`; change it with them.
   Reads ESPN's public keyless endpoints straight from the browser, so there is nothing to host
   and nothing to rotate. Standalone page, same reason as `/case-chronicle/`. Deliberately *not*
   in robots.txt: a Disallow would stop crawlers reading its `noindex`

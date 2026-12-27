@@ -37,6 +37,8 @@
     --ink: #eef1e9;
     --muted: rgba(238, 241, 233, 0.46);
     --faint: rgba(238, 241, 233, 0.26);
+    /* Sentences, as against labels: easier on the eye than muted. */
+    --soft: rgba(238, 241, 233, 0.72);
 
     --gold: #c9a227;
     --gold-hi: #e3bd45;
@@ -542,6 +544,11 @@ button {
 
 .tab[aria-selected='true'] {
     color: var(--ink);
+}
+
+/* "Playoff picture" where there is room for it, "Playoffs" on a phone. */
+.tab-short {
+    display: none;
 }
 
 /* The active marker is a short gold rule that reads as one
@@ -1393,6 +1400,1510 @@ table.stand tbody tr:hover {
 }
 
 /* ═══════════════════════════════════════════════
+   PLAYOFF PICTURE — the bracket
+
+   AFC runs in from the left, NFC from the right, and the
+   Super Bowl sits between them. A round nobody has reached
+   is a strip on edge, wide enough to read and no wider, and
+   the open rounds share out what is left.
+
+   Sizes follow the panel and not the window (container
+   queries), since what matters is how many rounds are open
+   in the room there is.
+   ═══════════════════════════════════════════════ */
+
+.po {
+    container: po / inline-size;
+    margin-top: 34px;
+}
+
+.po-head {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.po-title,
+.po-h {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 3.4vw, 1.8rem);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.po-lede {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--soft);
+}
+
+.po-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+    margin-top: 12px;
+    list-style: none;
+    font-size: 0.74rem;
+    color: var(--soft);
+}
+
+.po-key .bk-state {
+    margin-right: 5px;
+}
+
+.bk {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--bk-gap);
+    --bk-gap: 16px;
+}
+
+.bk[data-open='div'],
+.bk[data-open='conf'],
+.bk[data-open='sb'] {
+    --bk-gap: 22px;
+}
+
+.bk-side,
+.bk-final {
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bk-side-afc {
+    grid-column: 1;
+}
+
+.bk-final {
+    grid-column: 2;
+    /* Level with the rounds, past the conference names. */
+    padding-top: 40px;
+}
+
+.bk-side-nfc {
+    grid-column: 3;
+}
+
+.bk-conf {
+    height: 40px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.32rem;
+    line-height: 1.15;
+}
+
+.bk-side-nfc .bk-conf {
+    text-align: right;
+}
+
+.bk-rounds {
+    flex: 1;
+    display: flex;
+    gap: var(--bk-gap);
+}
+
+.bk-side-nfc .bk-rounds {
+    flex-direction: row-reverse;
+}
+
+.bk-round {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    container: round / inline-size;
+}
+
+.bk-h {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 46px;
+    padding-bottom: 10px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.bk-h-d {
+    color: var(--muted);
+    letter-spacing: 0.08em;
+}
+
+.bk-games {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+/* The bye sits up beside the first game, where its opponent usually
+   comes from, and not halfway down an empty column. */
+.bk-round.is-bye .bk-games {
+    justify-content: flex-start;
+    padding-top: 22px;
+}
+
+/* ── A round nobody has reached ── */
+
+.bk-round.is-shut {
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--panel-edge);
+    border-radius: 8px;
+    background:
+        repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 16px) left top / 7px 100% no-repeat,
+        repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 16px) right top / 7px 100% no-repeat,
+        var(--panel);
+}
+
+.bk-final .bk-round.is-shut {
+    width: 36px;
+    flex: 1;
+}
+
+.is-shut .bk-h {
+    flex-direction: row;
+    gap: 12px;
+    min-height: 0;
+    padding: 0;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.bk-side-afc .is-shut .bk-h {
+    rotate: 180deg;
+}
+
+/* ── A game and its two teams ── */
+
+.bk-game {
+    min-width: 0;
+}
+
+.bk-slot {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1ch 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 11px 6px 14px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    transition: background 0.16s, border-color 0.16s;
+}
+
+.bk-slot:first-child {
+    border-radius: 8px 8px 0 0;
+}
+
+.bk-slot + .bk-slot {
+    margin-top: -1px;
+    border-radius: 0 0 8px 8px;
+}
+
+.is-bye .bk-slot,
+.bk-wait .bk-slot {
+    border-radius: 8px;
+}
+
+button.bk-slot:hover {
+    z-index: 1;
+    background: var(--panel-hi);
+    border-color: var(--gold-soft);
+}
+
+.bk-slot:focus-visible {
+    z-index: 2;
+}
+
+/* The same colour rail the game cards carry. It is broken up while the
+   team only holds the spot and hasn't clinched it. */
+.bk-slot::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--team, var(--faint));
+}
+
+.bk-slot.is-held::before {
+    background: repeating-linear-gradient(to bottom, var(--team, var(--muted)) 0 4px, transparent 4px 8px);
+}
+
+.bk-slot.is-empty {
+    border-style: dashed;
+    background: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.bk-slot.is-empty::before {
+    display: none;
+}
+
+.bk-slot.is-empty .bk-who {
+    grid-column: 2 / -1;
+}
+
+.bk-seed {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--gold-hi);
+}
+
+.bk-slot .logo-sm {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.bk-who {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.bk-name,
+.bk-rec {
+    display: block;
+}
+
+.bk-name,
+.bk-abbr {
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.bk-abbr {
+    display: none;
+}
+
+.bk-rec {
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.bk-state {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.bk-state.is-in {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-hi);
+}
+
+.bk-score {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.bk-slot.lost .bk-name,
+.bk-slot.lost .bk-abbr,
+.bk-slot.lost .bk-score {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.bk-slot.lost .logo-sm {
+    opacity: 0.45;
+}
+
+.bk-slot.won .bk-score {
+    color: var(--gold-hi);
+}
+
+.bk-when,
+.bk-note {
+    margin-top: 7px;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.bk-when.is-live {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--live);
+}
+
+.bk-wait .bk-note {
+    margin: 0 0 7px;
+}
+
+.bk-wait .bk-slot + .bk-slot {
+    margin-top: 6px;
+}
+
+/* Four rounds abreast leave no room for a name, and in a narrower window
+   none for a logo either. */
+@container round (max-width: 172px) {
+    .bk-slot {
+        gap: 5px;
+        padding: 6px 8px 6px 9px;
+    }
+
+    .bk-score {
+        font-size: 0.94rem;
+    }
+
+    .bk-slot:not(.is-empty) .bk-name,
+    .bk-slot .bk-rec {
+        display: none;
+    }
+
+    .bk-abbr {
+        display: inline;
+    }
+}
+
+@container round (max-width: 116px) {
+    .bk-slot {
+        grid-template-columns: 1ch minmax(0, 1fr) auto;
+    }
+
+    .bk-slot .logo-sm,
+    .bk-slot .logo-sm-fallback {
+        display: none;
+    }
+}
+
+/* ── The Super Bowl, once there is one ── */
+
+.bk-final.is-open {
+    width: 148px;
+}
+
+.bk-champ {
+    text-align: center;
+}
+
+.bk-crown {
+    display: block;
+    width: 34px;
+    height: auto;
+    margin: 0 auto 10px;
+    color: var(--gold);
+}
+
+.bk-champ-logo {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.bk-champ-n {
+    margin-top: 8px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.32rem;
+    line-height: 1.15;
+}
+
+.bk-champ-s {
+    margin-top: 4px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.bk-final.is-open .bk-games {
+    justify-content: center;
+    gap: 22px;
+}
+
+/* ── Where each winner went ── */
+
+.bk-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.bk-wires path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+}
+
+/* ── With less room, one round under another ── */
+
+@container po (max-width: 819px) {
+    .bk {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px 26px;
+    }
+
+    .bk-side-nfc {
+        grid-column: 2;
+    }
+
+    .bk-side-nfc .bk-conf {
+        text-align: left;
+    }
+
+    .bk-final {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+
+    .bk-final.is-open {
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+    }
+
+    .bk-rounds,
+    .bk-side-nfc .bk-rounds {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .bk-round,
+    .bk-round.is-shut {
+        flex: none;
+    }
+
+    .bk-h {
+        min-height: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0 12px;
+    }
+
+    .bk-games {
+        gap: 12px;
+    }
+
+    .bk-round.is-bye .bk-games {
+        padding-top: 0;
+    }
+
+    .bk-round.is-shut,
+    .bk-final .bk-round.is-shut {
+        width: 100%;
+        min-height: 38px;
+        padding: 0 18px;
+        background:
+            repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 16px) left top / 100% 6px no-repeat,
+            repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 16px) left bottom / 100% 6px no-repeat,
+            var(--panel);
+    }
+
+    .is-shut .bk-h {
+        writing-mode: horizontal-tb;
+        flex-wrap: nowrap;
+    }
+
+    .bk-side-afc .is-shut .bk-h {
+        rotate: none;
+    }
+
+    .bk-wires {
+        display: none;
+    }
+}
+
+@container po (max-width: 519px) {
+    .bk {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bk-side,
+    .bk-final {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* The Super Bowl comes after both conferences, as it is written. */
+    .bk-round.is-shut .bk-h {
+        letter-spacing: 0.08em;
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   PLAYOFF PICTURE — the teams still chasing
+   ═══════════════════════════════════════════════ */
+
+.hunt {
+    margin-top: 58px;
+}
+
+.hunt-sides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px 26px;
+    margin-top: 18px;
+}
+
+.hunt-h {
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-soft);
+}
+
+.hunt-none,
+.hunt-out {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.hunt-out {
+    margin-top: 14px;
+}
+
+.hunt-out span {
+    margin-right: 5px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pc {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 15px 18px 14px 20px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    transition: background 0.16s, border-color 0.16s;
+}
+
+.pc + .pc {
+    margin-top: 10px;
+}
+
+.pc::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--team, var(--faint));
+}
+
+.pc:hover {
+    background: var(--panel-hi);
+    border-color: var(--gold-soft);
+}
+
+.pc-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.pc-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.pc-logo-fallback {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.pc-id {
+    flex: 1;
+    min-width: 0;
+}
+
+.pc-name {
+    display: block;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.pc-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+.pc-odds {
+    text-align: right;
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.pc-odds b {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.pc-bar {
+    display: block;
+    height: 4px;
+    margin: 13px 0 12px;
+    border-radius: 2px;
+    background: var(--gold-faint);
+}
+
+.pc-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--gold);
+}
+
+.pc-next {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--soft);
+}
+
+.pc-also {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.pc-also b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pc-more {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.pc:hover .pc-more {
+    color: var(--gold-hi);
+}
+
+@container po (max-width: 619px) {
+    .hunt-sides {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ═══════════════════════════════════════════════
+   PLAYOFF PICTURE — a card, opened
+
+   About seven tenths of a big screen, with the page out of
+   focus behind it. The flow chart needs some 900px to stand
+   in columns, so on a laptop the card takes more of the
+   width than that, and on a phone all of it.
+   ═══════════════════════════════════════════════ */
+
+html.has-card {
+    overflow: hidden;
+}
+
+.po-card {
+    width: min(94vw, clamp(960px, 70vw, 1240px));
+    max-width: none;
+    height: min(86vh, 980px);
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    color: var(--ink);
+    background: #0b1710;
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+.po-card::backdrop {
+    background: rgba(4, 9, 6, 0.55);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+}
+
+.po-card-in {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.po-card-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--rule);
+    box-shadow: inset 0 3px 0 var(--team);
+}
+
+.po-card-head .th-logo,
+.po-card-head .th-logo-fallback {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.po-card-head .th-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    line-height: 1.12;
+}
+
+.po-card-head .th-sub {
+    margin-top: 3px;
+    font-size: 0.8rem;
+    color: var(--soft);
+}
+
+.po-card-x {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    transition: color 0.16s, border-color 0.16s;
+}
+
+.po-card-x:hover {
+    color: var(--ink);
+    border-color: var(--gold-soft);
+}
+
+.po-card-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 24px 30px;
+    container: card / inline-size;
+}
+
+.po-card-body:focus {
+    outline: none;
+}
+
+.pc-wait {
+    padding: 60px 0;
+    text-align: center;
+    color: var(--soft);
+}
+
+/* ── What it could still win, and which of them is being shown ── */
+
+.goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.goal {
+    padding: 12px 16px 13px;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    transition: background 0.16s, border-color 0.16s;
+}
+
+button.goal:hover {
+    background: var(--panel-hi);
+    border-color: var(--gold-soft);
+}
+
+.goal[aria-pressed='true'] {
+    background: var(--gold-faint);
+    border-color: var(--gold);
+}
+
+.goal-v {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.goal-n {
+    font-size: 0.76rem;
+    color: var(--soft);
+}
+
+.goal.is-set {
+    background: none;
+}
+
+.goal.is-set .goal-v {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.pp,
+.fin {
+    margin-top: 30px;
+}
+
+.pp-sec {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.pp-lede {
+    max-width: 74ch;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--soft);
+}
+
+/* ═══════════════════════════════════════════════
+   PLAYOFF PICTURE — the path
+
+   Questions down the left. A yes goes out to the right, to
+   what that comes to and then to the other games worth
+   watching; a no goes down to the next question.
+   ═══════════════════════════════════════════════ */
+
+.pp-flow {
+    --wire: 1.5px solid var(--gold-soft);
+    --reach: 76px;
+    margin-top: 20px;
+    list-style: none;
+}
+
+.pp-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr) minmax(0, 1.15fr);
+    align-items: center;
+}
+
+/* The way it looks from further out never has games to watch. */
+.pp-flow.is-far .pp-step {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.pp-card {
+    position: relative;
+    padding: 15px 17px 16px;
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+}
+
+.pp-q {
+    border-color: var(--gold-soft);
+}
+
+.pp-k {
+    margin-bottom: 4px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pp-h {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.pp-b {
+    margin-top: 5px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--soft);
+}
+
+/* The way down runs behind the cards, from the first one's middle to the
+   last one's, so a tall row beside a short question leaves no gap. */
+.pp-step::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: stretch;
+    width: 1.5px;
+    background: var(--gold-soft);
+}
+
+.pp-step:first-child::before {
+    background: linear-gradient(to bottom, transparent 50%, var(--gold-soft) 50%);
+}
+
+.pp-last::before {
+    background: linear-gradient(to bottom, var(--gold-soft) 50%, transparent 50%);
+}
+
+.pp-last:first-child::before {
+    display: none;
+}
+
+.pp-step > .pp-card {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.pp-way {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.pp-split {
+    grid-row: 1;
+}
+
+.pp-last .pp-split {
+    grid-column: 2;
+}
+
+/* The way out to the right: a line, with the answer sitting on it. */
+.pp-way {
+    position: relative;
+    padding-left: var(--reach);
+}
+
+.pp-way::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: var(--reach);
+    border-top: var(--wire);
+}
+
+.pp-ans {
+    padding: 4px 10px 5px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--field);
+    background: var(--gold);
+    border-radius: 999px;
+}
+
+.pp-way .pp-ans {
+    position: absolute;
+    left: calc(var(--reach) / 2);
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.pp-no {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    margin: 20px 0;
+    color: var(--ink);
+    background: #1d2f24;
+}
+
+.pp-no::before,
+.pp-no::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 0.75px);
+    height: 20px;
+    border-left: var(--wire);
+}
+
+.pp-no::before {
+    bottom: 100%;
+}
+
+.pp-no::after {
+    top: 100%;
+}
+
+/* ── What a case comes to ── */
+
+.pp-num {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.pp-out .pp-h {
+    font-size: 0.92rem;
+}
+
+.pp-out::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--faint);
+}
+
+.pp-out.is-good::before {
+    background: var(--gold-hi);
+}
+
+.pp-out.is-mid::before {
+    background: repeating-linear-gradient(to bottom, var(--gold) 0 5px, transparent 5px 10px);
+}
+
+.pp-out.is-good .pp-num {
+    color: var(--gold-hi);
+}
+
+.pp-out.is-bad .pp-num,
+.pp-out.is-bad .pp-h {
+    color: var(--soft);
+}
+
+/* ── The other games ── */
+
+.pp-split {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding-left: 40px;
+}
+
+/* One line in, then a bracket round to each game when there are two. */
+.pp-split::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    border-top: var(--wire);
+}
+
+.pp-watch::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 20px;
+    border-top: var(--wire);
+}
+
+.pp-watch:first-child:not(:last-child)::before {
+    height: calc(50% + 6px);
+    border-left: var(--wire);
+    border-top-left-radius: 8px;
+}
+
+.pp-watch:last-child:not(:first-child)::before {
+    top: auto;
+    bottom: 50%;
+    height: calc(50% + 6px);
+    border-top: 0;
+    border-left: var(--wire);
+    border-bottom: var(--wire);
+    border-bottom-left-radius: 8px;
+}
+
+.pp-watch {
+    padding: 12px 15px 13px;
+}
+
+.pp-watch .pp-h {
+    font-size: 0.86rem;
+}
+
+.pp-ends {
+    margin-top: 8px;
+    list-style: none;
+}
+
+.pp-ends li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 0.78rem;
+    color: var(--soft);
+    border-top: 1px solid var(--rule);
+}
+
+.pp-ends b {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pp-ends .is-good b {
+    color: var(--gold-hi);
+}
+
+.pp-ends .is-bad b {
+    color: var(--muted);
+}
+
+/* ── What a question is made of ── */
+
+.pp-rule {
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+.pp-parts {
+    margin-top: 7px;
+    list-style: none;
+}
+
+.pp-part {
+    padding: 8px 11px 9px;
+    font-size: 0.86rem;
+    background: rgba(238, 241, 233, 0.035);
+    border-radius: 7px;
+}
+
+.pp-part + .pp-part {
+    margin-top: 5px;
+}
+
+.pp-p-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.pp-p-wk {
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.pp-p-n {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+}
+
+.pp-p-r {
+    font-size: 0.74rem;
+    color: var(--soft);
+    white-space: nowrap;
+}
+
+.pp-p-s {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.pp-p-s b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pp-live {
+    font-weight: 600;
+    color: var(--live);
+}
+
+.pp-rival {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+}
+
+.pp-rival .logo-sm {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.pp-rival .pp-p-s {
+    grid-column: 2 / -1;
+    margin-top: 0;
+}
+
+/* ── Which seed ── */
+
+.fin {
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+}
+
+.fin-bars {
+    display: flex;
+    gap: 6px;
+    max-width: 620px;
+    margin-top: 16px;
+    list-style: none;
+}
+
+.fin-bar {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.74rem;
+}
+
+.fin-bar.is-out {
+    margin-left: 10px;
+}
+
+.fin-v {
+    font-weight: 600;
+}
+
+.fin-bar.is-none .fin-v {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.fin-col {
+    display: flex;
+    align-items: flex-end;
+    height: 92px;
+    margin: 5px 0 6px;
+    border-bottom: 1px solid rgba(238, 241, 233, 0.2);
+}
+
+.fin-col span {
+    width: min(100%, 24px);
+    margin: 0 auto;
+    border-radius: 4px 4px 0 0;
+    background: var(--gold);
+}
+
+.fin-bar.is-out .fin-col span {
+    background: #56675c;
+}
+
+.fin-bar:hover .fin-col span {
+    filter: brightness(1.18);
+}
+
+.fin-n {
+    color: var(--soft);
+}
+
+.po-fine {
+    max-width: 78ch;
+    margin-top: 24px;
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* Two columns: the games to watch go under what they bear on. */
+@container card (max-width: 859px) {
+    .pp-step {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+
+    .pp-step::before {
+        grid-row: 1 / span 2;
+    }
+
+    .pp-split,
+    .pp-last .pp-split {
+        grid-column: 2;
+        grid-row: 2;
+        margin-left: var(--reach);
+        padding: 20px 0 0;
+    }
+
+    .pp-split::before {
+        left: 50%;
+        top: 0;
+        width: 0;
+        height: 20px;
+        border-top: 0;
+        border-left: var(--wire);
+    }
+
+    /* The last case stands under its questions, with nothing beside it. */
+    .pp-last .pp-split {
+        grid-column: 1;
+        margin-left: 0;
+    }
+
+    .pp-split .pp-watch::before {
+        display: none;
+    }
+
+    .pp-no {
+        grid-row: 3;
+    }
+
+    .pp-last::before {
+        grid-row: 1;
+    }
+}
+
+/* One column: a yes is set in under its question, and the way down goes
+   past it on the left. */
+@container card (max-width: 619px) {
+    .pp-step,
+    .pp-flow.is-far .pp-step {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pp-step::before {
+        grid-row: 1 / span 3;
+        justify-self: start;
+        margin-left: 14px;
+    }
+
+    .pp-step:first-child::before,
+    .pp-last::before {
+        background: var(--gold-soft);
+    }
+
+    .pp-way,
+    .pp-split {
+        grid-column: 1;
+    }
+
+    .pp-way {
+        grid-row: 2;
+        padding: 46px 0 0 34px;
+    }
+
+    .pp-way::before {
+        left: 50%;
+        top: 0;
+        width: 0;
+        height: 46px;
+        border-top: 0;
+        border-left: var(--wire);
+    }
+
+    .pp-way .pp-ans {
+        left: 50%;
+        top: 23px;
+    }
+
+    .pp-split {
+        grid-row: 3;
+        margin-left: 34px;
+        padding: 18px 0 0;
+    }
+
+    .pp-split::before {
+        height: 18px;
+    }
+
+    .pp-last .pp-split {
+        grid-row: 2;
+    }
+
+    .pp-last::before {
+        grid-row: 1;
+        height: 20px;
+    }
+
+    .pp-no {
+        grid-row: 4;
+        justify-self: start;
+        margin: 18px 0;
+        translate: calc(14.75px - 50%);
+        margin-left: 0;
+    }
+
+    .goals {
+        gap: 7px;
+    }
+
+    .goal {
+        padding: 10px 10px 11px;
+    }
+
+    .goal-v {
+        font-size: 1.2rem;
+    }
+
+    .goal.is-set .goal-v {
+        font-size: 0.82rem;
+        line-height: 1.75;
+    }
+
+    .goal-n {
+        display: block;
+        font-size: 0.7rem;
+        line-height: 1.35;
+    }
+
+    .fin-bars {
+        gap: 3px;
+    }
+
+    .fin-bar {
+        font-size: 0.68rem;
+    }
+}
+
+/* ═══════════════════════════════════════════════
    STATES
    ═══════════════════════════════════════════════ */
 
@@ -1562,6 +3073,14 @@ table.stand tbody tr:hover {
         letter-spacing: 0.1em;
     }
 
+    .tab-short {
+        display: inline;
+    }
+
+    .tab-long {
+        display: none;
+    }
+
     /* The rail is the least essential control on a phone —
        prev / next and the label carry the navigation, so the
        ticks drop out rather than compress into mush. */
@@ -1680,6 +3199,25 @@ table.stand tbody tr:hover {
        screen; W-L-T, PCT and streak carry the table. */
     table.stand .opt {
         display: none;
+    }
+}
+
+/* The opened playoff card takes the whole of a small screen. */
+@media (max-width: 720px) {
+    .po-card {
+        width: 100vw;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .po-card-head {
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .po-card-body {
+        padding: 16px 16px 28px;
     }
 }
 

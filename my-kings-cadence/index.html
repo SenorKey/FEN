@@ -19,7 +19,10 @@
          run well past one screen. The nav, skip link and design tokens are
          ported into my-kings-cadence.css so the page still reads as part of
          the site. Same precedent as /doe-v-bonnell/ and /preside-by-side/. -->
-    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css">
+    <!-- The ?v= is there because browsers hold on to these files for days.
+         Change it on every one of them, here and at the foot of the page,
+         whenever any of them changes. -->
+    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261227a">
 
     <!-- Bodoni Moda takes the masthead and the week label — a Didone is the
          only thing that carries a name with "King's" in it without irony.
@@ -140,8 +143,8 @@
             <p class="tagline">NFL schedules &middot; scores &middot; standings</p>
 
             <!-- Season selector. It sits above the tabs because it governs
-                 all three of them: stepping back a year re-reads the week
-                 slate, the team seasons and the tables together. -->
+                 all four of them: stepping back a year re-reads the week
+                 slate, the team seasons, the tables and the bracket. -->
             <div class="seasonbar">
                 <button type="button" class="season-step" data-season="-1"
                     aria-label="Previous season">&#8249;</button>
@@ -161,6 +164,8 @@
                 data-view="teams">Teams</button>
             <button class="tab" role="tab" id="tab-standings" aria-controls="stage" aria-selected="false"
                 data-view="standings">Standings</button>
+            <button class="tab" role="tab" id="tab-playoffs" aria-controls="stage" aria-selected="false"
+                data-view="playoffs">Playoff<span class="tab-short">s</span><span class="tab-long"> picture</span></button>
         </div>
 
         <!-- Every view renders into this one panel. It is deliberately NOT a
@@ -189,13 +194,18 @@
         <footer class="colophon">
             <p>Schedules, scores and standings from ESPN&rsquo;s public endpoints, read straight from the browser
                 &mdash; no key, no server, no account. Responses are cached in this tab for the length of your
-                visit and go nowhere else. Kickoffs are converted to your device&rsquo;s own time zone.</p>
+                visit and go nowhere else; the season&rsquo;s list of matchups is kept in this browser for a week.
+                The playoff chances are worked out here on the page, from ESPN&rsquo;s chance for each game. Kickoffs
+                are converted to your device&rsquo;s own time zone.</p>
             <p>Named for the hardest count in football. &mdash; <a href="/">frontendneeded.com</a></p>
         </footer>
 
     </main>
 
-    <script src="/my-kings-cadence/my-kings-cadence.js"></script>
+    <!-- The page's worker loads the odds script again from this same address. -->
+    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261227a"></script>
+    <script src="/my-kings-cadence/playoffs.js?v=20261227a"></script>
+    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261227a"></script>
 </body>
 
 </html>

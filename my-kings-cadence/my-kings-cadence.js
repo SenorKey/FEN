@@ -2,11 +2,13 @@
    my-kings-cadence.js — /my-kings-cadence
    frontendneeded.com
 
-   Three views over ESPN's public NFL endpoints:
+   Four views over ESPN's public NFL endpoints:
 
      week       this week's slate, grouped by local day
      teams      one team's season, bye week included
      standings  AFC / NFC, by division
+     playoffs   the bracket, and each team's way into it
+                (drawn by playoffs.js, counted by playoff-odds.js)
 
    Everything runs in the browser. The endpoints below are
    open, keyless and send Access-Control-Allow-Origin: *,
@@ -38,6 +40,7 @@
 
     var SITE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
     var WEB = 'https://site.web.api.espn.com/apis/v2/sports/football/nfl';
+    var POWER = 'https://site.web.api.espn.com/apis/fitt/v3/sports/football/nfl/powerindex';
 
     /* Cache lifetimes. The scoreboard is short because scores move;
        everything else is measured in minutes because it does not. A
@@ -72,7 +75,9 @@
         /* Flat, ordered list of navigable weeks across season types. */
         weeks: [],
         teamId: null,
-        conference: 'AFC'
+        conference: 'AFC',
+        /* The team whose playoff card is open, if one is. */
+        cardTeam: null
     };
 
     var pollTimer = null;
@@ -194,12 +199,16 @@
             var hit = cacheGet(key, ttl);
             if (hit) { return Promise.resolve(hit); }
         }
+        return fetchJSON(url).then(function (data) {
+            cacheSet(key, data);
+            return data;
+        });
+    }
+
+    function fetchJSON(url) {
         return fetch(url, { mode: 'cors', credentials: 'omit' }).then(function (r) {
             if (!r.ok) { throw new Error('HTTP ' + r.status); }
             return r.json();
-        }).then(function (data) {
-            cacheSet(key, data);
-            return data;
         });
     }
 
@@ -1009,10 +1018,34 @@
     }
 
     /* ═══════════════════════════════════════════════
+       PLAYOFFS VIEW
+
+       Lives in playoffs.js. It is handed what it needs from here
+       rather than reaching for it.
+       ═══════════════════════════════════════════════ */
+
+    var playoffs = window.MKCPlayoffs({
+        SITE: SITE, POWER: POWER, TTL: TTL,
+        state: state, stage: stage,
+        oddsURL: document.getElementById('odds-script').src,
+        crown: document.querySelector('.crown').outerHTML.replace('class="crown"', 'class="bk-crown"'),
+        esc: esc, getJSON: getJSON, fetchJSON: fetchJSON, getStandings: getStandings,
+        statVal: statVal, statNum: statNum, teamColor: teamColor, logoImg: logoImg,
+        broadcast: broadcast, liveClock: liveClock,
+        fmtDay: function (d) { return fmtDayShort.format(d); },
+        fmtTime: function (d) { return fmtTime.format(d); },
+        isCurrentSeason: isCurrentSeason, paintSeasonBar: paintSeasonBar,
+        showLoading: showLoading, showError: showError, announce: announce, writeHash: writeHash,
+        goToSeason: function (year) { stepSeason(year - state.year); },
+        openTeam: function (id) { state.teamId = id; switchView('teams'); }
+    });
+
+    /* ═══════════════════════════════════════════════
        VIEW SWITCHING + ROUTING
 
        The hash makes any view shareable: #/2025/week/2/9 or
-       #/2025/standings/NFC lands exactly there.
+       #/2025/standings/NFC lands exactly there, and
+       #/2026/playoffs/5 opens that team's card.
 
        replaceState, not pushState, and deliberately. Flipping
        through ten weeks would otherwise bury the page under ten
@@ -1025,6 +1058,8 @@
     function switchView(view) {
         state.view = view;
         clearTimeout(pollTimer);
+        playoffs.leave();
+        if (view !== 'playoffs') { state.cardTeam = null; }
 
         document.querySelectorAll('.tab').forEach(function (t) {
             var on = t.dataset.view === view;
@@ -1034,6 +1069,7 @@
 
         if (view === 'week') { renderWeek(); }
         else if (view === 'teams') { renderTeams(); }
+        else if (view === 'playoffs') { playoffs.render(); }
         else { renderStandings(); }
     }
 
@@ -1044,6 +1080,7 @@
         var h;
         if (state.view === 'week') { h = '#' + y + '/week/' + state.seasonType + '/' + state.week; }
         else if (state.view === 'teams') { h = '#' + y + (state.teamId ? '/team/' + state.teamId : '/teams'); }
+        else if (state.view === 'playoffs') { h = '#' + y + '/playoffs' + (state.cardTeam ? '/' + state.cardTeam : ''); }
         else { h = '#' + y + '/standings/' + state.conference; }
         lastHash = h;
         if (location.hash !== h) {
@@ -1062,6 +1099,7 @@
         /* Clear anything the incoming link does not itself specify, so the
            link fully describes the view rather than inheriting leftovers. */
         state.teamId = null;
+        state.cardTeam = null;
         state.week = null;
         state.seasonType = null;
 
@@ -1112,6 +1150,7 @@
             return true;
         }
         if (parts[0] === 'teams') { state.view = 'teams'; state.teamId = null; return true; }
+        if (parts[0] === 'playoffs') { state.view = 'playoffs'; state.cardTeam = parts[1] || null; return true; }
         if (parts[0] === 'standings') {
             state.view = 'standings';
             state.conference = (parts[1] || 'AFC').toUpperCase() === 'NFC' ? 'NFC' : 'AFC';
