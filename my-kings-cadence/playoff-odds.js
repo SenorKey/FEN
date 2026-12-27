@@ -379,6 +379,22 @@
         return { seed: seed, playoffs: upTo(7), division: upTo(4), top: upTo(1) };
     }
 
+    /* What one game does to one team's chance of a goal. The same answer as
+       swings() has for it, for a tiny part of the work. */
+    function swing(sim, t, goal, game) {
+        var j = sim.open.indexOf(game), most = GOALS[goal];
+        var runs = [0, 0], hits = [0, 0];
+        for (var k = 0; k < sim.K; k++) {
+            var home = sim.results[k * sim.L + j], w = sim.weight[k];
+            runs[home] += w;
+            if (sim.seeds[k * sim.n + t] <= most) { hits[home] += w; }
+        }
+        return {
+            home: runs[1] > 0 ? hits[1] / runs[1] : null,
+            away: runs[0] > 0 ? hits[0] / runs[0] : null
+        };
+    }
+
     /* What each open game does to one team's chance of a goal, counting
        only the runs that `keep` lets through. */
     function swings(sim, t, goal, keep) {
@@ -433,6 +449,7 @@
         chance: chance,
         run: run,
         summary: summary,
+        swing: swing,
         swings: swings,
         winsLeft: winsLeft
     };

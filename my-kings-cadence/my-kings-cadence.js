@@ -81,15 +81,47 @@
     };
 
     var pollTimer = null;
-    var recovering = false;
     var stage = document.getElementById('stage');
     var announcer = document.getElementById('announce');
     var seasonLabel = document.getElementById('season-label');
 
     /* One short line for a screen reader after each render, in place of
-       making the whole panel a live region. */
+       making the whole panel a live region. A refresh that comes to the same
+       line leaves it alone, so as not to have it read out again. */
     function announce(msg) {
-        if (announcer) { announcer.textContent = msg; }
+        if (announcer && announcer.textContent !== msg) { announcer.textContent = msg; }
+    }
+
+    /* The panel is shared by four views that all wait on the network, so
+       whoever answers last would win. Every render takes a turn and checks it
+       is still the latest before touching the panel: a slow table can no
+       longer land on top of the tab the reader has since moved to. */
+    var turn = 0;
+
+    function takeTurn() {
+        var mine = ++turn;
+        return function () { return mine === turn; };
+    }
+
+    /* How long until the scoreboard is worth another look, or null for never:
+       every `often` while a game is on, and at kickoff when one is due today.
+       ESPN can be slow to call a game started, so a kickoff just gone still
+       counts as due. */
+    var DAY = 24 * 60 * 60 * 1000;
+
+    function nextLook(events, often) {
+        var wait = null;
+        (events || []).forEach(function (ev) {
+            var st = (ev.status && ev.status.type) || {};
+            var due = null;
+            if (st.state === 'in') { due = often; }
+            else if (st.state === 'pre' && hasTime((ev.competitions && ev.competitions[0]) || {})) {
+                var left = new Date(ev.date) - Date.now();
+                if (left < DAY && left > -DAY / 8) { due = Math.max(often, left); }
+            }
+            if (due !== null && (wait === null || due < wait)) { wait = due; }
+        });
+        return wait;
     }
 
     /* ═══════════════════════════════════════════════
@@ -356,23 +388,16 @@
             '&seasontype=' + state.seasonType + '&week=' + state.week;
     }
 
-    function renderWeek(force) {
-        showLoading();
-        var url = scoreboardURL();
-        getJSON(url, TTL.scoreboard, force).then(function (data) {
+    /* `showing` is for the refresh the page does by itself: the games already
+       on screen, which stay there until there is something newer to put in
+       their place, and stay for good if there isn't. */
+    function renderWeek(force, showing) {
+        var current = takeTurn();
+        clearTimeout(pollTimer);
+        if (!showing) { showLoading(); }
+        getJSON(scoreboardURL(), TTL.scoreboard, force).then(function (data) {
+            if (!current()) { return; }
             var league = (data.leagues && data.leagues[0]) || {};
-
-            /* Seed the live season position from the first, bare response. */
-            if (state.currentYear == null) {
-                state.currentYear = (data.season && data.season.year) || new Date().getFullYear();
-                state.nowType = (data.season && data.season.type) || 2;
-                state.nowWeek = (data.week && data.week.number) || 1;
-            }
-            if (state.year == null) { state.year = state.currentYear; }
-            if (state.week == null) {
-                state.seasonType = state.nowType;
-                state.week = state.nowWeek;
-            }
 
             /* Every scoreboard response carries the calendar for the season
                it answered for, so the week list is rebuilt from the answer
@@ -382,22 +407,29 @@
 
             /* A hand-edited or stale link can name a week this season does
                not have — 2011 had seventeen, not eighteen. Snap to a real
-               one and re-render, once, rather than leaving both arrows
-               disabled on an empty slate with no way out. */
-            if (state.weeks.length && weekIndex(state.seasonType, state.week) < 0 && !recovering) {
-                recovering = true;
+               one and re-render rather than leaving both arrows disabled on
+               an empty slate with no way out. The one it snaps to is on the
+               list, so this can't go round twice. */
+            if (state.weeks.length && weekIndex(state.seasonType, state.week) < 0) {
                 state.seasonType = state.weeks[0].type;
                 state.week = state.weeks[0].week;
                 renderWeek(force);
                 return;
             }
-            recovering = false;
 
             paintSeasonBar();
+            /* The slate is drawn again whole, so whichever button the reader
+               was on is found again by its place among them. */
+            var at = showing ? Array.prototype.indexOf.call(stage.querySelectorAll('button'), document.activeElement) : -1;
             paintWeek(data.events || [], data.week || {});
+            if (at >= 0 && stage.querySelectorAll('button')[at]) {
+                stage.querySelectorAll('button')[at].focus({ preventScroll: true });
+            }
             writeHash();
             poll(data.events || []);
         }).catch(function (err) {
+            if (!current()) { return; }
+            if (showing) { poll(showing); return; }
             showError('Could not reach the scoreboard (' + err.message + '). It may be a moment ' +
                 'of upstream trouble rather than anything on this end.', function () { renderWeek(true); });
         });
@@ -638,19 +670,17 @@
         }
     }
 
-    /* A week with a game in progress refreshes itself; every other week
-       is static and is left alone. The timer is cleared on every render
-       so switching views never leaves one running behind the page. */
+    /* A week with a game in progress refreshes itself, and one with a game
+       due today starts to at kickoff. Every other week is static and is left
+       alone. The timer is cleared on every render so switching views never
+       leaves one running behind the page. */
     function poll(events) {
         clearTimeout(pollTimer);
-        var anyLive = events.some(function (ev) {
-            return ev.status && ev.status.type && ev.status.type.state === 'in';
-        });
-        if (!anyLive || state.view !== 'week') { return; }
+        var wait = nextLook(events, 30000);
+        if (wait === null) { return; }
         pollTimer = setTimeout(function () {
-            if (state.view === 'week' && !document.hidden) { renderWeek(true); }
-            else { poll(events); }
-        }, 30000);
+            if (document.hidden) { poll(events); } else { renderWeek(true, events); }
+        }, wait);
     }
 
     /* ═══════════════════════════════════════════════
@@ -720,8 +750,10 @@
     }
 
     function renderStandings(force) {
+        var current = takeTurn();
         showLoading();
         getStandings(force).then(function (data) {
+            if (!current()) { return; }
             var confs = data.children || [];
             var conf = null;
             confs.forEach(function (c) {
@@ -790,6 +822,7 @@
             bindStandings();
             writeHash();
         }).catch(function (err) {
+            if (!current()) { return; }
             showError('Could not load the standings (' + err.message + ').',
                 function () { renderStandings(true); });
         });
@@ -818,8 +851,10 @@
     function renderTeams(force) {
         if (state.teamId) { return renderTeamSeason(force); }
 
+        var current = takeTurn();
         showLoading();
         getStandings(force).then(function (data) {
+            if (!current()) { return; }
             var html = '<div class="pickwrap">';
             (data.children || []).forEach(function (conf) {
                 (conf.children || []).forEach(function (div) {
@@ -851,6 +886,7 @@
             });
             writeHash();
         }).catch(function (err) {
+            if (!current()) { return; }
             showError('Could not load the team list (' + err.message + ').',
                 function () { renderTeams(true); });
         });
@@ -861,6 +897,7 @@
     }
 
     function renderTeamSeason(force) {
+        var current = takeTurn();
         showLoading();
         var year = state.year || new Date().getFullYear();
 
@@ -875,6 +912,7 @@
             getJSON(teamScheduleURL(year, 3), TTL.schedule, force)
                 .catch(function () { return null; })
         ]).then(function (both) {
+            if (!current()) { return; }
             var data = both[0];
             var post = both[1];
 
@@ -929,6 +967,7 @@
             bindTeamSeason();
             writeHash();
         }).catch(function (err) {
+            if (!current()) { return; }
             showError('Could not load that team’s schedule (' + err.message + ').',
                 function () { renderTeamSeason(true); });
         });
@@ -943,7 +982,10 @@
         return ev;
     }
 
-    var POST_LABELS = ['', 'Wild Card', 'Divisional', 'Conf Champ', 'Pro Bowl', 'Super Bowl'];
+    /* The Super Bowl is week five in a year whose calendar has a Pro Bowl
+       week and week four in one that hasn't. A team's schedule never lists
+       the Pro Bowl itself, so either number can only mean the one game. */
+    var POST_LABELS = ['', 'Wild Card', 'Divisional', 'Conf Champ', 'Super Bowl', 'Super Bowl'];
 
     /* "Wk 1" twice in one list would be nonsense, so a postseason row is
        labelled by its round instead of its week number. */
@@ -1032,6 +1074,7 @@
         esc: esc, getJSON: getJSON, fetchJSON: fetchJSON, getStandings: getStandings,
         statVal: statVal, statNum: statNum, teamColor: teamColor, logoImg: logoImg,
         broadcast: broadcast, liveClock: liveClock,
+        takeTurn: takeTurn, nextLook: nextLook,
         fmtDay: function (d) { return fmtDayShort.format(d); },
         fmtTime: function (d) { return fmtTime.format(d); },
         isCurrentSeason: isCurrentSeason, paintSeasonBar: paintSeasonBar,
@@ -1066,6 +1109,10 @@
             t.setAttribute('aria-selected', on ? 'true' : 'false');
             if (on) { stage.setAttribute('aria-labelledby', t.id); }
         });
+
+        /* Until boot() has settled which season this is there is nothing to
+           draw a view from. It draws whichever one is chosen when it has. */
+        if (state.currentYear == null) { return; }
 
         if (view === 'week') { renderWeek(); }
         else if (view === 'teams') { renderTeams(); }
@@ -1103,10 +1150,10 @@
         state.week = null;
         state.seasonType = null;
 
-        if (!readHash()) { return; }
+        if (!readHash() || state.currentYear == null) { return; }
 
         if (state.year == null ||
-            (state.currentYear != null && state.year > state.currentYear)) {
+            state.year > state.currentYear) {
             state.year = state.currentYear;
         }
         if (state.week == null) {

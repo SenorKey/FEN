@@ -49,7 +49,12 @@
     var NEAR = 4;
 
     var FIXTURE_LIFE = 7 * 24 * 60 * 60 * 1000;
+
+    /* How often to look at the scoreboard while there is something to see on
+       it, and how long to go on looking once something has changed: the
+       standings and the clinched marks can come in after the final does. */
     var REFRESH = 60 * 1000;
+    var SETTLE = 10 * 60 * 1000;
 
     var WORDS = ['none', 'one', 'two', 'three', 'four'];
 
@@ -57,9 +62,9 @@
         var O = root.MKCOdds;
         var esc = kit.esc, state = kit.state, stage = kit.stage;
 
-        var turn = 0;          /* which render is the current one */
-        var timer = null;
         var model = null;      /* what is on screen */
+        var timer = null;      /* the next look at the scoreboard */
+        var settling = 0;      /* until when to keep looking regardless */
         var lastRun = null;    /* the last set of odds, and what they came from */
         var dialog = null;
         var shown = null;      /* the team it is open on */
@@ -68,10 +73,6 @@
         /* ═══════════════════════════════════════════════
            LOADING
            ═══════════════════════════════════════════════ */
-
-        function postURL(week) {
-            return kit.SITE + '/scoreboard?dates=' + state.year + '&seasontype=3&week=' + week;
-        }
 
         /* The Super Bowl is the fourth or the fifth week of the postseason
            depending on whether that year's calendar has a Pro Bowl in it,
@@ -92,12 +93,24 @@
             return weeks;
         }
 
-        function loadPost(ttl, force) {
-            return kit.getJSON(postURL(1), ttl, force).then(function (first) {
-                var weeks = postWeeks(first);
+        /* The four rounds' games. While a round is being played its games are
+           the scoreboard's, which is asked for every minute anyway; the others
+           hardly change. A round that won't load is only a missing date while
+           the season is on, but once the field is set it would show games that
+           were played as though they hadn't been, so then it stops the page. */
+        function loadPost(year, board, phase, force) {
+            function ask(week) {
+                return kit.getJSON(kit.SITE + '/scoreboard?dates=' + year + '&seasontype=3&week=' + week, kit.TTL.schedule, force);
+            }
+            return (board ? Promise.resolve(board) : ask(1)).then(function (any) {
+                var weeks = postWeeks(any);
+                var on = board && board.season && board.season.type === 3 && board.week ? board.week.number : null;
                 return Promise.all(ROUNDS.map(function (r) {
-                    if (r === 'wc') { return first; }
-                    return kit.getJSON(postURL(weeks[r]), ttl, force).catch(function () { return null; });
+                    if (weeks[r] === on) { return board; }
+                    return ask(weeks[r]).catch(function (e) {
+                        if (phase === 'set') { throw e; }
+                        return null;
+                    });
                 }));
             }).then(function (all) {
                 var out = {};
@@ -114,15 +127,38 @@
 
         function loadMachine(force) {
             if (!machine || force || Date.now() - machineAge > kit.TTL.scoreboard) {
+                var asked = kit.fetchJSON(kit.SITE + '/playoff-machine?region=us&lang=en&factor=predictor');
+                asked.catch(function () { if (machine === asked) { machine = null; } });
                 machineAge = Date.now();
-                machine = kit.fetchJSON(kit.SITE + '/playoff-machine?region=us&lang=en&factor=predictor');
-                machine.catch(function () { machine = null; });
+                machine = asked;
             }
             return machine;
         }
 
+        /* A finished bracket wants nothing else from it, and colours keep. */
+        var colors = null;
+
+        function loadColors(phase, force) {
+            if (colors && phase === 'set') { return Promise.resolve(colors); }
+            return loadMachine(force).then(function (data) {
+                var found = {};
+                (data.standings || []).forEach(function (conf) {
+                    (conf.children || []).forEach(function (div) {
+                        (div.entries || []).forEach(function (e) {
+                            found[e.team.id] = kit.teamColor(e.team.color, e.team.alternateColor);
+                        });
+                    });
+                });
+                colors = found;
+                return colors;
+            }).catch(function () { return colors || {}; });
+        }
+
         function num(v) { return parseInt(v, 10) || 0; }
 
+        /* Everything about the odds is kept by a team's place in this list, so
+           the place has to be the same every time. ESPN's own order isn't: it
+           lists a division by record, and a result can shuffle it. */
         function buildTeams(standings) {
             var teams = [], byId = {};
             (standings.children || []).forEach(function (conf) {
@@ -134,7 +170,6 @@
                         var l = num(kit.statVal(e, 'losses', 0));
                         var tie = num(kit.statVal(e, 'ties', 0));
                         var team = {
-                            i: teams.length,
                             id: String(t.id),
                             abbr: t.abbreviation || '',
                             name: t.shortDisplayName || t.displayName || t.abbreviation || '',
@@ -154,6 +189,8 @@
                     });
                 });
             });
+            teams.sort(function (a, b) { return a.id - b.id; });
+            teams.forEach(function (t, i) { t.i = i; });
             return { teams: teams, byId: byId };
         }
 
@@ -242,24 +279,16 @@
             };
         }
 
-        function paintTeams(byId, data) {
-            ((data && data.standings) || []).forEach(function (conf) {
-                (conf.children || []).forEach(function (div) {
-                    (div.entries || []).forEach(function (e) {
-                        var team = byId[String(e.team.id)];
-                        if (team) { team.color = kit.teamColor(e.team.color, e.team.alternateColor); }
-                    });
-                });
-            });
-        }
-
-        function buildModel(standings, post, colors, playing) {
-            var built = buildTeams(standings);
-            paintTeams(built.byId, colors);
+        function buildModel(built, post, colors, phase, year) {
+            built.teams.forEach(function (t) { t.color = colors[t.id]; });
             var games = {};
             ROUNDS.forEach(function (r) {
                 games[r] = post[r].map(function (ev) { return readGame(ev, built.byId); });
             });
+
+            /* Before anyone has played a seed is only a place in a list. */
+            var begun = built.teams.some(function (t) { return t.w + t.l + t.t > 0; });
+            if (!begun) { built.teams.forEach(function (t) { t.seed = 0; }); }
 
             var seeds = [[], []];
             built.teams.forEach(function (t) {
@@ -272,10 +301,12 @@
             if (sb.a && sb.a.conf === 1) { var x = sb.a; sb.a = sb.b; sb.b = x; }
 
             return {
-                year: state.year, playing: playing,
+                year: year, phase: phase, begun: begun,
                 teams: built.teams, byId: built.byId,
                 games: games, sides: sides, sb: sb,
-                odds: null, failed: null
+                /* Only in the race: working, then ready with odds, or failed
+                   with a reason. */
+                chances: 'working', odds: null, why: ''
             };
         }
 
@@ -284,17 +315,21 @@
         /* Who plays whom in every week. It is settled in May and it takes
            eighteen requests to collect, so this browser keeps the short
            form of it for a week at a time. */
-        function loadFixtures(calendarWeeks) {
-            var key = 'mkc:fixtures:1:' + state.year;
+        function loadFixtures(year, calendarWeeks) {
+            var key = 'mkc:fixtures:1:' + year;
             try {
                 var box = JSON.parse(localStorage.getItem(key));
                 if (box && Date.now() - box.t < FIXTURE_LIFE) { return Promise.resolve(box.rows); }
             } catch (e) { /* none kept, or storage is off */ }
 
-            var year = state.year;
             return Promise.all(calendarWeeks.map(function (week) {
                 return kit.fetchJSON(kit.SITE + '/scoreboard?dates=' + year + '&seasontype=2&week=' + week);
             })).then(function (all) {
+                /* A week that came back empty would sit in here for days, with
+                   every team's odds worked out from a season missing it. */
+                if (!all.length || !all.every(function (d) { return d.events && d.events.length; })) {
+                    throw new Error('the schedule came back incomplete');
+                }
                 var rows = [];
                 all.forEach(function (data, i) {
                     (data.events || []).forEach(function (ev) {
@@ -312,8 +347,8 @@
             });
         }
 
-        function loadPowerIndex() {
-            return kit.fetchJSON(kit.POWER + '?region=us&lang=en&limit=50&season=' + state.year).then(function (d) {
+        function loadPowerIndex(year) {
+            return kit.fetchJSON(kit.POWER + '?region=us&lang=en&limit=50&season=' + year).then(function (d) {
                 var out = {};
                 (d.teams || []).forEach(function (t) {
                     (t.categories || []).forEach(function (c) {
@@ -324,17 +359,20 @@
             }).catch(function () { return {}; });
         }
 
-        function loadOdds(m, board) {
-            var calendar = ((board.leagues && board.leagues[0]) || {}).calendar || [];
+        function regularWeeks(board) {
             var weeks = [];
-            calendar.forEach(function (s) {
+            (((board.leagues && board.leagues[0]) || {}).calendar || []).forEach(function (s) {
                 if (parseInt(s.value, 10) === 2) {
                     (s.entries || []).forEach(function (e) { weeks.push(parseInt(e.value, 10)); });
                 }
             });
+            return weeks;
+        }
 
+        function loadOdds(m) {
+            var board = m.board;
             return Promise.all([
-                loadFixtures(weeks),
+                loadFixtures(m.year, regularWeeks(board)),
                 loadMachine()
             ]).then(function (both) {
                 var said = {}, now = {};
@@ -369,7 +407,7 @@
                     return g;
                 }).filter(Boolean);
 
-                return (needIndex ? loadPowerIndex() : Promise.resolve({})).then(function (index) {
+                return (needIndex ? loadPowerIndex(m.year) : Promise.resolve({})).then(function (index) {
                     games.forEach(function (g) {
                         if (g.r === null && g.p === null) {
                             g.p = O.chance(index[m.teams[g.h].id] || 0, index[m.teams[g.a].id] || 0, g.neutral);
@@ -412,10 +450,10 @@
         /* ═══════════════════════════════════════════════
            WHAT IS SETTLED
 
-           The league's own word, by way of ESPN's letters in the
-           standings, or arithmetic that has tried every ending.
-           A run of the odds that came out the same twenty thousand
-           times is neither, and is shown as over 99% instead.
+           Only the league's own word, by way of ESPN's letters in
+           the standings. The odds never settle anything, not even
+           once they have tried every ending, because they leave out
+           ties, and a tie can be the one thing that puts a team through.
            ═══════════════════════════════════════════════ */
 
         function settled(m, team, what) {
@@ -432,14 +470,7 @@
                 return (what === 'division' && o.div === team.div && (oTop || o.mark === 'z')) ||
                     (what === 'top' && o.conf === team.conf && oTop);
             });
-            if (taken) { return 'no'; }
-
-            if (m.odds && m.odds.sim.exact) {
-                var p = m.odds.team[team.i][what];
-                if (p > 1 - 1e-9) { return 'yes'; }
-                if (p < 1e-9) { return 'no'; }
-            }
-            return null;
+            return taken ? 'no' : null;
         }
 
         function pct(p, exact) {
@@ -495,7 +526,8 @@
                     '<span class="bk-who">To come</span></div>';
             }
             var game = match && match.game;
-            var started = game && game.state !== 'pre';
+            /* A postponed game counts as neither, whatever its score says. */
+            var started = game && (game.final || game.state === 'in');
             var side = sideIn(game, team);
             var cls = 'bk-slot', right = '', say = '';
 
@@ -503,7 +535,7 @@
                 if (match.winner) { cls += match.winner === team ? ' won' : ' lost'; }
                 right = '<span class="bk-score">' + esc(side.score) + '</span>';
                 say = ', ' + side.score + ' points';
-            } else if (m.playing) {
+            } else if (m.phase === 'race') {
                 if (settled(m, team, 'playoffs') === 'yes') {
                     right = '<span class="bk-state is-in">In</span>';
                     say = ', clinched a playoff spot';
@@ -695,24 +727,19 @@
         }
 
         /* What winning or losing one of its own games does for a team. */
-        function ownSwing(all, game) {
-            for (var i = 0; i < all.games.length; i++) {
-                if (all.games[i].game === game.i) {
-                    return game.home ? { win: all.games[i].home, lose: all.games[i].away } :
-                        { win: all.games[i].away, lose: all.games[i].home };
-                }
-            }
-            return null;
+        function ownSwing(m, team, what, game) {
+            var s = O.swing(m.odds.sim, team.i, what, game.i);
+            return game.home ? { win: s.home, lose: s.away } : { win: s.away, lose: s.home };
         }
 
         function nextLine(m, team) {
             var left = gamesLeft(m, team), exact = m.odds.sim.exact;
             if (!left.length) { return 'They have played their last game. The rest is up to other teams.'; }
             var g = left[0];
-            var s = ownSwing(O.swings(m.odds.sim, team.i, 'playoffs'), g);
+            var s = ownSwing(m, team, 'playoffs', g);
             var who = g.live ? 'They are playing the ' + g.opp.name + ' now.' :
                 'Next: the ' + g.opp.name + (g.neutral ? '' : g.home ? ' at home' : ' away') + ', Week ' + g.week + '.';
-            if (!s || s.win === null || s.lose === null || Math.abs(s.win - s.lose) < 0.03) { return who; }
+            if (s.win === null || s.lose === null || Math.abs(s.win - s.lose) < 0.03) { return who; }
             return who + ' A win makes it ' + pct(s.win, exact) + ', a loss ' + pct(s.lose, exact) + '.';
         }
 
@@ -737,11 +764,11 @@
 
         function hunt(m) {
             var html = '<section class="hunt" aria-labelledby="hunt-h"><h2 class="po-h" id="hunt-h">Still chasing a spot</h2>';
-            if (m.failed) {
-                return html + '<div class="state"><p class="state-title">The odds didn&rsquo;t load</p><p>' + esc(m.failed) +
+            if (m.chances === 'failed') {
+                return html + '<div class="state"><p class="state-title">The odds didn&rsquo;t load</p><p>' + esc(m.why) +
                     '</p><button type="button" data-po-retry>Try again</button></div></section>';
             }
-            if (!m.odds) {
+            if (m.chances === 'working') {
                 return html + '<div class="count" role="status" aria-label="Working out the odds">' +
                     '<span></span><span></span><span></span></div></section>';
             }
@@ -829,14 +856,14 @@
             return '<li class="pp-step pp-last">' + card + (extra || '') + '</li>';
         }
 
-        function gameParts(m, team, left, all, needed) {
+        function gameParts(m, team, left, needed) {
             var exact = m.odds.sim.exact;
             return '<p class="pp-rule">' + esc(needed) + '</p><ul class="pp-parts">' + left.map(function (g) {
-                var s = ownSwing(all, g) || {};
+                var s = ownSwing(m, team, goal, g);
                 return '<li class="pp-part"><span class="pp-p-top"><span class="pp-p-wk">Week ' + g.week + '</span>' +
                     '<span class="pp-p-n">' + (g.neutral ? 'vs ' : g.home ? 'vs ' : 'at ') + esc(g.opp.name) + '</span>' +
                     '<span class="pp-p-r">' + (g.live ? '<span class="pp-live">Playing now</span>' : pct(g.win) + ' to win') + '</span></span>' +
-                    (s.win != null && s.lose != null ?
+                    (s.win !== null && s.lose !== null ?
                         '<span class="pp-p-s">Win and it&rsquo;s <b>' + pct(s.win, exact) + '</b>, lose and it&rsquo;s <b>' +
                         pct(s.lose, exact) + '</b></span>' : '') + '</li>';
             }).join('') + '</ul>';
@@ -846,9 +873,9 @@
 
         function nearPath(m, team, left) {
             var sim = m.odds.sim, exact = sim.exact, t = team.i, n = left.length;
-            var all = O.swings(sim, t, goal);
 
             if (!n) {
+                var all = O.swings(sim, t, goal);
                 return lastStep(outcome({
                     p: all.chance, exact: exact, title: verdict(all.chance, exact),
                     text: 'Their season is played. Everything left is up to other teams.'
@@ -897,7 +924,7 @@
                 }
                 var body = '<h4 class="pp-h">' + esc(q) + '</h4>';
                 if (first) {
-                    body += gameParts(m, team, left, all, n > 1 && c.lo === n ?
+                    body += gameParts(m, team, left, n > 1 && c.lo === n ?
                         (n === 2 ? 'Both are needed' : 'All ' + countWord(n) + ' are needed') : n === 1 ? 'Their last game' : 'Their games left');
                 }
                 return step(body, card, extra);
@@ -1040,8 +1067,12 @@
         }
 
         function cardBody(m, team) {
-            if (m.failed) { return '<p class="pc-wait">' + esc(m.failed) + '</p>'; }
-            if (!m.odds) {
+            if (settled(m, team, 'playoffs') === 'no') {
+                return '<section class="pp"><h3 class="pp-sec">They&rsquo;re out</h3><p class="pp-lede">The ' + esc(team.name) +
+                    ' can no longer make the playoffs this season.</p></section>';
+            }
+            if (m.chances === 'failed') { return '<p class="pc-wait">' + esc(m.why) + '</p>'; }
+            if (m.chances === 'working') {
                 return '<div class="count" role="status" aria-label="Working out the odds"><span></span><span></span><span></span></div>';
             }
             var goals = goalsOf(m, team), exact = m.odds.sim.exact, html = '';
@@ -1067,8 +1098,11 @@
                     (left.length > NEAR ? '<ol class="pp-flow is-far">' + farPath(m, team) : '<ol class="pp-flow">' + nearPath(m, team, left)) +
                     '</ol></section>';
             } else {
-                html += '<section class="pp"><h3 class="pp-sec">Only the seed is left to settle</h3><p class="pp-lede">' +
-                    'Nothing that could still happen is likely to change whether they get in, win the division or take the top seed.</p></section>';
+                html += '<section class="pp"><h3 class="pp-sec">' + (goals[0].p < 0.5 ? 'All but out' : 'Only the seed is left to settle') +
+                    '</h3><p class="pp-lede">' + (goals[0].p < 0.5 ?
+                    'They aren&rsquo;t out officially, but they get in fewer than one time in 200.' :
+                    'Nothing that could still happen is likely to change whether they get in, win the division or take the top seed.') +
+                    '</p></section>';
             }
 
             html += finish(m, team);
@@ -1080,10 +1114,10 @@
         }
 
         function fillCard() {
-            if (!dialog || !dialog.open || !model) { return; }
             var team = model.byId[state.cardTeam];
-            if (!team) { closeCard(); return; }
             var held = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.goal : null;
+            dialog.querySelector('.th-sub').textContent = team.rec +
+                (team.seed ? ' · ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + ' · ' + team.divName;
             dialog.querySelector('.po-card-body').innerHTML = cardBody(model, team);
             if (held) {
                 var again = dialog.querySelector('[data-goal="' + held + '"]');
@@ -1128,16 +1162,16 @@
         }
 
         function openCard(id, from) {
-            var team = model && model.byId[id];
-            if (!team) { return; }
+            var team = model.byId[id];
+            /* A link can name a team there isn't. */
+            if (!team) { state.cardTeam = null; return; }
             if (!dialog) { buildDialog(); }
             state.cardTeam = shown = id;
             goal = null;
             dialog.style.setProperty('--team', team.color || 'var(--gold)');
             dialog.innerHTML = '<div class="po-card-in"><header class="po-card-head">' +
                 kit.logoImg(team.logo, team.abbr, 'th-logo') +
-                '<div><h2 class="th-name" id="po-card-n">' + esc(team.full) + '</h2><p class="th-sub">' + esc(team.rec) +
-                (team.seed ? ' &middot; ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + ' &middot; ' + esc(team.divName) + '</p></div>' +
+                '<div><h2 class="th-name" id="po-card-n">' + esc(team.full) + '</h2><p class="th-sub"></p></div>' +
                 '<button type="button" class="po-card-x" data-close aria-label="Close">&times;</button></header>' +
                 '<div class="po-card-body" tabindex="-1"></div></div>';
             dialog.showModal();
@@ -1164,37 +1198,38 @@
            ═══════════════════════════════════════════════ */
 
         function paint() {
-            var m = model, html;
-            var seeded = m.sides[0].seeds[1] && m.sides[1].seeds[1];
-            var held = document.activeElement && stage.contains(document.activeElement) ? document.activeElement.dataset.poTeam : null;
+            var m = model, race = m.phase === 'race', html;
+            var held = stage.contains(document.activeElement) ? document.activeElement.dataset : {};
 
             html = '<div class="po"><header class="po-head"><h2 class="po-title">' +
-                (!m.playing ? 'The ' + m.year + ' playoffs' : seeded ? 'If the season ended today' : 'The road to the playoffs') + '</h2>';
-            if (m.playing) {
-                html += '<p class="po-lede">' + (seeded ?
+                (!race ? 'The ' + m.year + ' playoffs' : m.begun ? 'If the season ended today' : 'The road to the playoffs') + '</h2>';
+            if (race) {
+                html += '<p class="po-lede">' + (m.begun ?
                     'Seven teams a side, in the spots they hold right now. Press any team to see its path.' :
                     'The spots fill in once games have been played.') + '</p>' +
-                    (seeded ? '<ul class="po-key"><li><span class="bk-state is-in">In</span> Clinched a playoff spot</li>' +
+                    (m.begun ? '<ul class="po-key"><li><span class="bk-state is-in">In</span> Clinched a playoff spot</li>' +
                         '<li><span class="bk-state">50%</span> Not clinched yet: their chance of making it</li></ul>' : '');
             } else {
                 html += '<p class="po-lede">Press any team to see its season.</p>';
             }
-            html += '</header>' + bracket(m) + (m.playing ? hunt(m) : '') + '</div>';
+            html += '</header>' + bracket(m) + (race ? hunt(m) : '') + '</div>';
 
             stage.innerHTML = html;
             stage.setAttribute('aria-busy', 'false');
-            drawWires();
-            if (watcher) { watcher.disconnect(); watcher.observe(stage.querySelector('.bk')); }
+            /* The watcher draws them straight away, and again at every new size. */
+            if (watcher) { watcher.disconnect(); watcher.observe(stage.querySelector('.bk')); } else { drawWires(); }
 
             stage.querySelectorAll('[data-po-team]').forEach(function (b) {
                 b.addEventListener('click', function () {
-                    if (m.playing) { openCard(b.dataset.poTeam, b); } else { kit.openTeam(b.dataset.poTeam); }
+                    if (race) { openCard(b.dataset.poTeam, b); } else { kit.openTeam(b.dataset.poTeam); }
                 });
             });
             var retry = stage.querySelector('[data-po-retry]');
             if (retry) { retry.addEventListener('click', function () { render(true); }); }
-            if (held) {
-                var again = stage.querySelector('[data-po-team="' + held + '"]');
+            if (held.poTeam) {
+                /* In a finished bracket a team can be in four places at once. */
+                var again = stage.querySelector('[data-at="' + held.at + '"]') ||
+                    stage.querySelector('[data-po-team="' + held.poTeam + '"]');
                 if (again) { again.focus({ preventScroll: true }); }
             }
         }
@@ -1202,6 +1237,7 @@
         var watcher = root.ResizeObserver ? new ResizeObserver(function () { drawWires(); }) : null;
 
         function tooEarly() {
+            state.cardTeam = null;
             stage.innerHTML = '<div class="state"><p class="state-title">The bracket starts with 2020</p>' +
                 '<p>Before that, six teams a conference got in and two of them had a bye. That bracket isn&rsquo;t drawn here yet.</p>' +
                 '<button type="button" data-po-first>Go to 2020</button></div>';
@@ -1212,98 +1248,149 @@
             kit.announce('No bracket for the ' + state.year + ' season.');
         }
 
-        /* `quiet` keeps what is on screen until the new one is ready, for the
-           refresh that happens on its own while games are being played. */
-        function render(force, quiet) {
-            var mine = ++turn;
+        /* ── Where the season is ──
+
+           There are three answers as far as this tab goes, and everything on
+           it follows from which one it is.
+
+             early   before 2020. A different bracket, so none is drawn.
+             race    places still to be won. The bracket is a forecast, and
+                     there are cards, odds and paths.
+             set     the field is settled. The bracket is the real games, and
+                     a team in it leads to its season.
+
+           ESPN leaves the last week of the regular season up for two days
+           after it has ended, so its own word for where things are is a
+           little late to be the only one asked. The standings have to have
+           caught up too, or the bracket would be drawn from the old ones. */
+        function phaseOf(board, teams) {
+            if (!board) { return 'set'; }
+            var type = (board.season && board.season.type) || state.nowType;
+            if (type > 2) { return 'set'; }
+
+            var weeks = regularWeeks(board), games = board.events || [];
+            var over = type === 2 && board.week && board.week.number === weeks[weeks.length - 1] &&
+                games.length > 0 && games.every(function (ev) { return ev.status.type.completed; }) &&
+                teams.every(function (t) { return t.w + t.l + t.t >= weeks.length - 1; });
+            return over ? 'set' : 'race';
+        }
+
+        /* What the page shows, boiled down to a line of text. If two looks come
+           to the same line there is nothing to redraw. In the race only a
+           kickoff, a final or the standings matter; after it, every score. */
+        function gist(board, teams, phase) {
+            return ((board && board.events) || []).map(function (ev) {
+                var st = ev.status.type, line = ev.id + st.state + st.completed;
+                return phase === 'race' ? line : line + st.shortDetail +
+                    ev.competitions[0].competitors.map(function (c) { return c.score; });
+            }).join() + (phase === 'race' ? teams.map(function (t) { return t.rec + t.seed + t.mark; }).join() : '');
+        }
+
+        /* ── Getting the picture ── */
+
+        function load(force) {
+            var year = state.year;
+            return Promise.all([
+                kit.isCurrentSeason() ? kit.getJSON(kit.SITE + '/scoreboard', kit.TTL.scoreboard, force) : null,
+                kit.getStandings(force)
+            ]).then(function (got) {
+                var board = got[0], built = buildTeams(got[1]);
+                if (!built.teams.length) { throw new Error('no standings for this season'); }
+                var phase = phaseOf(board, built.teams);
+                var said = gist(board, built.teams, phase);
+                return Promise.all([
+                    loadPost(year, board, phase, force), loadColors(phase, force)
+                ]).then(function (more) {
+                    var m = buildModel(built, more[0], more[1], phase, year);
+                    m.board = board;
+                    m.gist = said;
+                    return m;
+                });
+            });
+        }
+
+        function addOdds(m) {
+            if (m.phase !== 'race') { return Promise.resolve(m); }
+            return loadOdds(m).then(function (odds) {
+                m.odds = odds;
+                m.chances = 'ready';
+                return m;
+            });
+        }
+
+        function show(m) {
+            model = m;
+            paint();
+            if (m.phase !== 'race') { closeCard(); state.cardTeam = null; }
+            else if (dialog && dialog.open) { fillCard(); }
+            else if (state.cardTeam) { openCard(state.cardTeam); }
+            kit.writeHash();
+        }
+
+        /* The reader has just asked for this: clear the panel, and fill it as
+           things arrive, the bracket first and the odds after. */
+        function render(force) {
+            var current = kit.takeTurn();
             clearTimeout(timer);
             if (state.year < FIRST_BRACKET) { tooEarly(); return; }
-            if (!quiet) { kit.showLoading(); }
+            kit.showLoading();
 
-            function current() { return mine === turn && state.view === 'playoffs'; }
-
-            var now = kit.isCurrentSeason();
-            var playing = now && state.nowType <= 2;
-            var fresh = now && state.nowType === 3 ? kit.TTL.scoreboard : kit.TTL.schedule;
-
-            Promise.all([
-                now ? kit.getJSON(kit.SITE + '/scoreboard', kit.TTL.scoreboard, force) : null,
-                kit.getStandings(force),
-                loadPost(fresh, force && !playing).catch(function (e) {
-                    /* In the season this is only the dates. After it, it is the
-                       games themselves and there is no page without them. */
-                    if (!playing) { throw e; }
-                    return { wc: [], div: [], conf: [], sb: [] };
-                }),
-                loadMachine(force).catch(function () { return null; })
-            ]).then(function (got) {
+            load(force).then(function (m) {
                 if (!current()) { return; }
-                var board = got[0], m = buildModel(got[1], got[2], got[3], playing);
-                if (!m.teams.length) { throw new Error('no standings for this season'); }
-
-                if (quiet && model && model.year === m.year) { m.odds = model.odds; }
-
-                model = m;
-                paint();
+                show(m);
                 kit.paintSeasonBar();
-                if (!quiet) {
-                    kit.announce(playing ? 'Playoff picture, ' + m.year + ' season so far.' : 'Playoff bracket, ' + m.year + ' season.');
-                }
+                kit.announce(m.phase === 'race' ? 'Playoff picture, ' + m.year + ' season so far.' :
+                    'Playoff bracket, ' + m.year + ' season.');
 
-                var wanted = state.cardTeam;
-                if (playing && wanted && !(dialog && dialog.open)) { openCard(wanted); } else { fillCard(); }
-                if (!playing) { state.cardTeam = null; }
-                kit.writeHash();
-                watch(board, m);
-
-                if (!playing) { return; }
-                return loadOdds(m, board).then(function (odds) {
+                return addOdds(m).catch(function (err) {
+                    m.chances = 'failed';
+                    m.why = 'Could not work out the chances (' + err.message + '). The bracket is still right.';
+                }).then(function () {
                     if (!current()) { return; }
-                    m.odds = odds;
-                    paint();
-                    fillCard();
-                }).catch(function (err) {
-                    if (!current() || m.odds) { return; }
-                    m.failed = 'Could not work out the chances (' + err.message + '). The bracket above is still right.';
-                    paint();
-                    fillCard();
+                    if (m.phase === 'race') { show(m); }
+                    watch();
                 });
             }).catch(function (err) {
-                if (!current() || quiet) { return; }
+                if (!current()) { return; }
                 kit.showError('Could not load the playoff picture (' + err.message + ').', function () { render(true); });
             });
         }
 
-        /* While games are on, look again every minute. In the season only a
-           final changes anything here; in the playoffs every score does. */
-        function watch(board, m) {
-            var live = ((board && board.events) || []).some(function (ev) {
-                var s = (ev.status && ev.status.type) || {};
-                return s.state === 'in';
-            });
-            if (!live) { return; }
-            var finals = countFinals(board);
-            timer = setTimeout(function again() {
-                if (state.view !== 'playoffs') { return; }
-                if (document.hidden) { timer = setTimeout(again, REFRESH); return; }
-                kit.getJSON(kit.SITE + '/scoreboard', 0, true).then(function (b) {
-                    if (state.view !== 'playoffs' || model !== m) { return; }
-                    if (!m.playing || countFinals(b) !== finals) { render(true, true); }
-                    else { timer = setTimeout(again, REFRESH); }
-                }).catch(function () { timer = setTimeout(again, REFRESH); });
-            }, REFRESH);
+        /* The page keeping itself up to date. What is on screen stays exactly as
+           it is until the whole of its replacement is ready, odds included, and
+           if that can't be had it is left alone and tried again next time. */
+        function watch() {
+            clearTimeout(timer);
+            var wait = model.board ? kit.nextLook(model.board.events, REFRESH) : null;
+            if (model.board && Date.now() < settling) { wait = REFRESH; }
+            if (wait !== null) { timer = setTimeout(look, wait); }
         }
 
-        function countFinals(board) {
-            return ((board && board.events) || []).filter(function (ev) {
-                return ev.status && ev.status.type && ev.status.type.completed;
-            }).length;
+        function look() {
+            if (document.hidden) { timer = setTimeout(look, REFRESH); return; }
+            var current = kit.takeTurn(), m = model;
+
+            Promise.all([
+                kit.getJSON(kit.SITE + '/scoreboard', 0, true),
+                m.phase === 'race' ? kit.getStandings(true) : null
+            ]).then(function (got) {
+                m.board = got[0];
+                if (gist(got[0], got[1] && buildTeams(got[1]).teams, m.phase) === m.gist) { return; }
+
+                settling = Date.now() + SETTLE;
+                machine = null;
+                return load(false).then(addOdds).then(function (next) {
+                    if (current()) { show(next); }
+                });
+            }).catch(function () { /* the next look is the second try */ }).then(function () {
+                if (current()) { watch(); }
+            });
         }
 
         return {
             render: render,
             /* The tab is being left, or the page is going somewhere else. */
-            leave: function () { turn++; clearTimeout(timer); closeCard(); }
+            leave: function () { clearTimeout(timer); closeCard(); }
         };
     };
 })(window);
