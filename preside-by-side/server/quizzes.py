@@ -50,6 +50,217 @@ QUIZZES = {
         # ARTIFICIAL, as for Doe. See result_seed above; 0 removes it.
         'result_seed': 1,
     },
+    # The eighteen after those, added 2026-12-27, all from one generator
+    # outside the repo. result_seed is ARTIFICIAL in each, as for Doe.
+    'commonwealth-v-clancy': {
+        'questions': (
+            'burden', 'concede', 'searches', 'day-before', 'voice',
+            'state-experts', 'split', 'walk-free', 'enough', 'cleared',
+        ),
+        'types': (
+            'holdout', 'leans-commonwealth', 'knower', 'leans-clancy',
+            'one-of-the-eleven', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'commonwealth-v-read': {
+        'questions': (
+            'convicted', 'i-hit-him', 'homicide', 'house-search',
+            'cold-search', 'fired', 'dog-dna', 'arcca', 'first-jury',
+            'intent',
+        ),
+        'types': (
+            'justice-for-john', 'leans-commonwealth', 'knower',
+            'leans-read', 'free-karen-read', 'fence-sitter',
+            'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'gambia-v-myanmar': {
+        'questions': (
+            'found', 'unanimous', 'own-people', 'suu-kyi', 'facebook',
+            'let-in', 'soldiers', 'arsa', 'conditions', 'president',
+        ),
+        'types': (
+            'gambias-table', 'leans-gambia', 'knower', 'leans-myanmar',
+            'myanmars-table', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'graham-v-umg': {
+        'questions': (
+            'lamar', 'thrown-out', 'true', 'own-song', 'untouchable',
+            'two-of-three', 'take-down', 'evidence', 'bots', 'super-bowl',
+        ),
+        'types': (
+            'drake-n-driver', 'drake-fan', 'knower', 'umg-defender',
+            'they-not-like-us', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'lafferty-v-jones': {
+        'questions': (
+            'jury', 'happened', 'sales', 'own-order', 'names', 'speech',
+            'testify', 'cut', 'bankruptcy', 'onion',
+        ),
+        'types': (
+            'with-the-families', 'leans-families', 'knower', 'leans-jones',
+            'infowarrior', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'lively-v-wayfarer': {
+        'questions': (
+            'not-harassed', 'campaign', 'their-suit', 'claims-left',
+            'settlement', 'fees', 'seventeen', 'her-cut', 'vanzan',
+            'reprimand',
+        ),
+        'types': (
+            'team-blake', 'lively-fan', 'knower', 'baldoni-fan',
+            'team-justin', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'musk-v-altman': {
+        'questions': (
+            'no-promise', 'in-writing', 'control', 'journal', 'term-sheet',
+            'how-much', 'fraud', 'trust', 'money', 'over',
+        ),
+        'types': (
+            'owns-a-cybertruck', 'musk-fan', 'knower', 'openai-fan',
+            'ask-chatgpt', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'people-v-mangione': {
+        'questions': (
+            'admitted', 'death-penalty', 'life', 'terrorism',
+            'constitution', 'state-murder', 'own-win', 'gun-in', 'bag-out',
+            'officials',
+        ),
+        'types': (
+            'concerned-healthcare-ceo', 'leans-people', 'knower',
+            'leans-mangione', 'free-luigi', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'prosecutor-v-duterte': {
+        'questions': (
+            'convicted', 'death-squad', 'written-order', 'neutralize',
+            'left-court', 'all-killings', 'torture', 'khan', 'fit',
+            'elected',
+        ),
+        'types': (
+            'stop-the-killings', 'leans-prosecution', 'knower',
+            'leans-duterte', 'diehard-supporter', 'fence-sitter',
+            'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'south-africa-v-israel': {
+        'questions': (
+            'ruled', 'plausible', 'ceasefire', 'rafah', 'own-judge',
+            'throw-out', 'hostages', 'warrants', 'hunger', '2029',
+        ),
+        'types': (
+            'mumbles-free-palestine', 'leans-south-africa', 'knower',
+            'leans-israel', 'idfs-strongest-soldier', 'fence-sitter',
+            'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'state-v-chauvin': {
+        'questions': (
+            'homicide', 'overdose', 'neck', 'meant-to', 'chief',
+            'admitted', 'teen', 'three-counts', 'settlement', 'juror-52',
+        ),
+        'types': (
+            'justice-for-floyd', 'leans-state', 'knower', 'leans-chauvin',
+            'back-the-blue', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'state-v-murdaugh': {
+        'questions': (
+            'stands', 'not-enough', 'kennels', 'guns', 'blood', 'roadside',
+            'clerk-crime', 'dna', 'money', 'free',
+        ),
+        'types': (
+            'team-waters', 'leans-state', 'knower', 'leans-murdaugh',
+            'team-harpootlian', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'state-v-robinson': {
+        'questions': (
+            'found', 'all-counts', 'bullet', 'messages', 'someone-else',
+            'dna', 'death', 'politics', 'contempt', 'daughter',
+        ),
+        'types': (
+            'prosecution-table', 'leans-state', 'knower', 'leans-defense',
+            'defense-table', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'tiktok-v-garland': {
+        'questions': (
+            'users', 'every-justice', 'propaganda', 'secret',
+            'first-amendment', 'dark', 'first-ban', 'extension',
+            'still-owns', 'sale-suit',
+        ),
+        'types': (
+            'save-tiktok', 'tiktok-fan', 'knower', 'leans-government',
+            'national-security-hawk', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'trump-v-barbara': {
+        'questions': (
+            'ruled', 'six', 'take-away', 'casa', 'one-judge',
+            'every-court', 'overrule', 'congress', 'second-order',
+            'deport',
+        ),
+        'types': (
+            'delivery-room-bouncer', 'leans-government', 'knower',
+            'leans-families', 'soil-enthusiast', 'fence-sitter',
+            'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'united-states-v-abrego-garcia': {
+        'questions': (
+            'mistake', 'trafficking', 'gang-charge', 'gang-judge',
+            'innocent', 'proved', 'bring-back', 'memo', 'orders',
+            'second-time',
+        ),
+        'types': (
+            'part-time-ice', 'leans-government', 'knower', 'leans-abrego',
+            'bring-him-home', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'united-states-v-combs': {
+        'questions': (
+            'trafficking', 'anything', 'forced', 'violent', 'acquitted',
+            'definition', 'leak', 'jail-notes', 'minors', 'less',
+        ),
+        'types': (
+            'tupac-fan', 'leans-prosecution', 'knower', 'leans-combs',
+            'baby-oil', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
+    'united-states-v-google': {
+        'questions': (
+            'monopolist', 'chrome', 'still-pay', 'billions', 'best',
+            'chats', 'check', 'every-claim', 'gemini', 'on-hold',
+        ),
+        'types': (
+            'bing-chilling', 'leans-government', 'knower', 'google-fan',
+            'im-feeling-lucky', 'fence-sitter', 'made-for-you',
+        ),
+        'result_seed': 1,
+    },
 }
 
 QUIZ_CHOICES = ('yes', 'unsure', 'no')
