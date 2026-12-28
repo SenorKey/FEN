@@ -6046,7 +6046,12 @@ span.cr-cite { margin: 0; white-space: normal; }
    Whatever the case has been through is drawn dark. Where the browser
    can tie an animation to the scroll, the dark runs down the route as
    the reader does and stops where the case stopped: the chronology's
-   rail, under the same two guards. Anywhere else it is simply drawn. */
+   rail, under the same two guards. Anywhere else it is simply drawn.
+
+   --run-at is how far down the screen the dark has got to: a little
+   under the middle, so a line is filling in as soon as it is properly in
+   view. One number for the maps and the rail. */
+:root { --run-at: 62%; }
 
 @keyframes cf-run {
   from { background-size: var(--cf-w) 0%, var(--cf-w) 100%; }
@@ -6068,18 +6073,18 @@ span.cr-cite { margin: 0; white-space: normal; }
 
     .cf-way-d.is-done {
       animation: cf-run linear both;
-      animation-timeline: view(block 46% 54%);
+      animation-timeline: view(block var(--run-at) calc(100% - var(--run-at)));
     }
 
     .cf-way-l.is-done::before,
     .cf-way-r.is-done::before {
       animation: cf-turn linear both;
-      animation-timeline: view(block 46% 54%);
+      animation-timeline: view(block var(--run-at) calc(100% - var(--run-at)));
     }
 
     .cf-way.is-done > .cf-logic {
       animation: cf-ink linear both;
-      animation-timeline: view(block 46% 54%);
+      animation-timeline: view(block var(--run-at) calc(100% - var(--run-at)));
     }
   }
 }
@@ -7745,8 +7750,9 @@ span.cr-cite { margin: 0; white-space: normal; }
    un-inks it.
 
    No script. The line the timelines measure against is squeezed to a
-   hair just above the middle of the window, so the rail's fill ends
-   there and a mark turns over as it crosses. A browser that cannot do
+   hair a little under the middle of the window (--run-at, set with the
+   case flow), so the rail's fill ends there and a mark turns over as it
+   crosses. A browser that cannot do
    this draws the rail and the marks and leaves it at that, and so does
    one whose reader has asked for less movement. */
 
@@ -7774,13 +7780,13 @@ span.cr-cite { margin: 0; white-space: normal; }
       background: linear-gradient(180deg, transparent, var(--court) 48px);
       transform-origin: 50% 0;
       animation: tl-ink linear both;
-      animation-timeline: view(block 46% 54%);
+      animation-timeline: view(block var(--run-at) calc(100% - var(--run-at)));
     }
 
     .tl-ev::before,
     .tl-first > .tl-c::before {
       animation: tl-pass linear both;
-      animation-timeline: view(block 46% 54%);
+      animation-timeline: view(block var(--run-at) calc(100% - var(--run-at)));
     }
   }
 }
