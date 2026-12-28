@@ -5672,6 +5672,9 @@ span.cr-cite { margin: 0; white-space: normal; }
                      Not for a settlement
      .is-here        on the step the case is waiting at, with a
                      p.cf-here in its card
+     p.cf-ended      last in the card the case ended on, once it is over
+                     for good: the ending, or the question where its
+                     answers came out both ways. One to a page
 
    A card is cf-c when it is the court's (cf-q for a question), cf-p or
    cf-d when it is a side's, and cf-out for an ending.
@@ -6386,21 +6389,25 @@ span.cr-cite { margin: 0; white-space: normal; }
 /* ── the case is here ──
    A flag beside the mark, and the mark gives off a ring. */
 
-.cf-here {
+.cf-here,
+.cf-ended {
   position: absolute;
-  top: 0;
-  left: calc(50% + 30px);
   z-index: 1;
-  translate: 0 calc(-50% - 1.5px);
-  padding: 4px 10px 4px 9px;
   border-radius: 2px;
-  background: var(--ink);
   font-family: var(--mono);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
+}
+
+.cf-here {
+  top: 0;
+  left: calc(50% + 30px);
+  translate: 0 calc(-50% - 1.5px);
+  padding: 4px 10px 4px 9px;
+  background: var(--ink);
   /* One line wherever it fits beside the mark, and two before it would
      reach past the corner of a narrow card. */
   max-width: calc(50% - 34px);
@@ -6428,6 +6435,30 @@ span.cr-cite { margin: 0; white-space: normal; }
 @media (prefers-reduced-motion: no-preference) {
   .is-here > .cf-card > .cf-pin { animation: cf-here 2.4s ease-out infinite; }
 }
+
+/* ── the case ended here ──
+   The same flag for a case that is over, on the card it ended on. It
+   stands at the foot, in the middle, because an ending has the arrow at
+   its head, and because nothing goes on from there. The card may be one
+   that is filled, with its inks turned round, so the flag's own are
+   taken from the map. */
+.cf { --cf-flag: var(--ink); --cf-flag-on: var(--tl-card); }
+
+.cf-ended {
+  bottom: 0;
+  left: 50%;
+  translate: -50% 50%;
+  width: max-content;
+  /* Clear of the control in the corner, on both sides. */
+  max-width: calc(100% - 72px);
+  padding: 4px 9px 4px 10px;
+  background: var(--cf-flag);
+  text-align: center;
+  color: var(--cf-flag-on);
+}
+
+/* Room over it for the last line of a shut card. */
+.cf-card:has(> .cf-ended) { padding-bottom: 25px; }
 
 /* ── how a question stands ──
    The chronology's stamp, and its rule that how much ink says how
