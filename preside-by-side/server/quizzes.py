@@ -209,8 +209,8 @@ QUIZZES = {
             'still-owns', 'sale-suit',
         ),
         'types': (
-            'save-tiktok', 'tiktok-fan', 'knower', 'leans-government',
-            'national-security-hawk', 'fence-sitter', 'made-for-you',
+            'tiktok-streak', 'tiktok-fan', 'knower', 'leans-government',
+            'refuses-to-believe-him', 'fence-sitter', 'made-for-you',
         ),
         'result_seed': 1,
     },

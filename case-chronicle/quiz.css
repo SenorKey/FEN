@@ -569,6 +569,8 @@
      --foot   a band along the bottom, with room made for it, so it
               never runs behind the words
      --side   a column down the right-hand side
+     --edges  with --full, for a drawing pinned to both sides, which
+              a phone's narrower card brings in behind the words
      --books  the hub's two open books, in the top corners */
 .qz-res { position: relative; isolation: isolate; --foot: 47px; }
 
@@ -635,7 +637,8 @@
    behind them instead. */
 @media (width <= 620px) {
   .qz-res { --side-w: 150px; --side-in: 4px; }
-  .qz-art--side { opacity: 0.45; }
+  .qz-art--side,
+  .qz-art--edges { opacity: 0.45; }
   .qz-res:has(.qz-art--side) :is(.cf-k, .qz-res-h, .qz-res-t, .qz-line, .qz-dist) {
     margin-right: 0;
     text-align: center;
