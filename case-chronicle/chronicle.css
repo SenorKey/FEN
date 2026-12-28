@@ -5667,7 +5667,6 @@ span.cr-cite { margin: 0; white-space: normal; }
      .is-done       on whatever the case has been through
      .is-here        on the step the case is waiting at, with a
                      p.cf-here in its card
-     .cf-dash        on a way that is not an answer
 
    A card is cf-c when it is the court's (cf-q for a question), cf-p or
    cf-d when it is a side's, and cf-out for an ending.
@@ -5858,8 +5857,6 @@ span.cr-cite { margin: 0; white-space: normal; }
   color: var(--tl-card);
 }
 
-.cf-way.cf-dash > .cf-ans { border-style: dashed; }
-
 /* ── the way down ──
    The line is the way's own background, in two layers: the pale line,
    and the dark one laid over as much of it as the case has travelled.
@@ -5880,10 +5877,6 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 .cf-way-d.is-done { --cf-run: 100%; }
-
-.cf-way-d.cf-dash {
-  background: repeating-linear-gradient(to bottom, var(--cf-ink) 0 5px, transparent 5px 9px) no-repeat 50% 0 / 2px 100%;
-}
 
 .cf-way-d > .cf-ans { margin-top: var(--cf-clear); }
 
@@ -6064,7 +6057,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
 
-    .cf-way-d.is-done:not(.cf-dash) {
+    .cf-way-d.is-done {
       animation: cf-run linear both;
       animation-timeline: view(block 46% 54%);
     }
@@ -6681,10 +6674,6 @@ span.cr-cite { margin: 0; white-space: normal; }
   .cf-way-d::after { height: 100%; }
 
   .cf-step:has(> .cf-way-d.is-done) > .cf-way::after { background: var(--court); }
-
-  .cf-way-d.cf-dash::after {
-    background: repeating-linear-gradient(to bottom, var(--tl-c-line) 0 5px, transparent 5px 9px);
-  }
 
   .cf-way-l,
   .cf-way-r {
