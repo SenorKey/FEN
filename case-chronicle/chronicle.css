@@ -5672,9 +5672,10 @@ span.cr-cite { margin: 0; white-space: normal; }
                      Not for a settlement
      .is-here        on the step the case is waiting at, with a
                      p.cf-here in its card
-     p.cf-ended      last in the card the case ended on, once it is over
-                     for good: the ending, or the question where its
-                     answers came out both ways. One to a page
+     p.cf-ended      where the case ended, once it is over for good. On an
+                     ending it comes between the answer and the card. Where
+                     a question's answers came out both ways it is in the
+                     question, where a p.cf-here would be. One to a page
 
    A card is cf-c when it is the court's (cf-q for a question), cf-p or
    cf-d when it is a side's, and cf-out for an ending.
@@ -6023,6 +6024,11 @@ span.cr-cite { margin: 0; white-space: normal; }
     }
 
     .cf-way.has-logic > .cf-ans-gate { max-width: calc(100% - var(--cf-r) - 18px); }
+
+    .cf-way.has-logic > .cf-ended {
+      top: calc(var(--cf-drop, var(--cf-fall)) - 12px);
+      left: calc(50% + var(--cf-spread, 0px) / 2 + 22px);
+    }
 
     .cf-way-l.has-logic > .cf-ans { right: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
     .cf-way-r.has-logic > .cf-ans { left: calc(var(--cf-gap) * -1 + var(--cf-x, var(--cf-clear))); }
@@ -6394,33 +6400,37 @@ span.cr-cite { margin: 0; white-space: normal; }
 /* ── the case is here ──
    A flag beside the mark, and the mark gives off a ring. */
 
+.cf { --cf-flag: var(--ink); --cf-flag-on: var(--tl-card); }
+
 .cf-here,
 .cf-ended {
   position: absolute;
   z-index: 1;
+  padding: 4px 10px 4px 9px;
   border-radius: 2px;
+  background: var(--cf-flag);
   font-family: var(--mono);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.3;
+  text-align: left;
   text-transform: uppercase;
+  color: var(--cf-flag-on);
 }
 
-.cf-here {
+.cf-here,
+.cf-card > .cf-ended {
   top: 0;
   left: calc(50% + 30px);
   translate: 0 calc(-50% - 1.5px);
-  padding: 4px 10px 4px 9px;
-  background: var(--ink);
   /* One line wherever it fits beside the mark, and two before it would
      reach past the corner of a narrow card. */
   max-width: calc(50% - 34px);
-  text-align: left;
-  color: var(--tl-card);
 }
 
-.cf-here::before {
+.cf-here::before,
+.cf-ended::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -6429,7 +6439,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   height: 10px;
   translate: 0 -50%;
   rotate: 45deg;
-  background: var(--ink);
+  background: var(--cf-flag);
 }
 
 @keyframes cf-here {
@@ -6442,28 +6452,18 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 /* ── the case ended here ──
-   The same flag for a case that is over, on the card it ended on. It
-   stands at the foot, in the middle, because an ending has the arrow at
-   its head, and because nothing goes on from there. The card may be one
-   that is filled, with its inks turned round, so the flag's own are
-   taken from the map. */
-.cf { --cf-flag: var(--ink); --cf-flag-on: var(--tl-card); }
-
-.cf-ended {
-  bottom: 0;
-  left: 50%;
-  translate: -50% 50%;
-  width: max-content;
-  /* Clear of the control in the corner, on both sides. */
-  max-width: calc(100% - 72px);
-  padding: 4px 9px 4px 10px;
-  background: var(--cf-flag);
-  text-align: center;
-  color: var(--cf-flag-on);
+   The same flag for a case that is over. An ending has an arrow where a
+   question has its mark, so there the flag stands over the card's edge
+   and points at the arrow, where the line comes in: at the last of them
+   where a question's parts bring more than one. It is on one line and
+   may reach a little past the card's corner. */
+.cf-way > .cf-ended {
+  z-index: 4;
+  top: calc(var(--cf-fall) - 12px);
+  left: calc(50% + 22px);
+  translate: 0 -50%;
+  white-space: nowrap;
 }
-
-/* Room over it for the last line of a shut card. */
-.cf-card:has(> .cf-ended) { padding-bottom: 25px; }
 
 /* ── how a question stands ──
    The chronology's stamp, and its rule that how much ink says how
@@ -6871,7 +6871,8 @@ span.cr-cite { margin: 0; white-space: normal; }
 
   /* Beside the mark there is no room for the flag, so it leads the card
      instead. */
-  .cf-here {
+  .cf-here,
+  .cf-card > .cf-ended {
     position: static;
     translate: none;
     width: max-content;
@@ -6880,7 +6881,19 @@ span.cr-cite { margin: 0; white-space: normal; }
     text-align: center;
   }
 
-  .cf-here::before { display: none; }
+  :is(.cf-here, .cf-card > .cf-ended)::before { display: none; }
+
+  /* Here the line comes in at the answer, so the flag follows that and
+     points at it. */
+  .cf-way > .cf-ended {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    display: inline-block;
+    margin-left: 13px;
+    vertical-align: middle;
+  }
 }
 
 /* On a phone a law's meaning goes under its name, and one side under
