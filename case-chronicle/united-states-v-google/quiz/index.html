@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <script>(function(){var r=document.documentElement;r.setAttribute('data-lamp','');try{var l=localStorage.getItem('cc-light');if(/^[1-3]$/.test(l))r.setAttribute('data-light','1')}catch(e){}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The Case Intuition Quiz for this case. Not one of the four views:
+         it is the door in front of them, so its masthead offers the four
+         views underneath without marking any as the current one.
+
+         chronicle.css gives it the Chronicle's stock, inks and cards, and
+         quiz.css lays out the questions. Neither names a case. Everything
+         about this case, the questions, the record's answers and which way
+         a wrong answer leans, is in this file. -->
+    <link rel="preload" href="/assets/fonts/Fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="/case-chronicle/chronicle.css?v=20261225a">
+    <link rel="stylesheet" href="/case-chronicle/quiz.css?v=20261213b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Kept out of search engines until Key has read it. -->
+    <meta name="robots" content="noindex">
+
+    <meta name="description"
+        content="Ten yes-or-no questions about the Google monopoly cases over search and ads, United States v. Google, answered from the court record, with how others answered.">
+    <link rel="canonical" href="https://frontendneeded.com/case-chronicle/united-states-v-google/quiz/">
+
+    <meta property="og:site_name" content="Case Chronicle">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://frontendneeded.com/case-chronicle/united-states-v-google/quiz/">
+    <meta property="og:title" content="Google antitrust case quiz: what did the judges actually decide?">
+    <meta property="og:description"
+        content="Ten yes-or-no questions about the Google monopoly cases over search and ads, United States v. Google, answered from the court record, with how others answered.">
+    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-united-states-v-google.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="United States v. Google, beside its Case Chronicle volume standing on a shelf.">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Google antitrust case quiz: what did the judges actually decide?",
+        "description": "Ten yes-or-no questions about the Google monopoly cases over search and ads, United States v. Google, answered from the court record, with how others answered.",
+        "url": "https://frontendneeded.com/case-chronicle/united-states-v-google/quiz/",
+        "mainEntityOfPage": "https://frontendneeded.com/case-chronicle/united-states-v-google/quiz/",
+        "image": "https://frontendneeded.com/assets/images/og-united-states-v-google.jpg",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "author": {
+            "@type": "Organization",
+            "name": "Front End Needed",
+            "url": "https://frontendneeded.com/"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Front End Needed",
+            "url": "https://frontendneeded.com/"
+        },
+        "isPartOf": {
+            "@type": "CreativeWorkSeries",
+            "name": "Case Chronicle",
+            "url": "https://frontendneeded.com/case-chronicle/"
+        },
+        "about": [
+            {
+                "@type": "Organization",
+                "name": "Google"
+            }
+        ]
+    }
+    </script>
+    <title>Google antitrust case quiz: what did the judges actually decide?</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVD9746XT1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TVD9746XT1');
+    </script>
+</head>
+
+<body data-case="united-states-v-google">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <nav class="site-nav">
+        <a href="/" class="nav-home">FEN</a>
+        <div class="nav-dropdown">
+            <span class="nav-dropdown-toggle" tabindex="0">Projects &rsaquo;</span>
+            <div class="nav-dropdown-menu">
+                <a href="/case-chronicle" class="active">Case Chronicle</a>
+                <a href="/fresh-pull">Fresh Pull</a>
+                <a href="/match-analysis-ad">Match Analysis</a>
+                <a href="/preside-by-side-ad">Preside by Side</a>
+                <a href="/tarella-notes">Tarella Notes</a>
+                <a href="/wfpc">WF Price Checker</a>
+            </div>
+        </div>
+        <a href="/my-kings-cadence">NFL</a>
+        <a href="/todo-tensor/">To-do</a>
+        <a href="/pursuit-of-jade/">Jade</a>
+        <a class="nav-mark" href="/case-chronicle/" title="Case Chronicle home"><img src="/case-chronicle/mark.svg?v=20261020a" alt="Case Chronicle" width="46" height="27"></a>
+        <a href="/hire-me">Hire Me</a>
+    </nav>
+
+    <main id="main-content">
+
+        <header class="masthead masthead-view masthead-books" id="top">
+            <div class="wrap">
+                <p class="crumb"><a href="/case-chronicle/united-states-v-google/">&larr;&nbsp; United States v. Google</a></p>
+                <p class="eyebrow">D.D.C. &middot; No. 1:20&#8209;cv&#8209;03010&#8209;APM &nbsp;&middot;&nbsp; E.D. Va. &middot; No. 1:23&#8209;cv&#8209;00108&#8209;LMB</p>
+                <h1 class="masthead-title">United States <em>v.</em> Google</h1>
+                <!-- The lamp, as on the case's own page: chronicle.js draws
+                     it in, quiz.css hangs it on the right beside the title. -->
+                <div class="lamp-mount"></div>
+
+                <nav class="views" aria-label="Views of this case">
+                    <a class="view" href="/case-chronicle/united-states-v-google/flow/">
+                        <span class="view-t">TLDR View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/united-states-v-google/chronology/">
+                        <span class="view-t">Chronological View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/united-states-v-google/argument/">
+                        <span class="view-t">Argument View</span>
+                    </a>
+                    <a class="view" href="/case-chronicle/united-states-v-google/courtroom/">
+                        <span class="view-t">Courtroom View</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+             The quiz
+
+             Built the way the Doe v. Bonnell quiz is, and read by the same
+             quiz.js and quiz.css; that page's notes on how the markup works
+             hold here too. In short, per question:
+
+               data-q          the id the server counts answers under,
+                               listed in quizzes.py beside suggest.py.
+                               Reword a question enough to change what it
+                               asks and it needs a new id.
+               data-record     what the record shows: yes or no.
+               data-lean-yes   which side a wrong Yes favors, and
+               data-lean-no    which side a wrong No favors: plaintiffs,
+                               google, or nothing for neither.
+
+             data-left and data-right on .qz say which of those names sits
+             on which end of the line drawn under the result. data-key is
+             the day the answers were last checked against the record.
+
+             This page is written by a script outside the site, from the
+             questions kept beside it, so edit the questions there and
+             write the page again rather than editing them here.
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-tree band-quiz" id="quiz" aria-labelledby="quiz-h">
+            <div class="wrap">
+                <div class="qz" data-quiz="united-states-v-google" data-key="2026-12-27"
+                    data-left="plaintiffs" data-right="google"
+                    data-strong="4" data-mild="2" data-knower="8" data-fence="3">
+                    <!-- Marks the quiz as run by quiz.js before question 1
+                         is drawn, so it never flashes up before Start is
+                         pressed. If quiz.js has not run by the time the
+                         page has loaded, the mark comes off and the quiz
+                         works the way it does with no JavaScript. -->
+                    <script>(function (q) { q.classList.add('is-js'); addEventListener('load', function () { if (!q.dataset.ready) q.classList.remove('is-js'); }); })(document.currentScript.parentElement);</script>
+
+                    <div class="qz-intro">
+                        <article class="cf-card cf-c qz-intro-card">
+                            <p class="cf-k">Case Intuition Quiz</p>
+                            <h2 class="qz-intro-h" id="quiz-h">Do you know what the record actually says?</h2>
+                            <p class="cf-b">Ten yes-or-no questions about United States v. Google, which is really two cases in two courtrooms, and people mix them up a lot. Every answer comes from the opinions, the transcripts and the appeal briefs, with the page linked so you can check it yourself.</p>
+                            <p class="cf-b">After each one you&rsquo;ll see how other readers answered. At the end you&rsquo;ll find out what kind of reader you are.</p>
+                            <p class="qz-asof">Answers as of the public docket on <span class="mono">December 27, 2026</span></p>
+                            <a class="qz-go" href="#q1">Start <span aria-hidden="true">&darr;</span></a>
+                        </article>
+                    </div>
+
+                    <!-- ── 1 ── -->
+                    <section class="qz-q" id="q1" data-q="monopolist" data-record="yes" data-lean-yes="" data-lean-no="google" aria-labelledby="q1-h">
+                        <p class="qz-n">Question 1 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q1-h">Has a judge ruled that Google broke the law to keep a monopoly?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 1</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q1" id="q1-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q1-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q1" id="q1-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q1-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q1" id="q1-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q1-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes, two of them, in two different cases. In August 2024 Judge Amit Mehta in Washington ruled on search. &ldquo;Google is a monopolist, and it has acted as one to maintain its <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn&rsquo;t illegal. Getting or keeping one by shutting out competition is.">monopoly</a>,&rdquo; he wrote.</p>
+                                <p class="cf-b">Then in April 2025 Judge Leonie Brinkema in Virginia ruled on <a class="term" href="#t-ad-tech" data-term="t-ad-tech" title="Ad tech: The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google&rsquo;s exchange is called AdX.">ad tech</a>. She found that Google had monopolized two parts of that business and had illegally <a class="term" href="#t-tying" data-term="t-tying" title="Tying: Selling one product only on the condition that the buyer takes another. Here, making publishers who wanted AdX&rsquo;s advertisers use Google&rsquo;s ad server too.">tied</a> them together.</p>
+                                <p class="cf-b">Being that big isn&rsquo;t what got it in trouble. Having a monopoly is legal in the United States. Both judges found that Google kept its monopolies by shutting other companies out, and that&rsquo;s the part that breaks the law. Google has appealed the search ruling.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 4">Search liability opinion</a>, pp. 4, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=280" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 276">276</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1410.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on liability, April 17, 2025, Dkt. 1410, opens the document at page 1">Ad tech liability opinion</a>, p. 1</p>
+                            </article>
+                            <a class="qz-next" href="#q2">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 2 ── -->
+                    <section class="qz-q" id="q2" data-q="chrome" data-record="no" data-lean-yes="plaintiffs" data-lean-no="" aria-labelledby="q2-h">
+                        <p class="qz-n">Question 2 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q2-h">Does Google have to sell Chrome?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 2</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q2" id="q2-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q2-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q2" id="q2-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q2-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q2" id="q2-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q2-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. The government asked for it, and that was the headline for months. In September 2025 Judge Mehta turned it down.</p>
+                                <p class="cf-b">&ldquo;Plaintiffs overreached,&rdquo; he wrote. A remedy has to fix the thing that was illegal, and what was illegal were the deals Google made with other companies. Chrome wasn&rsquo;t part of that. The government is appealing other pieces of his decision, but it let this one go.</p>
+                                <p class="cf-b">Something similar happened in the ad tech case. The government wanted Google to sell its <a class="term" href="#t-ad-exchange" data-term="t-ad-exchange" title="Ad exchange: The marketplace that runs an instant auction for each ad space as a page loads. Google&rsquo;s is AdX.">ad exchange</a>, and Judge Brinkema said that would take years and might not even work. So two judges have ruled that Google broke the law, and neither one has made it sell anything.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 4">Remedies opinion</a>, p. 4, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=116" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 112">112&ndash;118</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on remedies, September 2, 2026, Dkt. 1858, opens the document at page 3">Ad tech remedies opinion</a>, pp. 3, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0.pdf#page=33" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on remedies, September 2, 2026, Dkt. 1858, opens the document at page 33">33</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0.pdf#page=45" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on remedies, September 2, 2026, Dkt. 1858, opens the document at page 45">45</a></p>
+                            </article>
+                            <a class="qz-next" href="#q3">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 3 ── -->
+                    <section class="qz-q" id="q3" data-q="still-pay" data-record="yes" data-lean-yes="" data-lean-no="plaintiffs" aria-labelledby="q3-h">
+                        <p class="qz-n">Question 3 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q3-h">Can Google still pay Apple to be the default search engine?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 3</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q3" id="q3-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q3-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q3" id="q3-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q3-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q3" id="q3-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q3-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes, with limits. Google can&rsquo;t pay to be the only search engine on somebody&rsquo;s phone or browser anymore, and no deal can lock in a <a class="term" href="#t-default" data-term="t-default" title="Default: The search engine a phone or browser uses out of the box. Users can change it, but few do.">default</a> for more than a year. But it can still pay for the spot, and it can still pay Apple.</p>
+                                <p class="cf-b">The government wanted the payments banned completely. Judge Mehta said that would hit a lot of companies that did nothing wrong, like Mozilla, the maker of Firefox, which lives on that money.</p>
+                                <p class="cf-b">The government thinks he got this one wrong and has appealed. Its argument is pretty simple. The payments are how Google got here, so a fix that leaves them in place isn&rsquo;t much of a fix.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 4">Remedies opinion</a>, p. 4, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf#page=123" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on remedies, September 2, 2025, Dkt. 1436, opens the document at page 119">119&ndash;127</a>
+                                    &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case&rsquo;s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cadc.42811/gov.uscourts.cadc.42811.01208900692.0.pdf#page=143" target="_blank" rel="noopener" aria-label="The United States&rsquo; final response and cross-appeal brief in the D.C. Circuit, October 21, 2026, opens the document at page 126">U.S. brief</a></p>
+                            </article>
+                            <a class="qz-next" href="#q4">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 4 ── -->
+                    <section class="qz-q" id="q4" data-q="billions" data-record="yes" data-lean-yes="" data-lean-no="google" aria-labelledby="q4-h">
+                        <p class="qz-n">Question 4 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q4-h">Was Google paying more than $20 billion a year to be the default?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 4</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q4" id="q4-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q4-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q4" id="q4-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q4-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q4" id="q4-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q4-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes. In 2021 it paid out $26.3 billion, to Apple, phone makers, wireless carriers and browsers like Firefox. It came as a <a class="term" href="#t-revenue-share" data-term="t-revenue-share" title="Revenue share: Google paying a browser or phone maker a cut of the ad money from searches that come through its default. More than $26 billion in 2021.">cut</a> of the ad money from the searches.</p>
+                                <p class="cf-b">It paid that much because of how people behave. You can change the search engine on your phone, and almost nobody does. The judge called the default &ldquo;extremely valuable real estate.&rdquo;</p>
+                                <p class="cf-b">Google&rsquo;s chief executive, Sundar Pichai, was asked at the trial whether Google pays for defaults because they help get its search in front of people. &ldquo;Partly, yes,&rdquo; he said.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 2">Search liability opinion p. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=105" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 101">101</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=28" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai&rsquo;s testimony, Dkt. 985, opens the document at page 7661">Tr. Oct 30, 2023</a>, pp. 7661, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.985.0.pdf#page=33" target="_blank" rel="noopener" aria-label="The transcript of October 30, 2023, with Sundar Pichai&rsquo;s testimony, Dkt. 985, opens the document at page 7666">7666&ndash;67</a></p>
+                            </article>
+                            <a class="qz-next" href="#q5">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 5 ── -->
+                    <section class="qz-q" id="q5" data-q="best" data-record="yes" data-lean-yes="" data-lean-no="plaintiffs" aria-labelledby="q5-h">
+                        <p class="qz-n">Question 5 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q5-h">Did the judge who ruled against Google also find it has the best search engine?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 5</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q5" id="q5-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q5-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q5" id="q5-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q5-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q5" id="q5-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q5-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes, and Google brings it up every chance it gets. Judge Mehta found that Google had built the best search engine around. Apple&rsquo;s head of services told him the same thing from the witness stand. &ldquo;Google still has the best search engine by far,&rdquo; he said.</p>
+                                <p class="cf-b">It&rsquo;s the center of Google&rsquo;s appeal. If companies picked Google because it was the best, it says, then it won fairly, and winning fairly is never illegal.</p>
+                                <p class="cf-b">The judge&rsquo;s answer was that both things can be true. Search engines get better by seeing what people search for and click on. The deals kept those searches flowing to Google and away from everybody else, so nobody else ever got the chance to catch up.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 2">Search liability opinion p. 2</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=50" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 46">46</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=230" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 226">226&ndash;236</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cadc.42811/gov.uscourts.cadc.42811.01208899506.0.pdf#page=13" target="_blank" rel="noopener" aria-label="Google&rsquo;s final opening brief in the D.C. Circuit, October 19, 2026, opens the document at page 1">Google&rsquo;s brief</a>, pp. 1&ndash;6</p>
+                            </article>
+                            <a class="qz-next" href="#q6">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 6 ── -->
+                    <section class="qz-q" id="q6" data-q="chats" data-record="no" data-lean-yes="plaintiffs" data-lean-no="" aria-labelledby="q6-h">
+                        <p class="qz-n">Question 6 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q6-h">Was Google punished for deleting employees&rsquo; chats?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 6</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q6" id="q6-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q6-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q6" id="q6-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q6-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q6" id="q6-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q6-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No, but both judges were unhappy about it. For years a lot of employees&rsquo; chats at Google got deleted automatically, including while the company knew it was supposed to be keeping evidence. The government asked for <a class="term" href="#t-sanctions" data-term="t-sanctions" title="Sanctions: Penalties a court can impose for breaking its rules, like failing to keep evidence.">sanctions</a> in both cases.</p>
+                                <p class="cf-b">Judge Mehta didn&rsquo;t order any. He&rsquo;d already ruled against Google without needing them. He did leave a warning. &ldquo;It may not be so lucky in the next one,&rdquo; he wrote.</p>
+                                <p class="cf-b">The next one was Judge Brinkema&rsquo;s. She said its conduct &ldquo;may well be sanctionable&rdquo; and then didn&rsquo;t punish it either, for about the same reason.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=280" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 276">Search liability opinion p. 276</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1410.0.pdf#page=112" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on liability, April 17, 2025, Dkt. 1410, opens the document at page 112">Ad tech liability opinion pp. 112&ndash;114</a></p>
+                            </article>
+                            <a class="qz-next" href="#q7">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 7 ── -->
+                    <section class="qz-q" id="q7" data-q="check" data-record="yes" data-lean-yes="" data-lean-no="google" aria-labelledby="q7-h">
+                        <p class="qz-n">Question 7 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q7-h">Did Google get out of a jury trial by writing the government a check?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 7</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q7" id="q7-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q7-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q7" id="q7-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q7-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q7" id="q7-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q7-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes. The ad tech case was going to have a jury for one reason, which was that the government wanted money back for ads it had bought itself. So Google sent a cashier&rsquo;s check for every cent it was asking for, $2,289,751.</p>
+                                <p class="cf-b">With nothing left to win, there wasn&rsquo;t anything for a jury to decide. The rest of the case was about ordering Google to change what it does, and a judge handles that alone. Judge Brinkema agreed, and the jury was gone.</p>
+                                <p class="cf-b">It&rsquo;s allowed, and it was a drop in the bucket for Google. It just didn&rsquo;t work out the way Google might have hoped. The judge it got ruled against it anyway.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1410.0.pdf#page=3" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s opinion on liability, April 17, 2025, Dkt. 1410, opens the document at page 3">Ad tech liability opinion</a>, p. 3</p>
+                            </article>
+                            <a class="qz-next" href="#q8">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 8 ── -->
+                    <section class="qz-q" id="q8" data-q="every-claim" data-record="no" data-lean-yes="plaintiffs" data-lean-no="" aria-labelledby="q8-h">
+                        <p class="qz-n">Question 8 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q8-h">Did the government win every claim it took to trial?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 8</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q8" id="q8-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q8-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q8" id="q8-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q8-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q8" id="q8-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q8-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. It won the big ones and lost some others, in both cases.</p>
+                                <p class="cf-b">In the search case, it said Google also had a monopoly over search advertising as a whole, and the judge said Google&rsquo;s share there wasn&rsquo;t big enough. The states had a claim about SA360, a tool Google sells for buying ads on different search engines, and that lost too.</p>
+                                <p class="cf-b">In the ad tech case, the government had three claims. Judge Brinkema agreed with it on the two about the tools websites use to sell their ad space. She threw out the third one, about tools for advertisers, because she didn&rsquo;t think it was a separate <a class="term" href="#t-market" data-term="t-market" title="Market: In an antitrust case, the set of products buyers treat as substitutes for each other. A company can only have monopoly power in a market the court finds is real, so the first fight is always over where its edges are.">market</a> at all.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s opinion on liability, August 5, 2024, Dkt. 1033, opens the document at page 4">Search liability opinion</a>, p. 4
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1035.0.pdf" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s order of August 5, 2024, on the remedies phase, Dkt. 1035, opens the document">Order of Aug 5, 2024</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1411.0.pdf" target="_blank" rel="noopener" aria-label="Judge Brinkema&rsquo;s order of April 17, 2025, Dkt. 1411, opens the document">Order of Apr 17, 2025</a></p>
+                            </article>
+                            <a class="qz-next" href="#q9">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 9 ── -->
+                    <section class="qz-q" id="q9" data-q="gemini" data-record="yes" data-lean-yes="" data-lean-no="google" aria-labelledby="q9-h">
+                        <p class="qz-n">Question 9 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q9-h">Do the new rules for Google reach its AI app, Gemini?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 9</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q9" id="q9-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q9-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q9" id="q9-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q9-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q9" id="q9-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q9-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; Yes</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">Yes. The ban on exclusive deals covers four things by name, Google Search, Chrome, Google Assistant and the Gemini app. AI companies can also qualify to get some of Google&rsquo;s search data, the same as a search engine could.</p>
+                                <p class="cf-b">The judge&rsquo;s thinking was that people are starting to ask an AI the things they used to search for. If the rules only covered search, Google could sign the same kind of deals for the thing that replaces it.</p>
+                                <p class="cf-b">Google says that isn&rsquo;t fair. Gemini wasn&rsquo;t around for any of what it was found to have done, and it says a court can&rsquo;t fix the past by putting rules on something new. That&rsquo;s one of the questions on appeal.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case&rsquo;s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a>, pp. 1&ndash;2
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cadc.42811/gov.uscourts.cadc.42811.01208899506.0.pdf#page=94" target="_blank" rel="noopener" aria-label="Google&rsquo;s final opening brief in the D.C. Circuit, October 19, 2026, opens the document at page 82">Google&rsquo;s brief pp. 82&ndash;95</a></p>
+                            </article>
+                            <a class="qz-next" href="#q10">Next question <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── 10 ── -->
+                    <section class="qz-q" id="q10" data-q="on-hold" data-record="no" data-lean-yes="google" data-lean-no="" aria-labelledby="q10-h">
+                        <p class="qz-n">Question 10 of 10</p>
+                        <article class="cf-card cf-c cf-q qz-card">
+                            <h2 class="cf-h" id="q10-h">Is the search ruling on hold while Google appeals?</h2>
+                        </article>
+                        <fieldset class="qz-pick">
+                            <legend class="vh">Your answer to question 10</legend>
+                            <div class="qz-opts">
+                                <input class="qz-r" type="radio" name="q10" id="q10-yes" value="yes">
+                                <label class="qz-opt qz-opt-yes" for="q10-yes">Yes</label>
+                                <input class="qz-r" type="radio" name="q10" id="q10-unsure" value="unsure">
+                                <label class="qz-opt qz-opt-unsure" for="q10-unsure">Unsure</label>
+                                <input class="qz-r" type="radio" name="q10" id="q10-no" value="no">
+                                <label class="qz-opt qz-opt-no" for="q10-no">No</label>
+                            </div>
+                        </fieldset>
+                        <div class="qz-x">
+                            <article class="cf-card qz-ans">
+                                <p class="qz-v qz-v-match">Same as the record.</p>
+                                <p class="qz-v qz-v-miss">The record says otherwise.</p>
+                                <p class="qz-v qz-v-unsure">Fair, but the record does answer this one.</p>
+                                <p class="cf-stamp"><span class="cf-st cf-st-done">The record shows &middot; No</span></p>
+                                <div class="qz-crowd" hidden></div>
+                                <p class="cf-b">No. The rules took effect on February 3, 2026, and they last six years. Appealing doesn&rsquo;t pause a ruling unless a court says it does.</p>
+                                <p class="cf-b">Google did ask for a <a class="term" href="#t-stay" data-term="t-stay" title="Stay pending appeal: Putting a court&rsquo;s order on hold while the appeal is decided.">pause</a> on the part it hates the most, which is having to share some of its search data with rivals. In May 2026 the judge turned that down for the time being. No rival had been approved to get any data yet, so nothing had happened that would hurt Google. It can ask again.</p>
+                                <p class="cf-b">The appeal gets argued on January 28, 2027. Until those judges say something different, Google has to follow the rules.</p>
+                                <p class="qz-src"><span class="qz-src-l">Sources</span>
+                                    <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1514.0.pdf#page=1" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s order of May 7, 2026, on Google&rsquo;s request to pause parts of the judgment, Dkt. 1514, opens the document at page 1">Order of May 7, 2026</a>, pp. 1&ndash;2, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1514.0.pdf#page=6" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s order of May 7, 2026, on Google&rsquo;s request to pause parts of the judgment, Dkt. 1514, opens the document at page 6">6</a>, <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1514.0.pdf#page=8" target="_blank" rel="noopener" aria-label="Judge Mehta&rsquo;s order of May 7, 2026, on Google&rsquo;s request to pause parts of the judgment, Dkt. 1514, opens the document at page 8">8</a>
+                                    &middot; <a class="cite-doc" href="https://storage.courtlistener.com/recap/gov.uscourts.cadc.42811/gov.uscourts.cadc.42811.01208910269.0.pdf" target="_blank" rel="noopener" aria-label="The D.C. Circuit&rsquo;s order of November 20, 2026, setting the argument, opens the document">Order of Nov 20, 2026</a></p>
+                            </article>
+                            <a class="qz-next qz-next-last" href="#qz-end">What kind of reader are you? <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                    </section>
+
+                    <!-- ── the end ──
+                         The reader type, worked out by quiz.js from the
+                         answers. The seven types, in the order of the line
+                         drawn under the result; data-slot is each one's
+                         place on it. quiz.js reads the names and lines from
+                         here.
+
+                         A data-type is the id the server counts under
+                         (quizzes.py beside suggest.py), so changing one
+                         means changing both. A name alone can change here
+                         freely. -->
+                    <section class="qz-end" id="qz-end" aria-labelledby="qz-end-h">
+                        <article class="cf-card cf-c qz-res">
+                            <p class="cf-k">What kind of reader you are</p>
+                            <h2 class="qz-res-h" id="qz-end-h">Your reader type</h2>
+                            <p class="qz-res-t" hidden></p>
+                            <div class="qz-line" hidden aria-hidden="true">
+                                <div class="qz-line-bar"><span class="qz-line-dot"></span></div>
+                                <p class="qz-line-n"><span></span></p>
+                            </div>
+                            <div class="qz-dist" hidden></div>
+                            <noscript><p class="cf-b qz-res-ns">Your reader type is worked out by a small script, and scripts are switched off here. Every answer and source above still stands, and the case itself is one click away.</p></noscript>
+                            <div class="qz-acts">
+                                <button class="qz-act qz-again" type="button" hidden>Take it again</button>
+                                <a class="qz-act qz-act-main" href="/case-chronicle/united-states-v-google/">Read the case <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+
+                        <ul class="qz-types" hidden>
+                            <li data-type="bing-chilling" data-slot="left-strong"><b>Bing chilling</b> <span>You came in with a side, and it&rsquo;s your default on purpose.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g color="#9d442f" opacity="0.35" transform="translate(387 328) rotate(10)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.30" transform="translate(41 256) rotate(-7)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.15" transform="translate(567 138) rotate(3)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g><g color="#d9aea3" opacity="0.13" transform="translate(427 184) rotate(-1)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#9d442f" opacity="0.25" transform="translate(20 137) rotate(-2)"><path d="M-11.6 -1.1L0 24.2L11.6 -1.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-8.9" r="13.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.33" transform="translate(641 54) rotate(-15)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#d9aea3" opacity="0.28" transform="translate(638 233) rotate(5)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.22" transform="translate(126 241) rotate(-12)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.29" transform="translate(538 309) rotate(14)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.09" transform="translate(365 105) rotate(-13)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#d9aea3" opacity="0.32" transform="translate(449 302) rotate(-11)"><path d="M-11.6 -1.1L0 24.2L11.6 -1.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-8.9" r="13.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.29" transform="translate(687 149) rotate(8)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.27" transform="translate(390 18) rotate(6)"><path d="M-11.6 -1.1L0 24.2L11.6 -1.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-8.9" r="13.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.25" transform="translate(254 335) rotate(-6)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#9d442f" opacity="0.30" transform="translate(165 13) rotate(10)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.35" transform="translate(554 47) rotate(-2)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.11" transform="translate(246 212) rotate(1)"><path d="M-11.6 -1.1L0 24.2L11.6 -1.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-8.9" r="13.1" fill="currentColor"/></g><g color="#d9aea3" opacity="0.24" transform="translate(29 81) rotate(-1)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#d9aea3" opacity="0.30" transform="translate(218 57) rotate(-16)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.31" transform="translate(695 280) rotate(16)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#9d442f" opacity="0.14" transform="translate(329 269) rotate(15)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#9d442f" opacity="0.08" transform="translate(484 222) rotate(-0)"><path d="M-6.8 -0.6L0 14.3L6.8 -0.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-5.2" r="7.7" fill="currentColor"/></g><g color="#9d442f" opacity="0.21" transform="translate(704 29) rotate(1)"><path d="M-11.6 -1.1L0 24.2L11.6 -1.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-8.9" r="13.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.29" transform="translate(623 133) rotate(5)"><path d="M-8.9 -0.8L0 18.5L8.9 -0.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-6.8" r="10.0" fill="currentColor"/></g><g color="#9d442f" opacity="0.35" transform="translate(86 121) rotate(-10)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g><g color="#9d442f" opacity="0.34" transform="translate(67 346) rotate(-12)"><path d="M-14.3 -1.3L0 29.9L14.3 -1.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="-10.9" r="16.1" fill="currentColor"/></g></svg></template>
+                            </li>
+                            <li data-type="leans-government" data-slot="left"><b>Leans the government</b> <span>You lean the government&rsquo;s way. Not all the way, but you lean.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g color="#9d442f" opacity="0.35" transform="translate(269 319) rotate(-4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.30" transform="translate(499 19) rotate(14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.11" transform="translate(203 182) rotate(-2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.25" transform="translate(627 282) rotate(-11)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.36" transform="translate(532 331) rotate(-7)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.31" transform="translate(75 213) rotate(8)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.20" transform="translate(12 167) rotate(6)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.13" transform="translate(252 260) rotate(-14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.34" transform="translate(74 256) rotate(3)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.14" transform="translate(465 293) rotate(-1)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.27" transform="translate(102 78) rotate(7)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.30" transform="translate(546 14) rotate(-10)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.11" transform="translate(313 287) rotate(7)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.10" transform="translate(292 162) rotate(-4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.23" transform="translate(62 176) rotate(-9)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.29" transform="translate(489 58) rotate(0)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.34" transform="translate(383 40) rotate(11)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.24" transform="translate(546 58) rotate(-6)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.25" transform="translate(455 331) rotate(8)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.26" transform="translate(173 330) rotate(-14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.29" transform="translate(585 104) rotate(7)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.28" transform="translate(690 300) rotate(13)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.29" transform="translate(25 81) rotate(9)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.35" transform="translate(208 49) rotate(-12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.31" transform="translate(419 303) rotate(-12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.10" transform="translate(263 65) rotate(-4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.13" transform="translate(180 283) rotate(10)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.30" transform="translate(177 44) rotate(-5)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.21" transform="translate(644 18) rotate(2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.22" transform="translate(605 28) rotate(0)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.30" transform="translate(138 239) rotate(-13)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#9d442f" opacity="0.14" transform="translate(372 96) rotate(-3)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.31" transform="translate(658 46) rotate(-11)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#d9aea3" opacity="0.21" transform="translate(582 275) rotate(-6)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g></svg></template>
+                            </li>
+                            <li data-type="knower" data-slot="knower"><b>Court case knower</b> <span>You read the opinions, all of them, or you might as well have. That&rsquo;s a lot of pages about ads.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" style="color:#6f4a2e"> <defs><clipPath id="lens7"><circle cx="560" cy="150" r="78"/></clipPath></defs> <g fill="currentColor" fill-opacity=".05"><rect x="30" y="30" width="520" height="6" rx="3"/><rect x="30" y="54" width="470" height="6" rx="3"/><rect x="30" y="78" width="540" height="6" rx="3"/><rect x="30" y="102" width="410" height="6" rx="3"/><rect x="30" y="126" width="500" height="6" rx="3"/><rect x="30" y="150" width="380" height="6" rx="3"/><rect x="30" y="174" width="530" height="6" rx="3"/><rect x="30" y="198" width="450" height="6" rx="3"/><rect x="30" y="222" width="520" height="6" rx="3"/><rect x="30" y="246" width="470" height="6" rx="3"/></g> <g clip-path="url(#lens7)" fill="currentColor" fill-opacity=".22"><circle cx="560" cy="150" r="78" fill-opacity="1" style="fill:var(--tl-card)"/><rect x="-341" y="-54" width="884" height="10" rx="5"/><rect x="-341" y="-13" width="799" height="10" rx="5"/><rect x="-341" y="28" width="918" height="10" rx="5"/><rect x="-341" y="68" width="697" height="10" rx="5"/><rect x="-341" y="109" width="850" height="10" rx="5"/><rect x="-341" y="150" width="646" height="10" rx="5"/><rect x="-341" y="191" width="901" height="10" rx="5"/><rect x="-341" y="232" width="765" height="10" rx="5"/><rect x="-341" y="272" width="884" height="10" rx="5"/><rect x="-341" y="313" width="799" height="10" rx="5"/></g> <g fill="none" stroke="currentColor" opacity=".32"><circle cx="560" cy="150" r="78" stroke-width="5"/><path d="M616 206l58 58" stroke-width="14" stroke-linecap="round"/></g></svg></template>
+                            </li>
+                            <li data-type="google-fan" data-slot="right"><b>Google fan</b> <span>You lean Google&rsquo;s way. Not all the way, but you lean.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g color="#a6b4c2" opacity="0.20" transform="translate(599 281) rotate(-14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.28" transform="translate(268 36) rotate(-5)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.23" transform="translate(138 270) rotate(-7)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.35" transform="translate(56 265) rotate(-6)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.22" transform="translate(178 19) rotate(-4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.36" transform="translate(18 246) rotate(-14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.21" transform="translate(656 261) rotate(9)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.32" transform="translate(134 54) rotate(-6)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.25" transform="translate(698 94) rotate(1)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.27" transform="translate(626 198) rotate(-9)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.22" transform="translate(655 298) rotate(-3)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.27" transform="translate(122 182) rotate(-2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.31" transform="translate(595 139) rotate(11)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.35" transform="translate(643 13) rotate(11)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.15" transform="translate(552 171) rotate(4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.22" transform="translate(107 209) rotate(-5)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.34" transform="translate(647 68) rotate(-8)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.29" transform="translate(648 174) rotate(13)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.33" transform="translate(273 329) rotate(12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.14" transform="translate(358 172) rotate(-2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.11" transform="translate(449 241) rotate(4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.35" transform="translate(619 46) rotate(-1)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.32" transform="translate(691 339) rotate(-13)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.14" transform="translate(365 81) rotate(-2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="10" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.23" transform="translate(591 92) rotate(-9)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.24" transform="translate(388 311) rotate(14)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.27" transform="translate(71 79) rotate(2)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.14" transform="translate(534 276) rotate(12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.08" transform="translate(533 62) rotate(12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="34" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.22" transform="translate(701 280) rotate(-12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.20" transform="translate(86 14) rotate(-12)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.33" transform="translate(617 314) rotate(-10)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="16" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#a6b4c2" opacity="0.20" transform="translate(609 68) rotate(-8)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="13" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g><g color="#465f75" opacity="0.20" transform="translate(582 34) rotate(4)"><text font-family="JetBrains Mono, ui-monospace, monospace" font-weight="600" font-size="26" text-anchor="middle" dominant-baseline="central" fill="currentColor">?</text></g></svg></template>
+                            </li>
+                            <li data-type="im-feeling-lucky" data-slot="right-strong"><b>I&rsquo;m Feeling Lucky</b> <span>You came in with a side, and your side has never once changed the default.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--full" aria-hidden="true" focusable="false" viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice"><g opacity="0.5"><rect x="-40" y="24" width="210" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="-22" cy="38" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M-18 42l4 4" stroke="#465f75" stroke-width="2"/><rect x="-6" y="37" width="84" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.5"><rect x="560" y="40" width="220" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="578" cy="54" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M582 58l4 4" stroke="#465f75" stroke-width="2"/><rect x="594" y="53" width="88" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.32"><rect x="-70" y="120" width="180" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="-52" cy="134" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M-48 138l4 4" stroke="#465f75" stroke-width="2"/><rect x="-36" y="133" width="72" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.32"><rect x="604" y="150" width="200" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="622" cy="164" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M626 168l4 4" stroke="#465f75" stroke-width="2"/><rect x="638" y="163" width="80" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.5"><rect x="-30" y="306" width="230" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="-12" cy="320" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M-8 324l4 4" stroke="#465f75" stroke-width="2"/><rect x="4" y="319" width="92" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.5"><rect x="520" y="300" width="240" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="538" cy="314" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M542 318l4 4" stroke="#465f75" stroke-width="2"/><rect x="554" y="313" width="96" height="4" rx="2" fill="#a6b4c2"/></g><g opacity="0.22"><rect x="250" y="332" width="210" height="30" rx="15" fill="none" stroke="#465f75" stroke-width="1.8"/><circle cx="268" cy="346" r="5" fill="none" stroke="#465f75" stroke-width="1.8"/><path d="M272 350l4 4" stroke="#465f75" stroke-width="2"/><rect x="284" y="345" width="84" height="4" rx="2" fill="#a6b4c2"/></g></svg></template>
+                            </li>
+                            <li data-type="fence-sitter" data-slot="fence"><b>Fence sitter</b> <span>You&rsquo;d rather not say. You could&rsquo;ve looked it up, but we know where.</span>
+                                <template class="qz-art-src"><svg class="qz-art qz-art--foot" aria-hidden="true" focusable="false" style="color:#6f4a2e"> <defs><pattern id="fa12" width="28" height="72" patternUnits="userSpaceOnUse"> <path d="M7 72V22l7-10 7 10v50" style="fill:var(--tl-card)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></pattern></defs> <g opacity=".55"><rect x="0" y="32" width="100%" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/> <rect x="0" y="54" width="100%" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/> <rect width="100%" height="100%" fill="url(#fa12)"/></g></svg></template>
+                            </li>
+                            <li data-type="made-for-you" data-slot="none"><b>Case Chronicle was made for you tbh&hellip;</b> <span>Strong opinions, no team. The <a href="/case-chronicle/united-states-v-google/flow/">TLDR View</a> has some news for you.</span>
+                                <template class="qz-art-src"><span class="qz-art qz-art--books" aria-hidden="true"></span></template>
+                            </li>
+                        </ul>
+                    </section>
+
+                </div>
+
+                <div class="sect-nav">
+                    <a class="sect-nav-b sect-nav-prev" href="/case-chronicle/united-states-v-google/" aria-label="Back to the case page for United States v. Google">
+                        <span class="sect-nav-a" aria-hidden="true">&larr;</span>
+                        <span class="sect-nav-l">Back to</span>
+                        <span class="sect-nav-t">the case</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             Notes
+
+             The case page's notes, copied whole with the
+             corrections form, so a reader who thinks an answer
+             here is wrong can say so from this page. It still
+             files against the case, from data-case on <body>.
+             Change the notes on the case page, its four views
+             and this page together.
+             ═══════════════════════════════════════════════ -->
+        <section class="band band-notes" id="notes" aria-labelledby="notes-h">
+            <div class="wrap">
+                <p class="kicker">Notes</p>
+                <h2 class="section-title" id="notes-h">How this was made, and what it leaves out</h2>
+
+                <div class="notes-grid">
+                    <div class="note">
+                        <h3>Source</h3>
+                        <p>Built from the two courts&rsquo; records: the <a class="term" href="#t-complaint" data-term="t-complaint" title="Complaint: The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.">complaints</a>, the search case&rsquo;s final judgment, the ad tech court&rsquo;s order on remedies and the filings since, and the <a class="term" href="#t-brief" data-term="t-brief" title="Brief: A side’s written argument to the court.">briefs</a> in the appeal. Most were read on the Justice Department&rsquo;s own page for each case, the rest through the archive of federal court records and its <a class="term" href="#t-docket" data-term="t-docket" title="Docket: The court’s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.">dockets</a>.</p>
+                        <p>The four views are built on both judges&rsquo; opinions, on liability and on remedies, the trial transcripts they quote, and the briefs in the appeal, each cited to its page. Words spoken in court are quoted from the courts&rsquo; own transcripts. Where things stand is as of December 17, 2026.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.courtlistener.com/docket/18552824/united-states-of-america-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the search case docket, opens on CourtListener">Docket, No. 1:20-cv-03010</a> &middot; <a class="cite-doc" href="https://www.courtlistener.com/docket/66753787/united-states-v-google-llc/" target="_blank" rel="noopener" aria-label="United States v. Google, the ad tech case docket, opens on CourtListener">Docket, No. 1:23-cv-00108</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the search case, with its filings, opens in a new tab">Justice Dept., search case</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc-2023" target="_blank" rel="noopener" aria-label="The Justice Department’s page for the ad tech case, with its filings, opens in a new tab">Justice Dept., ad tech case</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The search case</h3>
+                        <p>No. 1:20-cv-03010, in federal court in Washington, D.C., before Judge Amit Mehta, tried together with the states&rsquo; case, Colorado v. Google. After a <a class="term" href="#t-bench-trial" data-term="t-bench-trial" title="Bench trial: A trial where the judge decides the facts, with no jury.">bench trial</a> in 2023, he found on August 5, 2024, that Google had broken the <a class="term" href="#t-antitrust" data-term="t-antitrust" title="Antitrust law: The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.">antitrust law</a> by unlawfully keeping its <a class="term" href="#t-monopoly" data-term="t-monopoly" title="Monopoly: Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn’t illegal. Getting or keeping one by shutting out competition is.">monopolies</a> in general search and in search text ads.</p>
+                        <p>He set the <a class="term" href="#t-remedy" data-term="t-remedy" title="Remedy: What a court orders to fix a violation it has found. Here, the rules Google has to follow.">remedies</a> on September 2, 2025, and entered his <a class="term" href="#t-final-judgment" data-term="t-final-judgment" title="Final judgment: The court’s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.">final judgment</a> on December 5, 2025, for six years: no exclusive deals, default deals limited to a year, and search data and results shared with qualifying rivals. He didn&rsquo;t order Google to sell Chrome. Google <a class="term" href="#t-appeal" data-term="t-appeal" title="Appeal: Asking a higher court to review a case for legal errors. It doesn’t hear the evidence again.">appealed</a>, the government <a class="term" href="#t-cross-appeal" data-term="t-cross-appeal" title="Cross-appeal: An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.">cross-appealed</a>, and the briefs in the D.C. Circuit, No. 26-5023, were all in by October 29, 2026. The court hears the appeal on January 28, 2027.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1329131/dl" target="_blank" rel="noopener" aria-label="The search case complaint, October 20, 2020, opens the document">Search complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=1" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 1">Final judgment</a> pp. 1&ndash;2, <a class="cite-doc" href="https://www.justice.gov/atr/media/1421546/dl?inline#page=29" target="_blank" rel="noopener" aria-label="The search case’s final judgment, December 5, 2025, opens the document at page 29">&sect; VIII</a> &middot; <a class="cite-doc" href="https://www.courthousenews.com/wp-content/uploads/2026/05/google-dc-circuit-search-monopoly-appeal-brief.pdf#page=1" target="_blank" rel="noopener" aria-label="Google’s opening brief in the D.C. Circuit, May 22, 2026, opens the document at its cover">Google&rsquo;s brief, No. 26-5023</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1470911/dl?inline" target="_blank" rel="noopener" aria-label="The government’s response and cross-appeal brief in the D.C. Circuit, October 21, 2026, opens the document">Gov&rsquo;t brief, Oct 21, 2026</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>The ad tech case</h3>
+                        <p>No. 1:23-cv-00108, in federal court in Alexandria, Virginia, before Judge Leonie Brinkema. After a trial in September 2024, she found on April 17, 2025, that Google had unlawfully monopolized two markets behind the ads on websites and tied the two together.</p>
+                        <p>On September 2, 2026, she turned down the government&rsquo;s ask for a <a class="term" href="#t-divestiture" data-term="t-divestiture" title="Divestiture: An order to sell off part of a business. Both judges were asked for one, and both said no.">divestiture</a>, a sale of AdX, and accepted most of the proposed rules on how Google runs its ad tech instead. The two sides filed a joint proposed final judgment on October 2, 2026. These pages have found no final judgment entered since.</p>
+                        <p class="note-src"><a class="cite-doc" href="https://www.justice.gov/atr/case-document/file/1566706/dl" target="_blank" rel="noopener" aria-label="The ad tech case complaint, January 24, 2023, opens the document">Ad tech complaint</a> &middot; <a class="cite-doc" href="https://www.justice.gov/atr/media/1412561/dl?inline" target="_blank" rel="noopener" aria-label="The ad tech court’s opinion on liability, April 17, 2025, opens the document">Opinion of Apr 17, 2025</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1857.0.pdf" target="_blank" rel="noopener" aria-label="The ad tech court’s order on remedies, Dkt. 1857, September 2, 2026, opens the document">Order of Sept 2, 2026</a> &middot; <a class="cite-doc" href="https://archive.org/download/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1861.0.pdf#page=2" target="_blank" rel="noopener" aria-label="The joint notice of a proposed final judgment, Dkt. 1861, October 2, 2026, opens the document at page 2">Joint notice of Oct 2, 2026</a></p>
+                    </div>
+                    <div class="note">
+                        <h3>What this is not</h3>
+                        <p>Not legal advice, not a finding, and not a verdict. Both judges found Google broke the law. Google says the search ruling was wrong and has appealed it, and what each side argues there is reported as that side&rsquo;s argument.</p>
+                        <p>Other lawsuits against Google over the same conduct are left out. Where the record doesn&rsquo;t reach, these pages say so and stop.</p>
+                    </div>
+                </div>
+
+                <!-- Corrections intake. Posts to /api/suggest/case, which is the
+                     same service and the same gates as the Preside by Side
+                     form: origin allowlist, per-IP and global rate limits, and
+                     a honeypot that is hidden with CSS rather than type=hidden
+                     so naive bots still fill it. -->
+                <div class="fix">
+                    <h3 class="fix-h">Tell me what I got wrong</h3>
+                    <p class="fix-n">If something here is <strong>missed</strong>, <strong>misrepresented</strong> or
+                        <strong>unfairly portrayed</strong>, let me know. Point me at a filing or record and I will verify it
+                        on my end. I actively look to correct, improve and remain unbiased.</p>
+
+                    <form class="fix-form" id="fix-form" novalidate>
+                        <fieldset class="fix-kind">
+                            <legend>Type of issue</legend>
+                            <label><input type="radio" name="kind" value="missed" checked><span>Missed</span></label>
+                            <label><input type="radio" name="kind" value="misrepresented"><span>Misrepresented</span></label>
+                            <label><input type="radio" name="kind" value="unfairly portrayed"><span>Unfairly portrayed</span></label>
+                        </fieldset>
+
+                        <textarea class="fix-in fix-detail" name="detail" rows="4" maxlength="1500" required
+                            aria-label="What this page gets wrong"
+                            placeholder="Describe the issue. Reference publicly accessible information if you can."></textarea>
+
+                        <input type="url" class="fix-in" name="source" maxlength="500"
+                            aria-label="Link to the filing (optional)"
+                            placeholder="Link to a filing, if you have one &mdash; optional">
+
+
+                        <input type="text" class="fix-in" name="alias" maxlength="40" autocomplete="off"
+
+                            aria-label="An alias to credit you by (optional)"
+
+                            placeholder="Alias &mdash; your glory if this makes the page">
+
+                        <!-- Honeypot: real readers leave this empty, most bots fill
+                             every field they can see. -->
+                        <div class="fix-hp" aria-hidden="true">
+                            <label>Leave this field empty
+                                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </label>
+                        </div>
+
+                        <!-- Disabled until chronicle.js turns it on. A form with no
+                             action is not inert: without the script a press, or
+                             Enter in the link field, would send everything typed
+                             here to this page's own address in the query string.
+                             Disabled, neither does anything, and the line beside
+                             the button says why. -->
+                        <div class="fix-foot">
+                            <button type="submit" class="fix-send" disabled>Send correction</button>
+                            <p class="fix-status" id="fix-status" role="status" aria-live="polite"></p>
+                            <noscript><p class="fix-status">This form needs JavaScript to send, and it is switched off here.</p></noscript>
+                        </div>
+                    </form>
+
+                    <p class="fix-p">No account and no email, and the alias can be anything or left empty. The submission stores what you typed, your
+                        address and your browser string, to make abuse traceable and for nothing else.</p>
+                </div>
+
+                <p class="notes-updated">Checked against the record on <span class="mono">December 17, 2026</span>. Nothing filed after that date is reflected here.</p>
+            </div>
+        </section>
+
+        <footer class="page-foot">
+            <div class="wrap">
+                <p><a href="/">frontendneeded.com</a></p>
+                <p class="foot-cite">United States v. Google LLC, No. 1:20-cv-03010 (D.D.C.) &middot; No. 26-5023 (D.C. Cir.) &middot; United States v. Google LLC, No. 1:23-cv-00108 (E.D. Va.)</p>
+            </div>
+        </footer>
+
+        <!-- The glossary, the same one the TLDR View carries. -->
+        <details class="gloss">
+            <summary class="gloss-b" aria-label="Terms, a plain-English glossary">
+                <span class="gloss-b-i" aria-hidden="true">?</span>
+                <span class="gloss-b-l">Terms</span>
+            </summary>
+            <div class="gloss-p" role="group" aria-label="Plain-English glossary">
+                <p class="gloss-h">Plain English</p>
+                <p class="gloss-n">Words these pages use because the courts use them. There are two cases here, in two courts, and an appeal in a third.</p>
+
+                <p class="gloss-s">The law</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-antitrust">Antitrust law</dt><dd>The laws against monopolies and against deals that shut out competition. Both cases are under the Sherman Act of 1890.</dd></div>
+                    <div><dt id="t-monopoly">Monopoly</dt><dd>Control of a market so complete that a company can set its own terms without losing customers to rivals. Having one isn&rsquo;t illegal. Getting or keeping one by shutting out competition is.</dd></div>
+                    <div><dt id="t-remedy">Remedy</dt><dd>What a court orders to fix a violation it has found. Here, the rules Google has to follow.</dd></div>
+                    <div><dt id="t-divestiture">Divestiture</dt><dd>An order to sell off part of a business. Both judges were asked for one, and both said no.</dd></div>
+                    <div><dt id="t-ad-tech">Ad tech</dt><dd>The software that runs the auctions for the ads on websites: tools for the sites selling the space, tools for the advertisers buying it, and the exchange that matches them. Google&rsquo;s exchange is called AdX.</dd></div>
+                    <div><dt id="t-section-2">Section 2</dt><dd>The part of the Sherman Act that makes it illegal to monopolize, or to keep a monopoly by shutting competitors out rather than by being better.</dd></div>
+                    <div><dt id="t-market">Market</dt><dd>In an antitrust case, the set of products buyers treat as substitutes for each other. A company can only have monopoly power in a market the court finds is real, so the first fight is always over where its edges are.</dd></div>
+                    <div><dt id="t-monopoly-power">Monopoly power</dt><dd>The power to raise prices or lower quality without losing customers to rivals. Courts usually infer it from a big, lasting share of a market that&rsquo;s hard to break into.</dd></div>
+                    <div><dt id="t-exclusive-dealing">Exclusive dealing</dt><dd>A deal that keeps a customer or partner from using a rival. Judged by how much of the market it shuts off, and for how long.</dd></div>
+                    <div><dt id="t-tying">Tying</dt><dd>Selling one product only on the condition that the buyer takes another. Here, making publishers who wanted AdX&rsquo;s advertisers use Google&rsquo;s ad server too.</dd></div>
+                    <div><dt id="t-structural">Structural remedy</dt><dd>A remedy that changes what a company owns, usually by making it sell part of the business.</dd></div>
+                    <div><dt id="t-exclusionary">Exclusionary conduct</dt><dd>What a monopolist does to win or keep its power by shutting rivals out, not by being better. Only conduct like that breaks Section 2. Whether Google&rsquo;s default deals count is the main question in its appeal.</dd></div>
+                    <div><dt id="t-behavioral">Behavioral remedy</dt><dd>A remedy that leaves the company whole and sets rules for what it can and can&rsquo;t do.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Search</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-gse">General search engine</dt><dd>A search engine that answers any question by searching the whole web, like Google, Bing or DuckDuckGo. The court found these are a market of their own.</dd></div>
+                    <div><dt id="t-default">Default</dt><dd>The search engine a phone or browser uses out of the box. Users can change it, but few do.</dd></div>
+                    <div><dt id="t-revenue-share">Revenue share</dt><dd>Google paying a browser or phone maker a cut of the ad money from searches that come through its default. More than $26 billion in 2021.</dd></div>
+                    <div><dt id="t-scale">Scale</dt><dd>The sheer number of searches a search engine handles, and the data on what people clicked. The court found more of it makes a search engine better.</dd></div>
+                    <div><dt id="t-text-ads">Search text ads</dt><dd>The ads that look like results at the top of a search page, marked as sponsored. The court found these are a market of their own too.</dd></div>
+                    <div><dt id="t-svp">Specialized vertical provider</dt><dd>A site that searches one subject, like Amazon for products or Expedia for travel. Google says they compete with it, and the court said they don&rsquo;t belong in its market.</dd></div>
+                    <div><dt id="t-genai">Generative AI</dt><dd>Chatbots like ChatGPT, Gemini and Claude that write answers instead of listing links. They arrived between the two search trials.</dd></div>
+                    <div><dt id="t-syndication">Syndication</dt><dd>Selling search results or search ads for another company to show as its own. The judgment makes Google offer both to qualifying rivals.</dd></div>
+                    <div><dt id="t-qualified-competitor">Qualified Competitor</dt><dd>A rival search or AI company the plaintiffs, with the Technical Committee, approve to receive Google&rsquo;s shared data and syndication.</dd></div>
+                    <div><dt id="t-payment-ban">Payment ban</dt><dd>A rule against Google paying anyone at all to be their default. The government asked for one, the judge said no, and the government has appealed that.</dd></div>
+                </dl>
+
+                <p class="gloss-s">Ad tech</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-publisher-ad-server">Publisher ad server</dt><dd>The software a website uses to manage its ad space and decide which ad to show. Google&rsquo;s is DFP, short for DoubleClick for Publishers.</dd></div>
+                    <div><dt id="t-ad-exchange">Ad exchange</dt><dd>The marketplace that runs an instant auction for each ad space as a page loads. Google&rsquo;s is AdX.</dd></div>
+                    <div><dt id="t-ad-network">Advertiser ad network</dt><dd>A tool that buys ad space for many advertisers at once. The judge found no market for these, so Google won that claim.</dd></div>
+                    <div><dt id="t-take-rate">Take rate</dt><dd>The cut of each sale an exchange keeps. AdX kept about 20% for more than a decade.</dd></div>
+                    <div><dt id="t-open-web">Open-web display ads</dt><dd>Picture and banner ads on ordinary websites that buy them through outside ad tech, not ads inside an app or on a site like Facebook that sells its own.</dd></div>
+                    <div><dt id="t-two-sided">Two-sided platform</dt><dd>A business serving two groups at once, like buyers and sellers. Google argued its ad tech is one, which would have changed the whole case. The judge disagreed.</dd></div>
+                    <div><dt id="t-refusal-to-deal">Refusal to deal</dt><dd>A company declining to do business with rivals. The law almost always allows it, and Google said that&rsquo;s all this case was.</dd></div>
+                    <div><dt id="t-interoperability">Interoperability</dt><dd>Making products work with rivals&rsquo; products. The ad tech remedies make Google&rsquo;s ad server work with rival exchanges.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The paperwork</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-docket">Docket</dt><dd>The court&rsquo;s numbered list of everything filed in a case. Entry 42 is the forty-second thing filed.</dd></div>
+                    <div><dt id="t-complaint">Complaint</dt><dd>The paper that starts a lawsuit: what the side suing says happened, and what it wants the court to do.</dd></div>
+                    <div><dt id="t-final-judgment">Final judgment</dt><dd>The court&rsquo;s last order in a case, which ends it in that court and sets what the losing side has to do. An appeal usually waits for it.</dd></div>
+                    <div><dt id="t-brief">Brief</dt><dd>A side&rsquo;s written argument to the court.</dd></div>
+                    <div><dt id="t-proposed-judgment">Proposed final judgment</dt><dd>Each side&rsquo;s draft of the judgment it wants, line by line. The judge picks, changes or rejects each part.</dd></div>
+                    <div><dt id="t-transcript">Transcript</dt><dd>The court reporter&rsquo;s word-for-word record of what was said in the courtroom.</dd></div>
+                    <div><dt id="t-amicus">Amicus</dt><dd>Latin for &ldquo;friend of the court.&rdquo; Someone who isn&rsquo;t a party but is allowed to file their view.</dd></div>
+                    <div><dt id="t-sanctions">Sanctions</dt><dd>Penalties a court can impose for breaking its rules, like failing to keep evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">How the case moved</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-bench-trial">Bench trial</dt><dd>A trial where the judge decides the facts, with no jury.</dd></div>
+                    <div><dt id="t-appeal">Appeal</dt><dd>Asking a higher court to review a case for legal errors. It doesn&rsquo;t hear the evidence again.</dd></div>
+                    <div><dt id="t-cross-appeal">Cross-appeal</dt><dd>An appeal by the side that won below, asking the higher court to go further. Here the government wants stronger remedies.</dd></div>
+                    <div><dt id="t-consolidated">Consolidated</dt><dd>Separate cases joined so they&rsquo;re handled, and here tried, together.</dd></div>
+                    <div><dt id="t-summary-judgment">Summary judgment</dt><dd>Deciding a claim before trial, because the facts that matter aren&rsquo;t really in dispute.</dd></div>
+                    <div><dt id="t-motion-to-dismiss">Motion to dismiss</dt><dd>Asking a court to end a case at the start, because even if everything the complaint says is true, it isn&rsquo;t illegal.</dd></div>
+                    <div><dt id="t-liability">Liability</dt><dd>Whether a side broke the law. These cases were split in two: liability first, then the remedy.</dd></div>
+                    <div><dt id="t-remedies-phase">Remedies phase</dt><dd>The second half of each case, with its own evidence and its own trial, about what Google has to do now.</dd></div>
+                    <div><dt id="t-closing">Closing argument</dt><dd>Each side&rsquo;s last summing-up to the judge after the evidence is in.</dd></div>
+                    <div><dt id="t-intervene">Intervene</dt><dd>Joining a case you weren&rsquo;t part of, as a party. Apple asked to, for the remedies phase.</dd></div>
+                    <div><dt id="t-deference">Deference</dt><dd>How much an appeals court trusts the trial judge. It overturns a finding of fact only if it&rsquo;s clearly wrong, but takes a fresh look at questions of law.</dd></div>
+                    <div><dt id="t-abuse-of-discretion">Abuse of discretion</dt><dd>The test for choices the law leaves to the trial judge, like remedies. The appeals court changes them only if the judge was clearly unreasonable or got the law wrong.</dd></div>
+                    <div><dt id="t-en-banc">En banc</dt><dd>A case heard by all the active judges of an appeals court, not the usual three. The D.C. Circuit decided the Microsoft case that way, so its three-judge panels have to follow it.</dd></div>
+                    <div><dt id="t-stay">Stay pending appeal</dt><dd>Putting a court&rsquo;s order on hold while the appeal is decided.</dd></div>
+                    <div><dt id="t-technical-committee">Technical Committee</dt><dd>Experts appointed under the search judgment to help the plaintiffs and the court make Google follow it.</dd></div>
+                    <div><dt id="t-dc-circuit">D.C. Circuit</dt><dd>The U.S. Court of Appeals for the District of Columbia Circuit, which hears appeals from the federal court in Washington.</dd></div>
+                    <div><dt id="t-oral-argument">Oral argument</dt><dd>The time the lawyers spend answering the appeals judges&rsquo; questions in court. No witnesses and no new evidence.</dd></div>
+                </dl>
+
+                <p class="gloss-s">The stamp on a ruling</p>
+                <dl class="gloss-l">
+                    <div><dt id="t-granted">Granted</dt><dd>The court said yes to the request on this card, whichever side made it.</dd></div>
+                    <div><dt id="t-denied">Denied</dt><dd>The court said no to the request on this card.</dd></div>
+                    <div><dt id="t-in-part">In part</dt><dd>The court gave each side some of what it asked for.</dd></div>
+                    <div><dt id="t-liable">Liable</dt><dd>The court found Google broke the antitrust law, on the claims the card names.</dd></div>
+                    <div><dt id="t-ordered">Ordered</dt><dd>The court set what Google has to do. The card says what it left out.</dd></div>
+                </dl>
+            </div>
+        </details>
+
+    </main>
+
+    <script src="/case-chronicle/chronicle.js?v=20261215a" defer></script>
+    <script src="/case-chronicle/quiz.js?v=20261216a" defer></script>
+</body>
+
+</html>
