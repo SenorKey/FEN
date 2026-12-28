@@ -75,7 +75,7 @@ ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 /* The page is deep green; whatever holds the trees, lists and map is a light panel on it */
 .person-chip, .finder select, #sheet, .rank-card, .tree-card { color: var(--ink); --quiet: var(--ink-2); }
-.family, .place-side, .map-side {
+.family, .place-side, .map-side, .songs {
   color: var(--panel-ink); background: var(--panel); --quiet: var(--panel-quiet);
   border: 4px solid transparent; border-image: var(--lattice) 84 / 84px stretch;
 }
@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .flower { display: block; overflow: visible; }
 #flower-defs { position: absolute; }
-.family, .place-side, .map-side, #sheet { --focus: var(--blossom); }
+.family, .place-side, .map-side, .songs, #sheet { --focus: var(--blossom); }
 
 /* ---------- Snow and petals ----------
    One canvas the size of the window, under everything. Panels cover it. */
@@ -304,7 +304,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 18px var(--gutter) 40px; }
 .view-note { max-width: 100ch; margin-bottom: 18px; }
 .link { font-weight: 700; color: #155a49; text-decoration: underline; text-decoration-color: var(--jade-soft); text-underline-offset: 3px; }
 .link:hover { text-decoration-color: currentColor; }
-.family .link, .place-side .link { color: var(--panel-link); }
+.family .link, .place-side .link, .songs .link { color: var(--panel-link); }
 .changes .link, .finder .link { color: #dff2e8; text-decoration-color: #5fa88d; }
 
 /* ---------- Finder ---------- */
@@ -495,6 +495,19 @@ main { max-width: 1280px; margin: 0 auto; padding: 18px var(--gutter) 40px; }
 footer { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) 48px; color: var(--on-deep-2); }
 footer p { max-width: 75ch; }
 
+/* ---------- Songs ----------
+   The same whatever the episode, so the list is plain HTML below the view. */
+.songs { margin-top: 36px; padding: 30px 40px 38px; }
+.songs h2 { font: 700 25px/1.15 var(--display); }
+.song-note { max-width: 85ch; margin: 6px 0 12px; color: var(--quiet); }
+.songs ul { border-bottom: 1px solid var(--jade-soft); }
+.songs ul + .song-note { margin: 14px 0 0; }
+.songs li { display: grid; grid-template-columns: 1.35fr 1.35fr .7fr auto; gap: 2px 20px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--jade-soft); }
+.song-title { font: 700 19px/1.25 var(--display); }
+.song-title .zh { font-size: 16px; }
+.song-role { color: var(--quiet); }
+.song-links { display: flex; gap: 18px; white-space: nowrap; }
+
 /* ---------- Narrower screens ---------- */
 @media (max-width: 1180px) { .strand { grid-template-columns: repeat(20, 1fr); } }
 @media (max-width: 899px) {
@@ -536,9 +549,12 @@ footer p { max-width: 75ch; }
   .tagline { font-size: 17px; max-width: 24ch; }
   .masthead { --title: min(370px, (100vw - 2 * var(--gutter) - 14px) / 1.255); }
   .masthead-inner { padding-top: calc(var(--branch) * .29); }
-  .family, .place-side, .map-side { border-image-width: 62px; }
+  .family, .place-side, .map-side, .songs { border-image-width: 62px; }
   .family { padding: 24px 20px 22px; }
   .place-side { padding: 24px 14px; }
+  .songs { padding: 26px 24px 30px; }
+  .songs li { grid-template-columns: minmax(0, 1fr); padding: 12px 0 6px; }
+  .song-links .link { padding: 7px 0; }
   .map-side { padding: 20px 20px 22px; }
   .map { width: 600px; }
   .atlas { gap: 16px; }
@@ -664,6 +680,59 @@ footer p { max-width: 75ch; }
       <button type="button" class="link" id="focus-clear" hidden>Show all</button>
     </div>
     <section id="view" role="tabpanel" tabindex="-1"></section>
+
+    <section class="songs" aria-labelledby="songs-title">
+      <h2 id="songs-title">Songs from the show</h2>
+      <p class="song-note">There's no documentation of which songs play in which episodes, so this is one list for the whole show.
+        The YouTube links are audio only, since a music video can show scenes you haven't reached.</p>
+      <ul>
+        <li>
+          <span class="song-title">Careful with Fate <span class="zh" lang="zh">我对缘分小心翼翼</span></span>
+          <span><span class="nb">JJ Lin <span class="zh" lang="zh">林俊杰</span></span></span>
+          <span class="song-role">Theme song</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=ohlFx4tNGPY" target="_blank" rel="noopener" aria-label="YouTube: Careful with Fate">YouTube</a> <a class="link" href="https://open.spotify.com/track/6pCp8j2MmywUs8vygmqNQ1" target="_blank" rel="noopener" aria-label="Spotify: Careful with Fate">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">The Endless Quest <span class="zh" lang="zh">众里寻他千百度</span></span>
+          <span><span class="nb">Zhang Bichen <span class="zh" lang="zh">张碧晨</span></span></span>
+          <span class="song-role">Love theme</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=43xuCduBuVM" target="_blank" rel="noopener" aria-label="YouTube: The Endless Quest">YouTube</a> <a class="link" href="https://open.spotify.com/track/2r7goAnE30RnnMyK6jX3MN" target="_blank" rel="noopener" aria-label="Spotify: The Endless Quest">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">Pure as I Am <span class="zh" lang="zh">清清如我</span></span>
+          <span><span class="nb">Yisa Yu <span class="zh" lang="zh">郁可唯</span></span></span>
+          <span class="song-role">Emotional theme</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=C7vlUVdDcB4" target="_blank" rel="noopener" aria-label="YouTube: Pure as I Am">YouTube</a> <a class="link" href="https://open.spotify.com/track/3whGTdPooE6JVdDOvGjtDO" target="_blank" rel="noopener" aria-label="Spotify: Pure as I Am">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">The Unfolding Path <span class="zh" lang="zh">前路</span></span>
+          <span><span class="nb">Huang Xiaoyun <span class="zh" lang="zh">黄霄雲</span></span></span>
+          <span class="song-role">Featured song</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=DgLIeu4YrG8" target="_blank" rel="noopener" aria-label="YouTube: The Unfolding Path">YouTube</a> <a class="link" href="https://open.spotify.com/track/59cMdsxJXAzf26v5vlMDg5" target="_blank" rel="noopener" aria-label="Spotify: The Unfolding Path">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">What's Done Is Done <span class="zh" lang="zh">木已成舟</span></span>
+          <span><span class="nb">Zhang Yuan <span class="zh" lang="zh">张远</span></span></span>
+          <span class="song-role">Featured song</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=DrUdIOy6neo" target="_blank" rel="noopener" aria-label="YouTube: What&#x27;s Done Is Done">YouTube</a> <a class="link" href="https://open.spotify.com/track/2p3vPAxkcDcTO2TDhACk5Z" target="_blank" rel="noopener" aria-label="Spotify: What&#x27;s Done Is Done">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">A Heartbeat's Turn <span class="zh" lang="zh">一念</span></span>
+          <span><span class="nb">Zhang Zining <span class="zh" lang="zh">张紫宁</span></span> and <span class="nb">Li Xinyi <span class="zh" lang="zh">李鑫一</span></span></span>
+          <span class="song-role">Featured song</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=EI_1ey4WSC4" target="_blank" rel="noopener" aria-label="YouTube: A Heartbeat&#x27;s Turn">YouTube</a> <a class="link" href="https://open.spotify.com/track/3fKF1J6PF2DPiKHm8sAuF6" target="_blank" rel="noopener" aria-label="Spotify: A Heartbeat&#x27;s Turn">Spotify</a></span>
+        </li>
+        <li>
+          <span class="song-title">Storm Gathering <span class="zh" lang="zh">风云起</span></span>
+          <span><span class="nb">Xu Hebin <span class="zh" lang="zh">许鹤缤</span></span></span>
+          <span class="song-role">Featured song</span>
+          <span class="song-links"><a class="link" href="https://www.youtube.com/watch?v=D7MBsc5g82U" target="_blank" rel="noopener" aria-label="YouTube: Storm Gathering">YouTube</a> <a class="link" href="https://open.spotify.com/track/6qwydCIna9xSHebAFHmWhC" target="_blank" rel="noopener" aria-label="Spotify: Storm Gathering">Spotify</a></span>
+        </li>
+      </ul>
+      <p class="song-note">The soundtrack album is on <a class="link" href="https://open.spotify.com/album/4MkZA6CRjY70dbPzOnmEVM" target="_blank" rel="noopener" aria-label="Spotify: the soundtrack album">Spotify</a>
+        (47 tracks, with the show's background music) and <a class="link" href="https://www.youtube.com/playlist?list=OLAK5uy_lsZxIyLD08xLf3x0tswSxS6-xSBo3SdXs" target="_blank" rel="noopener" aria-label="YouTube: the soundtrack album">YouTube</a>
+        (12 tracks, the songs and their instrumental versions). Careful with Fate is a separate single, so it isn't on either.</p>
+    </section>
   </main>
 
   <footer>
