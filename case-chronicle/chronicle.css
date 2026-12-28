@@ -5616,11 +5616,15 @@ span.cr-cite { margin: 0; white-space: normal; }
    it, so the ways out of a card are the lines that touch it and
    nothing else.
 
-   Every case is laid out the one way. Nothing stands ahead of the
-   first question: what a case starts from is the strip across the
-   head of the question it bears on. Questions that between them
-   settle one thing stand inside the question they settle. An ending
-   says what the outcome is and, under a rule, what follows from it.
+   Every case is laid out the one way. One card stands ahead of the
+   questions, twice as wide as any of them: what the case is about,
+   the charges or claims it began with, the law each is under and
+   where that law applies. It says how the case starts and never how
+   it came out. After it, anything that is not a question is the strip
+   across the head of the question it bears on. Questions that between
+   them settle one thing stand inside the question they settle. An
+   ending says what the outcome is and, under a rule, what follows
+   from it.
 
    A line is pale as the route is laid out and dark where the case has
    actually been, and the answer on it is an outline or filled in to
@@ -5641,6 +5645,10 @@ span.cr-cite { margin: 0; white-space: normal; }
      li.cf-step      one question and its ways out: the card, then a
                      div.cf-way for each answer. The last step may be
                      an ending alone, where the chain runs down into one
+     .cf-start       the card in the first step, before any question.
+                     It has no control: it is never shut. A page of
+                     several chains has it in an ol.cf-flow of its own,
+                     ahead of the first div.cf-chain
      .cf-way-d       the answer that goes down to the next question
      .cf-way-l, -r   an answer that goes out to a lane, holding the
                      ending it leads to
@@ -6506,6 +6514,134 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-p .cf-toks { color: var(--p); }
 .cf-d .cf-toks { color: var(--d); }
 
+/* ── where it starts ──
+   The first card of the map: the charges or claims, the law each is
+   under, where that law applies, and what each side says. Twice as
+   wide as a question, across the lanes, which are empty beside it. It
+   is there to be read before anything else is, so nothing on it folds
+   away. */
+
+.cf-step > .cf-start {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 884px;
+  padding-bottom: 0;
+}
+
+.cf-step:has(> .cf-start) > .cf-way-d { min-height: 52px; }
+
+.cf-start {
+  --cf-px: 30px;
+}
+
+.cf-start > .cf-h {
+  margin-top: 20px;
+  font-size: 1.72rem;
+  line-height: 1.16;
+}
+
+.cf-start > .cf-b {
+  max-width: 40em;
+  margin: 12px auto 0;
+  font-size: 1rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* One body of law, and what the case brings under it. */
+.cf-law {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.cf-law-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--court);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--tl-c-ink);
+}
+
+/* Where it applies, in the words of a sentence. */
+.cf-law-in {
+  font-family: var(--body);
+  font-size: 0.87rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+.cf-law-l > div {
+  display: grid;
+  grid-template-columns: minmax(0, 17em) minmax(0, 1fr);
+  gap: 4px 28px;
+  padding: 11px 0;
+}
+
+.cf-law-l > div + div { border-top: 1px solid var(--tl-edge); }
+
+.cf-law-l dt {
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.cf-law-c {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cf-law-l dd {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgb(var(--ink-rgb) / 0.84);
+}
+
+/* What each side says, at the foot: the one that filed on the left and
+   the one that answered on the right, as everywhere else here. */
+.cf-start-says {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 16px calc(var(--cf-px) * -1) 0;
+  border-top: 1px solid var(--tl-edge);
+}
+
+.cf-start-says > p {
+  --cf-side: var(--p);
+
+  padding: 14px var(--cf-px) 18px;
+  background: color-mix(in oklab, var(--cf-side) 8%, var(--tl-card));
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+
+.cf-start-says > .cf-start-d {
+  --cf-side: var(--d);
+
+  border-left: 1px solid var(--tl-edge);
+}
+
+.cf-start-says .cf-l { display: block; margin: 0 0 4px; }
+.cf-start-p .cf-l { color: var(--tl-p-ink); }
+.cf-start-d .cf-l { color: var(--tl-d-ink); }
+
 /* ── one column ──
    With less room than three columns need there are no lanes. The line
    runs down the left of the cards instead, and each way out of a
@@ -6602,6 +6738,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   .cf-step > .cf-card > .cf-pin { left: var(--cf-trunk); }
 
   .cf-card { --cf-px: 16px; }
+  .cf-start { --cf-px: 20px; }
 
   /* Beside the mark there is no room for the flag, so it leads the card
      instead. */
@@ -6615,6 +6752,20 @@ span.cr-cite { margin: 0; white-space: normal; }
   }
 
   .cf-here::before { display: none; }
+}
+
+/* On a phone a law's meaning goes under its name, and one side under
+   the other. */
+@container cf (width < 560px) {
+  .cf-start > .cf-h { margin-top: 16px; padding-inline: 0; font-size: 1.4rem; }
+  .cf-start > .cf-b { text-align: left; text-wrap: pretty; }
+  .cf-law-l > div,
+  .cf-start-says { grid-template-columns: minmax(0, 1fr); }
+
+  .cf-start-says > .cf-start-d {
+    border-top: 1px solid var(--tl-edge);
+    border-left: 0;
+  }
 }
 
 /* On paper every card is open and nothing is a control. */
