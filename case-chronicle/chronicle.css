@@ -5665,6 +5665,11 @@ span.cr-cite { margin: 0; white-space: normal; }
                      p.cf-op between them. data-logic="and" or "or"
                      on it says the same for chronicle.js
      .is-done       on whatever the case has been through
+     .is-verdict     with is-done, on the answer a jury or a court gave
+                     when it decided the case. Out to a lane it fills the
+                     ending the answer leads to. On the way down, where
+                     the case went on afterwards, it fills the question.
+                     Not for a settlement
      .is-here        on the step the case is waiting at, with a
                      p.cf-here in its card
 
@@ -5830,6 +5835,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 .cf-way {
   --cf-ink: var(--cf-pale);
+  --cf-w: 2px;           /* how heavy the line is */
   position: relative;
 }
 
@@ -5872,8 +5878,8 @@ span.cr-cite { margin: 0; white-space: normal; }
   align-items: flex-start;
   min-height: var(--cf-stem);
   background:
-    linear-gradient(var(--cf-dark), var(--cf-dark)) no-repeat 50% 0 / 2px var(--cf-run, 0%),
-    linear-gradient(var(--cf-pale), var(--cf-pale)) no-repeat 50% 0 / 2px 100%;
+    linear-gradient(var(--cf-dark), var(--cf-dark)) no-repeat 50% 0 / var(--cf-w) var(--cf-run, 0%),
+    linear-gradient(var(--cf-pale), var(--cf-pale)) no-repeat 50% 0 / var(--cf-w) 100%;
 }
 
 .cf-way-d.is-done { --cf-run: 100%; }
@@ -5911,25 +5917,25 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-way-r::before {
   content: '';
   position: absolute;
-  top: var(--cf-tap);
+  top: calc(var(--cf-tap) + 1px - var(--cf-w) / 2);
   /* Down to the head of the ending, short by the length of the arrow. */
-  height: calc(var(--cf-fall) - var(--cf-tap) - 9px);
+  height: calc(var(--cf-fall) - var(--cf-tap) - 10px + var(--cf-w) / 2);
   border: 0 solid var(--cf-ink);
-  border-top-width: 2px;
+  border-top-width: var(--cf-w);
   pointer-events: none;
 }
 
 .cf-way-l::before {
-  left: calc(50% - 1px);
+  left: calc(50% - var(--cf-w) / 2);
   right: calc(var(--cf-gap) * -1);
-  border-left-width: 2px;
+  border-left-width: var(--cf-w);
   border-top-left-radius: var(--cf-r);
 }
 
 .cf-way-r::before {
   left: calc(var(--cf-gap) * -1);
-  right: calc(50% - 1px);
-  border-right-width: 2px;
+  right: calc(50% - var(--cf-w) / 2);
+  border-right-width: var(--cf-w);
   border-top-right-radius: var(--cf-r);
 }
 
@@ -5988,7 +5994,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   color: var(--cf-ink);
 }
 
-.cf-wire { fill: none; stroke: currentColor; stroke-width: 2; }
+.cf-wire { fill: none; stroke: currentColor; stroke-width: var(--cf-w); }
 .cf-tip { fill: currentColor; }
 
 @media screen {
@@ -6040,8 +6046,8 @@ span.cr-cite { margin: 0; white-space: normal; }
    rail, under the same two guards. Anywhere else it is simply drawn. */
 
 @keyframes cf-run {
-  from { background-size: 2px 0%, 2px 100%; }
-  to { background-size: 2px 100%, 2px 100%; }
+  from { background-size: var(--cf-w) 0%, var(--cf-w) 100%; }
+  to { background-size: var(--cf-w) 100%, var(--cf-w) 100%; }
 }
 
 @keyframes cf-turn {
@@ -6507,6 +6513,78 @@ span.cr-cite { margin: 0; white-space: normal; }
 .cf-p .cf-toks { color: var(--p); }
 .cf-d .cf-toks { color: var(--d); }
 
+/* ── the verdict ──
+   Where a jury or a court decided the case, the ending it decided on is
+   filled with its side's ink, the way an answer on a line is filled once
+   the case has taken it, and the line out to it is twice as heavy. So
+   how the case came out is the first thing seen on the map, ahead of
+   everything it could have been.
+
+   Where the case went on after its verdict there is no ending to fill.
+   There it is the question that was decided, in the court's ink, with
+   the line down out of it. The smaller questions inside it stay on their
+   own stock.
+
+   The whole of the way the case took to get there is as heavy, from the
+   head of the map down, so the eye can follow it to the card. Anything
+   after the verdict is back to the ordinary line.
+
+   The lettering turns to the colour of the stock: whatever stands on the
+   fill is handed its inks afresh. Midnight has a fill of its own (see
+   "The light levels and the lamp"). */
+.cf-way.is-verdict,
+.cf-step:has(~ .cf-step > .cf-way.is-verdict) > .cf-way-d.is-done { --cf-w: 4px; }
+
+.cf-way.is-verdict > .cf-card::before { border-width: 13px 9.5px 0; }
+.cf-way.is-verdict .cf-tip { stroke: currentColor; stroke-width: 3; }
+
+.cf-way.is-verdict > .cf-card { --cf-spot: var(--cf-side); border-color: var(--cf-spot); }
+.cf-step:has(> .cf-way-d.is-verdict) > .cf-card { --cf-spot: var(--court); border-color: var(--cf-spot); }
+
+/* Paper does not print a card's fill, and the lettering needs it. */
+@media screen {
+  :is(.cf-way.is-verdict, .cf-step:has(> .cf-way-d.is-verdict)) > .cf-card {
+    --cf-on: var(--card);
+    --cf-on-rgb: var(--card-rgb);
+    --cf-fill: var(--cf-spot);
+
+    background: var(--cf-fill);
+  }
+
+  .cf-way.is-verdict > .cf-card,
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > :not(.cf-pin, .cf-parts),
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > .cf-parts > :is(.cf-rule, .cf-op) {
+    --ink: var(--cf-on);
+    --ink-rgb: var(--cf-on-rgb);
+    --ink-2: var(--cf-on);
+    --rule: rgb(var(--cf-on-rgb) / 0.34);
+    --court: var(--cf-on);
+    --court-rgb: var(--cf-on-rgb);
+    --tl-edge: rgb(var(--cf-on-rgb) / 0.5);
+    --tl-p-ink: var(--cf-on);
+    --tl-d-ink: var(--cf-on);
+    --tl-c-ink: var(--cf-on);
+  }
+
+  .cf-way.is-verdict > .cf-card :is(.cf-b, .cf-toks),
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > :not(.cf-parts) .cf-b,
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > .cf-parts > :is(.cf-rule, .cf-op) { color: var(--cf-on); }
+
+  .cf-way.is-verdict > .cf-card :focus-visible,
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > :not(.cf-parts) :focus-visible { outline-color: var(--cf-on); }
+
+  /* The question's strip, the rule over its parts and its stamp, which
+     are mixed from the stock they would otherwise stand on. */
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > .cf-ban {
+    border-bottom-color: rgb(var(--cf-on-rgb) / 0.26);
+    background: rgb(var(--cf-on-rgb) / 0.1);
+    color: var(--cf-on);
+  }
+
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > .cf-parts { border-top-color: rgb(var(--cf-on-rgb) / 0.34); }
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-card > :not(.cf-parts) .cf-st-done { color: var(--cf-fill); }
+}
+
 /* ── where it starts ──
    The first card of the map: the charges or claims, the law each is
    under, where that law applies, and what each side says. Twice as
@@ -6658,22 +6736,48 @@ span.cr-cite { margin: 0; white-space: normal; }
   /* Every way is hung from the line, and draws the stretch of it that
      passes: all of its own height where something follows, and down
      to its rung where nothing does. */
-  .cf-way { margin-left: var(--cf-trunk); }
+  .cf-way {
+    --cf-tw: 2px;                  /* how heavy that stretch is */
+    --cf-ti: var(--tl-c-line);     /* and its ink */
+
+    margin-left: var(--cf-trunk);
+  }
 
   .cf-way::after {
     content: '';
     position: absolute;
     top: 0;
-    left: -1px;
-    width: 2px;
+    left: calc(var(--cf-tw) / -2);
+    width: var(--cf-tw);
     height: 29px;
-    background: var(--tl-c-line);
+    background: var(--cf-ti);
   }
 
   .cf-way:has(~ .cf-way)::after,
   .cf-way-d::after { height: 100%; }
 
-  .cf-step:has(> .cf-way-d.is-done) > .cf-way::after { background: var(--court); }
+  .cf-step:has(> .cf-way-d.is-done) > .cf-way { --cf-ti: var(--court); }
+
+  /* Down to a verdict it is heavy: past every way of the questions
+     before it, and of the question it was given on where that is the
+     card filled. */
+  .cf-step:has(~ .cf-step > .cf-way.is-verdict) > .cf-way,
+  .cf-step:has(> .cf-way-d.is-verdict) > .cf-way { --cf-tw: 4px; }
+
+  /* Where an ending is the card filled, it is heavy past the ways ahead
+     of that one and down to its rung, and whatever passes the rung is
+     the ordinary line again. */
+  .cf-way:has(~ .cf-way-l.is-verdict, ~ .cf-way-r.is-verdict) { --cf-tw: 4px; --cf-ti: var(--court); }
+
+  :is(.cf-way-l, .cf-way-r).is-verdict::after {
+    left: -2px;
+    width: 4px;
+    background:
+      linear-gradient(var(--court), var(--court)) no-repeat 0 0 / 4px 31px,
+      linear-gradient(var(--cf-ti), var(--cf-ti)) no-repeat 50% 0 / var(--cf-tw) 100%;
+  }
+
+  :is(.cf-way-l, .cf-way-r).is-verdict:not(:has(~ .cf-way))::after { height: 31px; }
 
   .cf-way-l,
   .cf-way-r {
@@ -6684,13 +6788,13 @@ span.cr-cite { margin: 0; white-space: normal; }
   /* The rung. */
   .cf-way-l::before,
   .cf-way-r::before {
-    top: 28px;
+    top: calc(29px - var(--cf-w) / 2);
     right: auto;
     bottom: auto;
     left: 0;
     width: 20px;
     height: 0;
-    border-width: 2px 0 0;
+    border-width: var(--cf-w) 0 0;
     border-radius: 0;
   }
 
@@ -9376,6 +9480,16 @@ span.cr-cite { margin: 0; white-space: normal; }
      The lines and labels between the parts follow the cloth. */
   :root[data-light="1"] .cf-parts { --cf-cloth: var(--bg-deep); }
   :root[data-light="1"] .cf-part > .cf-ban { color: var(--court); }
+
+  /* In the dark the side inks are the bright thing on the page, and a
+     whole card of one would glare. The card a verdict fills takes a deep
+     shade of its ink instead, lettered light, and the ink itself is left
+     to the line and the card's edge. */
+  :root[data-light="1"] :is(.cf-way.is-verdict, .cf-step:has(> .cf-way-d.is-verdict)) > .cf-card {
+    --cf-on: #f1f4f6;
+    --cf-on-rgb: 241 244 246;
+    --cf-fill: color-mix(in oklab, var(--cf-spot) 40%, var(--card));
+  }
 
   /* In the dark the tooth of the stock is laid over as light and shade,
      as it is in the Restricted Section: multiplied into dark it would
