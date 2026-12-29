@@ -87,9 +87,9 @@ Browser ──POST /api/suggest──> Apache ──proxy──> Python service 
 |---|---|
 | `suggest.py` | The Flask service. Routes: `POST /suggest`, `POST /rate`, `GET /ratings/<president>`. |
 | `backfill_bar_ids.py` | One-off (idempotent) script: assigns stable 10-char `id`s to bars in `data/presidents/*.json` so the ratings table has a stable foreign key. Re-run after authoring new bars. |
-| `quizzes.py` | The Case Chronicle quizzes: each quiz's question ids and reader types, in page order, and its `result_seed`. Read by `suggest.py` and `quiz_stats.py`. |
-| `quiz_stats.py` | Read-only quiz report: answers per question, labels awarded, runs, finish rate, readers, per day; `--csv answers\|results` dumps the rows. Run as `sudo -u preside python3 quiz_stats.py`. |
-| `quiz_report.py` | Read-only side-by-side report, set-aside runs included: reader types, each question's Yes/Unsure/No, and where readers came from, their devices and browsers (matched to Apache's log), in columns Before/Since a `--split` time, All and Today. `--add-from` adds rows found only in a backup. Run as `sudo python3 quiz_report.py`: it reads the logs as root, then switches to the database's owner before opening it. |
+| `quizzes.py` | The Case Chronicle quizzes: each quiz's question ids and reader types, in page order, its `result_seed`, and its exit poll if it has one (`poll`). Read by `suggest.py` and `quiz_stats.py`. |
+| `quiz_stats.py` | Read-only quiz report: answers per question, labels awarded, runs, finish rate, readers, per day; the exit poll; `--csv answers\|results\|polls` dumps the rows. Run as `sudo -u preside python3 quiz_stats.py`. |
+| `quiz_report.py` | Read-only side-by-side report, set-aside runs included: reader types, each question's Yes/Unsure/No, the exit poll, and where readers came from, their devices and browsers (matched to Apache's log), in columns Before/Since a `--split` time, All and Today. `--add-from` adds rows found only in a backup. `--by community` (or `found`, `age`, `gender`, `education`) makes the columns the answers to that exit poll question instead. Run as `sudo python3 quiz_report.py`: it reads the logs as root, then switches to the database's owner before opening it. |
 | `quiz_review.py` | Optional, machine-local, not in the repository (`.gitignore`). If present beside `suggest.py`, it reviews quiz runs and may set one aside: kept in the database with `quarantined = 1`, a reason (`quarantine_reason`) and a note on what it saw (`quarantine_note`), left out of every count, and answered as normal. The moment a run is set aside, the reason and note go to journalctl (`quiz run … set aside: …`), and a finish line in Discord ends with them. Without the file, nothing is set aside. |
 | `requirements.txt` | `flask`, `gunicorn`, `requests`. |
 | `config.env.example` | Template for `/etc/preside-by-side/config.env`. |
@@ -315,6 +315,27 @@ ticket given by one worker reads as forged on the other. Generate one with:
 python3 -c 'import secrets; print(secrets.token_hex(32))'
 sudoedit /etc/preside-by-side/config.env       # paste into RATING_IP_HASH_SECRET=
 sudo systemctl restart preside-by-side-suggest
+```
+
+### The exit poll
+
+A quiz with a `poll` in `quizzes.py` offers a few questions about the reader
+beside its result. `POST /suggest/quiz/poll` keeps them in `quiz_polls`, one
+row per question answered, under the run's id: one poll per finished run, and
+none for a run without a result. The table is created when the service
+starts, so a deploy needs a restart. Nothing readers answer is sent back to
+a page; it is read with `quiz_report.py` and `quiz_stats.py`, which leave out
+runs the review set aside.
+
+Whatever is typed under Other must match `_POLL_TEXT_RE` in `suggest.py`: up
+to 20 letters, digits, spaces and `. - _ ' / &`, starting with a letter or a
+digit. `quiz.js` holds the field to the same rule, so text that breaks it did
+not come from the page. It is refused, and the alerts channel gets
+`quiz poll tripwire: …` with what was sent and the sender's address, at most
+one every ten minutes. Every attempt is in the journal:
+
+```bash
+sudo journalctl -u preside-by-side-suggest | grep 'poll tripwire'
 ```
 
 ### Mark a suggestion processed (manual, before the AI consumer exists)

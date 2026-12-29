@@ -21,7 +21,24 @@ first reader on (1 real result among 7 seeds reads 25%, not 100%) instead
 of waiting for QUIZ_MIN_DISPLAY finished quizzes. The database and
 quiz_stats.py hold only real results. Set it to 0 to remove it once there
 is real traffic; nothing else needs changing.
+
+poll: the exit poll offered beside a finished quiz's result, for a quiz that
+has one: its questions in page order, each with the answers it offers.
+'text' says its Other takes a few typed words. A question id is the data-p
+on the poll's <fieldset>, and an answer is a radio's value. The service
+refuses anything else, and quiz_report.py reports in this order. To give
+another quiz the poll, add 'poll' to its row and copy the poll's markup
+from Doe's page; {**EXIT_POLL, 'community': {...}} swaps one question.
 """
+
+EXIT_POLL = {
+    'community': {'choices': ('dgg', 'jstlk', 'other'), 'text': True},
+    'found': {'choices': ('stream', 'discord', 'other'), 'text': True},
+    # "Under 25" on purpose: it never records that a reader is a minor.
+    'age': {'choices': ('under-25', '25-34', '35-up'), 'text': False},
+    'gender': {'choices': ('male', 'female', 'nonbinary-other'), 'text': False},
+    'education': {'choices': ('high-school', 'college', 'other'), 'text': True},
+}
 
 QUIZZES = {
     'doe-v-bonnell': {
@@ -36,6 +53,7 @@ QUIZZES = {
         # ARTIFICIAL: one made-up result per type, added 2026-11-27. See
         # result_seed above; 0 removes it.
         'result_seed': 1,
+        'poll': EXIT_POLL,
     },
     # Ten questions, cut by Key on 2026-12-13 from a draft of thirteen.
     'depp-v-heard': {

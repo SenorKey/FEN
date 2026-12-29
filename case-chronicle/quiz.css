@@ -682,6 +682,194 @@
 
 .band-quiz .sect-nav { margin-top: 56px; }
 
+/* ── the exit poll ──
+   A second card at the end, for the few questions about the reader. It
+   comes in a moment after the result does, so the reader type is read
+   first. Its room is held from the start, so nothing on the page moves
+   when it shows.
+
+   Under the result, unless the window has the room for it on the right:
+   280px and up beside the quiz's 720. One question at a time keeps it
+   about the height of the card it stands beside. */
+.qz-poll {
+  --poll-px: 20px;
+
+  margin-top: 18px;
+  padding: 22px var(--poll-px) 20px;
+  scroll-margin: 60px 0 16px;
+  overflow: hidden;
+  animation: qz-poll-in 0.7s ease-out 1.3s both;
+}
+
+@keyframes qz-poll-in {
+  from { opacity: 0; visibility: hidden; translate: 0 8px; }
+  1% { visibility: visible; }
+  to { opacity: 1; visibility: visible; translate: 0 0; }
+}
+
+.qz-poll-h {
+  max-width: 24em;
+  margin: 0 auto;
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 0, 'WONK' 0;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.qz-poll-h:focus { outline: none; }
+
+.qz-poll-s {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: var(--faint);
+}
+
+/* The foot, the same strip as the result's. It runs to the card's
+   edges, so it takes back the card's padding. */
+.qz-poll-go,
+.qz-poll-acts {
+  width: calc(100% + var(--poll-px) * 2);
+  margin: 18px calc(var(--poll-px) * -1) -20px;
+}
+
+.qz-poll-acts { display: flex; border-top: 1px solid var(--tl-edge); }
+.qz-poll-acts .qz-act:disabled { opacity: 0.6; cursor: default; }
+
+.qz-poll-q {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qz-poll-q legend {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 30, 'SOFT' 0, 'WONK' 0;
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.014em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.qz-poll-n {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tl-c-ink);
+}
+
+/* One under another in the narrow card, side by side where it is the
+   full width of the quiz. */
+.qz-poll-opts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 8px;
+}
+
+.qz-poll-r {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qz-poll-o {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 6px;
+  border: 1.5px solid color-mix(in oklab, var(--ink) 22%, var(--tl-card));
+  border-radius: 3px;
+  background: var(--tl-card);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+@media (hover: hover) {
+  .qz-poll-r:not(:checked) + .qz-poll-o:hover { border-color: var(--ink); }
+}
+
+.qz-poll-r:checked + .qz-poll-o {
+  border-color: var(--qz-ink);
+  background: var(--qz-ink);
+  color: var(--tl-card);
+}
+
+.qz-poll-r:focus-visible + .qz-poll-o { outline: 2px solid var(--court); outline-offset: 2px; }
+
+/* 16px, or an iPhone zooms the page in when it is tapped. */
+.qz-poll-in {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgb(var(--card-rgb) / 0.62);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.qz-poll-in::placeholder { color: var(--faint); }
+.qz-poll-in:focus { outline: none; border-color: var(--court); }
+
+.qz-poll-say {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--p);
+}
+
+.qz-poll-say:not(:empty) { margin-top: 10px; }
+
+/* The way back to the case rides along the bottom right of the window,
+   which is where the poll's own buttons are, so while there is a poll
+   it stays put at the end of the page instead. */
+.qz:has(.qz-poll:not([hidden])) + .sect-nav { position: static; }
+
+@media (width >= 1280px) {
+  .qz.is-js .qz-end.is-open:has(.qz-poll:not([hidden])) {
+    --poll-w: min(300px, 50vw - 408px);
+
+    display: grid;
+    grid-template-columns: 100% var(--poll-w);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .qz-end:has(.qz-poll:not([hidden]))::before { grid-column: 1; }
+  .qz-end .qz-res { grid-area: 2 / 1; }
+  .qz-end .qz-poll { grid-area: 2 / 2; margin-top: 0; }
+}
+
 /* ═══════════════════════════════════════════════
    What shows when
 
@@ -835,6 +1023,7 @@
 
   .qz-ember,
   .qz-chat,
+  .qz-poll,
   .qz-next-last::after { animation: none; }
 
   .qz-ember { opacity: 0.6; }
@@ -843,5 +1032,6 @@
 @media print {
   .qz-go,
   .qz-next,
+  .qz-poll,
   .qz-acts { display: none; }
 }

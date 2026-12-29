@@ -11,6 +11,8 @@ POST /suggest/quiz/answer (JSON) -> one answer on a Case Chronicle quiz;
                              replies with how every reader has answered it.
 POST /suggest/quiz/result (JSON) -> the reader type a finished quiz came to;
                              replies with how every finished quiz came out.
+POST /suggest/quiz/poll (JSON) -> the exit poll beside a finished quiz's
+                             result. Kept for the quiz report only.
 
 Run under systemd; see preside-by-side-suggest.service. Apache reverse-
 proxies /api/suggest on the public site to this service on localhost.
@@ -243,11 +245,22 @@ _QUIZ_TICKET_RE = re.compile(r'^(\d{13})\.([0-9a-f]{32})$')
 # from before a ruling changed an answer can be told from those after.
 _QUIZ_KEY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
+# What may be typed under Other in an exit poll: up to twenty plain letters,
+# digits, spaces and . - _ ' / &, starting with a letter or a digit. Nothing
+# it lets through can start a spreadsheet formula, carry a tag, ping anyone
+# in Discord or hide a character. quiz.js holds the field to the same rule as
+# it is typed, so the page never sends anything else, and text that breaks
+# the rule was sent by hand: it is refused, and note_poll_tripwire() says so
+# in the alerts channel. The two rules must match; change both together.
+_POLL_TEXT_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .\-_'/&]{0,19}")
+# At most one tripwire alert this often; the next one says how many it held.
+POLL_TRIP_ALERT_SEC = 600
+
 # Fewer answers than this and the reply carries the total only, not the
 # split, so the first handful of readers don't read as "100% said yes".
 QUIZ_MIN_DISPLAY = int(os.environ.get('QUIZ_MIN_DISPLAY', '25'))
-# One full quiz is twelve requests (a ticket, ten answers and a result), and
-# a reload sends a run's answers again, so the per-IP ceiling leaves room for a
+# One full quiz is twelve requests (a ticket, ten answers and a result),
+# thirteen with its exit poll, and a reload sends a run's answers again, so the per-IP ceiling leaves room for a
 # reader who reloads and retakes a good deal: a household behind one
 # address included.
 QUIZ_IP_MAX = int(os.environ.get('QUIZ_IP_MAX', '400'))
@@ -625,6 +638,11 @@ _quiz_rate_lock = threading.Lock()
 _quiz_ip_buckets = {}        # ip_hash -> deque[float]
 _quiz_global_bucket = deque()
 
+# When the last exit poll tripwire alert went out (monotonic, None for never)
+# and how many have been held back since. See note_poll_tripwire().
+_poll_trip_lock = threading.Lock()
+_poll_trip = {'last': None, 'held': 0}
+
 # Per-bar burst tracker. Each entry holds a deque of (ts, ip_hash) tuples
 # for recent votes on that bar, and a `suppress_until` timestamp; while
 # suppress_until is in the future, every incoming vote on that bar lands
@@ -947,6 +965,34 @@ def quiz_rate_limit_check(ip_hash):
     return True, None
 
 
+def note_poll_tripwire(slug, question, raw):
+    """Say that text the quiz page can't send came in with an exit poll.
+
+    Every one goes to the journal; Discord gets one per POLL_TRIP_ALERT_SEC
+    at most, so whoever sent it can't flood the channel with it. What was
+    sent is shown as ascii(), which spells out control and invisible
+    characters, cut short, and escaped for Discord: it is hostile text by
+    definition. The address is given in full, as the origin-probe alert
+    does, so it can be looked up in Apache's log or blocked."""
+    ip = get_client_ip()
+    shown = ascii(raw[:60]) if isinstance(raw, str) else f'<{type(raw).__name__}>'
+    where = ascii(str(question)[:20])
+    log.info('quiz poll tripwire: %s/%s sent %s ip=%r', slug, where, shown, ip)
+    now = time.monotonic()
+    with _poll_trip_lock:
+        last = _poll_trip['last']
+        if last is not None and now - last < POLL_TRIP_ALERT_SEC:
+            _poll_trip['held'] += 1
+            return
+        held, _poll_trip['held'] = _poll_trip['held'], 0
+        _poll_trip['last'] = now
+    notify.warning(
+        'quiz poll tripwire: text the page cannot send, refused. %s, question %s, sent %s, ip=%s%s',
+        slug, escape_discord_md(where), escape_discord_md(shown), escape_discord_md(ascii(ip[:60])),
+        f' ({held} more since the last alert)' if held else '',
+    )
+
+
 def note_rating_and_check_burst(bar_id, ip_hash):
     """Record this vote on the per-bar burst tracker. Returns
     (quarantined, fired_alert). `quarantined` is True if the bar is
@@ -1200,6 +1246,26 @@ with db() as conn:
         for name, decl in cols:
             if name not in have:
                 conn.execute(f'ALTER TABLE {table} ADD COLUMN {name} {decl}')
+    # Exit polls: one row per question answered, none for one skipped.
+    # other_text is what was typed under Other (_POLL_TEXT_RE). A poll
+    # belongs to its run and says nothing of its own about the reader's
+    # address or whether the run was set aside: both are read from the
+    # run's quiz_results row, so a run set aside or released later takes
+    # its poll along.
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS quiz_polls (
+            id           INTEGER PRIMARY KEY AUTOINCREMENT,
+            received_at  TEXT NOT NULL,
+            quiz         TEXT NOT NULL,
+            run          TEXT NOT NULL,
+            question     TEXT NOT NULL,
+            choice       TEXT NOT NULL,
+            other_text   TEXT CHECK(other_text IS NULL OR length(other_text) <= 20),
+            UNIQUE(quiz, run, question)
+        )
+        """
+    )
     # Reader types renamed on a quiz page keep their results. Doe's
     # "destiny-hater" became "burnt-bridge" on 2026-11-27. Harmless to run
     # on every start: once the rows are moved there is nothing to update.
@@ -2153,6 +2219,75 @@ def quiz_result():
     elif total < QUIZ_MIN_DISPLAY:
         return jsonify(ok=True, total=total)
     return jsonify(ok=True, total=total, counts=counts)
+
+
+@app.route('/suggest/quiz/poll', methods=['POST'])
+def quiz_poll():
+    """Keep the exit poll of a finished run.
+
+    Body: {"quiz": "<slug>", "run": "<hex>", "v": ..., "t": ...,
+           "a": {"<question>": "<answer>", ...},
+           "o": {"<question>": "<typed under Other>", ...},
+           "website": ""}
+
+    A question left out of "a" was skipped. Every answer is one of a closed
+    set (poll in quizzes.py); "o" is the one place a reader's own words
+    come in, and _POLL_TEXT_RE is all they may be. One bad value refuses the
+    whole poll.
+
+    Only a run with a result can have a poll, and only one: sent again, it
+    gets the same reply and changes nothing. Returns {"ok": true}; what
+    readers answer is never sent back to a page.
+    """
+    req, err = _quiz_request('quiz/poll')
+    if err:
+        return err
+    slug, run, data = req['slug'], req['run'], req['data']
+    poll = req['quiz'].get('poll')
+    if not poll:
+        return jsonify(ok=False, error='this quiz has no poll'), 400
+
+    # Honeypot: same bargain as /suggest; see the note there.
+    if honeypot_filled(data):
+        log.info('honeypot hit (quiz poll) ip=%s', req['ip_hash'][:8])
+        return jsonify(ok=True)
+
+    picks, typed = data.get('a'), data.get('o') or {}
+    if not isinstance(picks, dict) or not isinstance(typed, dict):
+        return jsonify(ok=False, error='invalid poll'), 400
+
+    # The typed text first, before anything is refused for a plainer
+    # reason, so an attempt with other things wrong in it is still seen.
+    for q, text in typed.items():
+        if not isinstance(text, str) or not _POLL_TEXT_RE.fullmatch(text):
+            note_poll_tripwire(slug, q, text)
+            return jsonify(ok=False, error='invalid text'), 400
+    for q, choice in picks.items():
+        if q not in poll or choice not in poll[q]['choices']:
+            return jsonify(ok=False, error='unknown answer'), 400
+    for q in typed:
+        if q not in poll or not poll[q]['text'] or picks.get(q) != 'other':
+            return jsonify(ok=False, error='text without Other'), 400
+    if not picks:
+        return jsonify(ok=False, error='nothing answered'), 400
+
+    with db() as conn:
+        if not conn.execute('SELECT 1 FROM quiz_results WHERE quiz=? AND run=?',
+                            (slug, run)).fetchone():
+            return jsonify(ok=False, error='finish the quiz first'), 409
+        new = not conn.execute('SELECT 1 FROM quiz_polls WHERE quiz=? AND run=?',
+                               (slug, run)).fetchone()
+        if new:
+            now = now_utc_iso()
+            conn.executemany(
+                'INSERT OR IGNORE INTO quiz_polls '
+                '(received_at, quiz, run, question, choice, other_text) VALUES (?,?,?,?,?,?)',
+                [(now, slug, run, q, picks[q], (typed.get(q) or '').strip() or None)
+                 for q in poll if q in picks],
+            )
+    log.info('quiz poll: %s run=%s %d answered (%s) ip=%s', slug, run[:8], len(picks),
+             'new' if new else 'repeat', req['ip_hash'][:8])
+    return jsonify(ok=True)
 
 
 def post_to_discord(sid, president, event, source, why):

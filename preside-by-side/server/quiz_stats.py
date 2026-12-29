@@ -13,7 +13,8 @@ Options:
     --since 2026-12-01      only answers from that day on (local time)
     --tz America/Chicago    the time zone days are counted in (default)
     --csv answers           every answer as CSV instead of the report,
-    --csv results           or every finished quiz; redirect it to a file:
+    --csv results           or every finished quiz,
+    --csv polls             or every exit poll answer; redirect it to a file:
                             ... quiz_stats.py --csv answers > answers.csv
     --db PATH               default $DB_PATH, else the service's database
 
@@ -24,6 +25,10 @@ one browser tab), the date the page's answer key was as of, and a keyed
 hash of the reader's IP. The hash can be counted and compared but not
 turned back into an address. A run's first answer to a question is the
 one kept, so a question's count is the number of runs that answered it.
+
+The exit poll beside a finished quiz's result (table quiz_polls) is one row
+per question answered, kept under the same run, so --csv polls also gives
+the reader type each run came to.
 
 Runs the service set aside (quarantined, with a reason) are left out of
 every figure and every CSV row, the way the page leaves them out, and
@@ -87,6 +92,19 @@ def fetch(conn, sql, quiz, since_utc, aside=False):
     return conn.execute(sql.format(where=where), args).fetchall()
 
 
+def fetch_polls(conn, quiz, since_utc):
+    """Exit poll rows of runs that are counted, each with its run's reader
+    type. Whether a run is set aside is kept on its result, not here."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'quiz_polls'").fetchone():
+        return []
+    return conn.execute(
+        'SELECT p.received_at, p.quiz, p.run, p.question, p.choice, p.other_text, r.label '
+        'FROM quiz_polls p JOIN quiz_results r ON r.quiz = p.quiz AND r.run = p.run '
+        'WHERE p.quiz = ? AND r.quarantined = 0 AND p.received_at >= ? ORDER BY p.id',
+        (quiz, since_utc or ''),
+    ).fetchall()
+
+
 def report(conn, quiz, spec, tz, since_utc):
     answers = fetch(conn, 'SELECT received_at, run, question, choice, ip_hash '
                           'FROM quiz_answers WHERE {where} ORDER BY id', quiz, since_utc)
@@ -146,6 +164,19 @@ def report(conn, quiz, spec, tz, since_utc):
               f'(result_seed in quizzes.py), so the shares readers see include {seed * len(spec["types"])} '
               'made-up results. Set it to 0 to remove them.')
 
+    # ── exit poll ──
+    if spec.get('poll'):
+        polls = fetch_polls(conn, quiz, since_utc)
+        took = len({p['run'] for p in polls})
+        print(f'\nExit poll: {took} of {len(finished)} finished runs took it '
+              f'({pct(took, len(finished)).strip()})')
+        if polls:
+            rows = []
+            for q, s in spec['poll'].items():
+                c = Counter(p['choice'] for p in polls if p['question'] == q)
+                rows += [[f'{q}: {k}', c[k], pct(c[k], sum(c.values())).strip()] for k in s['choices']]
+            table(['Answer', 'Count', 'Share'], rows)
+
     # ── each day ──
     days = defaultdict(lambda: {'answers': 0, 'finished': 0, 'readers': set()})
     for a in answers:
@@ -188,13 +219,17 @@ def dump(conn, which, quizzes, tz, since_utc):
     if which == 'answers':
         cols = ['quiz', 'run', 'question', 'choice', 'key_version', 'ip_hash']
         table_name = 'quiz_answers'
+    elif which == 'polls':
+        cols = ['quiz', 'run', 'question', 'choice', 'other_text', 'label']
     else:
         cols = ['quiz', 'run', 'label', 'key_version', 'ip_hash']
         table_name = 'quiz_results'
     out.writerow(['date', 'time', 'utc', *cols])
     for quiz in quizzes:
-        for r in fetch(conn, f'SELECT received_at, {", ".join(cols)} FROM {table_name} '
-                             'WHERE {where} ORDER BY id', quiz, since_utc):
+        rows = fetch_polls(conn, quiz, since_utc) if which == 'polls' else fetch(
+            conn, f'SELECT received_at, {", ".join(cols)} FROM {table_name} '
+                  'WHERE {where} ORDER BY id', quiz, since_utc)
+        for r in rows:
             t = local(r['received_at'], tz)
             out.writerow([t.date().isoformat(), t.strftime('%H:%M:%S'), r['received_at'],
                           *(r[c] for c in cols)])
@@ -205,7 +240,7 @@ def main():
     ap.add_argument('--quiz', choices=sorted(QUIZZES))
     ap.add_argument('--since', type=datetime.date.fromisoformat, metavar='YYYY-MM-DD')
     ap.add_argument('--tz', default='America/Chicago')
-    ap.add_argument('--csv', choices=('answers', 'results'))
+    ap.add_argument('--csv', choices=('answers', 'results', 'polls'))
     ap.add_argument('--db', default=os.environ.get('DB_PATH', DEFAULT_DB))
     args = ap.parse_args()
 

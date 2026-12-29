@@ -3,7 +3,7 @@
 
    The page works without this file. Every question, every answer and
    every explanation is in the markup, and quiz.css shows them as the
-   reader picks. This adds the two things that cannot be done there:
+   reader picks. This adds the three things that cannot be done there:
 
      - how other readers answered: each pick is sent to the service
        behind /api/suggest/quiz/answer, which counts it and sends the
@@ -11,6 +11,7 @@
      - the reader type at the end, worked out from the picks against
        what the record shows, and how many readers came out the
        same (the other types are never named)
+     - the exit poll beside the result, on a page that has one
 
    It also locks a question once its answer has been sent, so the
    numbers count first answers rather than second thoughts, and it
@@ -90,6 +91,17 @@
                           before, so it is only ever counted for a
                           reader who has seen it.
 
+     the exit poll        paint() inside poll, near the end. Opened
+     (.qz-poll)           with the result, put away with it. at says
+                          what its card shows:
+                            -1      the way in
+                            0 to 4  that question
+                            5       thank you
+                          What is picked is kept nowhere but on the
+                          page until Send. Once it has been sent this
+                          browser remembers that (localStorage), and
+                          nothing else, and is not asked again.
+
    The service is only asked about what is on screen: an answer's
    numbers once its question is open, the result once the end card is.
    A reply is drawn only if the run that asked is still the run
@@ -122,6 +134,7 @@
   const START_URL = '/api/suggest/quiz/start';
   const ANSWER_URL = '/api/suggest/quiz/answer';
   const RESULT_URL = '/api/suggest/quiz/result';
+  const POLL_URL = '/api/suggest/quiz/poll';
 
   const CHOICES = ['yes', 'unsure', 'no'];
   const WORDS = { yes: 'Yes', unsure: 'Unsure', no: 'No' };
@@ -616,6 +629,7 @@
       resH.textContent = 'Your reader type';
       resT.replaceChildren();
       paint(resDist, 'new');
+      poll.close();
       return;
     }
 
@@ -636,6 +650,7 @@
     resLine.dataset.side = tilt <= -MILD ? 'left' : tilt >= MILD ? 'right' : '';
     resLine.querySelector('.qz-line-n span').textContent = name;
     resLine.classList.toggle('is-hollow', li.dataset.slot === 'fence' || li.dataset.slot === 'none');
+    poll.open();
   }
 
   /* Worked out, drawn and sent when the end card opens; a card already
@@ -682,6 +697,182 @@
       text: `of ${total.toLocaleString('en-US')} finished ${total === 1 ? 'quiz' : 'quizzes'} so far`,
     });
   }
+
+  /* ── the exit poll ── */
+
+  /* What may be typed under Other: letters, digits, spaces and
+     . - _ ' / &, starting with a letter or a digit, twenty at most.
+     The service refuses anything else and takes it for an attack
+     (_POLL_TEXT_RE in suggest.py), so nothing else may leave here: the
+     two rules change together. An accent is dropped from its letter
+     and a phone's curly quotes and long dashes are made plain first,
+     so an ordinary answer loses as little as it can. */
+  const POLL_MAX = 20;
+  const POLL_NOT = /[^A-Za-z0-9 .\-_'/&]/g;
+  const spelled = (s) => s
+    .replace(/[\u2018\u2019\u02bc\u00b4`]/g, "'")
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '');
+  const plain = (s) => spelled(s)
+    .replace(POLL_NOT, '')
+    .replace(/^[^A-Za-z0-9]+/, '')
+    .replace(/ {2,}/g, ' ')
+    .slice(0, POLL_MAX);
+
+  const poll = (() => {
+    const card = end.querySelector('.qz-poll');
+    if (!card) return { open() {}, close() {} };
+
+    const form = card.querySelector('form');
+    const cta = card.querySelector('.qz-poll-cta');
+    const qs = [...card.querySelectorAll('.qz-poll-q')];
+    const said = card.querySelector('.qz-poll-say');
+    const acts = card.querySelector('.qz-poll-acts');
+    const back = card.querySelector('.qz-poll-back');
+    const on = card.querySelector('.qz-poll-on');
+    const thanks = card.querySelector('.qz-poll-done');
+    const DONE = `qz:${QUIZ}:poll`;
+
+    let at = -1;
+    let sending = false;
+    let sent = false;
+    /* Question id to the answer picked; a skipped one is not in it. */
+    const picked = new Map();
+
+    const wasSent = () => {
+      if (sent) return true;
+      try { return localStorage.getItem(DONE) === '1'; } catch { return false; }
+    };
+    const field = (q) => q.querySelector('.qz-poll-in');
+    const say = (text) => { said.textContent = text; };
+
+    function paint() {
+      cta.hidden = at !== -1;
+      qs.forEach((q, i) => {
+        q.hidden = i !== at;
+        if (field(q)) field(q).hidden = picked.get(q.dataset.p) !== 'other';
+      });
+      thanks.hidden = at !== qs.length;
+      acts.hidden = at < 0 || at === qs.length;
+      if (acts.hidden) return;
+      const last = at === qs.length - 1;
+      const has = picked.has(qs[at].dataset.p);
+      back.hidden = at === 0;
+      on.textContent = sending ? 'Sending\u2026' : last ? (picked.size ? 'Send' : 'Close') : has ? 'Next' : 'Skip';
+      on.classList.toggle('qz-act-main', has || (last && picked.size > 0));
+      back.disabled = sending;
+      on.disabled = sending;
+    }
+
+    /* The keyboard goes with the reader, and the card is kept in view:
+       under the result on a phone, a question is taller than the way in
+       it replaces. */
+    function go(n) {
+      at = n;
+      say('');
+      paint();
+      const to = at === qs.length ? thanks.querySelector('.qz-poll-h')
+        : qs[at].querySelector('.qz-poll-r:checked') || qs[at].querySelector('.qz-poll-r');
+      to.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'nearest' });
+    }
+
+    async function submit() {
+      if (!picked.size) { close(); return; }
+      const typed = {};
+      for (const q of qs) {
+        const text = picked.get(q.dataset.p) === 'other' && field(q) ? plain(field(q).value).trim() : '';
+        if (text) typed[q.dataset.p] = text;
+      }
+      const asked = run;
+      sending = true;
+      say('');
+      paint();
+      try {
+        await send(POLL_URL, { a: Object.fromEntries(picked), o: typed, website: form.elements.website.value });
+      } catch {
+        if (!current(asked)) return;
+        sending = false;
+        paint();
+        say('Could not send. Try again in a moment.');
+        return;
+      }
+      sent = true;
+      try { localStorage.setItem(DONE, '1'); } catch { /* private mode */ }
+      if (!current(asked)) return;
+      sending = false;
+      go(qs.length);
+    }
+
+    function open() {
+      if (card.hidden && !wasSent()) card.hidden = false;
+    }
+
+    function close() {
+      card.hidden = true;
+      form.reset();
+      picked.clear();
+      at = -1;
+      sending = false;
+      say('');
+      paint();
+    }
+
+    for (const q of qs) {
+      const id = q.dataset.p;
+      /* A radio can't be unpicked, but a question here can be skipped, so
+         pressing the answer already picked takes it back. The click
+         comes before the change, so on a fresh pick it finds the old
+         answer and leaves it to the change. */
+      const unpick = (r) => {
+        if (!r.matches('.qz-poll-r') || picked.get(id) !== r.value) return false;
+        r.checked = false;
+        picked.delete(id);
+        paint();
+        return true;
+      };
+      q.addEventListener('click', (e) => { unpick(e.target); });
+      /* Space on a radio already picked makes no click of its own. */
+      q.addEventListener('keydown', (e) => { if (e.key === ' ' && unpick(e.target)) e.preventDefault(); });
+      q.addEventListener('change', (e) => {
+        if (!e.target.matches('.qz-poll-r')) return;
+        picked.set(id, e.target.value);
+        paint();
+        /* Other adds its field, which can push Next off a phone. */
+        card.scrollIntoView({ block: 'nearest' });
+      });
+
+      /* Held to the rule as it is typed. Not while a keyboard is still
+         composing a word, which rewriting the field would break off. */
+      const box = field(q);
+      if (!box) continue;
+      const tidy = () => {
+        const was = box.value;
+        const now = plain(was);
+        /* Said only when something typed was refused, not when a curly
+           quote was made straight. */
+        say(spelled(was).search(POLL_NOT) === -1 ? '' : "Letters, numbers and . - _ ' / & only.");
+        if (now === was) return;
+        const caret = plain(was.slice(0, box.selectionStart)).length;
+        box.value = now;
+        box.setSelectionRange(caret, caret);
+      };
+      box.addEventListener('input', (e) => { if (!e.isComposing) tidy(); });
+      box.addEventListener('compositionend', tidy);
+    }
+
+    cta.querySelector('.qz-poll-go').addEventListener('click', () => go(0));
+    back.addEventListener('click', () => go(at - 1));
+    /* Next, Skip and Send, and Enter in a text field, which does the same. */
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (sending || at < 0 || at >= qs.length) return;
+      if (at === qs.length - 1) submit(); else go(at + 1);
+    });
+
+    return { open, close };
+  })();
 
   /* Start opens question 1 and takes the reader to it. Until then the
      way in is all there is, so a reader arriving from a link reads it

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 A side-by-side report of how a Case Chronicle quiz has been taken, set-aside
-runs included: reader types, every question's Yes/Unsure/No, where readers
-came from, and their devices and browsers. Read-only: it changes nothing.
+runs included: reader types, every question's Yes/Unsure/No, the exit poll, where
+readers came from, and their devices and browsers. Read-only: it changes
+nothing.
 
 On the server:
 
@@ -22,7 +23,18 @@ Columns:
     Today    runs that started today, in --tz
 Without --split there is one column for everything, plus Today.
 
+With --by, the columns are the answers to one exit poll question instead,
+so the whole report compares the readers who gave each:
+
+    sudo python3 .../quiz_report.py --quiz doe-v-bonnell --by community
+
+The exit poll, and every figure under --by, counts only runs that are not
+set aside. Everyone who answers it chose to, after finishing, so it speaks
+for those readers and not for every reader.
+
 Options:
+    --by community             columns by a poll question: community, found,
+                               age, gender or education (not with --split)
     --split 2026-12-11T22:00   where Before ends and Since begins (UTC)
     --add-from PATH            also read quiz rows from another database (a
                                backup); rows found only there are added to
@@ -63,6 +75,7 @@ import re
 import sqlite3
 import statistics
 import sys
+import textwrap
 from collections import Counter, defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -324,6 +337,10 @@ def load(path, slug, aside_default=None):
             dict(r, status=aside_default or ((r['quarantine_reason'] or 'set aside') if r['quarantined'] else None))
             for r in rows
         ]
+    # The exit poll has no status of its own: its run's result has it.
+    out['quiz_polls'] = [dict(r) for r in conn.execute(
+        'SELECT run, question, choice, other_text FROM quiz_polls WHERE quiz=? ORDER BY id', (slug,),
+    )] if columns_of(conn, 'quiz_polls') else []
     conn.close()
     return out
 
@@ -346,6 +363,34 @@ def page_names(slug):
     return types, questions
 
 
+def poll_names(slug):
+    """The exit poll's words, from the quiz page: {question: its legend} and
+    {(question, answer): its label}. Empty where the page can't be read, and
+    then the ids stand in for them."""
+    questions, answers = {}, {}
+    page = SITE_ROOT / 'case-chronicle' / slug / 'quiz' / 'index.html'
+    try:
+        text = page.read_text(encoding='utf-8')
+    except OSError:
+        return questions, answers
+    clean = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+    for q, body in re.findall(r'<fieldset class="qz-poll-q" data-p="([a-z0-9-]+)"[^>]*>(.*?)</fieldset>', text, re.S):
+        legend = re.search(r'<legend>(?:<span[^>]*>.*?</span>)?(.*?)</legend>', body, re.S)
+        if legend:
+            questions[q] = clean(legend.group(1))
+        ids = dict(re.findall(r'<input class="qz-poll-r"[^>]* id="([^"]+)" value="([^"]+)"', body))
+        for i, label in re.findall(r'<label class="qz-poll-o" for="([^"]+)">(.*?)</label>', body, re.S):
+            if i in ids:
+                answers[q, ids[i]] = clean(label)
+    return questions, answers
+
+
+def counted_runs(rows):
+    """Finished runs that no row of theirs sets aside."""
+    aside = {r['run'] for r in rows['quiz_answers'] + rows['quiz_results'] if r['status']}
+    return {r['run'] for r in rows['quiz_results']} - aside
+
+
 # ── report ─────────────────────────────────────────────────────────────────
 
 def report(slug, quiz, rows, groups, group_names, visits, hash_key, tz, width, notes):
@@ -357,7 +402,7 @@ def report(slug, quiz, rows, groups, group_names, visits, hash_key, tz, width, n
     for r in answers + results:
         run_rows[r['run']].append(r)
     first = {run: min(x['received_at'] for x in rs) for run, rs in run_rows.items()}
-    run_groups = {run: [g for g in group_names if groups[g](t)] for run, t in first.items()}
+    run_groups = {run: [g for g in group_names if groups[g](run, t)] for run, t in first.items()}
 
     def in_group(g):
         return {run for run, gs in run_groups.items() if g in gs}
@@ -437,6 +482,36 @@ def report(slug, quiz, rows, groups, group_names, visits, hash_key, tz, width, n
             w(row('    ' + CHOICE_WORDS.get(c, c), [cell(by[g][c], qt[g]) for g in group_names]))
         w(row('    answered', [num_cell(f'{qt[g]:,}') for g in group_names], faint=True))
 
+    # Exit poll
+    if quiz.get('poll'):
+        counted = counted_runs(rows)
+        polls = [p for p in rows['quiz_polls'] if p['run'] in counted]
+        p_names, a_names = poll_names(slug)
+        w('')
+        w(title('Exit poll (runs set aside left out)', width))
+        w(header())
+        took = {p['run'] for p in polls}
+        w(row('Took the poll', [cell(len(G[g] & took), len(G[g] & counted)) for g in group_names]))
+        for qk, spec in quiz['poll'].items():
+            mine = [p for p in polls if p['question'] == qk]
+            by = {g: Counter(p['choice'] for p in mine if p['run'] in G[g]) for g in group_names}
+            pt = {g: sum(by[g].values()) for g in group_names}
+            w('')
+            w('  ' + bold(p_names.get(qk, qk)) + dim(f'  ({qk})'))
+            for c in spec['choices']:
+                w(row('    ' + a_names.get((qk, c), c), [cell(by[g][c], pt[g]) for g in group_names]))
+            w(row('    answered', [num_cell(f'{pt[g]:,}') for g in group_names], faint=True))
+            # What was typed, however it was capitalized, as first typed.
+            seen, count = {}, Counter()
+            for p in mine:
+                if p['other_text'] and any(p['run'] in G[g] for g in group_names):
+                    k = p['other_text'].casefold()
+                    seen.setdefault(k, p['other_text'])
+                    count[k] += 1
+            if count:
+                line = 'Typed under Other: ' + ', '.join(f'{seen[k]} ({n})' for k, n in count.most_common())
+                out.extend(dim('      ' + x) for x in textwrap.wrap(line, max(40, width - 6)))
+
     # Sources, devices, browsers
     w('')
     if visits is None:
@@ -492,6 +567,8 @@ notes_window = [6.0]
 def main():
     global COLOR
     ap = argparse.ArgumentParser(description='Side-by-side quiz report, set-aside runs included. Read-only.')
+    ap.add_argument('--by', choices=sorted({q for spec in QUIZZES.values() for q in spec.get('poll', ())}),
+                    help='columns by an exit poll question, instead of by time')
     ap.add_argument('--split', help='UTC, like 2026-12-11T22:00: Before ends, Since begins')
     ap.add_argument('--add-from', metavar='PATH', help='another database (a backup) to add rows from')
     ap.add_argument('--quiz', help='one quiz slug (default: all)')
@@ -503,6 +580,8 @@ def main():
     ap.add_argument('--color', action='store_true', help='colors even when piped (for less -R)')
     ap.add_argument('--db', default=os.environ.get('DB_PATH', DEFAULT_DB))
     args = ap.parse_args()
+    if args.by and args.split:
+        ap.error('--by and --split each choose the columns: use one of them')
 
     COLOR = (sys.stdout.isatty() or args.color) and not args.no_color
     notes_window[0] = args.window_hours
@@ -538,27 +617,45 @@ def main():
     if split:
         group_names = ['Before', 'Since', 'All', 'Today']
         groups = {
-            'Before': lambda t: at(t) < split,
-            'Since': lambda t: at(t) >= split,
-            'All': lambda t: True,
-            'Today': lambda t: at(t).astimezone(tz).date() == today,
+            'Before': lambda run, t: at(t) < split,
+            'Since': lambda run, t: at(t) >= split,
+            'All': lambda run, t: True,
+            'Today': lambda run, t: at(t).astimezone(tz).date() == today,
         }
     else:
         group_names = ['All', 'Today']
-        groups = {'All': lambda t: True, 'Today': lambda t: at(t).astimezone(tz).date() == today}
+        groups = {'All': lambda run, t: True, 'Today': lambda run, t: at(t).astimezone(tz).date() == today}
 
     width = 2 + LABEL_W + CELL_W * len(group_names)
     slugs = [args.quiz] if args.quiz else list(QUIZZES)
     for slug in slugs:
         if slug not in QUIZZES:
             sys.exit(f'unknown quiz {slug!r}')
+        spec = QUIZZES[slug]
+        if args.by and args.by not in spec.get('poll', ()):
+            if args.quiz:
+                sys.exit(f'{slug} has no exit poll question {args.by!r}')
+            continue
         rows = load(args.db, slug)
         notes = []
         if split:
             local = split.astimezone(tz)
             notes.append(f'Before / Since split at {split:%b %d, %Y %H:%M} UTC '
                          f'({local:%b %d %-I:%M %p} {local.tzname()}). Since includes runs set aside.')
-        notes.append(f'Today = {today:%b %d, %Y}, {args.tz}. Real readers only; the page adds made-up results, this never does.')
+        if args.by:
+            questions, answers = poll_names(slug)
+            counted = counted_runs(rows)
+            gave = {p['run']: p['choice'] for p in rows['quiz_polls']
+                    if p['question'] == args.by and p['run'] in counted}
+            groups = {answers.get((args.by, c), c)[:CELL_W - 1]: (lambda run, t, c=c: gave.get(run) == c)
+                      for c in spec['poll'][args.by]['choices']}
+            group_names = list(groups)
+            width = 2 + LABEL_W + CELL_W * len(group_names)
+            notes.append(f'Columns: the exit poll\'s "{questions.get(args.by, args.by)}" ({args.by}). '
+                         'Only runs that answered it, none set aside.')
+        else:
+            notes.append(f'Today = {today:%b %d, %Y}, {args.tz}.')
+        notes.append('Real readers only; the page adds made-up results, this never does.')
         if args.add_from:
             extra = load(args.add_from, slug, aside_default='deleted, in backup')
             have_a = {(r['run'], r['question']) for r in rows['quiz_answers']}
@@ -570,7 +667,7 @@ def main():
             runs_added = len({r['run'] for r in add_a + add_r})
             notes.append(f'Added from {os.path.basename(args.add_from)}: {runs_added:,} runs found only there '
                          f'({len(add_r):,} finished, {len(add_a):,} answers), shown as "deleted, in backup".')
-        for line in report(slug, QUIZZES[slug], rows, groups, group_names, visits, hash_key, tz, width, notes):
+        for line in report(slug, spec, rows, groups, group_names, visits, hash_key, tz, width, notes):
             print(line)
     print()
 
