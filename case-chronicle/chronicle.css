@@ -4144,7 +4144,7 @@ body::after {
    record says otherwise.
    ═══════════════════════════════════════════════ */
 
-.band-room { background: var(--bg-band); }
+.band-room { background: var(--band-fill, var(--bg-band)); }
 
 .cr { margin-top: 44px; }
 
@@ -5006,7 +5006,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 .band-ledger { padding-bottom: 116px; }
-.band-notes { background: var(--bg-deep); }
+.band-notes { background: var(--deep-fill, var(--bg-deep)); }
 
 /* A view's first band starts close under its tabs. The tabs already
    say which view this is, so there is no heading to give room to, and
@@ -5050,7 +5050,7 @@ span.cr-cite { margin: 0; white-space: normal; }
    as well. What follows belongs to the two bands alone. */
 .band-tree,
 .band-time {
-  background: var(--bg-band);
+  background: var(--band-fill, var(--bg-band));
 
   /* Lines and rules. Mixed into the band's own colour rather than
      thinned with alpha, so they are solid: the rule under the
@@ -8120,7 +8120,7 @@ span.cr-cite { margin: 0; white-space: normal; }
    ═══════════════════════════════════════════════ */
 
 .page-foot {
-  background: var(--bg-deep);
+  background: var(--deep-fill, var(--bg-deep));
   padding: 40px 0;
 }
 
@@ -9568,6 +9568,268 @@ html.lamp-fade *::after {
   transition: background-color 0.7s ease, color 0.7s ease,
               border-color 0.7s ease, box-shadow 0.7s ease,
               fill 0.7s ease, stroke 0.7s ease !important;
+}
+
+/* ═══════════════════════════════════════════════
+   The grounds
+
+   A case's pages are laid on its own volume: the same ground on the
+   case page, on every view and on the quiz. Two things make it.
+
+   The stock is the cover's cloth, faded until it is paper again. It is
+   set to the lightness of the Chronicle's own warm stock, and only the
+   hue is the cover's, so the inks read on it as they were tuned to. A
+   band is that stock with a little of the cloth laid over it and the
+   notes a little more, given twice: as the solid colour, for whatever
+   has to cover something, and as the tint alone (--band-fill,
+   --deep-fill), which is what the bands themselves wear so the drawing
+   shows through them.
+
+   And the cover's drawing runs down the two margins, behind everything
+   and still while the page scrolls. It fades out where the text's
+   column starts, at every width, so nothing to be read is set over it:
+   in the margins there is only the exhibit wash, and the two sides'
+   cards, which are solid. Commonwealth v. Clancy's goes on under the
+   text, very faintly; its own rule says why. The drawings are in
+   covers/, written by ~/fen-chronicle-shelf/grounds.py.
+
+   A case states three things: its cloth, its stock, and its drawing.
+   Midnight keeps its own stock for every case, and the drawing is
+   turned down to suit it. Screen only: paper brings its own ground.
+   ═══════════════════════════════════════════════ */
+
+@media screen {
+  /* A case with no ground of its own yet keeps the plain warm stock. The
+     Restricted Section's volumes (.vol) take no part: they have a stock
+     and a light of their own. */
+  :root:not([data-light="1"]) body[data-case]:not(.vol) {
+    --paper: var(--ground-stock, #efe9dc);
+    --bg: var(--paper);
+    --bg-band: color-mix(in srgb, rgb(var(--cloth-rgb, var(--court-rgb))) 4%, var(--paper));
+    --bg-deep: color-mix(in srgb, rgb(var(--cloth-rgb, var(--court-rgb))) 10%, var(--paper));
+    --band-fill: rgb(var(--cloth-rgb, var(--court-rgb)) / 0.04);
+    --deep-fill: rgb(var(--cloth-rgb, var(--court-rgb)) / 0.1);
+  }
+
+  /* A drawing is made for daylight. At Midnight each is turned down as
+     far as it needs (--ground-night), and one drawn in dark ink is turned
+     over as well (--ground-night-f), or it would not show. */
+  :root[data-light="1"] body[data-case]:not(.vol) {
+    --band-fill: rgb(214 229 242 / 0.02);
+    --deep-fill: rgb(0 0 0 / 0.35);
+    --ground-a: var(--ground-night, 0.4);
+    --ground-f: var(--ground-night-f, none);
+  }
+
+  body[data-case]:not(.vol)::before {
+    /* Where the text's column starts, measured in from either edge. */
+    --in: calc(max(0px, 50% - var(--wrap) / 2) + var(--gut));
+
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--ground-a, 1);
+    filter: var(--ground-f, none);
+    background: var(--ground-l, none) left top / auto 100% no-repeat,
+                var(--ground-r, none) right top / auto 100% no-repeat;
+    mask-image: linear-gradient(to right,
+        #000 calc(var(--in) * 0.3),
+        transparent var(--in),
+        transparent calc(100% - var(--in)),
+        #000 calc(100% - var(--in) * 0.3));
+  }
+
+  /* ── each case's own ── */
+
+  body[data-case="doe-v-bonnell"] {
+    --cloth-rgb: 42 63 106;
+    --ground-stock: #e5eaf2;
+    --ground-l: url("/case-chronicle/covers/ground-doe-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-doe-r.svg?v=20261229b");
+    --ground-night: 0.3;
+    --ground-night-f: saturate(2.4);
+  }
+
+  body[data-case="depp-v-heard"] {
+    --cloth-rgb: 107 69 41;
+    --ground-stock: #f2e8dd;
+    --ground-l: url("/case-chronicle/covers/ground-depp-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-depp-r.svg?v=20261229b");
+    --ground-night: 0.5;
+  }
+
+  body[data-case="commonwealth-v-clancy"] {
+    --cloth-rgb: 44 36 49;
+    --ground-stock: #ece8ee;
+    --ground-l: url("/case-chronicle/covers/ground-clancy-whole.svg?v=20261229c");
+    --ground-night: 0.55;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  /* One blot, as wide as the window and folded down the middle of it, so
+     it goes on past the margins and thins out towards the fold. What is
+     left of it under the text is a stain a few hundredths deep. */
+  body[data-case="commonwealth-v-clancy"]:not(.vol)::before {
+    background-size: 100% 100%;
+    mask-image: linear-gradient(to right,
+        #000 calc(var(--in) * 0.4),
+        rgb(0 0 0 / 0.7) calc(var(--in) * 0.8),
+        rgb(0 0 0 / 0.42) var(--in),
+        transparent 47%,
+        transparent 53%,
+        rgb(0 0 0 / 0.42) calc(100% - var(--in)),
+        rgb(0 0 0 / 0.7) calc(100% - var(--in) * 0.8),
+        #000 calc(100% - var(--in) * 0.4));
+  }
+
+  body[data-case="people-v-mangione"] {
+    --cloth-rgb: 42 86 83;
+    --ground-stock: #e2eceb;
+    --ground-l: url("/case-chronicle/covers/ground-mangione-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-mangione-r.svg?v=20261229b");
+    --ground-night: 0.5;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="state-v-chauvin"] {
+    --cloth-rgb: 30 43 72;
+    --ground-stock: #e6eaf0;
+    --ground-l: url("/case-chronicle/covers/ground-chauvin-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-chauvin-r.svg?v=20261229b");
+    --ground-night: 0.4;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="prosecutor-v-duterte"] {
+    --cloth-rgb: 38 61 121;
+    --ground-stock: #e8e9f1;
+    --ground-l: url("/case-chronicle/covers/ground-duterte-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-duterte-r.svg?v=20261229b");
+    --ground-night: 0.8;
+  }
+
+  body[data-case="south-africa-v-israel"] {
+    --cloth-rgb: 75 74 50;
+    --ground-stock: #ebebdd;
+    --ground-l: url("/case-chronicle/covers/ground-gaza-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-gaza-r.svg?v=20261229b");
+    --ground-night: 0.34;
+    --ground-night-f: saturate(1.6);
+  }
+
+  body[data-case="gambia-v-myanmar"] {
+    --cloth-rgb: 47 58 72;
+    --ground-stock: #e4eaef;
+    --ground-l: url("/case-chronicle/covers/ground-gambia-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-gambia-r.svg?v=20261229b");
+    --ground-night: 0.32;
+    --ground-night-f: saturate(1.6);
+  }
+
+  body[data-case="united-states-v-combs"] {
+    --cloth-rgb: 58 47 34;
+    --ground-stock: #efe9e0;
+    --ground-l: url("/case-chronicle/covers/ground-combs-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-combs-r.svg?v=20261229b");
+    --ground-night: 0.42;
+  }
+
+  body[data-case="united-states-v-google"] {
+    --cloth-rgb: 63 107 74;
+    --ground-stock: #e4ece4;
+    --ground-l: url("/case-chronicle/covers/ground-google-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-google-r.svg?v=20261229b");
+    --ground-night: 0.4;
+  }
+
+  body[data-case="tiktok-v-garland"] {
+    --cloth-rgb: 18 18 20;
+    --ground-stock: #e8e9ec;
+    --ground-l: url("/case-chronicle/covers/ground-tiktok-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-tiktok-r.svg?v=20261229b");
+    --ground-night: 0.45;
+  }
+
+  body[data-case="state-v-murdaugh"] {
+    --cloth-rgb: 47 59 46;
+    --ground-stock: #e7ebe1;
+    --ground-l: url("/case-chronicle/covers/ground-murdaugh-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-murdaugh-r.svg?v=20261229b");
+    --ground-night: 0.6;
+  }
+
+  body[data-case="commonwealth-v-read"] {
+    --cloth-rgb: 125 22 28;
+    --ground-stock: #f0e7e6;
+    --ground-l: url("/case-chronicle/covers/ground-read-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-read-r.svg?v=20261229b");
+    --ground-night: 0.2;
+    --ground-night-f: saturate(2);
+  }
+
+  body[data-case="graham-v-umg"] {
+    --cloth-rgb: 19 19 21;
+    --ground-stock: #ebeae5;
+    --ground-l: url("/case-chronicle/covers/ground-graham-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-graham-r.svg?v=20261229b");
+    --ground-night: 0.3;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="lafferty-v-jones"] {
+    --cloth-rgb: 32 38 42;
+    --ground-stock: #e4ebec;
+    --ground-l: url("/case-chronicle/covers/ground-lafferty-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-lafferty-r.svg?v=20261229b");
+    --ground-night: 0.38;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="lively-v-wayfarer"] {
+    --cloth-rgb: 53 82 90;
+    --ground-stock: #e2ecee;
+    --ground-l: url("/case-chronicle/covers/ground-lively-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-lively-r.svg?v=20261229b");
+    --ground-night: 0.45;
+  }
+
+  body[data-case="trump-v-barbara"] {
+    --cloth-rgb: 125 106 85;
+    --ground-stock: #eee9e0;
+    --ground-l: url("/case-chronicle/covers/ground-barbara-l.svg?v=20261229d");
+    --ground-r: url("/case-chronicle/covers/ground-barbara-r.svg?v=20261229d");
+    --ground-night: 0.42;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="united-states-v-abrego-garcia"] {
+    --cloth-rgb: 123 58 40;
+    --ground-stock: #f2e7e2;
+    --ground-l: url("/case-chronicle/covers/ground-abrego-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-abrego-r.svg?v=20261229b");
+    --ground-night: 0.45;
+  }
+
+  body[data-case="musk-v-altman"] {
+    --cloth-rgb: 29 39 64;
+    --ground-stock: #e7e9f2;
+    --ground-l: url("/case-chronicle/covers/ground-musk-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-musk-r.svg?v=20261229b");
+    --ground-night: 0.4;
+    --ground-night-f: invert(1) hue-rotate(180deg);
+  }
+
+  body[data-case="state-v-robinson"] {
+    --cloth-rgb: 75 63 99;
+    --ground-stock: #ebe8f1;
+    --ground-l: url("/case-chronicle/covers/ground-robinson-l.svg?v=20261229b");
+    --ground-r: url("/case-chronicle/covers/ground-robinson-r.svg?v=20261229b");
+    --ground-night: 0.6;
+  }
 }
 
 /* ── The light it throws ──
