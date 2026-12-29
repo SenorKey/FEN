@@ -107,7 +107,7 @@ def bar(frac, width=5):
     return s.ljust(width)
 
 
-LABEL_W = 22
+LABEL_W = 24
 CELL_W = 20
 
 
