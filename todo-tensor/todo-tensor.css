@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   ToDo Tensor — one black scene, drawn at ranks 0 to 3,
+   ToDo Tensor — one black scene, drawn at ranks 0 to 4,
    with the list and the parameters in a panel at its side
    ═══════════════════════════════════════════════ */
 
@@ -346,6 +346,54 @@ body.tt [hidden] { display: none !important; }
 }
 
 body.tt-free .tt-tray-node { cursor: pointer; }
+
+/* ── Time: back and forward, at rank 4, where the tray is at the others ── */
+
+.tt-time {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.tt-time-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--tt-rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tt-dim);
+  cursor: pointer;
+  touch-action: none; /* a held finger keeps time moving, it doesn't scroll or zoom */
+  -webkit-touch-callout: none;
+  transition: color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.tt-time-btn:hover { color: var(--tt-ink); border-color: var(--tt-faint); }
+.tt-time-btn:active,
+.tt-time-btn:focus-visible { color: var(--tt-ink); border-color: var(--tt-ink); outline: none; }
+
+/* nothing further that way */
+.tt-time-btn[aria-disabled="true"] { opacity: 0.3; border-color: var(--tt-rule); color: var(--tt-dim); cursor: default; }
+
+.tt-time-count {
+  min-width: 104px;
+  color: var(--tt-dim);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 /* ── Card: the focused idea, beside its node ── */
 
@@ -1187,7 +1235,8 @@ body.tt-has-tray .tt-toast { bottom: 116px; }
   .tt-dial { left: 4px; }
   .tt-hud-right { right: 16px; }
   .tt-mark { left: 16px; bottom: 14px; }
-  .tt-scene.has-tray .tt-mark { display: none; } /* the tray needs the whole width */
+  .tt-scene.has-tray .tt-mark { display: none; } /* the tray, or time, needs the whole width */
+  .tt-time { bottom: 20px; }
   .tt-tray { width: calc(100% - 32px); bottom: 12px; }
   body.tt-has-tray .tt-toast { bottom: 24px; } /* the panel sheet is below the tray here */
   .tt-card:not(.is-plan) { min-width: 240px; }

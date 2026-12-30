@@ -1,4 +1,4 @@
-/* ToDo Tensor — ranks 0 to 3.
+/* ToDo Tensor — ranks 0 to 4.
 
    Every idea is a node with a value from −1 to +1 for each parameter the
    list's owner has named (left pole … right pole), or no value yet. There is
@@ -9,6 +9,8 @@
      rank 1  x          a line; nodes with no value wait in a tray below
      rank 2  x, y       the plane
      rank 3  x, y, z    the plane turns into a cube
+     rank 4  and time   the cube turns under a far sun, and the ideas can be
+                        run back and forward in the order they were added
 
    Nothing is rebuilt between ranks: nodes slide along one axis at a time,
    and the cube is a rotation of the plane, so each rank grows out of the
@@ -28,7 +30,8 @@
   const LEGACY = ['todo-tensor:v2', 'todo-tensor:v1'];   // lists saved in a browser before there was a server
   const LENS = 'todo-tensor:lens';        // this browser's show/sort choice, a view only
   const SAVE_MS = 600;                    // a pause this long after a change sends it
-  const MAX_RANK = 3;
+  const MAX_RANK = 3;                     // parameters, one to each axis of space
+  const TIME_RANK = 4;                    // one more: time, which has no parameter of its own
   const NEW_TEXT = 'New idea';
   const MAX_PLAN = 20000;                 // letters in an idea's plan (server/tensor.py keeps the same)
   const BULLET = '• ';
@@ -70,6 +73,27 @@
     yz: { yaw: Math.PI / 2, pitch: 0 },
   };
 
+  // Time (rank 4). One clock turns the cube and carries the sun, at two speeds:
+  // the cube's turn is its day, the sun's crossing its year.
+  const STEP_S = 1.8;                     // seconds from one idea to the next, from rest to rest
+  const STEP_TURN = Math.PI * 2 / 3;      // radians the cube turns on the way
+  const TURN_MAX = 3;                     // radians a second, the most the cube turns however long a button is held
+  const IDLE_TURN = Math.PI * 2 / 90;     // radians a second when nothing is pressed
+  const SUN_PER_TURN = 0.1;               // how much of the screen the sun crosses in one turn of the cube
+  const SUN_START = 0.82;                 // where it stands in the present, across the screen: going back has the whole page to cross
+  const DAWN_S = 4;                       // seconds of the opening sweep: fast, then slowing to the idle turn
+  const DAWN_TURN = Math.PI * 2;          // radians the cube turns in it: once round, back to how it stood
+  const SUN_SIZE = 0.019;                 // radius of its disc, as a share of the scene's shorter side…
+  const SUN_MIN = 11;                     // …in px, never smaller: always bigger than any node
+  const SUN_MAX = 18;                     // …nor larger
+  const SUN_GLOW = 14;                    // the reach of its glow, in radii of its disc
+  const GROW_FROM = 0.4;                  // how far through a step an idea starts to come in
+  const NAME_MS = 1600;                   // how long its name stays after the step
+  const HOLD_MS = 400;                    // a button down this long is held, not tapped
+  const HOLD_FAST = 2500;                 // …and this long, it starts to go faster
+  const HOLD_STEP_MS = 500;               // with motion reduced, a held button brings the next idea this often
+  const CALM_MS = 30;                     // ms between paints while only the idle turn is on: 30 a second is plenty for it
+
   // The hand
   const HIT_CELL = 18;       // px: how near the closed point counts as on it
   const HIT_NODE = 11;       // px: how near a node counts as on it
@@ -101,6 +125,9 @@
   const faceBtns = [...facesBox.querySelectorAll('.tt-face')];
   const panelToggle = $('tt-panel-toggle');
   const tray = $('tt-tray');
+  const timeBox = $('tt-time');
+  const timeCount = $('tt-time-count');
+  const timeBtns = [...timeBox.querySelectorAll('.tt-time-btn')];
   const trayLabel = $('tt-tray-label');
   const trayNodes = $('tt-tray-nodes');
   const card = $('tt-card');
@@ -280,7 +307,9 @@
   const itemMap = new Map();   // id → item, rebuilt whenever the items change (syncNodes)
   const byId = (id) => itemMap.get(id);
   const indexOf = (id) => state.items.findIndex((i) => i.id === id);
-  const shownParams = () => state.params.slice(0, rank);
+  const dims = () => Math.min(rank, MAX_RANK);   // how many axes are drawn
+  const shownParams = () => state.params.slice(0, dims());
+  const canPlace = () => editable && rank !== TIME_RANK;   // an idea moved in the past would move today
   const isPlaced = (item) => shownParams().every((p) => isNum(item.scores[p.id]));
 
   // The parameter a control belongs to: a row in the panel or a slider in the list.
@@ -296,7 +325,7 @@
   }
 
   function ensureParams(n) {
-    while (state.params.length < n) state.params.push(newParam());
+    while (state.params.length < Math.min(n, MAX_RANK)) state.params.push(newParam());
   }
 
   /* ── The address ──
@@ -337,7 +366,6 @@
 
   let saveTimer = 0;
   let saving = false;      // a request is out
-  let again = false;       // something changed while it was out
 
   function keepDraft() {
     try { localStorage.setItem(DRAFT, JSON.stringify({ rev, list: payload() })); } catch { /* the server copy is what counts */ }
@@ -355,9 +383,8 @@
   async function push() {
     clearTimeout(saveTimer);
     if (!editable) return;
-    if (saving) { again = true; return; }
+    if (saving) return;      // what is on screen is compared with what was sent once it lands
     saving = true;
-    again = false;
     const sent = lastSaved;
     let r;
     try {
@@ -423,13 +450,11 @@
     // a parameter came or went: the rank follows it
     if (state.params.length !== before) {
       const r = Math.min(MAX_RANK, state.params.length);
-      if (r !== rank) setRank(r);
+      if (r !== dims()) setRank(r);
     }
     ensureParams(rank);
     renderParams();
-    render();
-    if (focusId && !byId(focusId)) setFocus(null, true);
-    relayout({ dur: 400 });
+    redraw(400);
     announce(undone ? 'Undid the last change. Press again to redo it.' : 'Redone.');
   }
 
@@ -441,6 +466,7 @@
   const tweens = new Map();
   let rafId = 0;
   let dirty = false;
+  let painted = 0;           // when the last paint was
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const linear = (t) => t;
@@ -455,6 +481,14 @@
 
   const cancel = (tag) => tweens.delete(tag);
   const running = (tag) => tweens.has(tag);
+
+  // One value moving from where it is to somewhere else. It takes the place of
+  // any move with the same tag, also when it is there already: a move still
+  // waiting out its delay would otherwise set off later and undo this one.
+  function slide(tag, from, to, dur, delay, set, done) {
+    if (from === to) { cancel(tag); return; }
+    tween({ tag, dur, delay, step: (t) => set(from + (to - from) * t), done });
+  }
 
   function schedule() {
     if (!rafId) rafId = requestAnimationFrame(frame);
@@ -479,11 +513,13 @@
         if (tw.done) tw.done();
       }
     }
-    if (stepped || dirty || drag) {
+    const pace = tickTime(now);
+    if (stepped || dirty || drag || pace === BUSY || (pace === CALM && now - painted >= CALM_MS)) {
       dirty = false;
+      painted = now;
       draw();
     }
-    if (tweens.size || drag) schedule();
+    if (tweens.size || drag || pace) schedule();
   }
 
   /* ── Scene: the view, the camera, the nodes ── */
@@ -493,23 +529,24 @@
   const axisA = [0, 0, 0];   // how far each axis has faded in
   let labelMix = 1;          // labels fade out while nodes move, back in when they settle
   let ballMix = 0;           // 0: nodes are flat dots, 1: balls
+  let sunMix = 0;            // how far the sun has faded in
   let pulse = -1;            // the one-time ring around the closed cell
 
   const nodes = new Map();   // id → node
 
   function syncNodes() {
     itemMap.clear();
-    state.items.forEach((item, i) => {
+    for (const item of state.items) {
       itemMap.set(item.id, item);
       let n = nodes.get(item.id);
       if (!n) {
-        n = { id: item.id, item, i, pos: [0, 0, 0], from: [0, 0, 0], to: [0, 0, 0], alpha: 0, shown: false, tray: false, sx: 0, sy: 0, sz: 0, k: 1, r: DOT };
+        n = { id: item.id, item, pos: [0, 0, 0], from: [0, 0, 0], to: [0, 0, 0], alpha: 0, shown: false, tray: false, sx: 0, sy: 0, sz: 0, k: 1, r: DOT, grow: 1 };
         nodes.set(item.id, n);
       }
       n.item = item;
-      n.i = i;
-    });
+    }
     for (const id of nodes.keys()) if (!itemMap.has(id)) nodes.delete(id);
+    if (focusId && !itemMap.has(focusId)) setFocus(null, true);   // the open idea is gone
   }
 
   // World → camera space: turn around y (yaw), then around x (pitch).
@@ -556,19 +593,14 @@
   }
 
   function reserveTo(px, dur) {
-    const from = view.bottom;
-    if (from === px) return;
-    tween({
-      tag: 'reserve', dur,
-      step: (t) => { view.bottom = from + (px - from) * t; layoutView(); },
-      done: retarget,
-    });
+    slide('reserve', view.bottom, px, dur, 0, (v) => { view.bottom = v; layoutView(); }, retarget);
   }
 
   // Where the tray is, measured once per change rather than once per frame.
   function measureTray() {
-    if (tray.hidden) { view.trayRect = null; return; }
-    const t = tray.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    const el = !timeBox.hidden ? timeBox : tray;   // at rank 4 the time controls sit there
+    if (el.hidden) { view.trayRect = null; return; }
+    const t = el.getBoundingClientRect(), s = scene.getBoundingClientRect();
     view.trayRect = { x: t.left - s.left, y: t.top - s.top - 6, w: t.width, h: t.height + 6 };
   }
 
@@ -661,14 +693,13 @@
   }
 
   function fadeNode(n, to) {
-    const from = n.alpha;
-    if (from === to) return;
-    tween({ tag: 'a:' + n.id, dur: 400, step: (t) => { n.alpha = from + (to - from) * t; } });
+    slide('a:' + n.id, n.alpha, to, 400, 0, (v) => { n.alpha = v; });
   }
 
   // win: for each axis, the slice of the move during which it travels.
   function relayout({ instant = false, dur = 600, delay = 0, win = [[0, 1], [0, 1], [0, 1]] } = {}) {
     syncNodes();
+    syncArrivals();
     const tg = targets();
     for (const [id, n] of nodes) {
       const t = tg.get(id);
@@ -765,6 +796,8 @@
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#ffffff';
 
+    drawSun();   // behind everything
+
     // axes
     for (let a = 0; a < 3; a++) {
       if (axisA[a] < 0.01) continue;
@@ -784,7 +817,7 @@
       if (n.alpha < 0.01 && !n.shown) continue;
       const p = project(n.pos);
       n.sx = p.x; n.sy = p.y; n.sz = p.z; n.k = p.k;
-      n.r = size * clamp(p.k, 0.5, NEAR_MAX);
+      n.r = size * clamp(p.k, 0.5, NEAR_MAX) * n.grow;
       drawn.push(n);
     }
     drawn.sort((a, b) => a.sz - b.sz);
@@ -807,11 +840,12 @@
       }
     } else {
       const key = hoverId && hoverId !== 'cell' ? hoverId : focusId;
-      if (rank === 3 && key) {
+      if (rank >= 3 && key) {
         const n = nodes.get(key);
-        if (n && n.shown) dropLines(n);
+        if (n && n.shown && n.grow > 0.5) dropLines(n);
       }
       for (const n of drawn) {
+        if (n.grow < 0.02) continue;   // not here yet, at this point in time
         const isKey = n.id === focusId || n.id === hoverId || (drag && drag.id === n.id);
         ctx.globalAlpha = n.alpha * (dimOthers && !isKey ? 0.34 : 1);
         if (n.id === focusId) {
@@ -822,7 +856,7 @@
           mark(n.sx, n.sy, n.id === hoverId ? n.r + 1 : n.r, n.item.done, n.alpha);   // the hovered one swells a little
         }
       }
-      drawLabels(dimOthers, poles);
+      drawLabels(poles);
     }
 
     drawPoles(poles);
@@ -885,12 +919,28 @@
   const nodeSize = () => DOT + (clamp(view.S * BALL, BALL_MIN, BALL_MAX) - DOT) * ballMix;
   const gapOf = (n) => Math.max(10, n.r + 5);   // px from a node's middle to the words beside it
 
+  // Which way the light comes from, seen from the front. At rank 3 it turns
+  // with the cube; at rank 4 it stays with the sun, whatever the cube does. The
+  // sun is far behind the cube, which would leave the balls dark on this side,
+  // so its light is brought round a little to the front.
+  function lightFrom() {
+    const unit = (v) => { const l = Math.hypot(...v); return v.map((c) => c / l); };
+    const [x, y, z] = rot(LIGHT);
+    const own = unit([x, y, Math.max(z, LIGHT_FRONT)]);
+    if (!sunMix) return own;
+    const s = sunAt(), dx = s.x - view.cx, dy = view.cy - s.y, len = Math.hypot(dx, dy) || 1;
+    // out of view, between one side and the other, it passes behind the
+    // viewer: its light comes round through the front, with no jump
+    const side = 0.85 * (1 - sunOut());
+    const sun = [side * dx / len, side * dy / len, Math.sqrt(1 - side * side)];
+    return unit(own.map((c, i) => c + (sun[i] - c) * sunMix));
+  }
+
   function lightBalls() {
     skin = null;
     if (ballMix < 0.01) return;
-    const [x, y, z] = rot(LIGHT);
-    const front = Math.max(z, LIGHT_FRONT), len = Math.hypot(x, y, front);
-    const hx = x / len, hy = -y / len;            // the brightest spot
+    const [x, y] = lightFrom();
+    const hx = x, hy = -y;                        // the brightest spot
     const far = 1 + Math.hypot(hx, hy);           // from there to the edge furthest from it
     const solid = ctx.createRadialGradient(hx, hy, 0, hx, hy, far);
     for (const [at, v] of SHADE) {
@@ -919,7 +969,7 @@
     ctx.fillStyle = done ? skin.glass : skin.solid;
     dot(0, 0, 1, false);
     ctx.restore();
-    if (done) ring(x, y, r - 0.5);
+    if (done) ring(x, y, Math.max(0, r - 0.5));
   }
 
   function ring(x, y, r) {
@@ -954,83 +1004,78 @@
     }
   }
 
-  // Semantic zoom by hand: a label is drawn only where it has room, on
-  // whichever side of its dot has more, cut short when neither side can
-  // hold all of it. The focused, hovered and carried nodes always get
-  // theirs; the rest take turns in list order, and a hidden one shows up
-  // on hover.
-  function drawLabels(dimOthers, poles) {
+  // Dots stand alone at every rank. A name shows only for the one pointed at,
+  // the one being carried and, at rank 4, the one arriving or leaving. It goes
+  // on whichever side of its dot has more room and nothing in the way.
+  function drawLabels(poles) {
     if (labelMix < 0.01) return;
-    const order = drawn.slice().sort((a, b) => prio(a) - prio(b));
+    const named = [];
+    for (const id of new Set([hoverId, drag && drag.kind === 'node' ? drag.id : null, passer && passer.id])) {
+      const n = id && nodes.get(id);
+      if (!n || !n.shown || n.alpha < 0.5) continue;
+      if (id === focusId && !card.hidden) continue;   // the card carries its words
+      const passing = !!passer && id === passer.id && id !== hoverId;
+      if (n.grow < 0.5 && !passing) continue;
+      named.push({ n, passing });
+    }
+    if (!named.length) return;
+
     const fixed = poles.map((p) => p.rect);
-    fixed.push({ x: 0, y: 0, w: view.w, h: HUD_H });                               // the rank line
-    if (!(window.innerWidth <= 760 && view.trayRect)) fixed.push({ x: 0, y: view.h - 44, w: 130, h: 44 });   // the name
+    fixed.push({ x: 0, y: 0, w: view.w, h: HUD_H }, dialRect);                     // the top line
+    if (!(narrow.matches && view.trayRect)) fixed.push({ x: 0, y: view.h - 44, w: 130, h: 44 });   // the name
     if (view.trayRect) fixed.push(view.trayRect);
-    fixed.push(dialRect);
     const rects = fixed.slice();
-    // room on one side of a dot, stopping short of anything fixed in its row
-    const roomTo = (n, side) => {
-      const gap = gapOf(n);
-      let room = side === 'right' ? view.w - 12 - (n.sx + gap) : n.sx - gap - 12;
-      for (const o of fixed) {
-        if (o.y > n.sy + 8 || o.y + o.h < n.sy - 8) continue;
-        if (side === 'right' && o.x > n.sx) room = Math.min(room, o.x - 6 - (n.sx + gap));
-        if (side === 'left' && o.x + o.w < n.sx) room = Math.min(room, n.sx - gap - (o.x + o.w + 6));
-      }
-      return room;
-    };
     setFont(false);
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
-    for (const n of order) {
-      if (!n.shown || n.alpha < 0.5) continue;
-      if (n.id === focusId && !card.hidden) continue;   // the card carries its words
-      const must = n.id === focusId || n.id === hoverId || (drag && drag.kind === 'node' && drag.id === n.id);
-      // dots stand alone at every rank: a label shows only for the one pointed at (or being carried)
-      if (n.id !== hoverId && !(drag && drag.kind === 'node' && drag.id === n.id)) continue;
+
+    for (const { n, passing } of named) {
+      ctx.globalAlpha = labelMix * n.alpha * (n.item.done ? 0.7 : 1) * (passing ? passer.alpha : 1);
+      const full = labelOf(n.item.text);
       if (rank === 1) {
         // above the line, centred on its dot, so it never runs along the line over the other dots
-        const t = fit(labelOf(n.item.text), view.w - 24);
-        if (!t) continue;
-        const tw = textW(t);
-        const x = clamp(n.sx - tw / 2, 12, view.w - 12 - tw);
-        ctx.globalAlpha = labelMix * n.alpha * (n.item.done ? 0.7 : 1);
-        ctx.fillText(t, x, n.sy - 18);
+        const t = fit(full, view.w - 24), tw = textW(t);
+        if (t) ctx.fillText(t, clamp(n.sx - tw / 2, 12, view.w - 12 - tw), n.sy - 18);
         continue;
       }
-      const full = labelOf(n.item.text);
-      // a label stops short of the fixed words; a focused or hovered one may
-      // run over them, but only when neither side holds all of it
-      const fw = textW(full);
-      const cutR = roomTo(n, 'right'), cutL = roomTo(n, 'left');
-      const gap = gapOf(n);
-      const roomR = must && fw > cutR ? view.w - 12 - (n.sx + gap) : cutR;
-      const roomL = must && fw > cutL ? n.sx - gap - 12 : cutL;
+      // it stops short of the fixed words, and runs over them only when it can't fit otherwise
+      const fw = textW(full), gap = gapOf(n);
+      const roomTo = (side) => {
+        const all = side === 'right' ? view.w - 12 - (n.sx + gap) : n.sx - gap - 12;
+        let room = all;
+        for (const o of fixed) {
+          if (o.y > n.sy + 8 || o.y + o.h < n.sy - 8) continue;
+          if (side === 'right' && o.x > n.sx) room = Math.min(room, o.x - 6 - (n.sx + gap));
+          if (side === 'left' && o.x + o.w < n.sx) room = Math.min(room, n.sx - gap - (o.x + o.w + 6));
+        }
+        return fw > room ? all : room;
+      };
+      const room = { left: roomTo('left'), right: roomTo('right') };
+      let sides = room.right >= room.left ? ['right', 'left'] : ['left', 'right'];
+      if (passing) {
+        // the cube is sweeping round: its name keeps to one side while that side can hold it
+        if (!passer.side || room[passer.side] < fw) passer.side = sides[0];
+        sides = [passer.side];
+      }
       let pick = null;
-      for (const side of (roomR >= roomL ? ['right', 'left'] : ['left', 'right'])) {
-        const room = side === 'right' ? roomR : roomL;
-        if (room < 40) continue;
-        const s = fit(full, room);
-        if (!s) continue;
-        const tw = textW(s);
-        const x = side === 'right' ? n.sx + gap : n.sx - gap - tw;
-        const r = { x, y: n.sy - 8, w: tw, h: 16 };
-        const blocked = rects.some((o) => overlap(r, o))
-          || drawn.some((o) => {
-            const m = o.r + 2;
-            return o !== n && o.shown && o.sx > r.x - m && o.sx < r.x + r.w + m && o.sy > r.y - m && o.sy < r.y + r.h + m;
-          });
-        if (!blocked) { pick = { s, x, r }; break; }
-        if (must && !pick) pick = { s, x, r };
+      for (const side of sides) {
+        const t = room[side] < 40 ? '' : fit(full, room[side]);
+        if (!t) continue;
+        const w = textW(t);
+        const rect = { x: side === 'right' ? n.sx + gap : n.sx - gap - w, y: n.sy - 8, w, h: 16 };
+        const blocked = rects.some((o) => overlap(rect, o)) || drawn.some((o) => {
+          const m = o.r + 2;
+          return o !== n && o.shown && o.grow > 0.5 && o.sx > rect.x - m && o.sx < rect.x + w + m && o.sy > rect.y - m && o.sy < rect.y + 16 + m;
+        });
+        if (!pick || !blocked) pick = { t, rect };
+        if (!blocked) break;
       }
       if (!pick) continue;
-      rects.push(pick.r);
-      ctx.globalAlpha = labelMix * n.alpha * (must ? 1 : dimOthers ? 0.34 : 0.6) * (n.item.done ? 0.7 : 1);
-      ctx.fillText(pick.s, pick.x, n.sy);
+      rects.push(pick.rect);
+      ctx.fillText(pick.t, pick.rect.x, n.sy);
     }
   }
 
-  const prio = (n) => (n.id === focusId ? -2 : n.id === hoverId ? -1 : n.i);
   const overlap = (a, b) => a.x < b.x + b.w + 6 && a.x + a.w + 6 > b.x && a.y < b.y + b.h + 2 && a.y + a.h + 2 > b.y;
 
   const fitCache = new Map();
@@ -1098,7 +1143,7 @@
 
   /* ── Camera ── */
 
-  function camTo(to, dur, delay = 0, done) {
+  function camTo(to, dur, delay = 0) {
     const from = { yaw: cam.yaw, pitch: cam.pitch, zoom: cam.zoom };
     let dyaw = (to.yaw ?? from.yaw) - from.yaw;
     dyaw = Math.atan2(Math.sin(dyaw), Math.cos(dyaw));   // the short way round
@@ -1111,26 +1156,13 @@
         cam.pitch = from.pitch + dpitch * t;
         if (dzoom) { cam.zoom = from.zoom + dzoom * t; view.S = scale(); }
       },
-      done,
     });
   }
 
-  function perspTo(to, dur, delay = 0) {
-    const from = cam.persp;
-    tween({ tag: 'persp', dur, delay, step: (t) => { cam.persp = from + (to - from) * t; } });
-  }
-
-  function ballTo(to, dur, delay = 0) {
-    const from = ballMix;
-    if (from === to && !running('ball')) return;
-    tween({ tag: 'ball', dur, delay, step: (t) => { ballMix = from + (to - from) * t; } });
-  }
-
-  function axisTo(a, to, dur, delay = 0) {
-    const from = axisA[a];
-    if (from === to) return;
-    tween({ tag: 'axis' + a, dur, delay, step: (t) => { axisA[a] = from + (to - from) * t; } });
-  }
+  const perspTo = (to, dur, delay = 0) => slide('persp', cam.persp, to, dur, delay, (v) => { cam.persp = v; });
+  const ballTo = (to, dur, delay = 0) => slide('ball', ballMix, to, dur, delay, (v) => { ballMix = v; });
+  const sunTo = (to, dur, delay = 0) => slide('sun', sunMix, to, dur, delay, (v) => { sunMix = v; });
+  const axisTo = (a, to, dur, delay = 0) => slide('axis' + a, axisA[a], to, dur, delay, (v) => { axisA[a] = v; });
 
   // Pressing a face turns the cube square on to it; pressing it again also
   // brings the zoom back.
@@ -1138,21 +1170,21 @@
     const again = f && f === face;
     face = f;
     faceBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.face === f));
-    document.body.classList.toggle('tt-free', rank === 3 && !face);
+    document.body.classList.toggle('tt-free', rank >= 3 && !face);
     if (f) camTo(again ? { ...FACES[f], zoom: CUBE_VIEW.zoom } : FACES[f], 700);
   }
 
   // The wheel, or two fingers, zoom the cube. While the camera is on its
   // way somewhere the zoom waits.
   function zoomBy(factor) {
-    if (rank !== 3 || running('cam')) return;
+    if (rank < 3 || running('cam')) return;
     cam.zoom = clamp(cam.zoom * factor, ZOOM_MIN, ZOOM_MAX);
     layoutView();
     kick();
   }
 
   canvas.addEventListener('wheel', (e) => {
-    if (rank !== 3) return;
+    if (rank < 3) return;
     e.preventDefault();
     const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
     zoomBy(Math.exp(-dy * WHEEL));
@@ -1165,6 +1197,7 @@
     'Rank 1. Name both ends of the parameter in the panel, then drag ideas from the tray onto the line.',
     'Rank 2. A second parameter crosses the first. Dropping an idea on the plane sets both values.',
     'Rank 3. The plane turns into a cube. Drag the empty space to turn it, scroll to zoom, or pick a face.',
+    'Rank 4. Time. The cube turns under a far sun. Back takes ideas away in the order they came, forward brings them in again.',
   ];
 
   const VIEW_NOTE = [
@@ -1172,48 +1205,53 @@
     'Rank 1. The ideas along one line, from one end of the first parameter to the other.',
     'Rank 2. A second parameter crosses the first.',
     RANK_NOTE[3],
+    RANK_NOTE[4],
   ];
 
-  // Ranks past the named parameters are there to be built, so only the owner gets them.
-  const topRank = () => (editable ? MAX_RANK : Math.min(MAX_RANK, state.params.length));
+  // Ranks past the named parameters are there to be built, so only the owner
+  // gets them. Time needs the whole cube, so it comes with the third.
+  const topRank = () => (state.params.length >= MAX_RANK ? TIME_RANK : editable ? MAX_RANK : state.params.length);
 
   function setRank(r) {
     r = clamp(r, 0, topRank());
     if (r === rank) return;
-    const prev = rank;
+    const prev = rank, was = dims();
     rank = r;
+    const now = dims();        // the axes drawn: the same three at ranks 3 and 4
     ensureParams(r);
     setFocus(null, true);
+    setHover(null);            // whatever the pointer rested on is about to move
     if (r === 0) open = false;
 
     // stage the move so the eye can follow: one axis at a time, and the cube
     // is a turn of the plane, not a flight of points
     let dur = 600, delay = 0, win = [[0, 1], [0, 1], [0, 1]];
-    if (prev === 0 && r === 1) { dur = 800; win = [[0, 0.65], [0.45, 1], [0.45, 1]]; }
-    else if (prev === 2 && r === 3) { delay = 1000; }
-    else if (r > prev + 1 || r < prev - 1) { dur = 800; }
+    if (was === 0 && now === 1) { dur = 800; win = [[0, 0.65], [0.45, 1], [0.45, 1]]; }
+    else if (was === 2 && now === 3) { delay = 1000; }
+    else if (Math.abs(now - was) > 1) { dur = 800; }
 
     reserveTo(r === 0 ? HUD_H : TRAY_H, dur);
-    for (let a = 0; a < 3; a++) axisTo(a, a < r ? 1 : 0, 350, a < r && a >= prev ? delay : 0);
+    for (let a = 0; a < 3; a++) axisTo(a, a < now ? 1 : 0, 350, a < now && a >= was ? delay : 0);
 
-    if (r === 3 && prev !== 3) {
+    if (now === 3 && was !== 3) {
       camTo(CUBE_VIEW, 1000);
       perspTo(PERSP, 600, delay + dur);
       ballTo(1, dur, delay);       // the dots fill out as the plane does
       setFace(null);
-    } else if (prev === 3) {
+    } else if (was === 3 && now !== 3) {
       perspTo(0, 300);
       ballTo(0, dur);
-      camTo({ yaw: 0, pitch: 0, zoom: 1 }, 1000, r === 2 ? dur : 0);
+      camTo({ yaw: 0, pitch: 0, zoom: 1 }, 1000, now === 2 ? dur : 0);
       setFace(null);
     }
+    if (r === TIME_RANK) enterTime(was === 3 ? 0 : Math.max(1000, delay + dur));
+    else if (prev === TIME_RANK) leaveTime();
 
     relayout({ dur, delay, win });
 
-    syncRankBtns();
     dialTo(r);
     facesBox.hidden = r !== 3;
-    canvas.setAttribute('aria-label', `Rank ${r}: ideas drawn as nodes${r ? ` along ${r} ${r === 1 ? 'parameter' : 'parameters'}` : ' in one point'}. The same ideas are listed in the panel.`);
+    canvas.setAttribute('aria-label', `Rank ${r}: ideas drawn as nodes${r ? ` along ${now} ${now === 1 ? 'parameter' : 'parameters'}` : ' in one point'}${r === TIME_RANK ? ' and time' : ''}. The same ideas are listed in the panel.`);
     renderParams();
     render();
     // the panel stays as it was, unless a parameter with no names needs it
@@ -1239,6 +1277,307 @@
     });
     dial.setAttribute('aria-activedescendant', dialRows[rank].id);
   }
+
+  /* ── Time: rank 4 ──
+     A fourth axis can't be drawn, so it is shown as motion. The cube turns
+     slowly by itself and a far sun drifts behind it. Back and forward speed
+     both up, against or along their way, until one idea fewer or one more is
+     there; how much time that was is never said. A thing with four dimensions
+     passing through three is seen as its slice: an idea comes in as a point and
+     grows, as a ball does passing through a sheet of paper, and shrinks to a
+     point on the way out. It stays its full size in between, like a rod with a
+     rounded tip.
+
+     Which ideas are there, and how big, follows from clock.at alone.
+
+     clock.mode says what time is doing, and only the functions below change it:
+       off     another rank is on
+       still   on a whole number of ideas, with the slow idle turn
+       step    on its way to clock.goal, one idea away or, held, several
+       jump    going straight to the moment of an idea picked in the list
+     The opening sweep (clock.dawn) runs beside it and is over in a few seconds. */
+
+  const clock = {
+    mode: 'off',
+    at: 0,           // how many ideas have come; between two whole numbers one is on its way
+    goal: 0,         // the whole number it is heading for, the same as at while still
+    v: 0,            // ideas a second in a step, negative going back
+    press: null,     // { dir, since, next } while a time button is down
+    drift: 0,        // how much of the idle turn is on
+    sun: SUN_START,  // the sun's place across the screen: 0 the left side, 1 the right
+    dawn: null,      // { t, way, spin } during the opening sweep: seconds in, how far the sun goes, how much the cube still turns with it
+    last: 0,         // the time of the last tick, 0 when it was stopped
+  };
+  let arrivals = [];      // the ideas in the cube, oldest first
+  let passer = null;      // { id, until, alpha, side }: the idea arriving or leaving, named for a moment
+  const CALM = 1, BUSY = 2;                 // what a tick asks of the frame loop: only the idle turn, or everything
+
+  const TOP_V = 2 / STEP_S;                 // ideas a second half way through a step, at its fastest
+  const PULL = TOP_V * TOP_V;               // and how hard it speeds up to get there
+
+  // The slice of a rounded tip, g of the way through it.
+  const slice = (g) => Math.sqrt(1 - (1 - clamp(g, 0, 1)) ** 2);
+
+  // Oldest first. Ideas with no date are older than any with one; among
+  // equals the list goes by its own order, where new ideas start at the top.
+  function timeline() {
+    const at = new Map(state.items.map((it, i) => [it.id, i]));
+    const day = (it) => { const t = Date.parse(it.added); return isNaN(t) ? -Infinity : t; };
+    return state.items.filter((it) => passes(it) && isPlaced(it))
+      .sort((a, b) => (day(a) === day(b) ? at.get(b.id) - at.get(a.id) : day(a) - day(b)))
+      .map((it) => it.id);
+  }
+
+  // The list or the filter changed. The present stays the present, and a
+  // moment in the past keeps the ideas it had.
+  function syncArrivals() {
+    if (clock.mode === 'off') return;
+    const present = clock.goal >= arrivals.length;
+    const had = new Set(arrivals.slice(0, clock.goal));
+    arrivals = timeline();
+    cancel('time');
+    clock.mode = 'still';
+    clock.goal = clock.at = present ? arrivals.length : arrivals.filter((id) => had.has(id)).length;
+    clock.v = 0;
+    if (!present) arrivals = [...arrivals.filter((id) => had.has(id)), ...arrivals.filter((id) => !had.has(id))];
+    sizeArrivals();
+  }
+
+  function sizeArrivals() {
+    arrivals.forEach((id, i) => {
+      const n = nodes.get(id);
+      if (n) n.grow = slice((clock.at - i - GROW_FROM) / (1 - GROW_FROM));
+    });
+    const said = `${Math.round(clock.at)} of ${arrivals.length}`;
+    if (timeCount.textContent !== said) timeCount.textContent = said;
+    for (const b of timeBtns) {
+      const end = String(clock.goal === (+b.dataset.dir > 0 ? arrivals.length : 0));
+      if (b.getAttribute('aria-disabled') !== end) b.setAttribute('aria-disabled', end);
+    }
+  }
+
+  function enterTime(delay) {
+    cancel('grow');
+    for (const n of nodes.values()) n.grow = 1;
+    arrivals = [];
+    passer = null;
+    // it opens on the present
+    Object.assign(clock, { mode: 'still', at: 0, goal: 0, v: 0, press: null, drift: 0, dawn: null, last: 0 });
+    setFace(null);
+    sunTo(1, 700, delay);
+    if (reduced.matches) { clock.sun = SUN_START; return; }
+    // the sun comes up from past the left side and sweeps to its place, about
+    // four fifths of its round; still up from a moment ago, it goes right round
+    const round = 1 + 2 * sunOff();
+    if (sunMix < 0.01) clock.sun = -sunOff();
+    let way = SUN_START - clock.sun;
+    while (way < round / 2) way += round;
+    clock.dawn = { t: -delay / 1000, way, spin: 1 };
+  }
+
+  function leaveTime() {
+    cancel('time');
+    clock.mode = 'off';
+    clock.press = clock.dawn = null;
+    arrivals = [];
+    passer = null;
+    sunTo(0, 600);
+    // whatever was still to come grows in on the way out
+    const from = new Map([...nodes.values()].filter((n) => n.grow < 1).map((n) => [n, n.grow]));
+    if (from.size) tween({ tag: 'grow', dur: 500, step: (t) => { for (const [n, g] of from) n.grow = g + (1 - g) * t; } });
+  }
+
+  // One idea back or forward. Pressed against the way it is going, it turns round.
+  function stepTime(dir) {
+    if (clock.mode === 'off') return;
+    const way = Math.sign(clock.goal - clock.at);
+    const to = way && way !== dir ? (dir > 0 ? Math.ceil(clock.at) : Math.floor(clock.at)) : clock.goal + dir;
+    const goal = clamp(to, 0, arrivals.length);
+    if (goal === clock.goal) return;
+    cancel('time');
+    setHover(null);
+    setFocus(null, true);
+    clock.goal = goal;
+    if (reduced.matches) {
+      // no sweep: the idea is there, or it isn't
+      namePasser(arrivals[Math.min(goal, Math.round(clock.at))], performance.now());
+      arrived();
+    } else clock.mode = 'step';
+    sizeArrivals();
+    kick();
+  }
+
+  // Straight to the moment an idea is there, for one picked in the list.
+  function timeOf(id) {
+    const i = arrivals.indexOf(id);
+    if (i < 0 || clock.goal > i) return;
+    const from = clock.at;
+    Object.assign(clock, { mode: 'jump', goal: i + 1, v: 0 });
+    tween({
+      tag: 'time', dur: 700,
+      step: (t) => { clock.at = from + (clock.goal - from) * t; sizeArrivals(); },
+      done: arrived,
+    });
+  }
+
+  function namePasser(id, now) {
+    if (!id) return;
+    if (!passer || passer.id !== id) passer = { id, alpha: passer ? passer.alpha * 0.5 : 0, until: 0 };
+    passer.until = now + NAME_MS;
+  }
+
+  function arrived() {
+    clock.at = clock.goal;
+    clock.v = 0;
+    clock.mode = 'still';
+    sizeArrivals();
+    announce(`${clock.goal} of ${arrivals.length} ideas`);
+  }
+
+  // How fast it may still go this far from where it stops.
+  const stopV = (d) => TOP_V * (d <= 0.5 ? Math.sqrt(2 * d) : 1 + 4 * (d - 0.5));
+
+  // A button kept down goes on to the next idea before it has stopped at this
+  // one. A tap never does, however near the next stop is.
+  function holdOn(now) {
+    const p = clock.press;
+    if (!p || clock.mode === 'jump' || now - p.since < HOLD_MS) return;
+    if (reduced.matches) {
+      if (now >= p.next) { p.next = now + HOLD_STEP_MS; stepTime(p.dir); }
+      return;
+    }
+    if (Math.abs(clock.goal - clock.at) > (Math.abs(clock.v) > TOP_V * 1.2 ? 1 : 0.5)) return;
+    const goal = clamp(clock.goal + p.dir, 0, arrivals.length);
+    if (goal !== clock.goal) { clock.goal = goal; clock.mode = 'step'; }
+  }
+
+  // Moves clock.at toward its goal: an even pull up to speed, and the same
+  // coming down. Held, it goes faster after a while.
+  function runStep(dt, now) {
+    const gap = clock.goal - clock.at, way = Math.sign(gap), far = Math.abs(gap), stop = stopV(far);
+    const p = clock.press;
+    const cruise = TOP_V * (p ? 1 + 2 * clamp((now - p.since - HOLD_FAST) / 2500, 0, 1) : clamp(far, 1, 3));
+    const want = Math.min(stop, cruise);
+    let v = clock.v * way;                      // speed toward the goal, negative while still turning round
+    if (v < 0) v = Math.min(0, v + 4 * PULL * dt);
+    else if (v < want) v = Math.min(want, v + PULL * dt);
+    else v = Math.min(stop, Math.max(want, v - 4 * PULL * dt));
+    if (v >= 0 && (v * dt >= far || far < 0.0015)) { arrived(); return; }
+    clock.at = clamp(clock.at + way * v * dt, 0, arrivals.length);
+    clock.v = way * v;
+    // the one on its way in or out
+    const i = Math.floor(clock.at);
+    if (clock.at - i > GROW_FROM) namePasser(arrivals[i], now);
+    sizeArrivals();
+  }
+
+  // How much of the opening sweep is done, u of the way through its time:
+  // quick to its fastest, then a long slowing down.
+  const dawnDone = (u) => { u = clamp(u, 0, 1); return u * u * (10 - u * (20 - u * (15 - 4 * u))); };
+
+  // The sun always gets to its place. The cube turns with it until it is
+  // touched. Returns how far the cube turns in this frame.
+  function runDawn(dt) {
+    const d = clock.dawn;
+    if (!d) return 0;
+    const was = dawnDone(d.t / DAWN_S);
+    d.t += dt;
+    const part = dawnDone(d.t / DAWN_S) - was;
+    if (clock.mode !== 'still' || focusId || drag) d.spin *= Math.exp(-dt / 0.15);
+    clock.sun += part * d.way;
+    if (d.t >= DAWN_S) clock.dawn = null;
+    return part * DAWN_TURN * d.spin;
+  }
+
+  // One frame of rank 4: 0 when nothing is moving, CALM for the idle turn alone, BUSY for the rest.
+  function tickTime(now) {
+    if (clock.mode === 'off') return 0;
+    const dt = clock.last ? Math.min(0.05, (now - clock.last) / 1000) : 0;
+    clock.last = now;
+    holdOn(now);
+    if (clock.mode === 'step') runStep(dt, now);
+
+    // the idle turn waits while a node is pointed at, a card is open or the cube is in hand
+    const rest = reduced.matches || !!hoverId || !!focusId || !!drag || running('cam');
+    clock.drift += ((rest ? 0 : 1) - clock.drift) * (1 - Math.exp(-dt / 0.25));
+    if (rest && clock.drift < 0.01) clock.drift = 0;
+
+    const sweep = clock.v * STEP_TURN * dt;
+    const idle = IDLE_TURN * clock.drift * Math.max(0, 1 - Math.abs(clock.v) / TOP_V) * dt;
+    const dawn = runDawn(dt);
+    // the near side goes left, the far side right, and the sun with it; in hand, the cube goes where the hand does
+    if (!drag && !running('cam')) cam.yaw -= clamp(sweep, -TURN_MAX * dt, TURN_MAX * dt) + idle + dawn;
+    // held down, the cube stops short of a blur; the sun still goes its whole way for each idea
+    clock.sun += (sweep + idle) / (Math.PI * 2) * SUN_PER_TURN;
+    const off = sunOff();                               // out of sight on one side, it comes back on the other
+    if (clock.sun > 1 + off) clock.sun -= 1 + 2 * off;
+    else if (clock.sun < -off) clock.sun += 1 + 2 * off;
+
+    if (passer) {
+      const on = now < passer.until;
+      passer.alpha = clamp(passer.alpha + (on ? 5 : -2) * dt, 0, 1);
+      if (!on && !passer.alpha) passer = null;
+    }
+    if (clock.mode !== 'still' || clock.press || clock.dawn || passer) return BUSY;
+    if (!rest || clock.drift) return CALM;
+    clock.last = 0;
+    return 0;
+  }
+
+  const sunR = () => clamp(Math.min(view.w, view.h) * SUN_SIZE, SUN_MIN, SUN_MAX);
+  const sunOff = () => 5 * sunR() / view.w;    // how far past the side it goes before it turns up on the other
+  const sunOut = () => clamp(Math.max(-clock.sun, clock.sun - 1) / sunOff(), 0, 1);   // 0 in view, 1 at its furthest out
+
+  // It crosses above the cube, highest in the middle and lower at the two
+  // sides, where it also passes under the rank dial.
+  function sunAt() {
+    const half = 0.42 * Math.min(view.w - EDGE, view.avail) * CUBE_VIEW.zoom;   // the cube's half-height, whatever the zoom
+    const high = 0.55 * (view.cy - 1.25 * half);
+    const drop = Math.min(0.16 * view.h, 0.12 * view.w);
+    return { x: clock.sun * view.w, y: high + drop * (1 - Math.sin(Math.PI * clamp(clock.sun, 0, 1))) };
+  }
+
+  // Small, because it is far, but bigger than any node, and mostly glow.
+  function drawSun() {
+    if (sunMix < 0.01) return;
+    const { x, y } = sunAt(), r = sunR(), reach = r * SUN_GLOW;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, reach);
+    // brightness by distance, in radii of the disc
+    for (const [at, a] of [[0, 1], [0.92, 1], [1.08, 0.5], [1.5, 0.3], [2.4, 0.17], [3.8, 0.088], [5.8, 0.042], [8.5, 0.017], [11.5, 0.005], [14, 0]]) {
+      g.addColorStop(at / SUN_GLOW, `rgba(255, 255, 255, ${a})`);
+    }
+    ctx.globalAlpha = sunMix * (1 - sunOut());   // the last of its glow goes before it changes sides
+    ctx.fillStyle = g;
+    dot(x, y, reach, false);
+    ctx.fillStyle = '#ffffff';
+    ctx.globalAlpha = 1;
+  }
+
+  for (const b of timeBtns) {
+    const dir = +b.dataset.dir;
+    b.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      b.setPointerCapture(e.pointerId);
+      const since = performance.now();
+      clock.press = { dir, since, next: since + HOLD_MS };
+      stepTime(dir);
+    });
+    for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(end, () => { clock.press = null; });
+    b.addEventListener('click', (e) => { if (e.detail === 0) stepTime(dir); });   // from the keyboard, or a screen reader
+    b.addEventListener('contextmenu', (e) => e.preventDefault());                 // a long press is a hold
+  }
+
+  timeBox.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    // a key held down keeps one step ahead, no more
+    const full = e.repeat && Math.abs(clock.goal - clock.at) > 1;
+    if (dir) {
+      e.preventDefault();
+      e.stopPropagation();    // elsewhere the arrows change the rank
+      if (!full) stepTime(dir);
+    } else if (full && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+  });
 
   /* ── The rank dial ──
      The ranks sit round a wheel seen from the front, like one ring of a
@@ -1453,7 +1792,7 @@
     cardKey = key;
     let ax, ay;
     if (n.tray) {
-      const el = trayNodes.querySelector(`[data-id="${CSS.escape(n.id)}"]`);
+      const el = tray.hidden ? timeBox : trayNodes.querySelector(`[data-id="${CSS.escape(n.id)}"]`);
       if (!el) return;
       const r = el.getBoundingClientRect(), s = scene.getBoundingClientRect();
       ax = r.left + r.width / 2 - s.left;
@@ -1784,7 +2123,7 @@
   /* ── Hover: a dot and its row light up together ── */
 
   function setHover(id) {
-    canvas.style.cursor = id ? 'pointer' : (rank === 3 ? 'grab' : '');
+    canvas.style.cursor = id ? 'pointer' : (rank >= 3 ? 'grab' : '');
     if (id === hoverId) return;
     hoverId = id;
     for (const el of list.querySelectorAll('.is-hover')) el.classList.remove('is-hover');
@@ -1830,7 +2169,7 @@
     let near = null, best = HIT_NODE;
     for (let i = drawn.length - 1; i >= 0; i--) {
       const n = drawn[i];
-      if (!n.shown) continue;
+      if (!n.shown || n.grow < 0.5) continue;
       const d = Math.hypot(n.sx - x, n.sy - y);
       if (d <= n.r) return n;
       const reach = d - n.r + DOT;           // from its edge, so a ball has the margin a dot has
@@ -1845,7 +2184,7 @@
     pointers.set(e.pointerId, { x, y });
     canvas.setPointerCapture(e.pointerId);
     e.preventDefault();
-    if (pointers.size === 2 && rank === 3 && (!drag || drag.kind !== 'tray')) {
+    if (pointers.size === 2 && rank >= 3 && (!drag || drag.kind !== 'tray')) {
       // a second finger: whatever the first was doing becomes a pinch
       if (drag && drag.kind === 'node' && drag.moved) relayout({ dur: 200 });
       cancel('cam');
@@ -1859,9 +2198,9 @@
       drag = { kind: 'cell', pid: e.pointerId, inside: Math.hypot(x - view.cx, y - view.cy) <= HIT_CELL };
     } else {
       const n = hit(x, y);
-      if (n && rank > 0 && editable) drag = { kind: 'node', pid: e.pointerId, id: n.id, x0: x, y0: y, z2: n.sz, moved: false };
+      if (n && rank > 0 && canPlace()) drag = { kind: 'node', pid: e.pointerId, id: n.id, x0: x, y0: y, z2: n.sz, moved: false };
       else if (n) drag = { kind: 'pick', pid: e.pointerId, id: n.id };
-      else if (rank === 3) drag = { kind: 'orbit', pid: e.pointerId, x0: x, y0: y, yaw: cam.yaw, pitch: cam.pitch, moved: false };
+      else if (rank >= 3) drag = { kind: 'orbit', pid: e.pointerId, x0: x, y0: y, x, y, moved: false };
       else drag = { kind: 'bg', pid: e.pointerId };
     }
     kick();
@@ -1897,8 +2236,9 @@
       if (!drag.moved && Math.hypot(x - drag.x0, y - drag.y0) < DRAG_PX) return;
       drag.moved = true;
       cancel('cam');
-      cam.yaw = drag.yaw + (x - drag.x0) * ORBIT;
-      cam.pitch = clamp(drag.pitch + (y - drag.y0) * ORBIT, -PITCH_MAX, PITCH_MAX);
+      cam.yaw += (x - drag.x) * ORBIT;
+      cam.pitch = clamp(cam.pitch + (y - drag.y) * ORBIT, -PITCH_MAX, PITCH_MAX);
+      drag.x = x; drag.y = y;
       if (face) setFace(null);
       canvas.style.cursor = 'grabbing';
     }
@@ -1933,7 +2273,7 @@
     } else if (!d.moved) {
       // empty space: one tap closes what is open; two in a row add an idea here
       const now = performance.now();
-      if (editable && rank > 0 && lastTap && now - lastTap.t < TAP_MS && Math.hypot(x - lastTap.x, y - lastTap.y) < TAP_PX) {
+      if (canPlace() && rank > 0 && lastTap && now - lastTap.t < TAP_MS && Math.hypot(x - lastTap.x, y - lastTap.y) < TAP_PX) {
         lastTap = null;
         addAt(x, y);
       } else {
@@ -1980,14 +2320,22 @@
 
   /* ── Tray ── */
 
+  let trayKey = '';   // what the tray was last built from
+
   function renderTray() {
     const waiting = state.items.filter((it) => { const n = nodes.get(it.id); return n && n.tray; });
-    tray.hidden = rank === 0 || waiting.length === 0;
-    scene.classList.toggle('has-tray', !tray.hidden);
-    document.body.classList.toggle('tt-has-tray', !tray.hidden);
+    tray.hidden = rank === 0 || rank === TIME_RANK || waiting.length === 0;
+    timeBox.hidden = rank !== TIME_RANK;
+    const low = !tray.hidden || !timeBox.hidden;   // something sits along the bottom
+    scene.classList.toggle('has-tray', low);
+    document.body.classList.toggle('tt-has-tray', low);
+    cardKey = null;
+    const key = JSON.stringify([tray.hidden, timeBox.hidden, tray.hidden ? [] : waiting.map((it) => [it.id, it.text, it.done])]);
+    if (key === trayKey) return;
+    trayKey = key;
     trayLabel.textContent = `unplaced · ${waiting.length}`;
     trayNodes.textContent = '';
-    for (const it of waiting) {
+    if (!tray.hidden) for (const it of waiting) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'tt-tray-node' + (it.done ? ' is-done' : '') + (it.id === focusId ? ' is-focus' : '');
@@ -2002,7 +2350,6 @@
       trayNodes.append(b);
     }
     measureTray();
-    cardKey = null;
   }
 
   trayNodes.addEventListener('pointerdown', (e) => {
@@ -2115,6 +2462,7 @@
   // Every parameter has a row, the ones past the rank dimmed: they keep their
   // names and values, and come back when the rank does.
   function renderParams() {
+    syncRankBtns();   // how many there are decides which ranks there are
     paramRows.textContent = '';
     paramsBox.hidden = !editable && !state.params.length;
     state.params.forEach((p, i) => {
@@ -2213,8 +2561,8 @@
     for (const it of state.items) delete it.scores[p.id];
     if (finishEdit) finishEdit();
     save();
-    if (state.params.length < rank) setRank(state.params.length);
-    else { renderParams(); render(); relayout({ dur: 500 }); }
+    if (state.params.length < dims()) setRank(state.params.length);
+    else { renderParams(); redraw(500); }
     if (mattered) showToast(`Removed ${name}`);
     else announce(`Removed ${name}`);
   }
@@ -2284,9 +2632,7 @@
 
   function row(item, isCard) {
     const el = document.createElement(isCard ? 'div' : 'li');
-    el.className = 'tt-item' + (item.done ? ' is-done' : '')
-      + (!isCard && item.id === focusId ? ' is-focus' : '')
-      + (!isCard && item.id === hoverId ? ' is-hover' : '');
+    el.className = 'tt-item' + (item.done ? ' is-done' : '');
     el.dataset.id = item.id;
 
     if (!isCard && editable) {
@@ -2340,7 +2686,7 @@
     s.className = 'tt-slider';
     s.dataset.param = p.id;
     s.setAttribute('role', 'slider');
-    if (editable) s.tabIndex = 0;
+    if (canPlace()) s.tabIndex = 0;
     else { s.setAttribute('aria-readonly', 'true'); s.classList.add('is-static'); }
     s.setAttribute('aria-valuemin', '-1');
     s.setAttribute('aria-valuemax', '1');
@@ -2394,16 +2740,49 @@
       : editable ? 'Nothing out here yet. Add the first idea above.' : 'Nothing here yet.';
   }
 
+  const rows = new Map();   // id → { el, key }: the list's rows, and what each was built from
+  let listStale = true;     // the list has fallen behind while the panel was shut
+
+  // Everything a row shows. While it stays the same, so does the row.
+  const rowKey = (item) => JSON.stringify([editable, canPlace(), item.text, item.done,
+    shownParams().map((p) => [p.id, p.left, p.right, isNum(item.scores[p.id]) ? item.scores[p.id] : null])]);
+
+  // Behind a shut panel the list waits, and is drawn when the panel opens.
+  // Only rows that changed are built again; the others are moved if need be.
+  function renderList() {
+    listStale = !panelOpen;
+    if (listStale) return;
+    const items = viewItems(), ids = new Set(items.map((it) => it.id));
+    for (const [id, r] of rows) if (!ids.has(id)) { r.el.remove(); rows.delete(id); }
+    let at = list.firstElementChild;
+    for (const item of items) {
+      const key = rowKey(item);
+      let r = rows.get(item.id);
+      if (!r || r.key !== key) {
+        const el = row(item);
+        if (r) {
+          if (at === r.el) at = el;
+          r.el.replaceWith(el);
+        }
+        r = { el, key };
+        rows.set(item.id, r);
+      }
+      r.el.classList.toggle('is-focus', item.id === focusId);
+      r.el.classList.toggle('is-hover', item.id === hoverId);
+      if (r.el === at) at = at.nextElementSibling;
+      else list.insertBefore(r.el, at);
+    }
+    list.classList.toggle('is-fixed', !inOwnOrder());
+    renderLens();
+    tally();
+  }
+
   // focus: { id, sel, host } of the control to put the cursor back on.
   // An edit still open is finished first, so nothing typed is lost.
   function render(focus) {
     if (finishEdit) finishEdit();
     syncNodes();
-    list.textContent = '';
-    for (const item of viewItems()) list.append(row(item));
-    list.classList.toggle('is-fixed', !inOwnOrder());
-    renderLens();
-    tally();
+    renderList();
     renderCard();
     renderTray();
     if (focus) {
@@ -2417,8 +2796,13 @@
   function commit({ dur = 400, focus, merge } = {}) {
     if (finishEdit) finishEdit();
     save(merge);
-    render(focus);
+    redraw(dur, focus);
+  }
+
+  // The dots, then the words.
+  function redraw(dur, focus) {
     relayout({ dur });
+    render(focus);
   }
 
   function announce(msg) {
@@ -2510,8 +2894,7 @@
   function applyLens(note) {
     storeLens();
     if (focusId && !passes(byId(focusId) || {})) setFocus(null, true);
-    render();
-    relayout({ dur: 500 });
+    redraw(500);
     if (note) announce(note);
   }
 
@@ -2568,8 +2951,7 @@
     if (!passes(item)) {
       // the filter no longer shows it: it leaves the list and the scene
       if (focusId === item.id) setFocus(null, true);
-      render();
-      relayout({ dur: 400 });
+      redraw(400);
       announce(`${item.done ? 'Done' : 'Not done'}: “${item.text}”, now hidden by the filter`);
       return;
     }
@@ -2597,6 +2979,7 @@
   function showCard(id) {
     if (!byId(id)) return;
     if (rank === 0 && !open) bloom();
+    if (rank === TIME_RANK) timeOf(id);   // not here yet: go to when it is
     const t = trayNodes.querySelector(`.tt-tray-node[data-id="${CSS.escape(id)}"]`);
     if (t && !tray.hidden) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (focusId === id) cardKey = null;   // already up: put it back beside its node
@@ -2766,7 +3149,7 @@
 
   function onSliderDown(e) {
     const s = e.target.closest('.tt-slider');
-    if (!s || !editable || sliding || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (!s || !canPlace() || sliding || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const item = byId(s.closest('.tt-item').dataset.id);
     const p = paramOf(s);
     if (!item || !p) return;
@@ -2792,7 +3175,7 @@
 
   function onSliderKey(e) {
     const s = e.target.closest('.tt-slider');
-    if (!s || !editable) return;
+    if (!s || !canPlace()) return;
     const item = byId(s.closest('.tt-item').dataset.id);
     const p = paramOf(s);
     if (!item || !p) return;
@@ -3011,14 +3394,12 @@
       // blank parameters were only ever the owner's scaffolding
       const keep = payload().params.length;
       state.params.length = Math.min(state.params.length, keep);
-      if (rank > state.params.length) setRank(state.params.length);
+      if (dims() > state.params.length) setRank(state.params.length);
     } else {
       ensureParams(rank);
     }
-    syncRankBtns();
     renderParams();
-    render();
-    relayout({ dur: 300 });
+    redraw(300);
   }
 
   // Put a version of the list from the server on screen, as what it holds.
@@ -3032,12 +3413,10 @@
     undoJSON = keepUndo ? prev : null;   // Cmd/Ctrl+Z brings back what was on screen
     mergeKey = null;
     undone = false;
-    if (focusId && !byId(focusId)) setFocus(null, true);
-    if (rank > state.params.length && !editable) setRank(state.params.length);
+    if (dims() > state.params.length && !editable) setRank(state.params.length);
     if (editable) ensureParams(rank);
     renderParams();
-    render();
-    relayout({ dur: 400 });
+    redraw(400);
     setStatus(savedNote());
   }
 
@@ -3150,9 +3529,13 @@
     const verb = on ? 'Hide' : 'Show';
     panelToggle.setAttribute('aria-label', `${verb} the side panel`);
     panelToggle.title = `${verb} the side panel`;
+    if (on && listStale) renderList();
   }
 
   panelToggle.addEventListener('click', () => setPanel(!panelOpen));
+
+  // Something is being dragged or held, so the keys wait.
+  const inHand = () => !!(drag || dialDrag || rowDrag || sliding || clock.press);
 
   document.addEventListener('keydown', (e) => {
     const t = e.target instanceof Element ? e.target : document.body;
@@ -3164,7 +3547,7 @@
       else if (rank === 0 && open) collapse();
       return;
     }
-    if (typing || drag || dialDrag || rowDrag || sliding) return;
+    if (typing || inHand()) return;
     const mod = e.metaKey || e.ctrlKey;
     if (mod && !e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (mod || e.altKey) return;
@@ -3216,7 +3599,6 @@
     for (const n of nodes.values()) { n.alpha = 1; n.shown = true; }
     resize();
     relayout({ instant: true });
-    syncRankBtns();
     renderParams();
     render();
     const r = parseInt(q.get('rank'), 10) || 0;
