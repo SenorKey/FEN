@@ -7882,7 +7882,10 @@ span.cr-cite { margin: 0; white-space: normal; }
 }
 
 /* The way back: the bottom of the window, in the middle, over the rail,
-   between Terms on the left and Back to top on the right. */
+   between Terms on the left and Back to top on the right. It and the
+   bubble over the mark are lettered in the card's stock and not a fixed
+   white: at Midnight the ink is light, and the letters have to turn dark
+   with it. */
 .tl-bm {
   position: fixed;
   left: 50%;
@@ -7901,7 +7904,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  color: #fbf7ef;
+  color: var(--card);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -7924,8 +7927,8 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 .tl-bm-d {
   padding-left: 9px;
-  border-left: 1px solid rgba(251, 247, 239, 0.28);
-  color: rgba(251, 247, 239, 0.68);
+  border-left: 1px solid rgb(var(--card-rgb) / 0.28);
+  color: rgb(var(--card-rgb) / 0.68);
 }
 
 .tl-bm-d:empty { display: none; }
@@ -7955,7 +7958,7 @@ span.cr-cite { margin: 0; white-space: normal; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #fbf7ef;
+  color: var(--card);
   pointer-events: none;
   opacity: 0;
   translate: -50% calc(-100% - 16px);
@@ -8100,9 +8103,7 @@ span.cr-cite { margin: 0; white-space: normal; }
 
 /* The way back stands where the chronology's bookmark does and is as
    dark, since it does the same job. Two buttons in one box: go back, and
-   a cross for a reader who is staying. Lettered in the card's stock and
-   not a fixed white, so at Midnight, where the ink is light, the letters
-   turn dark with it. */
+   a cross for a reader who is staying. */
 .jump-back {
   position: fixed;
   left: 50%;
