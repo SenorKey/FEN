@@ -33,7 +33,20 @@ body.tt {
   flex-direction: column;
 }
 
-body.tt .site-nav { background: var(--tt-void); }
+/* The bar, black and white like the rest of the page: none of the site's teal,
+   pink or navy. FEN is gray like the other links, white when pointed at. */
+body.tt .site-nav {
+  background: var(--tt-void);
+  border-image: linear-gradient(90deg, transparent, var(--tt-rule), transparent) 1;
+  box-shadow: none;
+}
+
+body.tt .site-nav .nav-home:not(:hover) { color: rgba(255, 255, 255, 0.55); }
+
+body.tt .nav-dropdown-menu {
+  border: 1px solid var(--tt-rule);
+  background: var(--tt-void);
+}
 
 .tt-sr {
   position: absolute;
