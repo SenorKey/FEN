@@ -8059,6 +8059,111 @@ span.cr-cite { margin: 0; white-space: normal; }
 .tl-see a:hover .tl-see-t,
 .tl-see a:focus-visible .tl-see-t { color: var(--court); text-decoration-color: var(--court); }
 
+/* ── a jump, and the way back ──
+   A name for another place on the same page, linked to it. A thin solid
+   rule in the court's ink: a dotted one is a word with a definition, and
+   a citation has an arrow because it leaves the page. It takes its
+   line's own colour, so a sentence still reads as a sentence. */
+.jump {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--court-rgb) / 0.55);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s, background-color 0.8s, box-shadow 0.8s, text-decoration-color 0.15s;
+}
+
+.jump:hover,
+.jump:focus-visible {
+  color: var(--court);
+  text-decoration-color: var(--court);
+}
+
+/* A flow card a link goes to lands clear of the nav, with its pin. */
+:is(.cf-card, .cf-part)[id] { scroll-margin-top: 84px; }
+
+/* Where a jump lands, and the link it came from on the way back, are lit
+   until the script takes the class off, and fade from there. */
+.row > .row-q { transition: background-color 0.8s, box-shadow 0.8s; }
+:is(.cf-card, .cf-part)[id] { outline: 2px solid transparent; outline-offset: 5px; transition: box-shadow 0.25s ease, outline-color 0.8s; }
+
+.row.is-landed > .row-q,
+.jump.is-landed {
+  background-color: rgb(var(--court-rgb) / 0.16);
+  transition-duration: 0.15s;
+}
+
+.row.is-landed > .row-q { box-shadow: 0 0 0 10px rgb(var(--court-rgb) / 0.16); }
+.jump.is-landed { box-shadow: 0 0 0 3px rgb(var(--court-rgb) / 0.16); }
+
+:is(.cf-card, .cf-part)[id].is-landed { outline-color: var(--court); transition-duration: 0.15s; }
+
+/* The way back stands where the chronology's bookmark does and is as
+   dark, since it does the same job. Two buttons in one box: go back, and
+   a cross for a reader who is staying. Lettered in the card's stock and
+   not a fixed white, so at Midnight, where the ink is light, the letters
+   turn dark with it. */
+.jump-back {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 5;
+  display: flex;
+  width: max-content;
+  background: var(--ink);
+  box-shadow: 0 6px 22px rgb(var(--shade-rgb) / 0.32);
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 8px;
+  transition: opacity 0.25s, translate 0.25s, visibility 0s 0.25s;
+}
+
+.jump-back.is-on {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition: opacity 0.25s, translate 0.25s, visibility 0s;
+}
+
+.jump-back button {
+  border: 0;
+  background: none;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--card);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.jump-back-go { padding: 12px 14px 12px 13px; }
+.jump-back-a { display: inline-block; width: 1ch; margin-right: 9px; text-align: center; }
+
+.jump-back .jump-back-x {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  border-left: 1px solid rgb(var(--card-rgb) / 0.28);
+}
+
+.jump-back-x svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+.jump-back button:hover,
+.jump-back button:focus-visible { background: color-mix(in oklab, var(--ink) 80%, var(--court)); }
+.jump-back button:focus-visible { outline: 2px solid var(--court); outline-offset: 3px; }
+
+/* Up a row where it would meet "Back to the case", which sits beside
+   Back to top on the right, or on a phone the buttons in the corners. */
+@media (width <= 980px) {
+  .jump-back { bottom: 78px; }
+}
+
+@media print {
+  .jump-back { display: none; }
+  .jump { text-decoration: none; }
+}
+
 /* ── a content warning ──
    On the face of a card whose drawer describes something exceptionally
    graphic, so a reader knows before opening it. Set off by a rule rather

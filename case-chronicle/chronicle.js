@@ -10,6 +10,49 @@
 
 'use strict';
 
+/* ── arriving somewhere on the page ──
+   Shared by the two things that take a reader to another place and mark
+   it once they are there: the chronology's bookmark and the jump links.
+
+   landing() is how far down the page has to be scrolled for an element
+   to stand where a link to it would put it. onArrival() runs something
+   once the page has stopped moving, on its way to that point: a long way
+   takes a couple of seconds. Quiet is judged from the scroll events
+   themselves rather than scrollend, which not every browser sends.
+   Whether the page has anywhere to go is worked out first (it may
+   already be there, or the place may be too near the end to come up any
+   further), and if not it runs at once, because a browser can take a
+   moment to start a smooth scroll and a wait for the first one would
+   only be a guess. */
+
+function landing(el) {
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+  return scrollY + el.getBoundingClientRect().top - margin;
+}
+
+function onArrival(top, then) {
+  const root = document.documentElement;
+  const goal = Math.min(Math.max(top, 0), root.scrollHeight - root.clientHeight);
+  if (Math.abs(goal - scrollY) < 2) { then(); return; }
+
+  let quiet = 0;
+  const last = setTimeout(done, 4000);
+
+  function moved() {
+    clearTimeout(quiet);
+    quiet = setTimeout(done, 160);
+  }
+
+  function done() {
+    clearTimeout(quiet);
+    clearTimeout(last);
+    window.removeEventListener('scroll', moved);
+    then();
+  }
+
+  window.addEventListener('scroll', moved, { passive: true });
+}
+
 /* ── the ledger: every layer at once ──
    One control: open or collapse every depth in the ledger at once.
 
@@ -904,53 +947,164 @@
   /* Going back. The entry's own scroll margin lands it clear of the nav
      and the bar, and the page's smooth scrolling is already off for a
      reader who has asked for less movement. Focus goes to the entry's
-     mark, so the keyboard is where the eye is.
-
-     The outline pulses once on arrival, so it waits for the page to stop
-     moving: a long way back takes a couple of seconds. Quiet is judged
-     from the scroll events themselves rather than scrollend, which not
-     every browser sends. Whether the page has anywhere to go is worked
-     out first (it may already be there, or the entry may be too near the
-     end to come up any further), and if not it pulses at once, because a
-     browser can take a moment to start a smooth scroll and a wait for
-     the first one would only be a guess. */
+     mark, so the keyboard is where the eye is, and the outline pulses
+     once on arrival. */
   go.addEventListener('click', () => {
     if (!kept) return;
     const ev = kept;
-    const root = document.documentElement;
-    const margin = parseFloat(getComputedStyle(ev).scrollMarginTop) || 0;
-    const goal = Math.min(Math.max(scrollY + ev.getBoundingClientRect().top - margin, 0),
-      root.scrollHeight - root.clientHeight);
-    const still = Math.abs(goal - scrollY) < 2;
 
-    let quiet = 0;
-    const last = setTimeout(flash, 4000);
+    pins.get(ev).focus({ preventScroll: true });
 
-    function moved() {
-      clearTimeout(quiet);
-      quiet = setTimeout(flash, 160);
-    }
-
-    function flash() {
-      clearTimeout(quiet);
-      clearTimeout(last);
-      window.removeEventListener('scroll', moved);
+    onArrival(landing(ev), () => {
       if (kept !== ev) return;
       ev.classList.remove('is-found');
       void ev.offsetWidth;
       ev.classList.add('is-found');
-    }
+    });
 
-    pins.get(ev).focus({ preventScroll: true });
-    if (still) { flash(); return; }
-
-    window.addEventListener('scroll', moved, { passive: true });
     ev.scrollIntoView({ block: 'start' });
   });
 
   const saved = remembered();
   const was = saved && document.getElementById(saved);
   if (was && pins.has(was)) keep(was);
+})();
+
+/* ── jump links, and the way back ──
+   Where the text names another place on the same page ("Dispute 7",
+   "Route A below"), the name is a link to it: a.jump, an ordinary
+   in-page anchor, so with no script it is an ordinary jump.
+
+   What this adds: the link's title says what is at the other end, taken
+   from the page so the two cannot drift apart; a flow card opens as the
+   reader gets to it, since what it says is what they went for; the place
+   is lit for a moment; and a button at the foot of the window goes back
+   to the link, at the height in the window it was pressed at.
+
+   Jumps can be made one after another, so the spots are kept as a pile
+   and the button goes back through them, latest first. A spot is let go
+   once it has been off the screen and is on it again, however the reader
+   got there: the button, the browser's own Back, or scrolling. Until it
+   has been off the screen there is nothing to go back to and no button.
+   The cross is for a reader who means to stay where they are. */
+
+(() => {
+  const links = document.querySelectorAll('a.jump[href^="#"]');
+  if (!links.length) return;
+
+  const FOLD = '.cf-card, .cf-part';
+  const placeOf = (link) => document.getElementById(link.hash.slice(1));
+  const tidy = (el) => el?.textContent.replace(/\s+/g, ' ').trim() || '';
+
+  for (const link of links) {
+    const place = placeOf(link);
+    const head = place?.querySelector('.row-q, .cf-h');
+    if (!head) continue;
+    const number = head.querySelector('.row-n');
+    link.title = number
+      ? `${tidy(number)}. ${tidy(head).slice(tidy(number).length).trim()}`
+      : tidy(head);
+  }
+
+  const bar = document.createElement('div');
+  bar.className = 'jump-back';
+  bar.innerHTML =
+    '<button type="button" class="jump-back-go">' +
+    '<span class="jump-back-a" aria-hidden="true"></span>Return to your spot</button>' +
+    '<button type="button" class="jump-back-x" aria-label="Stay here and dismiss this button" title="Stay here">' +
+    '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg></button>';
+  document.body.append(bar);
+
+  const go = bar.querySelector('.jump-back-go');
+  const way = bar.querySelector('.jump-back-a');
+  let spots = [];
+
+  /* Opens whatever el is folded away in. Without the cards' transition,
+     so that what is measured next is where things will be. */
+  function unfold(el) {
+    const drawer = el.closest('details');
+    if (drawer) drawer.open = true;
+
+    const card = el.closest(FOLD);
+    if (!card || card.classList.contains('is-open')) return;
+    const btn = [...card.querySelectorAll('.cf-more')].find((b) => b.closest(FOLD) === card);
+    if (!btn) return;
+    const flow = card.closest('.cf');
+    flow.classList.remove('js-anim');
+    btn.click();
+    void flow.offsetHeight;
+    flow.classList.add('js-anim');
+  }
+
+  function light(el) {
+    el.classList.add('is-landed');
+    setTimeout(() => el.classList.remove('is-landed'), 1600);
+  }
+
+  /* Whether the latest spot is on screen, and which way it is if not. A
+     link in a drawer the reader has since shut has no box of its own, so
+     the nearest thing round it that has one stands in for it. */
+  function aim() {
+    const spot = spots.at(-1);
+    if (!spot) { bar.classList.remove('is-on'); return; }
+
+    let el = spot.link;
+    while (!el.getClientRects().length && el.parentElement) el = el.parentElement;
+    const r = el.getBoundingClientRect();
+
+    if (r.bottom > 44 && r.top < innerHeight) {
+      if (!spot.left) return;
+      spots.pop();
+      aim();
+      return;
+    }
+
+    spot.left = true;
+    way.textContent = r.top < 0 ? '↑' : '↓';
+    bar.classList.add('is-on');
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a.jump[href^="#"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const place = placeOf(link);
+    if (!place) return;
+
+    spots = spots.filter((spot) => spot.link !== link);
+    spots.push({ link, at: link.getBoundingClientRect().top, left: false });
+    bar.classList.remove('is-on');
+
+    /* A link to where the address already points makes no new step in the
+       browser's history, and Back would then skip this spot. */
+    if (location.hash === link.hash) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+
+    unfold(place);
+    onArrival(landing(place), () => light(place));
+  });
+
+  go.addEventListener('click', () => {
+    const spot = spots.pop();
+    if (!spot) return;
+
+    unfold(spot.link);
+    const at = Math.min(Math.max(spot.at, 60), innerHeight - 80);
+    const top = scrollY + spot.link.getBoundingClientRect().top - at;
+
+    onArrival(top, () => light(spot.link));
+    spot.link.focus({ preventScroll: true });
+    window.scrollTo({ top });
+    aim();
+  });
+
+  bar.querySelector('.jump-back-x').addEventListener('click', () => {
+    spots = [];
+    aim();
+  });
+
+  window.addEventListener('scroll', aim, { passive: true });
+  window.addEventListener('resize', aim);
 })();
 
 /* ── exhibit wash: the parallax ──
