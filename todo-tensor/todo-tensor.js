@@ -47,7 +47,16 @@
   const CLUSTER_MAX = 64;    // most
   const GOLDEN = 2.39996323; // the golden angle in radians: each node in the cluster turns this much further
   const SWARM_R = 5;         // px: half the distance two dots keep on the line
-  const DOT = 3;             // px radius of a node
+  const DOT = 3;             // px radius of a node, flat (ranks 0 to 2)
+  const BALL = 0.03;         // radius of a node at rank 3, as a share of the cube's half-width…
+  const BALL_MIN = 4.5;      // …in px, never smaller
+  const BALL_MAX = 7.5;      // …nor larger
+  const NEAR_MAX = 1.6;      // a node close to the eye grows no more than this
+  const LIGHT = [-0.34, 0.72, 0.6];   // where the light on the balls comes from, in the cube's own axes: above, left and in front as rank 3 opens
+  const LIGHT_FRONT = 0.3;   // it never goes further behind the cube than this, or every ball would show its dark side
+  // How bright a ball is, from its brightest spot to the far edge. The dark
+  // side stops at gray: on black, a black side would leave slivers.
+  const SHADE = [[0, 1], [0.2, 0.95], [0.45, 0.76], [0.62, 0.52], [0.78, 0.3], [1, 0.24]];
   const LABEL_MAX = 44;      // letters of an idea shown beside its dot
   const LABEL_MIN = 8;       // fewer letters than this say nothing, so no label at all
   const DIST = 2.4;          // camera distance, world units, once perspective is on
@@ -483,6 +492,7 @@
   const cam = { yaw: 0, pitch: 0, persp: 0, zoom: 1 };
   const axisA = [0, 0, 0];   // how far each axis has faded in
   let labelMix = 1;          // labels fade out while nodes move, back in when they settle
+  let ballMix = 0;           // 0: nodes are flat dots, 1: balls
   let pulse = -1;            // the one-time ring around the closed cell
 
   const nodes = new Map();   // id → node
@@ -493,7 +503,7 @@
       itemMap.set(item.id, item);
       let n = nodes.get(item.id);
       if (!n) {
-        n = { id: item.id, item, i, pos: [0, 0, 0], from: [0, 0, 0], to: [0, 0, 0], alpha: 0, shown: false, tray: false, sx: 0, sy: 0, sz: 0, k: 1 };
+        n = { id: item.id, item, i, pos: [0, 0, 0], from: [0, 0, 0], to: [0, 0, 0], alpha: 0, shown: false, tray: false, sx: 0, sy: 0, sz: 0, k: 1, r: DOT };
         nodes.set(item.id, n);
       }
       n.item = item;
@@ -768,10 +778,13 @@
 
     // nodes, projected and sorted far to near
     drawn = [];
+    lightBalls();
+    const size = nodeSize();
     for (const n of nodes.values()) {
       if (n.alpha < 0.01 && !n.shown) continue;
       const p = project(n.pos);
       n.sx = p.x; n.sy = p.y; n.sz = p.z; n.k = p.k;
+      n.r = size * clamp(p.k, 0.5, NEAR_MAX);
       drawn.push(n);
     }
     drawn.sort((a, b) => a.sz - b.sz);
@@ -801,13 +814,12 @@
       for (const n of drawn) {
         const isKey = n.id === focusId || n.id === hoverId || (drag && drag.id === n.id);
         ctx.globalAlpha = n.alpha * (dimOthers && !isKey ? 0.34 : 1);
-        const r = DOT * (rank === 3 ? Math.max(0.5, n.k) : 1);
         if (n.id === focusId) {
-          dot(n.sx, n.sy, r + 1.5, n.item.done);
+          mark(n.sx, n.sy, n.r + 1.5, n.item.done, n.alpha);
           ctx.globalAlpha = n.alpha * 0.34;
-          ring(n.sx, n.sy, r + 6);
+          ring(n.sx, n.sy, n.r + 6);
         } else {
-          dot(n.sx, n.sy, n.id === hoverId ? r + 1 : r, n.item.done);   // the hovered one swells a little
+          mark(n.sx, n.sy, n.id === hoverId ? n.r + 1 : n.r, n.item.done, n.alpha);   // the hovered one swells a little
         }
       }
       drawLabels(dimOthers, poles);
@@ -821,20 +833,21 @@
       let at = null, pos = null;
       if (drag.kind === 'tray') {
         const item = byId(drag.id);
+        const gap = gapOf({ r: size });
         ctx.globalAlpha = 1;
-        dot(drag.x, drag.y, DOT, item && item.done);
+        mark(drag.x, drag.y, size, item && item.done);
         if (item) {
           ctx.globalAlpha = 0.6;
           setFont(false);
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillText(labelOf(item.text), drag.x + 10, drag.y);
+          ctx.fillText(labelOf(item.text), drag.x + gap, drag.y);
         }
-        at = { x: drag.x, y: drag.y };
+        at = { x: drag.x + gap, y: drag.y };
         pos = unproject(drag.x, drag.y, 0);
       } else {
         const n = nodes.get(drag.id);
-        if (n) { at = { x: n.sx, y: n.sy }; pos = n.pos; }
+        if (n) { at = { x: n.sx + gapOf(n), y: n.sy }; pos = n.pos; }
       }
       if (at) readout(at.x, at.y, pos);
     }
@@ -852,7 +865,7 @@
     setFont(true);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText(parts.join('   '), x + 10, y + 9);
+    ctx.fillText(parts.join('   '), x, y + 9);
     ctx.letterSpacing = '0px';
   }
 
@@ -860,6 +873,53 @@
     ctx.beginPath();
     ctx.arc(x, y, hollow ? r - 0.5 : r, 0, Math.PI * 2);
     if (hollow) ctx.stroke(); else ctx.fill();
+  }
+
+  /* At rank 3 the dots fill out into small balls lit from one side. The light
+     is fixed to the cube, so turning the cube moves the shading round them.
+     Every ball shares the same light, so one shading per frame, drawn on a
+     ball of radius 1, is scaled to each. */
+
+  let skin = null;   // { solid, glass }, or null while nodes are flat
+
+  const nodeSize = () => DOT + (clamp(view.S * BALL, BALL_MIN, BALL_MAX) - DOT) * ballMix;
+  const gapOf = (n) => Math.max(10, n.r + 5);   // px from a node's middle to the words beside it
+
+  function lightBalls() {
+    skin = null;
+    if (ballMix < 0.01) return;
+    const [x, y, z] = rot(LIGHT);
+    const front = Math.max(z, LIGHT_FRONT), len = Math.hypot(x, y, front);
+    const hx = x / len, hy = -y / len;            // the brightest spot
+    const far = 1 + Math.hypot(hx, hy);           // from there to the edge furthest from it
+    const solid = ctx.createRadialGradient(hx, hy, 0, hx, hy, far);
+    for (const [at, v] of SHADE) {
+      const c = Math.round(255 * (1 - (1 - v) * ballMix));
+      solid.addColorStop(at, `rgb(${c}, ${c}, ${c})`);
+    }
+    // a finished idea is clear glass: its outline, and the light caught on one side
+    const glass = ctx.createRadialGradient(hx, hy, 0, hx, hy, far);
+    glass.addColorStop(0, `rgba(255, 255, 255, ${0.5 * ballMix})`);
+    glass.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+    skin = { solid, glass };
+  }
+
+  // A node, flat or round. back: how solidly a ball hides what is behind it,
+  // whatever its own brightness, so a dimmed one doesn't show lines through it.
+  function mark(x, y, r, done, back = 1) {
+    if (!skin) { dot(x, y, r, done); return; }
+    const alpha = ctx.globalAlpha;
+    ctx.save();
+    ctx.globalAlpha = back * ballMix;
+    ctx.fillStyle = '#000000';
+    dot(x, y, r + 1, false);     // the black edge that keeps overlapping balls apart
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.scale(r, r);
+    ctx.fillStyle = done ? skin.glass : skin.solid;
+    dot(0, 0, 1, false);
+    ctx.restore();
+    if (done) ring(x, y, r - 0.5);
   }
 
   function ring(x, y, r) {
@@ -910,11 +970,12 @@
     const rects = fixed.slice();
     // room on one side of a dot, stopping short of anything fixed in its row
     const roomTo = (n, side) => {
-      let room = side === 'right' ? view.w - 12 - (n.sx + 10) : n.sx - 10 - 12;
+      const gap = gapOf(n);
+      let room = side === 'right' ? view.w - 12 - (n.sx + gap) : n.sx - gap - 12;
       for (const o of fixed) {
         if (o.y > n.sy + 8 || o.y + o.h < n.sy - 8) continue;
-        if (side === 'right' && o.x > n.sx) room = Math.min(room, o.x - 6 - (n.sx + 10));
-        if (side === 'left' && o.x + o.w < n.sx) room = Math.min(room, n.sx - 10 - (o.x + o.w + 6));
+        if (side === 'right' && o.x > n.sx) room = Math.min(room, o.x - 6 - (n.sx + gap));
+        if (side === 'left' && o.x + o.w < n.sx) room = Math.min(room, n.sx - gap - (o.x + o.w + 6));
       }
       return room;
     };
@@ -942,8 +1003,9 @@
       // run over them, but only when neither side holds all of it
       const fw = textW(full);
       const cutR = roomTo(n, 'right'), cutL = roomTo(n, 'left');
-      const roomR = must && fw > cutR ? view.w - 12 - (n.sx + 10) : cutR;
-      const roomL = must && fw > cutL ? n.sx - 10 - 12 : cutL;
+      const gap = gapOf(n);
+      const roomR = must && fw > cutR ? view.w - 12 - (n.sx + gap) : cutR;
+      const roomL = must && fw > cutL ? n.sx - gap - 12 : cutL;
       let pick = null;
       for (const side of (roomR >= roomL ? ['right', 'left'] : ['left', 'right'])) {
         const room = side === 'right' ? roomR : roomL;
@@ -951,10 +1013,13 @@
         const s = fit(full, room);
         if (!s) continue;
         const tw = textW(s);
-        const x = side === 'right' ? n.sx + 10 : n.sx - 10 - tw;
+        const x = side === 'right' ? n.sx + gap : n.sx - gap - tw;
         const r = { x, y: n.sy - 8, w: tw, h: 16 };
         const blocked = rects.some((o) => overlap(r, o))
-          || drawn.some((o) => o !== n && o.shown && o.sx > r.x - 5 && o.sx < r.x + r.w + 5 && o.sy > r.y - 5 && o.sy < r.y + r.h + 5);
+          || drawn.some((o) => {
+            const m = o.r + 2;
+            return o !== n && o.shown && o.sx > r.x - m && o.sx < r.x + r.w + m && o.sy > r.y - m && o.sy < r.y + r.h + m;
+          });
         if (!blocked) { pick = { s, x, r }; break; }
         if (must && !pick) pick = { s, x, r };
       }
@@ -1055,6 +1120,12 @@
     tween({ tag: 'persp', dur, delay, step: (t) => { cam.persp = from + (to - from) * t; } });
   }
 
+  function ballTo(to, dur, delay = 0) {
+    const from = ballMix;
+    if (from === to && !running('ball')) return;
+    tween({ tag: 'ball', dur, delay, step: (t) => { ballMix = from + (to - from) * t; } });
+  }
+
   function axisTo(a, to, dur, delay = 0) {
     const from = axisA[a];
     if (from === to) return;
@@ -1128,9 +1199,11 @@
     if (r === 3 && prev !== 3) {
       camTo(CUBE_VIEW, 1000);
       perspTo(PERSP, 600, delay + dur);
+      ballTo(1, dur, delay);       // the dots fill out as the plane does
       setFace(null);
     } else if (prev === 3) {
       perspTo(0, 300);
+      ballTo(0, dur);
       camTo({ yaw: 0, pitch: 0, zoom: 1 }, 1000, r === 2 ? dur : 0);
       setFace(null);
     }
@@ -1390,9 +1463,10 @@
       ay = n.sy;
     }
     const cw = card.offsetWidth, ch = card.offsetHeight;
-    let x = n.tray ? ax - cw / 2 : ax + 16;
+    const off = Math.max(16, n.r + 10);      // clear of the ring round the node
+    let x = n.tray ? ax - cw / 2 : ax + off;
     let y = n.tray ? ay : ay - 18;
-    if (!n.tray && x + cw > view.w - 12) x = ax - 16 - cw;
+    if (!n.tray && x + cw > view.w - 12) x = ax - off - cw;
     x = clamp(x, 12, Math.max(12, view.w - cw - 12));
     y = clamp(y, 12, Math.max(12, view.h - ch - 12));
     card.style.setProperty('--x', `${Math.round(x)}px`);
@@ -1751,12 +1825,18 @@
     return Math.hypot(a.x - b.x, a.y - b.y);
   };
 
+  // The node under a point: the front one it lies on, or else the nearest within reach.
   function hit(x, y) {
+    let near = null, best = HIT_NODE;
     for (let i = drawn.length - 1; i >= 0; i--) {
       const n = drawn[i];
-      if (n.shown && Math.hypot(n.sx - x, n.sy - y) <= HIT_NODE) return n;
+      if (!n.shown) continue;
+      const d = Math.hypot(n.sx - x, n.sy - y);
+      if (d <= n.r) return n;
+      const reach = d - n.r + DOT;           // from its edge, so a ball has the margin a dot has
+      if (reach <= best) { best = reach; near = n; }
     }
-    return null;
+    return near;
   }
 
   canvas.addEventListener('pointerdown', (e) => {
