@@ -15,8 +15,9 @@
    last. The list lives on the server (/api/todo-tensor, server/tensor.py):
    everyone reads it, and only its owner, signed in, can change it. Visitors
    get the same scene with every editing control taken away. list.json is
-   the fallback copy when the server can't be reached. The address carries
-   the rank and the focused idea. */
+   the fallback copy when the server can't be reached. The page always
+   opens on the closed point with the panel shut, unless it is opened from a
+   copied link, which carries a rank and an idea. */
 
 (() => {
   'use strict';
@@ -70,13 +71,23 @@
   const TAP_MS = 350;        // two taps on empty space this close together…
   const TAP_PX = 20;         // …and this near each other add an idea there
 
+  // The rank dial
+  const DIAL_TURN = 0.42;            // radians round the wheel from one rank to the next
+  const DIAL_LIT = [1, 0.34, 0.16, 0];   // how bright a rank is, by its distance from the front
+  const DIAL_FLICK = 140;            // ms of its own speed the dial rolls on after a flick
+  const DIAL_GIVE = 0.22;            // how far, in ranks, it gives when pulled past either end
+  const WHEEL_FIRST = 30;            // px of wheel that turn it one rank…
+  const WHEEL_NEXT = 400;            // …and px more for each rank after that, in one scroll
+  const WHEEL_REST = 180;            // ms without a wheel event ends the scroll
+
   const $ = (id) => document.getElementById(id);
   const space = document.querySelector('.tt-space');
   const scene = $('tt-scene');
   const canvas = $('tt-canvas');
   const ctx = canvas.getContext('2d');
   const rankBtns = [...document.querySelectorAll('.tt-rank-btn')];
-  const rankWord = $('tt-rank-word');
+  const dial = $('tt-dial');
+  const dialRows = [...dial.querySelectorAll('.tt-dial-row')];
   const facesBox = $('tt-faces');
   const faceBtns = [...facesBox.querySelectorAll('.tt-face')];
   const panelToggle = $('tt-panel-toggle');
@@ -112,7 +123,7 @@
   let focusId = null;
   let hoverId = null;      // a node id, or 'cell' over the closed point
   let face = null;         // 'xy' | 'xz' | 'yz' while the cube is seen square on
-  let panelOpen = true;    // the panel starts open (shut on a phone, where it is a sheet over half the screen)
+  let panelOpen = false;   // the panel starts shut: the page opens on the point alone
   // what the list and scene show and in what order (Show and sort, below)
   const lens = { filter: 'all', sort: 'mine', desc: true };
   {
@@ -280,22 +291,22 @@
   }
 
   /* ── The address ──
-     #rank=2&idea=<id> opens the page there. The list itself never rides in
-     the address: what the page shows is always the owner's list. */
+     #rank=2&idea=<id>, from "Copy link to this view", opens the page there.
+     It is read once and then dropped, so a reload opens on the closed point
+     like any other visit. The list itself never rides in the address: what
+     the page shows is always the owner's list. */
 
-  const readHash = () => new URLSearchParams(location.hash.slice(1));
+  function takeHash() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (q.has('rank') || q.has('idea')) history.replaceState(null, '', location.pathname + location.search);
+    return q;
+  }
 
   function hashFor() {
     const q = new URLSearchParams();
     if (rank) q.set('rank', String(rank));
     if (focusId) q.set('idea', focusId);
     return q.toString();
-  }
-
-  function writeHash() {
-    if (booting) return;
-    const s = hashFor();
-    history.replaceState(null, '', location.pathname + location.search + (s ? '#' + s : ''));
   }
 
   const shareLink = () => location.origin + location.pathname + (hashFor() ? '#' + hashFor() : '');
@@ -330,7 +341,6 @@
     setStatus('Saving…');
     clearTimeout(saveTimer);
     saveTimer = setTimeout(push, SAVE_MS);
-    writeHash();
   }
 
   async function push() {
@@ -562,6 +572,7 @@
     canvas.height = Math.round(view.h * view.dpr);
     layoutView();
     measureTray();
+    measureDial();
     cardKey = null;
     retarget();
     draw();
@@ -895,6 +906,7 @@
     fixed.push({ x: 0, y: 0, w: view.w, h: HUD_H });                               // the rank line
     if (!(window.innerWidth <= 760 && view.trayRect)) fixed.push({ x: 0, y: view.h - 44, w: 130, h: 44 });   // the name
     if (view.trayRect) fixed.push(view.trayRect);
+    fixed.push(dialRect);
     const rects = fixed.slice();
     // room on one side of a dot, stopping short of anything fixed in its row
     const roomTo = (n, side) => {
@@ -1091,8 +1103,11 @@
     RANK_NOTE[3],
   ];
 
+  // Ranks past the named parameters are there to be built, so only the owner gets them.
+  const topRank = () => (editable ? MAX_RANK : Math.min(MAX_RANK, state.params.length));
+
   function setRank(r) {
-    r = clamp(r, 0, editable ? MAX_RANK : state.params.length);
+    r = clamp(r, 0, topRank());
     if (r === rank) return;
     const prev = rank;
     rank = r;
@@ -1123,28 +1138,159 @@
     relayout({ dur, delay, win });
 
     syncRankBtns();
-    rankWord.textContent = `Rank ${r}`;
+    dialTo(r);
     facesBox.hidden = r !== 3;
     canvas.setAttribute('aria-label', `Rank ${r}: ideas drawn as nodes${r ? ` along ${r} ${r === 1 ? 'parameter' : 'parameters'}` : ' in one point'}. The same ideas are listed in the panel.`);
     renderParams();
     render();
-    if (r > 0 && !panelOpen) setPanel(true);
+    // the panel stays as it was, unless a parameter with no names needs it
+    if (!booting && !panelOpen && editable && shownParams().some((p) => !p.left && !p.right)) setPanel(true);
     if (r > prev && !coarse.matches && !booting) {
       const blank = paramRows.querySelector('.tt-param:not(.is-hidden) .tt-pole[data-side="left"]:placeholder-shown');
       if (blank) blank.focus({ preventScroll: true });
     }
-    writeHash();
     if (!booting) announce(editable ? RANK_NOTE[r] : VIEW_NOTE[r]);
   }
 
-  // Ranks past the named parameters are there to be built, so only the owner gets them.
+  // The panel's buttons and the dial's rows: which ranks there are, and which is on.
   function syncRankBtns() {
+    const top = topRank();
     for (const b of rankBtns) {
       const k = +b.dataset.rank;
       b.setAttribute('aria-checked', String(k === rank));
-      b.disabled = !editable && k > state.params.length;
+      b.disabled = k > top;
     }
+    dialRows.forEach((row, k) => {
+      row.hidden = k > top;
+      row.setAttribute('aria-selected', String(k === rank));
+    });
+    dial.setAttribute('aria-activedescendant', dialRows[rank].id);
   }
+
+  /* ── The rank dial ──
+     The ranks sit round a wheel seen from the front, like one ring of a
+     suitcase lock: drag it, scroll it, press a rank, or use the up and down
+     keys. It stops at the first and last rank; it never wraps round. A drag
+     turns the dial alone, and the scene follows once it is let go, so rolling
+     past a rank doesn't start its move. */
+
+  let dialPos = 0;           // the rank in front; between two while the dial turns
+  let dialR = 0;             // px: the wheel's radius
+  let dialDrag = null;
+  let dialRect = { x: 0, y: 0, w: 0, h: 0 };   // the corner it takes, which labels keep clear of
+
+  function measureDial() {
+    dialR = (dial.clientHeight / 2 - 6) / Math.sin(2 * DIAL_TURN);   // two ranks away still fits the box
+    dialRect = { x: 0, y: 0, w: dial.offsetLeft + dial.offsetWidth, h: dial.offsetTop + dial.offsetHeight };
+    drawDial();
+  }
+
+  function drawDial() {
+    dialRows.forEach((row, k) => {
+      const off = k - dialPos, far = Math.min(Math.abs(off), DIAL_LIT.length - 1);
+      const i = Math.floor(far), next = DIAL_LIT[Math.min(i + 1, DIAL_LIT.length - 1)];
+      const angle = clamp(off * DIAL_TURN, -Math.PI / 2, Math.PI / 2);
+      row.style.transform = `translateY(${(dialR * Math.sin(angle)).toFixed(2)}px) scaleY(${Math.cos(angle).toFixed(3)})`;
+      row.style.setProperty('--lit', (DIAL_LIT[i] + (next - DIAL_LIT[i]) * (far - i)).toFixed(3));
+      row.style.pointerEvents = far > 2.5 ? 'none' : '';   // turned out of sight
+    });
+  }
+
+  function dialTo(r) {
+    const from = dialPos;
+    if (from === r) { cancel('dial'); return; }
+    tween({
+      tag: 'dial', dur: 280 + 90 * Math.abs(r - from),
+      step: (t) => { dialPos = from + (r - from) * t; drawDial(); },
+    });
+  }
+
+  dial.addEventListener('pointerdown', (e) => {
+    if (dialDrag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const row = e.target.closest('.tt-dial-row');
+    dial.setPointerCapture(e.pointerId);
+    dialDrag = { pid: e.pointerId, row, y0: e.clientY, pos0: dialPos, pos: dialPos, v: 0, t: e.timeStamp, moved: false };
+  });
+
+  dial.addEventListener('pointermove', (e) => {
+    const d = dialDrag;
+    if (!d || e.pointerId !== d.pid) return;
+    if (!d.moved) {
+      if (Math.abs(e.clientY - d.y0) < DRAG_PX) return;
+      d.moved = true;
+      d.y0 = e.clientY;      // start from here, so the dial doesn't jump the few px it waited
+      d.pos0 = d.pos = dialPos;
+      cancel('dial');
+      dial.classList.add('is-turning');
+    }
+    // pulling up brings the next rank round, one row's height for each
+    const pos = d.pos0 + (d.y0 - e.clientY) / (dialR * Math.sin(DIAL_TURN));
+    const dt = Math.max(1, e.timeStamp - d.t);
+    d.v = 0.6 * (pos - d.pos) / dt + 0.4 * d.v;
+    d.t = e.timeStamp;
+    d.pos = pos;
+    const top = topRank(), stop = clamp(pos, 0, top);
+    dialPos = stop + DIAL_GIVE * Math.tanh(pos - stop);   // past an end it only gives a little
+    drawDial();
+  });
+
+  function endDial(e) {
+    const d = dialDrag;
+    if (!d || e.pointerId !== d.pid) return;
+    dialDrag = null;
+    dial.classList.remove('is-turning');
+    if (!d.moved) {
+      if (e.type === 'pointerup' && d.row) pressDial(+d.row.dataset.rank);
+      return;
+    }
+    let to = rank;
+    if (e.type === 'pointerup') {
+      const roll = e.timeStamp - d.t < 60 ? d.v * DIAL_FLICK : 0;   // held still before letting go: no roll
+      to = clamp(Math.round(d.pos + roll), 0, topRank());
+    }
+    if (to === rank) dialTo(rank);
+    else setRank(to);
+  }
+
+  dial.addEventListener('pointerup', endDial);
+  dial.addEventListener('pointercancel', endDial);
+
+  // A faded rank comes to the front; the one already there gives way to the next.
+  function pressDial(k) {
+    setRank(k === rank ? rank + 1 : k);
+  }
+
+  // A press that came from a screen reader, with no pointer behind it.
+  dial.addEventListener('click', (e) => {
+    const row = e.target.closest('.tt-dial-row');
+    if (row && e.detail === 0) setRank(+row.dataset.rank);
+  });
+
+  // One scroll turns it one rank, and on again only if it keeps going, so a
+  // trackpad's glide doesn't run through all of them.
+  let wheelSum = 0, wheelAt = -Infinity, wheelNeed = WHEEL_FIRST;
+  dial.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;   // the browser's own zoom
+    e.preventDefault();
+    if (dialDrag) return;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+    if (e.timeStamp - wheelAt > WHEEL_REST || dy * wheelSum < 0) { wheelSum = 0; wheelNeed = WHEEL_FIRST; }
+    wheelAt = e.timeStamp;
+    wheelSum += dy;
+    if (Math.abs(wheelSum) < wheelNeed) return;
+    const dir = Math.sign(wheelSum);
+    wheelSum = dir * 1e-6;   // spent, but the way it was going is kept
+    wheelNeed = WHEEL_NEXT;
+    setRank(rank + dir);
+  }, { passive: false });
+
+  dial.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || dialDrag) return;
+    const to = { ArrowDown: rank + 1, ArrowUp: rank - 1, Home: 0, End: topRank() }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setRank(to);
+  });
 
   function bloom() {
     open = true;
@@ -1176,7 +1322,6 @@
       if (row && panelOpen) row.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
     }
     renderCard();
-    writeHash();
     if (!quiet && id) {
       const item = byId(id);
       if (item) announce(item.text);
@@ -2939,7 +3084,7 @@
       else if (rank === 0 && open) collapse();
       return;
     }
-    if (typing || drag || rowDrag || sliding) return;
+    if (typing || drag || dialDrag || rowDrag || sliding) return;
     const mod = e.metaKey || e.ctrlKey;
     if (mod && !e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (mod || e.altKey) return;
@@ -2954,11 +3099,19 @@
     document.fonts.load(FONT_LABEL).then(() => { widths.clear(); fitCache.clear(); kick(); }).catch(() => {});
   }
 
-  // on a phone the panel is a sheet over half the screen, so it starts shut there
-  if (window.matchMedia('(max-width: 760px)').matches) setPanel(false);
+  // Coming back with the Back button can bring the page up as it was left:
+  // it opens on the closed point then too.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted || booting) return;
+    booting = true;          // no moves, no announcements
+    setRank(0);
+    collapse();
+    setPanel(false);
+    booting = false;
+  });
 
   (async () => {
-    const q = readHash();
+    const q = takeHash();
     let session = null;
     const [remote] = await Promise.all([
       readRemote(),
@@ -2991,7 +3144,6 @@
     const idea = q.get('idea');
     if (idea && byId(idea)) setFocus(idea, true);
     booting = false;
-    writeHash();
     setStatus(savedNote());
     if (editable) offerKept();
     // one quiet ring, so the point reads as something to open

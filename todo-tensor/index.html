@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/todo-tensor/todo-tensor.css?v=20261125f">
-  <script src="/todo-tensor/todo-tensor.js?v=20261125f" defer></script>
+  <link rel="stylesheet" href="/todo-tensor/todo-tensor.css?v=20261229a">
+  <script src="/todo-tensor/todo-tensor.js?v=20261229a" defer></script>
 
   <meta name="description"
     content="ToDo Tensor — Key's page ideas and plans as nodes in deep black space: one point at rank 0, a line at rank 1, a plane at rank 2, a cube at rank 3, along parameters you name yourself.">
@@ -59,7 +59,7 @@
     <a href="/hire-me">Hire Me</a>
   </nav>
 
-  <main id="main-content" class="tt-space has-panel">
+  <main id="main-content" class="tt-space">
 
     <!-- The scene: one canvas draws every rank. The list in the panel is the
          same ideas in words, so what the canvas shows is never the only copy. -->
@@ -70,8 +70,13 @@
           <a href="/todo-tensor/list.json">list.json</a>.</p>
       </noscript>
 
-      <div class="tt-hud tt-hud-left">
-        <span class="tt-rank-word" id="tt-rank-word">Rank 0</span>
+      <!-- The rank, on a dial: the one in front is the one drawn. The script
+           shows the ranks there are and turns it. -->
+      <div id="tt-dial" class="tt-dial" role="listbox" tabindex="0" aria-label="Rank" aria-activedescendant="tt-dial-0">
+        <div id="tt-dial-0" class="tt-dial-row" data-rank="0" role="option" aria-selected="true">Rank 0</div>
+        <div id="tt-dial-1" class="tt-dial-row" data-rank="1" role="option" aria-selected="false" hidden>Rank 1</div>
+        <div id="tt-dial-2" class="tt-dial-row" data-rank="2" role="option" aria-selected="false" hidden>Rank 2</div>
+        <div id="tt-dial-3" class="tt-dial-row" data-rank="3" role="option" aria-selected="false" hidden>Rank 3</div>
       </div>
 
       <div class="tt-hud tt-hud-right">
@@ -80,7 +85,7 @@
           <button type="button" class="tt-face" data-face="xz">xz</button>
           <button type="button" class="tt-face" data-face="yz">yz</button>
         </div>
-        <button type="button" id="tt-panel-toggle" class="tt-hud-btn tt-panel-toggle" aria-expanded="true" aria-controls="tt-panel" aria-label="Hide the side panel" title="Hide the side panel">
+        <button type="button" id="tt-panel-toggle" class="tt-hud-btn tt-panel-toggle" aria-expanded="false" aria-controls="tt-panel" aria-label="Show the side panel" title="Show the side panel">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
             <path d="M3 3.5 7.5 8 3 12.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
           </svg>
