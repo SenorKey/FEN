@@ -460,7 +460,14 @@ a { color: inherit; }
    THE CROSS-SECTION
    ═══════════════════════════════════════════════ */
 
-.matrix-wrap { overflow-x: auto; min-width: 0; }
+/* A container, so the names can be sized to their own columns: --corner is
+   the layer names' column and the other eleven share what is left. */
+.matrix-wrap {
+  container-type: inline-size;
+  --corner: clamp(150px, 17vw, 236px);
+  overflow-x: auto;
+  min-width: 0;
+}
 
 .matrix {
   width: 100%;
@@ -473,29 +480,32 @@ a { color: inherit; }
 
 /* The first column holds the layer names; every other column is equal. */
 .matrix .corner,
-.matrix tbody th { width: clamp(150px, 17vw, 236px); }
+.matrix tbody th { width: var(--corner); }
 
-/* ── a name, set on its side like a spine ── */
+/* ── a name, stacked over its column ──
+   A word to a line and the year under them, all standing on the table. The
+   word-spacing is what breaks the lines: a space wider than the column can
+   never have a word after it. The size is whatever lets "Chronicle", the
+   longest word, clear its column: 4.44em at the optical size set here,
+   which is there because the face widens its small sizes and this takes
+   the width back. "CentralReach" is longer still, so it carries a <wbr>
+   and splits at the capital when it has to. */
 
 .matrix thead th {
-  height: 152px;
-  padding: 0 0 10px;
+  padding: 14px 0 8px;
   vertical-align: bottom;
   text-align: center;
 }
 
 .matrix thead th a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  padding: 6px 5px;
+  display: block;
+  padding: 5px 0;
   border-radius: var(--radius);
-  font-size: 0.88rem;
+  font-size: min(0.88rem, ((100cqw - var(--corner)) / 11 - 5px) / 4.44);
+  font-variation-settings: 'opsz' 48;
   font-weight: 650;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.15;
+  word-spacing: 100cqw;
   text-decoration: none;
   transition: background-color 0.15s, opacity 0.2s;
 }
@@ -503,8 +513,10 @@ a { color: inherit; }
 .matrix thead th a:hover { background: rgba(29, 27, 23, 0.09); }
 
 .matrix thead th small {
+  display: block;
+  margin-top: 2px;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: min(0.7rem, 0.95em);
   font-weight: 400;
   color: #4a473f;
 }
@@ -1553,10 +1565,7 @@ a { color: inherit; }
      equal eighth of what the container has left. A longer name one day
      would widen its column and the table would scroll sideways inside its
      box, not break the page. */
-  .matrix-wrap {
-    container-type: inline-size;
-    --names: calc(var(--gut) + 8.5rem);
-  }
+  .matrix-wrap { --names: calc(var(--gut) + 8.5rem); }
 
   .matrix .corner,
   .matrix thead th { width: var(--names); }
@@ -1567,7 +1576,6 @@ a { color: inherit; }
      In a vertical table "top" is the start of the block axis, which is
      the left edge, so that is what ranges the names left. */
   .matrix thead th {
-    height: auto;
     padding: 0 6px 0 var(--gut);
     vertical-align: top;
   }
@@ -1579,11 +1587,14 @@ a { color: inherit; }
     height: 40px;
     padding: 0 4px;
     writing-mode: horizontal-tb;
-    rotate: none;
     font-size: 0.82rem;
+    font-variation-settings: normal;
+    line-height: 1;
+    white-space: nowrap;
+    word-spacing: normal;
   }
 
-  .matrix thead th small { font-size: 0.66rem; }
+  .matrix thead th small { margin: 0; font-size: 0.66rem; }
 
   /* Jobs above, projects below, a rule between. */
   .matrix .is-first-project {
@@ -1592,13 +1603,14 @@ a { color: inherit; }
   }
 
   /* ── a layer's name, set on its side along the top ──
+     Read from the top down, and all starting from the same line.
      line-height 0 because the spine sits on a line of the cell's own
      text, and at the page's 1.55 that line is 25px wide, which would hold
      every band at least that wide. The small print goes. */
   .matrix tbody th {
     padding: 12px 0 10px;
     vertical-align: middle;
-    text-align: end;
+    text-align: start;
     line-height: 0;
   }
 
@@ -1606,7 +1618,6 @@ a { color: inherit; }
     display: inline-block;
     padding: 0;
     writing-mode: vertical-rl;
-    rotate: 180deg;
   }
 
   .matrix tbody th b { font-size: 0.66rem; letter-spacing: 0.08em; white-space: nowrap; }
