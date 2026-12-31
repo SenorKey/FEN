@@ -22,17 +22,17 @@
     <!-- The ?v= is there because browsers hold on to these files for days.
          Change it on every one of them, here and at the foot of the page,
          whenever any of them changes. -->
-    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261227b">
+    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261230x">
 
-    <!-- Bodoni Moda takes the masthead and the week label — a Didone is the
-         only thing that carries a name with "King's" in it without irony.
-         Inter does everything else: this page is mostly numbers in columns,
-         and Inter's tabular figures keep those columns from twitching when
-         live scores refresh underneath them. One request for both. -->
+    <!-- Sofia Sans in two widths: Extra Condensed for headings and scores, Semi
+         Condensed for everything that is read. Both are drawn for tight
+         columns, which is what a call sheet is. Shantell Sans is the coach's
+         pen, for the odd note by hand. Outfit is the title's alone. One
+         request for all four. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,700&family=Inter:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Shantell+Sans:wght@700&family=Sofia+Sans+Extra+Condensed:wght@800..900&family=Sofia+Sans+Semi+Condensed:wght@400..700&display=swap"
         rel="stylesheet">
 
     <!-- Logos and data both come from ESPN's public endpoints. Warming the
@@ -49,10 +49,10 @@
     <meta property="og:title" content="My King's Cadence">
     <meta property="og:description"
         content="NFL schedules, scores and standings at a glance — this week's slate in your own time zone, any team's season, and the conference standings.">
-    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-my-kings-cadence.jpg">
+    <meta property="og:image" content="https://frontendneeded.com/assets/images/og-my-kings-cadence-2.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="My King’s Cadence, under a gold crown made of yard marks.">
+    <meta property="og:image:alt" content="My King’s Cadence, with a crown behind “King’s”, over three bars of one football stadium: Sunday early in the fog, every NFL game; Sunday late at sunset, the standings; Sunday night under the lights, the playoff picture.">
 
     <meta name="twitter:card" content="summary_large_image">
 
@@ -88,7 +88,8 @@
         <a href="/my-kings-cadence">NFL</a>
         <a href="/todo-tensor/">To-do</a>
         <a href="/pursuit-of-jade/">Jade</a>
-        <!-- The project's mark: the masthead's crown, drawn again. -->
+        <!-- The project's mark: five ticks over a baseline. As a silhouette it
+             is a crown, and left to right it is a count. -->
         <a class="nav-mark" href="/my-kings-cadence" title="My King&rsquo;s Cadence home" aria-label="My King&rsquo;s Cadence home">
             <svg viewBox="0 0 46 32" fill="currentColor" aria-hidden="true" focusable="false">
                 <rect x="3" y="11" width="4" height="16" rx="1" />
@@ -102,113 +103,113 @@
         <a href="/hire-me">Hire Me</a>
     </nav>
 
-    <!-- ═══════════════════════════════════════════════
-         Hash rail
+    <!-- The sheet lies on the field: the yard lines are the page behind it. -->
+    <div class="lawn">
+        <main id="main-content" class="sheet">
 
-         A sideline down each outer margin, drifting past at a
-         fraction of the scroll so the page reads as a slate laid
-         on a field rather than a page with a border. Pure CSS
-         pattern, no images; the script only translates it.
+            <!-- ═══════════════════════════════════════════════
+                 THE HEAD OF THE SHEET
 
-         Inert and decorative: aria-hidden, unselectable, and
-         transparent to the pointer. It is hidden outright below
-         1180px, where there is no margin left to put it in.
-         ═══════════════════════════════════════════════ -->
-    <div class="hashrail" aria-hidden="true">
-        <div class="hr-col hr-left">
-            <div class="hr-strip"></div>
-        </div>
-        <div class="hr-col hr-right">
-            <div class="hr-strip"></div>
-        </div>
+                 Three boxes: whose sheet it is, what is on it, and which
+                 season. The middle one is filled in by whichever tab is
+                 open (setSlug in the script). The season governs all four
+                 tabs, so it stays put.
+                 ═══════════════════════════════════════════════ -->
+            <header class="top">
+                <div class="bx bx-title">
+                    <!-- The box is the field from above: a hash mark every two yards along
+                         both sidelines, a longer one every ten. The end zones are in the css. -->
+                    <svg class="turf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M2 0v4.5M4 0v4.5M6 0v4.5M8 0v4.5M12 0v4.5M14 0v4.5M16 0v4.5M18 0v4.5M22 0v4.5M24 0v4.5M26 0v4.5M28 0v4.5M32 0v4.5M34 0v4.5M36 0v4.5M38 0v4.5M42 0v4.5M44 0v4.5M46 0v4.5M48 0v4.5M52 0v4.5M54 0v4.5M56 0v4.5M58 0v4.5M62 0v4.5M64 0v4.5M66 0v4.5M68 0v4.5M72 0v4.5M74 0v4.5M76 0v4.5M78 0v4.5M82 0v4.5M84 0v4.5M86 0v4.5M88 0v4.5M92 0v4.5M94 0v4.5M96 0v4.5M98 0v4.5M2 100v-4.5M4 100v-4.5M6 100v-4.5M8 100v-4.5M12 100v-4.5M14 100v-4.5M16 100v-4.5M18 100v-4.5M22 100v-4.5M24 100v-4.5M26 100v-4.5M28 100v-4.5M32 100v-4.5M34 100v-4.5M36 100v-4.5M38 100v-4.5M42 100v-4.5M44 100v-4.5M46 100v-4.5M48 100v-4.5M52 100v-4.5M54 100v-4.5M56 100v-4.5M58 100v-4.5M62 100v-4.5M64 100v-4.5M66 100v-4.5M68 100v-4.5M72 100v-4.5M74 100v-4.5M76 100v-4.5M78 100v-4.5M82 100v-4.5M84 100v-4.5M86 100v-4.5M88 100v-4.5M92 100v-4.5M94 100v-4.5M96 100v-4.5M98 100v-4.5" />
+                        <path d="M10 0v9M20 0v9M30 0v9M40 0v9M50 0v9M60 0v9M70 0v9M80 0v9M90 0v9M10 100v-9M20 100v-9M30 100v-9M40 100v-9M50 100v-9M60 100v-9M70 100v-9M80 100v-9M90 100v-9" />
+                    </svg>
+                    <!-- "King's" is gold leaf on a crown. The crown is drawn a hundred
+                         units to the em, so it keeps to the word at every size of the title. -->
+                    <h1 class="wordmark">My <span class="king"><svg class="king-crown" viewBox="0 0 350 170" aria-hidden="true" focusable="false">
+                                <defs>
+                                    <linearGradient id="mkc-gold" x1="0" y1="0" x2="1" y2=".6">
+                                        <stop offset="0" stop-color="#ffe89a" />
+                                        <stop offset=".4" stop-color="#e2ab27" />
+                                        <stop offset=".55" stop-color="#fff3bf" />
+                                        <stop offset="1" stop-color="#c98a10" />
+                                    </linearGradient>
+                                    <linearGradient id="mkc-black" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#33434d" />
+                                        <stop offset="1" stop-color="#0a1116" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M22 146C22 104 16 62 4 20 22 46 74 46 90 7 106 45 157 45 175 2 193 45 244 45 260 7 276 46 328 46 346 20 334 62 328 104 328 146Q175 156 22 146Z"
+                                    fill="url(#mkc-black)" stroke="url(#mkc-gold)" stroke-width="4" stroke-linejoin="round" />
+                                <g fill="url(#mkc-gold)">
+                                    <circle cx="4" cy="16" r="7" />
+                                    <circle cx="90" cy="3" r="7" />
+                                    <circle cx="175" cy="-2" r="7" />
+                                    <circle cx="260" cy="3" r="7" />
+                                    <circle cx="346" cy="16" r="7" />
+                                    <path d="M21 152Q175 163 329 152L328 164Q175 174 22 164Z" />
+                                </g>
+                                <!-- The stones in the band. -->
+                                <path fill="#0a1116" d="M60 157l5 4-5 4-5-4ZM118 159.4l5 4-5 4-5-4ZM175 160.2l5 4-5 4-5-4ZM232 159.4l5 4-5 4-5-4ZM290 157l5 4-5 4-5-4Z" />
+                            </svg><span class="king-t">King&rsquo;s</span></span> Cadence</h1>
+                </div>
+                <div class="bx bx-slug" id="slug"></div>
+                <div class="bx bx-season">
+                    <button type="button" class="season-step" data-season="-1"
+                        aria-label="Previous season">&#8249;</button>
+                    <span class="season-label" id="season-label">&nbsp;</span>
+                    <button type="button" class="season-step" data-season="1"
+                        aria-label="Next season">&#8250;</button>
+                </div>
+            </header>
+
+            <div class="tabs" role="tablist" aria-label="Views">
+                <button class="tab" role="tab" id="tab-week" aria-controls="stage" aria-selected="true"
+                    data-view="week">Week</button>
+                <button class="tab" role="tab" id="tab-teams" aria-controls="stage" aria-selected="false"
+                    data-view="teams">Teams</button>
+                <button class="tab" role="tab" id="tab-standings" aria-controls="stage" aria-selected="false"
+                    data-view="standings">Standings</button>
+                <button class="tab" role="tab" id="tab-playoffs" aria-controls="stage" aria-selected="false"
+                    data-view="playoffs">Playoff picture</button>
+            </div>
+
+            <!-- Every view renders into this one panel. It is deliberately NOT a
+                 live region: it holds sixteen games, and re-announcing all of it
+                 on every week flip and every 30-second score refresh would talk
+                 over the reader. The status line below carries the summary. -->
+            <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+
+            <div id="stage" role="tabpanel" aria-labelledby="tab-week" aria-busy="true">
+                <div class="count" role="status" aria-label="Loading">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <noscript>
+                <div class="state">
+                    <p class="state-title">This one needs JavaScript</p>
+                    <p>Every score and table on this page is fetched live when you open it, so there
+                        is nothing to show without scripts enabled.</p>
+                </div>
+            </noscript>
+
+            <footer class="colophon">
+                <p>Schedules, scores and standings from ESPN&rsquo;s public endpoints, read straight from the browser
+                    &mdash; no key, no server, no account. Responses are cached in this tab for the length of your
+                    visit and go nowhere else; the season&rsquo;s list of matchups is kept in this browser for a week,
+                    and the teams you follow until you unfollow them.
+                    The playoff chances are worked out here on the page, from ESPN&rsquo;s chance for each game. Kickoffs
+                    are converted to your device&rsquo;s own time zone.</p>
+                <p>Named for the hardest count in football. &mdash; <a href="/">frontendneeded.com</a></p>
+            </footer>
+
+        </main>
     </div>
 
-    <main id="main-content" class="shell">
-
-        <!-- ═══════════════════════════════════════════════
-             MASTHEAD
-
-             The mark is five ticks over a baseline. Read as a
-             silhouette it is a crown; read left to right it is a
-             count — the same figure the week rail repeats below.
-             ═══════════════════════════════════════════════ -->
-        <header class="masthead">
-            <svg class="crown" viewBox="0 0 46 32" fill="currentColor" aria-hidden="true" focusable="false">
-                <rect x="3" y="11" width="4" height="16" rx="1" />
-                <rect x="12" y="18" width="4" height="9" rx="1" />
-                <rect x="21" y="5" width="4" height="22" rx="1" />
-                <rect x="30" y="18" width="4" height="9" rx="1" />
-                <rect x="39" y="11" width="4" height="16" rx="1" />
-                <rect x="2" y="28" width="42" height="3" rx="1.5" />
-            </svg>
-
-            <h1 class="wordmark">My <span class="kings">King&rsquo;s</span> Cadence</h1>
-            <p class="tagline">NFL schedules &middot; scores &middot; standings</p>
-
-            <!-- Season selector. It sits above the tabs because it governs
-                 all four of them: stepping back a year re-reads the week
-                 slate, the team seasons, the tables and the bracket. -->
-            <div class="seasonbar">
-                <button type="button" class="season-step" data-season="-1"
-                    aria-label="Previous season">&#8249;</button>
-                <span class="season-label" id="season-label">&nbsp;</span>
-                <button type="button" class="season-step" data-season="1"
-                    aria-label="Next season">&#8250;</button>
-            </div>
-        </header>
-
-        <!-- ═══════════════════════════════════════════════
-             TABS
-             ═══════════════════════════════════════════════ -->
-        <div class="tabs" role="tablist" aria-label="Views">
-            <button class="tab" role="tab" id="tab-week" aria-controls="stage" aria-selected="true"
-                data-view="week">Week</button>
-            <button class="tab" role="tab" id="tab-teams" aria-controls="stage" aria-selected="false"
-                data-view="teams">Teams</button>
-            <button class="tab" role="tab" id="tab-standings" aria-controls="stage" aria-selected="false"
-                data-view="standings">Standings</button>
-            <button class="tab" role="tab" id="tab-playoffs" aria-controls="stage" aria-selected="false"
-                data-view="playoffs">Playoff<span class="tab-short">s</span><span class="tab-long"> picture</span></button>
-        </div>
-
-        <!-- Every view renders into this one panel. It is deliberately NOT a
-             live region: it holds sixteen games, and re-announcing all of it
-             on every week flip and every 30-second score refresh would talk
-             over the reader. The status line below carries the summary. -->
-        <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
-
-        <div id="stage" role="tabpanel" aria-labelledby="tab-week" aria-busy="true">
-            <div class="count" role="status" aria-label="Loading">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-
-        <noscript>
-            <div class="state">
-                <p class="state-title">This one needs JavaScript</p>
-                <p>Every score and table on this page is fetched live when you open it, so there
-                    is nothing to show without scripts enabled.</p>
-            </div>
-        </noscript>
-
-        <!-- ═══════════════════════════════════════════════
-             COLOPHON
-             ═══════════════════════════════════════════════ -->
-        <footer class="colophon">
-            <p>Schedules, scores and standings from ESPN&rsquo;s public endpoints, read straight from the browser
-                &mdash; no key, no server, no account. Responses are cached in this tab for the length of your
-                visit and go nowhere else; the season&rsquo;s list of matchups is kept in this browser for a week.
-                The playoff chances are worked out here on the page, from ESPN&rsquo;s chance for each game. Kickoffs
-                are converted to your device&rsquo;s own time zone.</p>
-            <p>Named for the hardest count in football. &mdash; <a href="/">frontendneeded.com</a></p>
-        </footer>
-
-    </main>
-
     <!-- The page's worker loads the odds script again from this same address. -->
-    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261227b"></script>
-    <script src="/my-kings-cadence/playoffs.js?v=20261227b"></script>
-    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261227b"></script>
+    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261230x"></script>
+    <script src="/my-kings-cadence/playoffs.js?v=20261230x"></script>
+    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261230x"></script>
 </body>
 
 </html>

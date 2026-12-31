@@ -61,8 +61,11 @@ Live at [frontendneeded.com](https://frontendneeded.com)
 - `/match-analysis/` — Live tactical scouting React app (`noindex,nofollow`)
 - `/my-kings-cadence/` — NFL schedules, scores and standings (`noindex,nofollow`): the current
   week's slate in the reader's own time zone, any team's season, the AFC/NFC tables, and the
-  playoff picture (2020 on): a bracket, and a card for each team with its path into it. Any
-  season back to 2002 — the first year of the current eight-division shape — can be browsed.
+  playoff picture (2020 on): a bracket, the race for each spot, and a win/lose flow chart for
+  every team still in it. Laid out as a coach's call sheet. Teams the reader follows are kept
+  in `localStorage` (`mkc:follow`) and circled on the week's slate. A game abroad gets a card
+  under the flag of the country ESPN names; a new country needs one drawn (`FLAGS`). Any season
+  back to 2002 — the first year of the current eight-division shape — can be browsed.
   `playoff-odds.js` works out the chances in the browser from ESPN's chance for each game.
   The three scripts and the stylesheet carry a `?v=` in `index.html`; change it with them.
   Reads ESPN's public keyless endpoints straight from the browser, so there is nothing to host

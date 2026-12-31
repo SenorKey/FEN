@@ -299,9 +299,14 @@
        games that were open, and, in an exact run, that ending's
        weight. The random numbers start from the same place every
        time, so the odds only move when a result does.
+
+       An `even` run flips a coin for every game. Its chances mean
+       nothing, but it goes looking in corners the real odds hardly
+       ever visit, which is what it takes to say a thing can't
+       happen. The tree below leans on both.
        ═══════════════════════════════════════════════ */
 
-    function run(teams, games, runs) {
+    function run(teams, games, runs, even) {
         var seed = makeSeeder(teams, games);
         var open = [];
         games.forEach(function (g, i) { if (g.r == null) { open.push(i); } });
@@ -327,7 +332,7 @@
         /* The doubt ties a team's games together without changing the chance
            of any one of them, which is why the spread gives up what the
            doubt adds. */
-        var sd = exact ? 0 : doubt(L);
+        var sd = exact || even ? 0 : doubt(L);
         var spread = Math.sqrt(GAME_SPREAD * GAME_SPREAD - 2 * sd * sd);
         var margin = sd ? open.map(function (i) { return uncurve(games[i].p) * GAME_SPREAD; }) : null;
         var off = new Float64Array(n);
@@ -340,7 +345,7 @@
                 }
             }
             for (var j = 0; j < L; j++) {
-                var g = games[open[j]], p = g.p, home;
+                var g = games[open[j]], p = even ? 0.5 : g.p, home;
                 if (sd) { p = curve((margin[j] + off[g.h] - off[g.a]) / spread); }
                 if (exact) {
                     home = (k >>> j) & 1;
@@ -357,6 +362,13 @@
         }
 
         return { n: n, K: K, L: L, open: open, exact: exact, results: results, seeds: seeds, weight: weight };
+    }
+
+    /* The run with the real odds and, unless that tried everything, an even
+       one to go with it: a longer one, since it is there to find exceptions. */
+    function runs(teams, games) {
+        var sim = run(teams, games);
+        return sim.exact ? [sim] : [sim, run(teams, games, 3 * RUNS, true)];
     }
 
     /* ═══════════════════════════════════════════════
@@ -379,8 +391,7 @@
         return { seed: seed, playoffs: upTo(7), division: upTo(4), top: upTo(1) };
     }
 
-    /* What one game does to one team's chance of a goal. The same answer as
-       swings() has for it, for a tiny part of the work. */
+    /* What one game does to one team's chance of a goal. */
     function swing(sim, t, goal, game) {
         var j = sim.open.indexOf(game), most = GOALS[goal];
         var runs = [0, 0], hits = [0, 0];
@@ -395,63 +406,167 @@
         };
     }
 
-    /* What each open game does to one team's chance of a goal, counting
-       only the runs that `keep` lets through. */
-    function swings(sim, t, goal, keep) {
-        var L = sim.L, most = GOALS[goal];
-        var home = new Float64Array(L), homeHit = new Float64Array(L), homeRuns = new Int32Array(L);
-        var all = 0, hits = 0, count = 0;
-        for (var k = 0; k < sim.K; k++) {
-            if (keep && !keep[k]) { continue; }
-            var w = sim.weight[k], hit = sim.seeds[k * sim.n + t] <= most;
-            all += w; count++;
-            if (hit) { hits += w; }
-            for (var j = 0; j < L; j++) {
-                if (sim.results[k * L + j]) {
-                    home[j] += w; homeRuns[j]++;
-                    if (hit) { homeHit[j] += w; }
-                }
-            }
-        }
-        var out = [];
-        for (var i = 0; i < L; i++) {
-            var away = all - home[i];
-            out.push({
-                game: sim.open[i],
-                home: home[i] > 0 ? homeHit[i] / home[i] : null,
-                away: away > 1e-12 ? (hits - homeHit[i]) / away : null,
-                fewest: Math.min(homeRuns[i], count - homeRuns[i])
-            });
-        }
-        return { chance: all ? hits / all : 0, share: all, games: out };
-    }
+    /* ═══════════════════════════════════════════════
+       THE TREE
 
-    /* Which runs have this team winning exactly that many of the games it
-       has left. */
-    function winsLeft(sim, t, games) {
-        var mine = [];
+       How a team gets there or doesn't, as a tree of results. It
+       goes through the team's own games first, a win one way and a
+       loss the other, and then through whichever other game does
+       most to settle what is left. A branch ends when every run
+       that went that way agrees: in, or out.
+
+       With more than two of its own games left a branch for each
+       result would be too many, so the first fork is how many of
+       them it wins.
+
+       `runs` is the run with the real odds, then the even one if
+       there is one. Chances come from the first alone.
+       ═══════════════════════════════════════════════ */
+
+    /* Below this many runs a side a split is mostly noise. An exact run has
+       no noise in it. */
+    var ENOUGH = 60;
+
+    /* As many endings as usually stand side by side, and as many other games
+       in a row as anybody will follow. */
+    var LEAVES = 10, HELP = 5;
+
+    function tree(runs, t, goal, games, endings) {
+        var sim = runs[0], L = sim.L, most = GOALS[goal];
+        var mine = [], others = [];
         sim.open.forEach(function (gi, j) {
-            if (games[gi].h === t) { mine.push([j, 1]); }
-            else if (games[gi].a === t) { mine.push([j, 0]); }
+            (games[gi].h === t || games[gi].a === t ? mine : others).push(j);
         });
-        var wins = new Uint8Array(sim.K);
-        for (var k = 0; k < sim.K; k++) {
-            for (var m = 0; m < mine.length; m++) {
-                if (sim.results[k * sim.L + mine[m][0]] === mine[m][1]) { wins[k]++; }
-            }
+        mine.sort(function (a, b) { return games[sim.open[a]].week - games[sim.open[b]].week; });
+
+        /* Every run that goes a given way, one list for each set of runs. */
+        function pick(rows, keep) {
+            return rows.map(function (list, r) { return list.filter(function (k) { return keep(runs[r], k); }); });
         }
-        return { wins: wins, left: mine.length };
+
+        function node(rows, used) {
+            var share = 0, hits = 0, isIn = true, isOut = true, top = true, wild = true;
+            rows.forEach(function (list, r) {
+                var one = runs[r];
+                list.forEach(function (k) {
+                    var seed = one.seeds[k * one.n + t], hit = seed <= most;
+                    if (hit) { isOut = false; } else { isIn = false; }
+                    if (seed > 4) { top = false; } else { wild = false; }
+                    if (!r) { share += one.weight[k]; if (hit) { hits += one.weight[k]; } }
+                });
+            });
+            return {
+                rows: rows, used: used, share: share, chance: share ? hits / share : 0,
+                end: !rows[0].length ? 'never' : isIn ? 'in' : isOut ? 'out' : null,
+                how: isIn && goal === 'playoffs' ? (top ? 'division' : wild ? 'wild' : '') : '',
+                fork: null
+            };
+        }
+
+        function fork(from, j, own) {
+            var g = games[sim.open[j]];
+            var home = node(pick(from.rows, function (one, k) { return one.results[k * L + j] === 1; }), from.used.concat([j]));
+            var away = node(pick(from.rows, function (one, k) { return one.results[k * L + j] === 0; }), from.used.concat([j]));
+            var ways = [{ win: g.h, lose: g.a, to: home }, { win: g.a, lose: g.h, to: away }];
+            /* What helps goes first. For its own games that is always a win. */
+            if (own ? g.a === t : away.chance > home.chance) { ways.reverse(); }
+            return { game: sim.open[j], own: own, ways: ways };
+        }
+
+        /* How many it wins, neighbors that end the same way put together. */
+        function count(from) {
+            var side = mine.map(function (j) { return games[sim.open[j]].h === t ? 1 : 0; }), ways = [];
+            function wins(one, k) {
+                var w = 0;
+                mine.forEach(function (j, i) { if (one.results[k * L + j] === side[i]) { w++; } });
+                return w;
+            }
+            for (var w = mine.length; w >= 0; w--) {
+                var to = node(pick(from.rows, function (one, k) { return wins(one, k) === w; }), mine.slice());
+                var last = ways[ways.length - 1];
+                if (to.end === 'never') { continue; }
+                if (last && last.to.end && last.to.end === to.end && last.to.how === to.how) {
+                    last.to.share += to.share;
+                    last.lo = w;
+                } else { ways.push({ hi: w, lo: w, to: to }); }
+            }
+            return { count: mine.length, own: true, ways: ways };
+        }
+
+        function grow(from, i) {
+            if (from.end || i >= mine.length) { return; }
+            from.fork = fork(from, mine[i], true);
+            from.fork.ways.forEach(function (way) { grow(way.to, i + 1); });
+        }
+
+        /* The other game that says most about how a branch will end. */
+        function nextHelp(from) {
+            var best = null, most = 0;
+            if (from.used.length - Math.min(mine.length, from.used.length) >= HELP) { return null; }
+            others.forEach(function (j) {
+                if (from.used.indexOf(j) >= 0) { return; }
+                var n = [0, 0], w = [0, 0], hit = [0, 0], ends = [true, true, true, true];
+                from.rows.forEach(function (list, r) {
+                    var one = runs[r];
+                    list.forEach(function (k) {
+                        var h = one.results[k * L + j], got = one.seeds[k * one.n + t] <= GOALS[goal];
+                        ends[got ? h : h + 2] = false;
+                        if (!r) { n[h]++; w[h] += one.weight[k]; if (got) { hit[h] += one.weight[k]; } }
+                    });
+                });
+                if (Math.min(n[0], n[1]) < (sim.exact ? 1 : ENOUGH)) { return; }
+                var a = hit[0] / w[0], b = hit[1] / w[1], q = w[1] / (w[0] + w[1]);
+                /* How much of the doubt it takes away, and then some for a side
+                   that is over once the result is in. */
+                var worth = q * (1 - q) * (a - b) * (a - b);
+                if (ends[0] || ends[2]) { worth += 0.12 * (1 - q); }
+                if (ends[1] || ends[3]) { worth += 0.12 * q; }
+                if (Math.abs(a - b) < 0.05 && worth < 0.05) { return; }
+                if (worth > most) { most = worth; best = j; }
+            });
+            return best;
+        }
+
+        var root = node(runs.map(function (one) {
+            var list = [];
+            for (var k = 0; k < one.K; k++) { if (one.weight[k] > 0) { list.push(k); } }
+            return list;
+        }), []);
+        if (!root.end) {
+            if (mine.length > 2) { root.fork = count(root); } else { grow(root, 0); }
+        }
+
+        /* Then the branches still in doubt, the likeliest first, until there is
+           no more room. */
+        function leaves(from) {
+            return from.fork ? from.fork.ways.reduce(function (l, way) { return l.concat(leaves(way.to)); }, []) : [from];
+        }
+        for (;;) {
+            var now = leaves(root);
+            if (now.length >= (endings || LEAVES)) { break; }
+            var open = now.filter(function (l) { return !l.end && !l.done; })
+                .sort(function (a, b) { return b.share * b.chance * (1 - b.chance) - a.share * a.chance * (1 - a.chance); })[0];
+            if (!open) { break; }
+            var j = nextHelp(open);
+            if (j === null) { open.done = true; } else { open.fork = fork(open, j, false); }
+        }
+
+        (function tidy(from) {
+            delete from.rows; delete from.used; delete from.done;
+            if (from.fork) { from.fork.ways.forEach(function (way) { tidy(way.to); }); }
+        })(root);
+        return root;
     }
 
     root.MKCOdds = {
+        tree: tree,
         HOME: HOME, TIE: TIE, AWAY: AWAY,
         makeSeeder: makeSeeder,
         chance: chance,
         run: run,
+        runs: runs,
         summary: summary,
-        swing: swing,
-        swings: swings,
-        winsLeft: winsLeft
+        swing: swing
     };
 
     /* ═══════════════════════════════════════════════
@@ -460,8 +575,9 @@
 
     if (typeof document === 'undefined' && typeof root.postMessage === 'function') {
         root.onmessage = function (e) {
-            var sim = run(e.data.teams, e.data.games);
-            root.postMessage(sim, [sim.results.buffer, sim.seeds.buffer, sim.weight.buffer]);
+            var sims = runs(e.data.teams, e.data.games), move = [];
+            sims.forEach(function (one) { move.push(one.results.buffer, one.seeds.buffer, one.weight.buffer); });
+            root.postMessage(sims, move);
         };
     }
 })(typeof self !== 'undefined' ? self : this);

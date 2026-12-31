@@ -7,10 +7,10 @@
      the bracket   seven teams a side, one layer per round. A
                    layer stays a thin strip until a team has
                    reached it, the top seed's bye aside.
-     the cards     the teams outside the bracket that can still
-                   get in, with their chances.
-     the path      a team's card opened up: a chart of the
-                   results that decide those chances.
+     the race      every team that can still get in, a line
+                   each, with its chances and its next game.
+     the chart     a team opened up: a tree of the results
+                   that would clinch it for them or put them out.
 
    A finished season is all bracket: the games were played, so
    there are no chances left to show.
@@ -40,12 +40,8 @@
        of results draws its lines without crossing them. */
     var FIRST_ROUND = [[4, 5], [3, 6], [2, 7]];
 
-    /* A result has to move a team's chance this far, one way against the
-       other, before the path names the game. */
-    var WORTH_NAMING = 0.1;
-
-    /* With more games left than this the path stops counting wins and says
-       who the team has to finish ahead of instead. */
+    /* With more games left than this the chart stops following results and
+       says who the team has to finish ahead of instead. */
     var NEAR = 4;
 
     var FIXTURE_LIFE = 7 * 24 * 60 * 60 * 1000;
@@ -69,6 +65,7 @@
         var dialog = null;
         var shown = null;      /* the team it is open on */
         var goal = null;       /* which of its goals it is showing */
+        var cameFrom = null;   /* the button it was opened from */
 
         /* ═══════════════════════════════════════════════
            LOADING
@@ -426,9 +423,9 @@
             }
             var slim = teams.map(function (t) { return { conf: t.conf, div: t.div }; });
 
-            function finish(sim) {
-                var odds = {
-                    sim: sim, games: games,
+            function finish(runs) {
+                var sim = runs[0], odds = {
+                    sim: sim, runs: runs, games: games,
                     team: teams.map(function (_, i) { return O.summary(sim, i); })
                 };
                 lastRun = { key: key, odds: odds };
@@ -443,7 +440,7 @@
                 worker.postMessage({ teams: slim, games: games });
             }).catch(function () {
                 /* No worker to be had: a blink of a stall beats no odds. */
-                return O.run(slim, games);
+                return O.runs(slim, games);
             }).then(finish);
         }
 
@@ -522,7 +519,7 @@
 
         function slot(m, team, round, match) {
             if (!team) {
-                return '<div class="bk-slot is-empty"><span class="bk-seed"></span>' +
+                return '<div class="bk-slot is-empty"><span class="no bk-seed"></span>' +
                     '<span class="bk-who">To come</span></div>';
             }
             var game = match && match.game;
@@ -530,17 +527,20 @@
             var started = game && (game.final || game.state === 'in');
             var side = sideIn(game, team);
             var cls = 'bk-slot', right = '', say = '';
+            /* A filled number is a place already won, here as in the standings. */
+            var isIn = m.phase !== 'race' || settled(m, team, 'playoffs') === 'yes';
+            /* Once games are played it follows the winners instead. */
+            var filled = match && match.winner ? match.winner === team : isIn;
 
             if (started && side) {
                 if (match.winner) { cls += match.winner === team ? ' won' : ' lost'; }
                 right = '<span class="bk-score">' + esc(side.score) + '</span>';
                 say = ', ' + side.score + ' points';
             } else if (m.phase === 'race') {
-                if (settled(m, team, 'playoffs') === 'yes') {
+                if (isIn) {
                     right = '<span class="bk-state is-in">In</span>';
                     say = ', clinched a playoff spot';
                 } else {
-                    cls += ' is-held';
                     var p = oddsOf(m, team, 'playoffs');
                     right = '<span class="bk-state">' + (p === null ? '&hellip;' : pct(p, m.odds.sim.exact)) + '</span>';
                     say = p === null ? '' : ', ' + pct(p, m.odds.sim.exact) + ' to make the playoffs';
@@ -549,10 +549,9 @@
 
             return '<button type="button" class="' + cls + '" data-po-team="' + esc(team.id) + '"' +
                 ' data-at="' + round + '-' + esc(team.id) + '"' +
-                (team.color ? ' style="--team:' + team.color + '"' : '') +
                 ' aria-label="' + esc(team.seed + ' seed, ' + team.full + ', ' + team.rec + say) + '">' +
-                '<span class="bk-seed">' + team.seed + '</span>' +
-                kit.logoImg(team.logo, team.abbr, 'logo-sm') +
+                '<span class="no bk-seed' + (filled ? ' is-in' : '') + '">' + team.seed + '</span>' +
+                kit.logoImg(team.logo, team.abbr, 'logo') +
                 '<span class="bk-who"><span class="bk-name">' + esc(team.name) + '</span>' +
                 '<span class="bk-abbr">' + esc(team.abbr) + '</span>' +
                 '<span class="bk-rec">' + esc(team.rec) + '</span></span>' +
@@ -584,8 +583,8 @@
 
         function bracketSide(m, c) {
             var side = m.sides[c], top = side.seeds[1];
-            var html = '<section class="bk-side bk-side-' + CONFS[c].toLowerCase() + '" aria-labelledby="bk-' + c + '">' +
-                '<h3 class="bk-conf" id="bk-' + c + '">' + CONFS[c] + '</h3><div class="bk-rounds">';
+            var html = '<section class="block bk-side bk-side-' + CONFS[c].toLowerCase() + (c ? ' is-blue' : ' is-red') + '" aria-labelledby="bk-' + c + '">' +
+                '<h3 class="bar bk-conf" id="bk-' + c + '"><b>' + CONFS[c] + '</b></h3><div class="bk-rounds">';
 
             html += '<div class="bk-round" data-round="wc">' + roundHead(m, 'wc') + '<div class="bk-games">' +
                 side.wc.map(function (match) { return matchup(m, match, 'wc'); }).join('') + '</div></div>';
@@ -711,7 +710,10 @@
         }
 
         /* ═══════════════════════════════════════════════
-           THE CARDS UNDER THE BRACKET
+           THE RACE
+
+           Under the bracket, every team that can still get in, in
+           order, with a line drawn under the last spot.
            ═══════════════════════════════════════════════ */
 
         function gamesLeft(m, team) {
@@ -743,27 +745,40 @@
             return who + ' A win makes it ' + pct(s.win, exact) + ', a loss ' + pct(s.lose, exact) + '.';
         }
 
-        function huntCard(m, team) {
-            var p = m.odds.team[team.i], exact = m.odds.sim.exact, extra = '';
-            [['division', 'to win the ' + team.divName], ['top', 'to take the top seed']].forEach(function (x) {
-                if (p[x[0]] >= 0.005 && !settled(m, team, x[0])) {
-                    extra += '<span class="pc-also"><b>' + pct(p[x[0]], exact) + '</b> ' + esc(x[1]) + '</span>';
-                }
+        /* One line a team: what it could still win, who it plays next, and where
+           a win or a loss would leave it. Each chance that is still open is a
+           button to the chart behind it, and the rest of the line opens the
+           first of them. */
+        var CHASE = { playoffs: 'to make the playoffs', division: 'to win the division', top: 'to take the top seed' };
+
+        function raceRow(m, team) {
+            var exact = m.odds.sim.exact, next = gamesLeft(m, team)[0], cells = {};
+            var goals = goalsOf(m, team), first = goals[0], isIn = first.is === 'yes';
+            var s = next && !isIn ? ownSwing(m, team, 'playoffs', next) : { win: null, lose: null };
+
+            goals.forEach(function (g) {
+                var cls = g.key === 'playoffs' ? 'rb-make' : 'rb-opt';
+                var bar = g.key === 'playoffs' ? '<i style="width:' + (isIn ? 100 : Math.max(2, g.p * 100)).toFixed(0) + '%"></i>' : '';
+                cells[g.key] = g.open ?
+                    '<button type="button" class="' + cls + '" data-po-team="' + esc(team.id) + '" data-po-goal="' + g.key + '" data-short="' + { playoffs: '', division: 'Div', top: 'Top' }[g.key] + '" aria-label="' +
+                    esc(team.name + ', ' + pct(g.p, exact) + ' ' + CHASE[g.key] + '. Flow chart') + '"><b>' + pct(g.p, exact) + '</b>' + bar + '</button>' :
+                    '<span class="' + cls + '"><b>' + (g.is === 'yes' ? (g.key === 'playoffs' ? 'In' : 'Won') : g.p > 0 && g.is !== 'no' ? pct(g.p, exact) : '–') + '</b>' + bar + '</span>';
             });
-            return '<button type="button" class="pc" data-po-team="' + esc(team.id) + '"' +
-                (team.color ? ' style="--team:' + team.color + '"' : '') + '>' +
-                '<span class="pc-top">' + kit.logoImg(team.logo, team.abbr, 'pc-logo') +
-                '<span class="pc-id"><span class="pc-name">' + esc(team.name) + '</span>' +
-                '<span class="pc-sub">' + esc(team.rec) + (team.seed ? ' &middot; ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') +
-                '</span></span>' +
-                '<span class="pc-odds"><b>' + pct(p.playoffs, exact) + '</b><span>to make it</span></span></span>' +
-                '<span class="pc-bar" aria-hidden="true"><span style="width:' + Math.max(1, p.playoffs * 100).toFixed(1) + '%"></span></span>' +
-                '<span class="pc-next">' + esc(nextLine(m, team)) + '</span>' + extra +
-                '<span class="pc-more">See their path</span></button>';
+            function swing(v) { return v === null ? '' : pct(v, exact); }
+
+            return '<li class="rb" data-row="' + esc(team.id) + '"><span class="no' + (isIn ? ' is-in' : '') + '">' + (team.seed || '') + '</span>' +
+                '<button type="button" class="rb-team" data-po-team="' + esc(team.id) + '" aria-label="' +
+                esc(team.full + ', ' + team.rec + (team.seed ? ', ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + '. ' +
+                    (isIn ? 'Clinched a playoff spot.' : pct(first.p, exact) + ' to make the playoffs.') + ' ' + nextLine(m, team)) + '">' +
+                kit.logoImg(team.logo, team.abbr, 'logo') + '<b>' + esc(team.name) + '</b><span class="rec">' + esc(team.rec) + '</span></button>' +
+                cells.playoffs + cells.division + cells.top +
+                '<span class="rb-next" data-rec="' + esc(team.rec) + '">' + (next ? next.live ? 'playing now' : (next.home || next.neutral ? 'vs ' : 'at ') +
+                    '<span class="rb-long">' + esc(next.opp.name) + '</span><span class="rb-short">' + esc(next.opp.abbr) + '</span>' : 'done') + '</span>' +
+                '<span class="rb-if">' + swing(s.win) + '</span><span class="rb-if is-loss">' + swing(s.lose) + '</span></li>';
         }
 
-        function hunt(m) {
-            var html = '<section class="hunt" aria-labelledby="hunt-h"><h2 class="po-h" id="hunt-h">Still chasing a spot</h2>';
+        function race(m) {
+            var html = '<section class="race" aria-labelledby="race-h"><h3 class="sr-only" id="race-h">The race for the spots</h3>';
             if (m.chances === 'failed') {
                 return html + '<div class="state"><p class="state-title">The odds didn&rsquo;t load</p><p>' + esc(m.why) +
                     '</p><button type="button" data-po-retry>Try again</button></div></section>';
@@ -772,163 +787,128 @@
                 return html + '<div class="count" role="status" aria-label="Working out the odds">' +
                     '<span></span><span></span><span></span></div></section>';
             }
-            html += '<div class="hunt-sides">';
+            html += '<div class="race-sides">';
             [0, 1].forEach(function (c) {
-                var rest = m.teams.filter(function (t) { return t.conf === c && !(t.seed >= 1 && t.seed <= 7); });
-                var alive = rest.filter(function (t) { return settled(m, t, 'playoffs') !== 'no'; }).sort(function (a, b) {
-                    return m.odds.team[b.i].playoffs - m.odds.team[a.i].playoffs || a.seed - b.seed;
+                var all = m.teams.filter(function (t) { return t.conf === c; }).sort(function (a, b) {
+                    return (a.seed || 99) - (b.seed || 99) || m.odds.team[b.i].playoffs - m.odds.team[a.i].playoffs;
                 });
-                var out = rest.filter(function (t) { return alive.indexOf(t) < 0; })
-                    .sort(function (a, b) { return a.seed - b.seed; });
-                html += '<div class="hunt-side"><h3 class="hunt-h">' + CONFS[c] + '</h3>' +
-                    (alive.length ? alive.map(function (t) { return huntCard(m, t); }).join('') :
-                        '<p class="hunt-none">Nobody else can get in.</p>') +
-                    (out.length ? '<p class="hunt-out"><span>Out</span> ' +
-                        out.map(function (t) { return esc(t.name); }).join(', ') + '</p>' : '') + '</div>';
+                var alive = all.filter(function (t) { return settled(m, t, 'playoffs') !== 'no'; });
+                var out = all.filter(function (t) { return alive.indexOf(t) < 0; });
+                var held = alive.filter(function (t) { return t.seed >= 1 && t.seed <= 7; });
+                var chasing = alive.filter(function (t) { return held.indexOf(t) < 0; });
+                var row = function (t) { return raceRow(m, t); };
+
+                html += '<div class="block ' + (c ? 'is-blue' : 'is-red') + '"><h4 class="bar"><b>' + CONFS[c] + ' race</b><span>Press a chance for its flow chart</span></h4>' +
+                    '<p class="rb rb-head" aria-hidden="true"><span></span><span class="rb-team">Team</span><span class="rb-make">Make it</span>' +
+                    '<span class="rb-opt">Division</span><span class="rb-opt">Top seed</span><span class="rb-next">Next game</span>' +
+                    '<span class="rb-if">Win</span><span class="rb-if">Lose</span></p>' +
+                    (held.length ? '<ol class="race-rows">' + held.map(row).join('') + '</ol><p class="playoff-line"><span>Playoff line</span></p>' : '') +
+                    (chasing.length ? '<ol class="race-rows">' + chasing.map(row).join('') + '</ol>' : '<p class="race-out">Nobody below the line can still get in.</p>') +
+                    (out.length ? '<p class="race-out"><b>Out:</b> ' + out.map(function (t) { return esc(t.name); }).join(', ') + '</p>' : '') + '</div>';
             });
             return html + '</div></section>';
         }
 
         /* ═══════════════════════════════════════════════
-           THE PATH
+           THE FLOW CHART
 
-           Close to the end, a chain of questions about how many of
-           its games a team wins, best case first. Each yes leads out
-           to that case's chance and to the other game that would
-           move it most; each no leads down to the next question.
+           A tree, top to bottom: a win goes left, a loss goes right,
+           and every branch ends on a card that says what came of it.
+           The odds engine works out the branches (O.tree). Here they
+           are turned into boxes, and drawn.
 
-           Further out no one game says much, so the questions become
-           the two ways into the playoffs, each with the teams that
-           stand in the way, their own division first.
+           A box is { box, ways }, and a way out of it is { say, good,
+           to }. A card at the end is just { box }.
+
+           With more games left than NEAR no one result says much, so
+           the forks are the two ways into the playoffs instead, each
+           with the teams that stand in the way.
            ═══════════════════════════════════════════════ */
 
-        function verdict(p, exact) {
-            if (exact && p > 1 - 1e-9) {
-                return { playoffs: 'They’re in', division: 'The division is theirs', top: 'The top seed is theirs' }[goal];
-            }
-            if (exact && p < 1e-9) {
-                return { playoffs: 'They’re out', division: 'No division title', top: 'No top seed' }[goal];
-            }
-            return p >= 0.995 ? 'That should do it' : p >= 0.75 ? 'In good shape' : p >= 0.4 ? 'Could go either way' :
-                p >= 0.1 ? 'They’d need help' : p >= 0.005 ? 'A long shot' : 'That should end it';
+        /* Every card with a chance still in it carries that chance in the same
+           place, cut off in its top right corner. */
+        function corner(now) { return now ? '<strong class="ft-now">' + now + '</strong>' : ''; }
+
+        function endBox(kind, title, text, share, exact, now) {
+            return '<div class="ft-end is-' + kind + '">' + corner(now) + '<b>' + esc(title) + '</b>' + (text ? '<span>' + esc(text) + '</span>' : '') +
+                (share === null ? '' : '<i>' + pct(share, exact) + ' likely</i>') + '</div>';
         }
 
-        function tone(p) { return p >= 0.75 ? 'is-good' : p >= 0.1 ? 'is-mid' : 'is-bad'; }
-
-        function outcome(o) {
-            return '<article class="pp-card pp-out ' + tone(o.tone === undefined ? o.p : o.tone) + '">' +
-                (o.kicker ? '<p class="pp-k">' + esc(o.kicker) + '</p>' : '') +
-                '<p class="pp-num">' + pct(o.p, o.exact) + '</p>' +
-                '<h4 class="pp-h">' + esc(o.title) + '</h4>' +
-                (o.text ? '<p class="pp-b">' + esc(o.text) + '</p>' : '') + '</article>';
+        function prizeName(team, how) {
+            return goal === 'top' ? 'Top seed' : goal === 'division' || how === 'division' ? team.divName :
+                how === 'wild' ? 'Wild card' : 'Playoff spot';
         }
 
-        /* The other games that would move this case most, best first. */
-        function splits(m, team, sw) {
+        function lossName(team) {
+            return { playoffs: 'Out of the playoffs', division: 'Out of the ' + team.divName + ' race', top: 'No top seed' }[goal];
+        }
+
+        function endCard(m, team, n) {
             var exact = m.odds.sim.exact;
-            var enough = exact ? 1 : 250;
-            var picks = sw.games.filter(function (s) {
-                var g = m.odds.games[s.game];
-                return g.h !== team.i && g.a !== team.i && s.home !== null && s.away !== null &&
-                    s.fewest >= enough && Math.abs(s.home - s.away) >= WORTH_NAMING;
-            }).sort(function (a, b) { return Math.abs(b.home - b.away) - Math.abs(a.home - a.away); }).slice(0, 2);
-            if (!picks.length) { return ''; }
-
-            return '<div class="pp-split">' + picks.map(function (s) {
-                var g = m.odds.games[s.game], home = m.teams[g.h], away = m.teams[g.a];
-                var ends = [[home, s.home], [away, s.away]].sort(function (a, b) { return b[1] - a[1]; });
-                return '<article class="pp-card pp-watch"><p class="pp-k">Watch in Week ' + g.week + '</p>' +
-                    '<h5 class="pp-h">' + esc(away.name + (g.neutral ? ' vs ' : ' at ') + home.name) + '</h5><ul class="pp-ends">' +
-                    ends.map(function (e) {
-                        return '<li class="' + tone(e[1]) + '"><span>If the ' + esc(e[0].name) + ' win</span><b>' +
-                            pct(e[1], exact) + '</b></li>';
-                    }).join('') + '</ul></article>';
-            }).join('') + '</div>';
-        }
-
-        function step(question, yes, extra) {
-            return '<li class="pp-step"><article class="pp-card pp-q">' + question + '</article>' +
-                '<div class="pp-way"><p class="pp-ans">If yes</p>' + yes + '</div>' + (extra || '') +
-                '<p class="pp-ans pp-no">If no</p></li>';
-        }
-
-        function lastStep(card, extra) {
-            return '<li class="pp-step pp-last">' + card + (extra || '') + '</li>';
-        }
-
-        function gameParts(m, team, left, needed) {
-            var exact = m.odds.sim.exact;
-            return '<p class="pp-rule">' + esc(needed) + '</p><ul class="pp-parts">' + left.map(function (g) {
-                var s = ownSwing(m, team, goal, g);
-                return '<li class="pp-part"><span class="pp-p-top"><span class="pp-p-wk">Week ' + g.week + '</span>' +
-                    '<span class="pp-p-n">' + (g.neutral ? 'vs ' : g.home ? 'vs ' : 'at ') + esc(g.opp.name) + '</span>' +
-                    '<span class="pp-p-r">' + (g.live ? '<span class="pp-live">Playing now</span>' : pct(g.win) + ' to win') + '</span></span>' +
-                    (s.win !== null && s.lose !== null ?
-                        '<span class="pp-p-s">Win and it&rsquo;s <b>' + pct(s.win, exact) + '</b>, lose and it&rsquo;s <b>' +
-                        pct(s.lose, exact) + '</b></span>' : '') + '</li>';
-            }).join('') + '</ul>';
+            if (n.end === 'in') { return endBox('in', 'Clinched', prizeName(team, n.how), n.share, exact); }
+            if (n.end === 'out') { return endBox('out', 'Eliminated', lossName(team), n.share, exact); }
+            var now = pct(n.chance, exact);
+            if (n.chance >= 0.995) { return endBox('nearly-in', 'All but clinched', prizeName(team, ''), n.share, exact, now); }
+            if (n.chance < 0.005) { return endBox('nearly-out', 'All but eliminated', '', n.share, exact, now); }
+            return endBox('open', 'Still alive', '', n.share, exact, now);
         }
 
         function countWord(n) { return WORDS[n] || String(n); }
 
-        function nearPath(m, team, left) {
-            var sim = m.odds.sim, exact = sim.exact, t = team.i, n = left.length;
+        function winsSay(w, n) {
+            if (w.hi === w.lo) { return w.hi === n ? 'Win all ' + n : w.hi ? 'Win ' + w.hi : 'Lose all ' + n; }
+            return w.hi === n ? 'Win ' + w.lo + ' or more' : w.lo === 0 ? 'Win ' + w.hi + ' at most' : 'Win ' + w.lo + ' or ' + w.hi;
+        }
 
-            if (!n) {
-                var all = O.swings(sim, t, goal);
-                return lastStep(outcome({
-                    p: all.chance, exact: exact, title: verdict(all.chance, exact),
-                    text: 'Their season is played. Everything left is up to other teams.'
-                }), splits(m, team, all));
+        function gameBox(kind, when, now, title, sub) {
+            return '<div class="ft-game' + (kind ? ' is-' + kind : '') + '">' + corner(now) + '<p class="ft-k">' + when + '</p>' +
+                '<p class="ft-t">' + title + '</p>' + (sub || '') + '</div>';
+        }
+
+        function oddsLine(p, what) { return '<p class="ft-s"><span class="ft-line"><span class="ft-odds">' + pct(p) + '</span> ' + what + '</span></p>'; }
+
+        /* The first box says what the figures are, by pen, so that none of the
+           others has to. */
+        function withNotes(team, first) {
+            var stage = 'Chance at this stage to ' + { playoffs: 'clinch a playoff spot', division: 'win the ' + team.divName, top: 'clinch the top seed' }[goal];
+            var game = !/ft-odds/.test(first.box) ? '' : /ft-list/.test(first.box) ? 'Chance to win each game' :
+                /is-help/.test(first.box) ? 'Chance of that result' : 'Chance to win this game';
+            first.box = first.box.replace(/<\/div>$/, '<span class="ft-note is-stage">' + esc(stage) + '</span>' +
+                (game ? '<span class="ft-note is-game">' + game + '</span>' : '') + '</div>');
+            return first;
+        }
+
+        function boxOf(m, team, n) {
+            var f = n.fork, exact = m.odds.sim.exact, now = pct(n.chance, exact);
+            if (!f) { return { box: endCard(m, team, n) }; }
+
+            if (f.count) {
+                return {
+                    box: gameBox('', 'Their last ' + f.count + ' games', now, 'How many do they win?',
+                        '<ul class="ft-list">' + gamesLeft(m, team).map(function (g, i, all) {
+                            return '<li><span>' + (g.home || g.neutral ? 'vs ' : 'at ') + esc(g.opp.name) + '</span><b' + (i < all.length - 1 ? '' : ' class="ft-odds"') + '>' + pct(g.win) + '</b></li>';
+                        }).join('') + '</ul>'),
+                    ways: f.ways.map(function (w) {
+                        return { say: winsSay(w, f.count), good: w.to.end ? w.to.end === 'in' : w.to.chance >= n.chance, own: true, to: boxOf(m, team, w.to) };
+                    })
+                };
             }
 
-            /* One case for each number of wins, then neighbors that come to the
-               same thing put together: "at least one" beats "two, or one". */
-            var wins = O.winsLeft(sim, t, m.odds.games).wins, cases = [];
-            for (var w = n; w >= 0; w--) {
-                var keep = new Uint8Array(sim.K);
-                for (var k = 0; k < sim.K; k++) { keep[k] = wins[k] === w ? 1 : 0; }
-                var sw = O.swings(sim, t, goal, keep);
-                if (!sw.share) { continue; }
-                var kind = sw.chance >= 0.995 ? 'yes' : sw.chance < 0.005 ? 'no' : 'open';
-                var last = cases[cases.length - 1];
-                if (last && last.kind === kind && kind !== 'open') {
-                    last.p = (last.p * last.share + sw.chance * sw.share) / (last.share + sw.share);
-                    last.share += sw.share;
-                    last.lo = w;
-                } else {
-                    cases.push({ hi: w, lo: w, p: sw.chance, share: sw.share, kind: kind, sw: sw });
-                }
+            var g = m.odds.games[f.game], home = m.teams[g.h], away = m.teams[g.a];
+            if (f.own) {
+                var isHome = home === team, opp = isHome ? away : home;
+                return {
+                    box: gameBox('', 'Week ' + g.week, now, (isHome || g.neutral ? 'vs ' : 'at ') + esc(opp.name),
+                        g.live ? '<p class="ft-s">Playing now</p>' : oddsLine(isHome ? g.p : 1 - g.p, 'to win')),
+                    ways: f.ways.map(function (w, i) { return { say: i ? 'Lose' : 'Win', good: !i, own: true, to: boxOf(m, team, w.to) }; })
+                };
             }
-
-            return cases.map(function (c, i) {
-                var first = i === 0, end = i === cases.length - 1;
-                var often = 'Chance it goes this way: ' + pct(c.share, exact) + '.';
-                var card = outcome({
-                    p: c.p, exact: exact, title: verdict(c.p, exact),
-                    kicker: end ? (c.hi === n ? 'However their games go' : c.hi === 0 ?
-                        (n === 1 ? 'They lose' : n === 2 ? 'They lose both' : 'They lose all ' + countWord(n)) :
-                        'They win ' + countWord(c.hi) + ' at most') : '',
-                    text: c.share > 0.995 ? '' : often
-                });
-                var extra = c.kind === 'open' ? splits(m, team, c.sw) : '';
-                if (end) { return lastStep(card, extra); }
-
-                var q;
-                if (first) {
-                    q = n === 1 ? 'Do they beat the ' + left[0].opp.name + '?' :
-                        c.lo === n ? (n === 2 ? 'Do they win both?' : 'Do they win all ' + countWord(n) + '?') :
-                            'Do they win at least ' + countWord(c.lo) + ' of their last ' + countWord(n) + '?';
-                } else {
-                    q = 'Do they win at least ' + countWord(c.lo) + '?';
-                }
-                var body = '<h4 class="pp-h">' + esc(q) + '</h4>';
-                if (first) {
-                    body += gameParts(m, team, left, n > 1 && c.lo === n ?
-                        (n === 2 ? 'Both are needed' : 'All ' + countWord(n) + ' are needed') : n === 1 ? 'Their last game' : 'Their games left');
-                }
-                return step(body, card, extra);
-            }).join('');
+            var best = m.teams[f.ways[0].win];
+            return {
+                box: gameBox('help', 'Week ' + g.week, now, esc(away.name) + (g.neutral ? ' vs ' : ' at ') + esc(home.name),
+                    g.live ? '<p class="ft-s">Playing now</p>' : oddsLine(best === home ? g.p : 1 - g.p, esc(best.name) + ' win')),
+                ways: f.ways.map(function (w, i) { return { say: m.teams[w.win].name + ' win', good: !i, own: false, to: boxOf(m, team, w.to) }; })
+            };
         }
 
         /* ── Further out ── */
@@ -950,57 +930,152 @@
         }
 
         function rivals(m, team, list, needed) {
-            return '<p class="pp-rule">' + esc(needed) + '</p><ul class="pp-parts">' + list.map(function (o) {
+            return '<p class="ft-s">' + esc(needed) + '</p><ul class="ft-rivals">' + list.map(function (o) {
                 var again = meetings(m, team, o);
-                return '<li class="pp-part pp-rival">' + kit.logoImg(o.logo, o.abbr, 'logo-sm') +
-                    '<span class="pp-p-n">' + esc(o.name) + '</span><span class="pp-p-r">' + esc(o.rec) + '</span>' +
-                    '<span class="pp-p-s">' + esc(behind(team, o).replace(/^./, function (c) { return c.toUpperCase(); })) + '.' +
-                    (again ? ' ' + esc(again) : '') + '</span></li>';
+                return '<li>' + kit.logoImg(o.logo, o.abbr, 'logo') +
+                    '<b>' + esc(o.name) + '</b><span>' + esc(o.rec) + '</span>' +
+                    '<i>' + esc(behind(team, o).replace(/^./, function (c) { return c.toUpperCase(); })) + '.' +
+                    (again ? ' ' + esc(again) : '') + '</i></li>';
             }).join('') + '</ul>';
         }
 
-        function farPath(m, team) {
-            var odds = m.odds.team, own = odds[team.i], html = '';
+        function farTree(m, team) {
+            var odds = m.odds.team, own = odds[team.i], exact = m.odds.sim.exact;
             var bySeed = function (a, b) { return (a.seed || 99) - (b.seed || 99) || b.pct - a.pct; };
             var alive = m.teams.filter(function (o) { return o !== team && o.conf === team.conf && settled(m, o, 'playoffs') !== 'no'; });
+            function ask(when, now, title, body, yes, no) {
+                return {
+                    box: gameBox('wide', when, pct(now, exact), title, body),
+                    ways: [{ say: 'Yes', good: true, own: true, to: yes }, { say: 'No', good: false, own: true, to: no }]
+                };
+            }
+            function end(kind, title, text, share) { return { box: endBox(kind, title, text, share, exact) }; }
 
             if (goal === 'top') {
                 var top = alive.filter(function (o) { return odds[o.i].top >= 0.02; })
                     .sort(function (a, b) { return odds[b.i].top - odds[a.i].top; }).slice(0, 5);
-                return step('<h4 class="pp-h">Do they finish ahead of the whole ' + CONFS[team.conf] + '?</h4>' +
+                return ask('The top seed', own.top, 'Do they finish ahead of the whole ' + CONFS[team.conf] + '?',
                     rivals(m, team, top, 'The teams most in the way'),
-                    outcome({ p: own.top, tone: 1, title: 'Top seed, and the only bye', text: 'How often it happens in the replays.' })) +
-                    lastStep(outcome({ p: 1 - own.top, tone: 0.3, title: 'They play in the Wild Card round, or miss out' }));
+                    end('in', 'Clinched', 'Top seed', own.top), end('out', 'Eliminated', 'No top seed', 1 - own.top));
             }
 
             var division = alive.filter(function (o) { return o.div === team.div; }).sort(bySeed);
-            if (settled(m, team, 'division') !== 'no') {
-                html += step('<h4 class="pp-h">Do they win the ' + esc(team.divName) + '?</h4>' +
+            var canWin = settled(m, team, 'division') !== 'no' && own.division > 0;
+            function askDivision(no) {
+                return ask('The division', goal === 'division' ? own.division : own.playoffs, 'Do they win the ' + esc(team.divName) + '?',
                     rivals(m, team, division, 'They have to finish ahead of ' + (division.length === 1 ? 'them' : 'all ' + countWord(division.length))),
-                    outcome({
-                        p: own.division, tone: 1,
-                        title: goal === 'division' ? 'Division champions' : 'In, as a division winner',
-                        text: 'How often it happens in the replays. It brings a top-four seed.'
-                    }));
+                    end('in', 'Clinched', team.divName, own.division), no);
             }
-            var wild = Math.max(0, own.playoffs - own.division);
-            if (goal === 'division') {
-                return html + lastStep(outcome({
-                    p: 1 - own.division, tone: 0.3, title: 'A wild card, or nothing',
-                    text: 'They still get in as a wild card in ' + pct(wild) + ' of the replays.'
-                }));
-            }
+            if (goal === 'division') { return askDivision(end('out', 'Eliminated', lossName(team), 1 - own.division)); }
 
             /* Seven places, four of them for division winners. The race for the
                other three is with whoever takes them most often. Their own
                division is in the question above already. */
             function takesOne(o) { return odds[o.i].playoffs - odds[o.i].division; }
+            var wild = Math.max(0, own.playoffs - own.division);
             var race = alive.filter(function (o) { return o.div !== team.div && takesOne(o) >= 0.03; })
                 .sort(function (a, b) { return takesOne(b) - takesOne(a); }).slice(0, 5).sort(bySeed);
-            html += step('<h4 class="pp-h">Do they take one of the three wild cards?</h4>' +
+            var askWild = ask('The wild card', own.division < 1 ? wild / (1 - own.division) : wild, 'Do they take one of the three wild cards?',
                 rivals(m, team, race, 'Their main rivals for those spots'),
-                outcome({ p: wild, tone: 0.6, title: 'In, as a wild card', text: 'How often it happens in the replays. It brings the 5, 6 or 7 seed.' }));
-            return html + lastStep(outcome({ p: 1 - own.playoffs, tone: 0, title: 'They miss the playoffs' }));
+                end('in', 'Clinched', 'Wild card', wild), end('out', 'Eliminated', lossName(team), 1 - own.playoffs));
+            return canWin ? askDivision(askWild) : askWild;
+        }
+
+        /* ── Drawing it ── */
+
+        function branch(b, way) {
+            return '<li class="' + (way ? (way.good ? 'is-good' : 'is-bad') + (way.own ? ' is-own' : '') : 'is-plain') + '">' +
+                (way ? '<span class="ft-say">' + esc(way.say) + '</span>' : '') + b.box +
+                (b.ways ? '<ol>' + b.ways.map(function (w) { return branch(w.to, w); }).join('') + '</ol>' : '') + '</li>';
+        }
+
+        function flowChart(m, team, endings) {
+            var root = gamesLeft(m, team).length > NEAR ? farTree(m, team) :
+                boxOf(m, team, O.tree(m.odds.runs, team.i, goal, m.odds.games, endings));
+            return '<svg class="ft-wires" aria-hidden="true" focusable="false"></svg><ol class="ft-tree"><li class="is-start">' +
+                '<div class="ft-start">' + kit.logoImg(team.logo, team.abbr, 'logo') + '<p><b>' + esc(team.name) + ' today</b><span>' + esc(team.rec) + ', ' +
+                pct(oddsOf(m, team, goal), m.odds.sim.exact) + ' ' + CHASE[goal] + '</span></p></div><ol>' + branch(root.ways ? withNotes(team, root) : root, null) + '</ol></li></ol>';
+        }
+
+        /* As many endings as there is room for: a smaller window gets a tree
+           that stops a little sooner, down to the point where it would stop
+           being much of a tree. */
+        function drawChart(m, team) {
+            var ft = dialog.querySelector('.ft');
+            if (!ft) { return; }
+            var narrow = ft.clientWidth < 700;
+            for (var n = 10; n >= 6; n--) {
+                ft.innerHTML = flowChart(m, team, n);
+                if (layTree() || narrow) { return; }
+            }
+        }
+
+        /* Side by side where the whole tree fits, drawn tighter if that is what it
+           takes, and otherwise one branch under another, set in a step at a time. The lines are only drawn for the
+           first, from box to box, so that a fork parts right under its box
+           however lopsided the branches are. The second has its lines in CSS. */
+        function layTree() {
+            var ft = dialog && dialog.querySelector('.ft');
+            var tree = ft && ft.querySelector('.ft-tree');
+            if (!tree) { return false; }
+            var svg = ft.querySelector('.ft-wires'), d = '';
+            function fits() { return tree.scrollWidth <= ft.clientWidth + 1; }
+            svg.innerHTML = '';
+            ft.classList.remove('is-stacked', 'is-tight');
+            if (!fits()) { ft.classList.add('is-tight'); }
+            var stacked = !fits();
+            if (stacked) { ft.classList.replace('is-tight', 'is-stacked'); }
+
+            /* Where a box is in the tree, from its place in the layout and not on
+               the screen: the card may still be growing out of its button. */
+            function spot(el) {
+                var x = 0, y = 0;
+                for (var up = el; up && up !== ft; up = up.offsetParent) {
+                    x += up.offsetLeft + (up === el ? 0 : up.clientLeft);
+                    y += up.offsetTop + (up === el ? 0 : up.clientTop);
+                }
+                return {
+                    x: Math.round(x + el.offsetWidth / 2), y: y + el.offsetHeight / 2,
+                    left: x, right: x + el.offsetWidth, top: y, bottom: y + el.offsetHeight
+                };
+            }
+
+            /* The pen: from each note on the first box to what it is about. */
+            function pen(name, target) {
+                var note = ft.querySelector('.ft-note.' + name), el = ft.querySelector(target);
+                /* Under a list the note stands right below the figures, and needs none. */
+                if (!note || !el || getComputedStyle(note).position === 'static') { return ''; }
+                var a = spot(note), b = spot(el), path, x, y;
+                if (name === 'is-game') {
+                    /* From whichever side the note is on. */
+                    var way = a.x < b.x ? 1 : -1;
+                    x = way < 0 ? b.right + 5 : b.left - 5; y = b.y;
+                    path = 'M' + (way < 0 ? a.left - 5 : a.right + 5) + ' ' + a.y + 'Q' + (x - 24 * way) + ' ' + (y + 7) + ' ' + x + ' ' + y +
+                        'M' + (x - 9 * way) + ' ' + (y - 6) + 'L' + x + ' ' + y + 'L' + (x - 8 * way) + ' ' + (y + 8);
+                } else if (stacked) {
+                    x = b.x; y = b.top - 6;
+                    path = 'M' + (a.right + 5) + ' ' + a.y + 'Q' + x + ' ' + (a.y - 2) + ' ' + x + ' ' + y +
+                        'M' + (x - 7) + ' ' + (y - 9) + 'L' + x + ' ' + y + 'L' + (x + 6) + ' ' + (y - 10);
+                } else {
+                    x = b.right + 7; y = b.y;
+                    path = 'M' + (a.left - 5) + ' ' + (a.top + 12) + 'Q' + (x + 18) + ' ' + (y - 9) + ' ' + x + ' ' + y +
+                        'M' + (x + 10) + ' ' + (y - 8) + 'L' + x + ' ' + y + 'L' + (x + 10) + ' ' + (y + 5);
+                }
+                return '<path class="ft-pen" d="' + path + '"/>';
+            }
+            var first = '.is-plain > .ft-game ', notes = pen('is-stage', first + '.ft-now') + pen('is-game', first + (stacked ? '.ft-line' : '.ft-odds'));
+            if (stacked) { svg.innerHTML = notes; return false; }
+            ft.querySelectorAll('li.is-good, li.is-bad, li.is-plain').forEach(function (li) {
+                var up = li.parentNode.parentNode, say = li.querySelector(':scope > .ft-say');
+                var from = spot(up.querySelector(':scope > div')), box = spot(li.querySelector(':scope > div'));
+                var to = say ? spot(say) : box, turn = from.bottom + 14;
+                var color = li.classList.contains('is-good') ? 'good' : li.classList.contains('is-bad') ? 'bad' : 'plain';
+                d += '<path class="is-' + color + '" d="M' + from.x + ' ' + from.bottom + 'V' + turn + 'H' + to.x + 'V' + (say ? to.top : box.top - 8) + '"/>' +
+                    (say ? '<path class="is-' + color + '" d="M' + to.x + ' ' + to.bottom + 'V' + (box.top - 8) + '"/>' : '') +
+                    '<path class="ft-head is-' + color + '" d="M' + (box.x - 7) + ' ' + (box.top - 11) + 'h14l-7 11z"/>';
+            });
+            svg.innerHTML = d + notes;
+            return true;
         }
 
         /* ── The way in, in a sentence ── */
@@ -1045,7 +1120,9 @@
         function goalsOf(m, team) {
             return ['playoffs', 'division', 'top'].map(function (g) {
                 var p = m.odds.team[team.i][g], is = settled(m, team, g);
-                return { key: g, p: p, is: is, open: !is && p >= 0.005 && p < 0.9995 };
+                /* Open as long as it has gone both ways in the replays, however
+                   rarely, so every team with a chance has its chart. */
+                return { key: g, p: p, is: is, open: !is && p > 1e-9 && p < 1 - 1e-9 };
             });
         }
 
@@ -1081,7 +1158,8 @@
 
             html += '<div class="goals" role="group" aria-label="Show the path to">' + goals.map(function (g) {
                 var name = g.key === 'division' ? 'Win the ' + team.divName : GOAL_NAMES[g.key];
-                var value = g.is === 'yes' ? 'Clinched' : g.is === 'no' ? 'Out of reach' : pct(g.p, exact);
+                var value = g.is === 'yes' ? 'Clinched' : g.is === 'no' ? 'Out of reach' :
+                    g.open ? pct(g.p, exact) : g.p > 0.5 ? 'All but in' : 'All but out';
                 var inner = '<span class="goal-v">' + value + '</span><span class="goal-n">' + esc(name) + '</span>';
                 return g.open ? '<button type="button" class="goal" data-goal="' + g.key + '" aria-pressed="' + (g.key === goal) + '">' + inner + '</button>' :
                     '<div class="goal is-set">' + inner + '</div>';
@@ -1095,12 +1173,11 @@
                         division: 'Their path to the ' + esc(team.divName) + ' title',
                         top: 'Their path to the top seed'
                     }[goal]) + '</h3><p class="pp-lede">' + esc(standfirst(m, team, left)) + '</p>' +
-                    (left.length > NEAR ? '<ol class="pp-flow is-far">' + farPath(m, team) : '<ol class="pp-flow">' + nearPath(m, team, left)) +
-                    '</ol></section>';
+                    '<div class="ft"></div></section>';
             } else {
                 html += '<section class="pp"><h3 class="pp-sec">' + (goals[0].p < 0.5 ? 'All but out' : 'Only the seed is left to settle') +
                     '</h3><p class="pp-lede">' + (goals[0].p < 0.5 ?
-                    'They aren&rsquo;t out officially, but they get in fewer than one time in 200.' :
+                    'They aren&rsquo;t out officially, but it never came up in the replays.' :
                     'Nothing that could still happen is likely to change whether they get in, win the division or take the top seed.') +
                     '</p></section>';
             }
@@ -1109,7 +1186,8 @@
             html += '<p class="po-fine">' + (exact ?
                 'Worked out on this page by trying every way the last ' + (m.odds.sim.L === 1 ? 'game' : m.odds.sim.L + ' games') + ' can end' :
                 'Worked out on this page by replaying the games left ' + m.odds.sim.K.toLocaleString('en-US') + ' times') +
-                ', with ESPN&rsquo;s chance for each game and the NFL&rsquo;s own tiebreakers. A game counts once it&rsquo;s final, and ties are left out.</p>';
+                ', with ESPN&rsquo;s chance for each game and the NFL&rsquo;s own tiebreakers. ' + (exact ? '' : 'A card says clinched or eliminated when every replay that goes that way agrees, ' +
+                'along with 60,000 more that flip a coin for each game to catch the upsets, so only a freak tiebreaker could prove it wrong. ') + 'A game counts once it&rsquo;s final, and ties are left out.</p>';
             return html;
         }
 
@@ -1119,6 +1197,7 @@
             dialog.querySelector('.th-sub').textContent = team.rec +
                 (team.seed ? ' · ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + ' · ' + team.divName;
             dialog.querySelector('.po-card-body').innerHTML = cardBody(model, team);
+            drawChart(model, team);
             if (held) {
                 var again = dialog.querySelector('[data-goal="' + held + '"]');
                 if (again) { again.focus(); }
@@ -1139,8 +1218,27 @@
                 var g = e.target.closest('[data-goal]');
                 if (g) { goal = g.dataset.goal; fillCard(); }
             });
+            if (root.ResizeObserver) { new ResizeObserver(layTree).observe(dialog); }
+            /* Boxes and arrows are placed by how wide the words came out, so place
+               them again once the fonts are in. The pen's font is asked for by
+               name: nothing uses it until there is a note to write, so it isn't
+               among the ones being waited for. */
+            if (document.fonts && document.fonts.load) {
+                document.fonts.ready.then(layTree);
+                document.fonts.load('700 16px "Shantell Sans"').then(layTree, function () { /* the stand-in font stays, and it was measured */ });
+            }
             /* Escape closes it without asking us. */
             dialog.addEventListener('close', tidyUp);
+        }
+
+        /* The same button again after a redraw. A team has several: one in each
+           round it has reached, its name in the race, and its chances there. */
+        function buttonFor(d) {
+            if (!d || !d.poTeam) { return null; }
+            var those = stage.querySelectorAll('button[data-po-team="' + d.poTeam + '"]');
+            return Array.prototype.filter.call(those, function (b) {
+                return b.dataset.at === d.at && b.dataset.poGoal === d.poGoal;
+            })[0] || those[0] || null;
         }
 
         function closeCard() {
@@ -1157,20 +1255,22 @@
             state.cardTeam = null;
             if (state.view !== 'playoffs') { return; }
             kit.writeHash();
-            var back = stage.querySelector('[data-po-team="' + shown + '"]');
+            var back = buttonFor(cameFrom) || stage.querySelector('[data-po-team="' + shown + '"]');
             if (back) { back.focus({ preventScroll: true }); }
         }
 
-        function openCard(id, from) {
+        function openCard(id, from, want) {
             var team = model.byId[id];
             /* A link can name a team there isn't. */
             if (!team) { state.cardTeam = null; return; }
             if (!dialog) { buildDialog(); }
             state.cardTeam = shown = id;
-            goal = null;
-            dialog.style.setProperty('--team', team.color || 'var(--gold)');
+            goal = want || null;
+            cameFrom = from && from.dataset.poTeam ? from.dataset : null;
+            dialog.style.setProperty('--team', team.color || 'var(--ink)');
+            dialog.style.setProperty('--team-ink', kit.inkOn(team.color));
             dialog.innerHTML = '<div class="po-card-in"><header class="po-card-head">' +
-                kit.logoImg(team.logo, team.abbr, 'th-logo') +
+                kit.logoImg(team.logo, team.abbr, 'club-logo') +
                 '<div><h2 class="th-name" id="po-card-n">' + esc(team.full) + '</h2><p class="th-sub"></p></div>' +
                 '<button type="button" class="po-card-x" data-close aria-label="Close">&times;</button></header>' +
                 '<div class="po-card-body" tabindex="-1"></div></div>';
@@ -1198,21 +1298,20 @@
            ═══════════════════════════════════════════════ */
 
         function paint() {
-            var m = model, race = m.phase === 'race', html;
+            var m = model, racing = m.phase === 'race', html;
             var held = stage.contains(document.activeElement) ? document.activeElement.dataset : {};
 
-            html = '<div class="po"><header class="po-head"><h2 class="po-title">' +
-                (!race ? 'The ' + m.year + ' playoffs' : m.begun ? 'If the season ended today' : 'The road to the playoffs') + '</h2>';
-            if (race) {
-                html += '<p class="po-lede">' + (m.begun ?
-                    'Seven teams a side, in the spots they hold right now. Press any team to see its path.' :
-                    'The spots fill in once games have been played.') + '</p>' +
-                    (m.begun ? '<ul class="po-key"><li><span class="bk-state is-in">In</span> Clinched a playoff spot</li>' +
-                        '<li><span class="bk-state">50%</span> Not clinched yet: their chance of making it</li></ul>' : '');
+            if (racing) {
+                kit.setSlug(m.begun ? 'If it ended today' : 'The road there', m.begun ? 'seven teams a side' : 'the spots fill in as games are played');
             } else {
-                html += '<p class="po-lede">Press any team to see its season.</p>';
+                kit.setSlug(m.year + ' playoffs', m.sb.winner ? 'won by the ' + m.sb.winner.name : 'the field is set');
             }
-            html += '</header>' + bracket(m) + (race ? hunt(m) : '') + '</div>';
+
+            html = '<div class="po"><p class="note">' + (!racing ? 'Press any team to see its season.' : !m.begun ?
+                'The spots fill in once games have been played.' :
+                'The seven spots a side as they stand today. <span class="no is-in" aria-hidden="true">1</span> ' +
+                'Filled in means clinched, and a percentage is their chance of it. Press any team, or any chance below, for its flow chart.') + '</p>' +
+                bracket(m) + (racing ? race(m) : '') + '</div>';
 
             stage.innerHTML = html;
             stage.setAttribute('aria-busy', 'false');
@@ -1221,17 +1320,18 @@
 
             stage.querySelectorAll('[data-po-team]').forEach(function (b) {
                 b.addEventListener('click', function () {
-                    if (race) { openCard(b.dataset.poTeam, b); } else { kit.openTeam(b.dataset.poTeam); }
+                    if (racing) { openCard(b.dataset.poTeam, b, b.dataset.poGoal); } else { kit.openTeam(b.dataset.poTeam); }
+                });
+            });
+            stage.querySelectorAll('[data-row]').forEach(function (row) {
+                row.addEventListener('click', function (e) {
+                    if (!e.target.closest('button')) { openCard(row.dataset.row, row.querySelector('.rb-team')); }
                 });
             });
             var retry = stage.querySelector('[data-po-retry]');
             if (retry) { retry.addEventListener('click', function () { render(true); }); }
-            if (held.poTeam) {
-                /* In a finished bracket a team can be in four places at once. */
-                var again = stage.querySelector('[data-at="' + held.at + '"]') ||
-                    stage.querySelector('[data-po-team="' + held.poTeam + '"]');
-                if (again) { again.focus({ preventScroll: true }); }
-            }
+            var again = buttonFor(held);
+            if (again) { again.focus({ preventScroll: true }); }
         }
 
         var watcher = root.ResizeObserver ? new ResizeObserver(function () { drawWires(); }) : null;
@@ -1255,7 +1355,7 @@
 
              early   before 2020. A different bracket, so none is drawn.
              race    places still to be won. The bracket is a forecast, and
-                     there are cards, odds and paths.
+                     there is a race, odds and paths.
              set     the field is settled. The bracket is the real games, and
                      a team in it leads to its season.
 
@@ -1332,6 +1432,7 @@
         function render(force) {
             var current = kit.takeTurn();
             clearTimeout(timer);
+            kit.setSlug('Playoff picture', state.year + ' season');
             if (state.year < FIRST_BRACKET) { tooEarly(); return; }
             kit.showLoading();
 
