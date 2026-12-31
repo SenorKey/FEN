@@ -59,13 +59,12 @@
         var esc = kit.esc, state = kit.state, stage = kit.stage;
 
         var model = null;      /* what is on screen */
-        var timer = null;      /* the next look at the scoreboard */
         var settling = 0;      /* until when to keep looking regardless */
         var lastRun = null;    /* the last set of odds, and what they came from */
         var dialog = null;
-        var shown = null;      /* the team it is open on */
-        var goal = null;       /* which of its goals it is showing */
-        var cameFrom = null;   /* the button it was opened from */
+        /* The opened card, or null: the team's id, the goal it is showing the way
+           to, and the button it was opened from. */
+        var card = null;
 
         /* ═══════════════════════════════════════════════
            LOADING
@@ -193,11 +192,11 @@
 
         function readGame(ev, byId) {
             var comp = (ev.competitions && ev.competitions[0]) || {};
-            var st = (ev.status && ev.status.type) || {};
+            var st = kit.statusOf(ev);
             var game = {
                 date: new Date(ev.date), timed: comp.timeValid !== false,
-                state: st.state || 'pre', final: st.state === 'post' && !!st.completed,
-                label: st.shortDetail || '', status: ev.status, net: kit.broadcast(comp), sides: []
+                live: st.is === 'live', final: st.is === 'done',
+                label: st.said, status: st.status, net: kit.broadcast(comp), sides: []
             };
             (comp.competitors || []).forEach(function (c) {
                 var team = byId[String((c.team || {}).id)];
@@ -331,7 +330,7 @@
                 all.forEach(function (data, i) {
                     (data.events || []).forEach(function (ev) {
                         var comp = ev.competitions[0], h = '', a = '';
-                        if (ev.status.type.name === 'STATUS_CANCELED') { return; }
+                        if (kit.statusOf(ev).is === 'canceled') { return; }
                         comp.competitors.forEach(function (c) {
                             if (c.homeAway === 'home') { h = c.team.id; } else { a = c.team.id; }
                         });
@@ -390,7 +389,7 @@
                     /* This week's scoreboard knows about a final first. */
                     if (ev) {
                         var played = readGame(ev, m.byId);
-                        g.live = played.state === 'in';
+                        g.live = played.live;
                         if (played.final) {
                             var winner = winnerOf({ game: played });
                             g.r = winner ? (winner === home ? O.HOME : O.AWAY) : O.TIE;
@@ -503,12 +502,6 @@
             return f[0] === t[0] ? from + '–' + t[1] : from + ' – ' + to;
         }
 
-        function ordinal(n) {
-            var tens = n % 100, ones = n % 10;
-            if (tens > 10 && tens < 14) { return n + 'th'; }
-            return n + (ones === 1 ? 'st' : ones === 2 ? 'nd' : ones === 3 ? 'rd' : 'th');
-        }
-
         function sideIn(game, team) {
             if (!game || !team) { return null; }
             for (var i = 0; i < game.sides.length; i++) {
@@ -524,7 +517,7 @@
             }
             var game = match && match.game;
             /* A postponed game counts as neither, whatever its score says. */
-            var started = game && (game.final || game.state === 'in');
+            var started = game && (game.final || game.live);
             var side = sideIn(game, team);
             var cls = 'bk-slot', right = '', say = '';
             /* A filled number is a place already won, here as in the standings. */
@@ -560,7 +553,7 @@
 
         function matchup(m, match, round) {
             var g = match.game, when = '';
-            if (g && g.state === 'in') {
+            if (g && g.live) {
                 when = '<p class="bk-when is-live">' + esc(kit.liveClock(g.status)) + '</p>';
             } else if (g && g.final) {
                 when = /OT/.test(g.label) ? '<p class="bk-when">Final, overtime</p>' : '';
@@ -768,7 +761,7 @@
 
             return '<li class="rb" data-row="' + esc(team.id) + '"><span class="no' + (isIn ? ' is-in' : '') + '">' + (team.seed || '') + '</span>' +
                 '<button type="button" class="rb-team" data-po-team="' + esc(team.id) + '" aria-label="' +
-                esc(team.full + ', ' + team.rec + (team.seed ? ', ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + '. ' +
+                esc(team.full + ', ' + team.rec + (team.seed ? ', ' + kit.ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + '. ' +
                     (isIn ? 'Clinched a playoff spot.' : pct(first.p, exact) + ' to make the playoffs.') + ' ' + nextLine(m, team)) + '">' +
                 kit.logoImg(team.logo, team.abbr, 'logo') + '<b>' + esc(team.name) + '</b><span class="rec">' + esc(team.rec) + '</span></button>' +
                 cells.playoffs + cells.division + cells.top +
@@ -800,7 +793,7 @@
 
                 html += '<div class="block ' + (c ? 'is-blue' : 'is-red') + '"><h4 class="bar"><b>' + CONFS[c] + ' race</b><span>Press a chance for its flow chart</span></h4>' +
                     '<p class="rb rb-head" aria-hidden="true"><span></span><span class="rb-team">Team</span><span class="rb-make">Make it</span>' +
-                    '<span class="rb-opt">Division</span><span class="rb-opt">Top seed</span><span class="rb-next">Next game</span>' +
+                    '<span class="rb-opt">Division</span><span class="rb-opt">Top seed</span><span class="rb-next">Next<span class="rb-long"> game</span></span>' +
                     '<span class="rb-if">Win</span><span class="rb-if">Lose</span></p>' +
                     (held.length ? '<ol class="race-rows">' + held.map(row).join('') + '</ol><p class="playoff-line"><span>Playoff line</span></p>' : '') +
                     (chasing.length ? '<ol class="race-rows">' + chasing.map(row).join('') + '</ol>' : '<p class="race-out">Nobody below the line can still get in.</p>') +
@@ -835,21 +828,26 @@
         }
 
         function prizeName(team, how) {
-            return goal === 'top' ? 'Top seed' : goal === 'division' || how === 'division' ? team.divName :
+            return card.goal === 'top' ? 'Top seed' : card.goal === 'division' || how === 'division' ? team.divName :
                 how === 'wild' ? 'Wild card' : 'Playoff spot';
         }
 
-        function lossName(team) {
-            return { playoffs: 'Out of the playoffs', division: 'Out of the ' + team.divName + ' race', top: 'No top seed' }[goal];
+        /* "Eliminated" is a word for the playoffs. A team that can't have the top
+           seed or its division may still be in them, so there the card only says
+           what it is they won't get. */
+        function lossBox(team, share, exact) {
+            return card.goal === 'playoffs' ? endBox('out', 'Eliminated', 'Out of the playoffs', share, exact) :
+                card.goal === 'division' ? endBox('out', 'No division title', team.divName, share, exact) :
+                    endBox('out', 'No top seed', '', share, exact);
         }
 
         function endCard(m, team, n) {
             var exact = m.odds.sim.exact;
             if (n.end === 'in') { return endBox('in', 'Clinched', prizeName(team, n.how), n.share, exact); }
-            if (n.end === 'out') { return endBox('out', 'Eliminated', lossName(team), n.share, exact); }
+            if (n.end === 'out') { return lossBox(team, n.share, exact); }
             var now = pct(n.chance, exact);
             if (n.chance >= 0.995) { return endBox('nearly-in', 'All but clinched', prizeName(team, ''), n.share, exact, now); }
-            if (n.chance < 0.005) { return endBox('nearly-out', 'All but eliminated', '', n.share, exact, now); }
+            if (n.chance < 0.005) { return endBox('nearly-out', { playoffs: 'All but eliminated', division: 'Division all but gone', top: 'Top seed all but gone' }[card.goal], '', n.share, exact, now); }
             return endBox('open', 'Still alive', '', n.share, exact, now);
         }
 
@@ -870,7 +868,7 @@
         /* The first box says what the figures are, by pen, so that none of the
            others has to. */
         function withNotes(team, first) {
-            var stage = 'Chance at this stage to ' + { playoffs: 'clinch a playoff spot', division: 'win the ' + team.divName, top: 'clinch the top seed' }[goal];
+            var stage = 'Chance at this stage to ' + { playoffs: 'clinch a playoff spot', division: 'win the ' + team.divName, top: 'clinch the top seed' }[card.goal];
             var game = !/ft-odds/.test(first.box) ? '' : /ft-list/.test(first.box) ? 'Chance to win each game' :
                 /is-help/.test(first.box) ? 'Chance of that result' : 'Chance to win this game';
             first.box = first.box.replace(/<\/div>$/, '<span class="ft-note is-stage">' + esc(stage) + '</span>' +
@@ -949,24 +947,25 @@
                     ways: [{ say: 'Yes', good: true, own: true, to: yes }, { say: 'No', good: false, own: true, to: no }]
                 };
             }
-            function end(kind, title, text, share) { return { box: endBox(kind, title, text, share, exact) }; }
+            function won(text, share) { return { box: endBox('in', 'Clinched', text, share, exact) }; }
+            function lost(share) { return { box: lossBox(team, share, exact) }; }
 
-            if (goal === 'top') {
+            if (card.goal === 'top') {
                 var top = alive.filter(function (o) { return odds[o.i].top >= 0.02; })
                     .sort(function (a, b) { return odds[b.i].top - odds[a.i].top; }).slice(0, 5);
                 return ask('The top seed', own.top, 'Do they finish ahead of the whole ' + CONFS[team.conf] + '?',
                     rivals(m, team, top, 'The teams most in the way'),
-                    end('in', 'Clinched', 'Top seed', own.top), end('out', 'Eliminated', 'No top seed', 1 - own.top));
+                    won('Top seed', own.top), lost(1 - own.top));
             }
 
             var division = alive.filter(function (o) { return o.div === team.div; }).sort(bySeed);
             var canWin = settled(m, team, 'division') !== 'no' && own.division > 0;
             function askDivision(no) {
-                return ask('The division', goal === 'division' ? own.division : own.playoffs, 'Do they win the ' + esc(team.divName) + '?',
+                return ask('The division', card.goal === 'division' ? own.division : own.playoffs, 'Do they win the ' + esc(team.divName) + '?',
                     rivals(m, team, division, 'They have to finish ahead of ' + (division.length === 1 ? 'them' : 'all ' + countWord(division.length))),
-                    end('in', 'Clinched', team.divName, own.division), no);
+                    won(team.divName, own.division), no);
             }
-            if (goal === 'division') { return askDivision(end('out', 'Eliminated', lossName(team), 1 - own.division)); }
+            if (card.goal === 'division') { return askDivision(lost(1 - own.division)); }
 
             /* Seven places, four of them for division winners. The race for the
                other three is with whoever takes them most often. Their own
@@ -977,7 +976,7 @@
                 .sort(function (a, b) { return takesOne(b) - takesOne(a); }).slice(0, 5).sort(bySeed);
             var askWild = ask('The wild card', own.division < 1 ? wild / (1 - own.division) : wild, 'Do they take one of the three wild cards?',
                 rivals(m, team, race, 'Their main rivals for those spots'),
-                end('in', 'Clinched', 'Wild card', wild), end('out', 'Eliminated', lossName(team), 1 - own.playoffs));
+                won('Wild card', wild), lost(1 - own.playoffs));
             return canWin ? askDivision(askWild) : askWild;
         }
 
@@ -991,10 +990,10 @@
 
         function flowChart(m, team, endings) {
             var root = gamesLeft(m, team).length > NEAR ? farTree(m, team) :
-                boxOf(m, team, O.tree(m.odds.runs, team.i, goal, m.odds.games, endings));
+                boxOf(m, team, O.tree(m.odds.runs, team.i, card.goal, m.odds.games, endings));
             return '<svg class="ft-wires" aria-hidden="true" focusable="false"></svg><ol class="ft-tree"><li class="is-start">' +
                 '<div class="ft-start">' + kit.logoImg(team.logo, team.abbr, 'logo') + '<p><b>' + esc(team.name) + ' today</b><span>' + esc(team.rec) + ', ' +
-                pct(oddsOf(m, team, goal), m.odds.sim.exact) + ' ' + CHASE[goal] + '</span></p></div><ol>' + branch(root.ways ? withNotes(team, root) : root, null) + '</ol></li></ol>';
+                pct(oddsOf(m, team, card.goal), m.odds.sim.exact) + ' ' + CHASE[card.goal] + '</span></p></div><ol>' + branch(root.ways ? withNotes(team, root) : root, null) + '</ol></li></ol>';
         }
 
         /* As many endings as there is room for: a smaller window gets a tree
@@ -1091,7 +1090,7 @@
             if (n > NEAR) {
                 s.push('Many outcomes are still needed before any one game settles this, so here is who they have to finish ahead of.');
             }
-            if (goal === 'playoffs' && n <= NEAR) {
+            if (card.goal === 'playoffs' && n <= NEAR) {
                 if (wild < 0.005) {
                     s.push('Winning the ' + team.divName + ' is their only way in' +
                         (leader && leader !== team ? ', and the ' + leader.name + ' lead it at ' + leader.rec + '.' : '.'));
@@ -1101,10 +1100,10 @@
                     s.push('They can win the ' + team.divName + ' (' + pct(p.division, exact) + ') or take a wild card (' + pct(wild, exact) + ').');
                 }
             }
-            if (goal === 'division' && leader && leader !== team) {
+            if (card.goal === 'division' && leader && leader !== team) {
                 s.push('The ' + leader.name + ' lead the ' + team.divName + ' at ' + leader.rec + '.');
             }
-            if (goal === 'top') {
+            if (card.goal === 'top') {
                 var one = m.sides[team.conf].seeds[1];
                 s.push(one && one !== team ? 'The ' + one.name + ' hold the top seed at ' + one.rec + '.' : 'They hold it today, at ' + team.rec + '.');
             }
@@ -1154,25 +1153,25 @@
             }
             var goals = goalsOf(m, team), exact = m.odds.sim.exact, html = '';
             var open = goals.filter(function (g) { return g.open; });
-            if (!open.some(function (g) { return g.key === goal; })) { goal = open.length ? open[0].key : null; }
+            if (!open.some(function (g) { return g.key === card.goal; })) { card.goal = open.length ? open[0].key : null; }
 
             html += '<div class="goals" role="group" aria-label="Show the path to">' + goals.map(function (g) {
                 var name = g.key === 'division' ? 'Win the ' + team.divName : GOAL_NAMES[g.key];
                 var value = g.is === 'yes' ? 'Clinched' : g.is === 'no' ? 'Out of reach' :
-                    g.open ? pct(g.p, exact) : g.p > 0.5 ? 'All but in' : 'All but out';
+                    g.open ? pct(g.p, exact) : g.key === 'playoffs' ? (g.p > 0.5 ? 'All but in' : 'All but out') : g.p > 0.5 ? 'All but won' : 'All but gone';
                 var inner = '<span class="goal-v">' + value + '</span><span class="goal-n">' + esc(name) + '</span>';
-                return g.open ? '<button type="button" class="goal" data-goal="' + g.key + '" aria-pressed="' + (g.key === goal) + '">' + inner + '</button>' :
+                return g.open ? '<button type="button" class="goal" data-goal="' + g.key + '" aria-pressed="' + (g.key === card.goal) + '">' + inner + '</button>' :
                     '<div class="goal is-set">' + inner + '</div>';
             }).join('') + '</div>';
 
-            if (goal) {
+            if (card.goal) {
                 var left = gamesLeft(m, team);
                 html += '<section class="pp" aria-labelledby="pp-h"><h3 class="pp-sec" id="pp-h">' +
                     ({
                         playoffs: 'Their path to the playoffs',
                         division: 'Their path to the ' + esc(team.divName) + ' title',
                         top: 'Their path to the top seed'
-                    }[goal]) + '</h3><p class="pp-lede">' + esc(standfirst(m, team, left)) + '</p>' +
+                    }[card.goal]) + '</h3><p class="pp-lede">' + esc(standfirst(m, team, left)) + '</p>' +
                     '<div class="ft"></div></section>';
             } else {
                 html += '<section class="pp"><h3 class="pp-sec">' + (goals[0].p < 0.5 ? 'All but out' : 'Only the seed is left to settle') +
@@ -1186,22 +1185,23 @@
             html += '<p class="po-fine">' + (exact ?
                 'Worked out on this page by trying every way the last ' + (m.odds.sim.L === 1 ? 'game' : m.odds.sim.L + ' games') + ' can end' :
                 'Worked out on this page by replaying the games left ' + m.odds.sim.K.toLocaleString('en-US') + ' times') +
-                ', with ESPN&rsquo;s chance for each game and the NFL&rsquo;s own tiebreakers. ' + (exact ? '' : 'A card says clinched or eliminated when every replay that goes that way agrees, ' +
+                ', with ESPN&rsquo;s chance for each game and the NFL&rsquo;s own tiebreakers. ' + (exact ? '' : 'A branch ends in a yes or a no when every replay that goes that way agrees, ' +
                 'along with 60,000 more that flip a coin for each game to catch the upsets, so only a freak tiebreaker could prove it wrong. ') + 'A game counts once it&rsquo;s final, and ties are left out.</p>';
             return html;
         }
 
+        /* The same card with newer figures in it, or on another goal, stays as far
+           down as the reader had got. */
         function fillCard() {
-            var team = model.byId[state.cardTeam];
-            var held = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.goal : null;
+            var team = model.byId[card.id], body = dialog.querySelector('.po-card-body'), top = body.scrollTop;
+            var held = dialog.contains(document.activeElement) ? document.activeElement.dataset.goal : null;
             dialog.querySelector('.th-sub').textContent = team.rec +
-                (team.seed ? ' · ' + ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + ' · ' + team.divName;
-            dialog.querySelector('.po-card-body').innerHTML = cardBody(model, team);
+                (team.seed ? ' · ' + kit.ordinal(team.seed) + ' in the ' + CONFS[team.conf] : '') + ' · ' + team.divName;
+            body.innerHTML = cardBody(model, team);
             drawChart(model, team);
-            if (held) {
-                var again = dialog.querySelector('[data-goal="' + held + '"]');
-                if (again) { again.focus(); }
-            }
+            body.scrollTop = top;
+            var again = held && dialog.querySelector('[data-goal="' + held + '"]');
+            if (again) { again.focus({ preventScroll: true }); }
         }
 
         function buildDialog() {
@@ -1216,7 +1216,7 @@
             dialog.addEventListener('click', function (e) {
                 if (e.target.closest('[data-close]')) { closeCard(); return; }
                 var g = e.target.closest('[data-goal]');
-                if (g) { goal = g.dataset.goal; fillCard(); }
+                if (g) { card.goal = g.dataset.goal; fillCard(); }
             });
             if (root.ResizeObserver) { new ResizeObserver(layTree).observe(dialog); }
             /* Boxes and arrows are placed by how wide the words came out, so place
@@ -1227,8 +1227,9 @@
                 document.fonts.ready.then(layTree);
                 document.fonts.load('700 16px "Shantell Sans"').then(layTree, function () { /* the stand-in font stays, and it was measured */ });
             }
-            /* Escape closes it without asking us. */
-            dialog.addEventListener('close', tidyUp);
+            /* Escape closes it without asking us. Closed any other way, this comes
+               round late, and by then the card may be open on another team. */
+            dialog.addEventListener('close', function () { if (!dialog.open) { closeCard(); } });
         }
 
         /* The same button again after a redraw. A team has several: one in each
@@ -1241,32 +1242,44 @@
             })[0] || those[0] || null;
         }
 
-        function closeCard() {
-            if (dialog && dialog.open) { dialog.close(); tidyUp(); }
+        /* Takes the card off the page, and nothing else: which team is chosen, and
+           so the address, are up to whoever asked. */
+        function dropCard() {
+            var was = card;
+            card = null;
+            if (was) {
+                if (dialog.open) { dialog.close(); }
+                document.documentElement.classList.remove('has-card');
+            }
+            return was;
         }
 
-        /* Safe to run twice, which it is: once on closing, and again when the
-           browser gets round to saying so. By then a link may have opened the
-           card on another team, or be about to, and that one stays. */
-        function tidyUp() {
-            if (dialog.open) { return; }
-            document.documentElement.classList.remove('has-card');
-            if (state.cardTeam !== shown) { return; }
+        /* The reader has shut it, so there is no team chosen any more, and they
+           are put back where they were. */
+        function closeCard() {
+            var was = dropCard();
+            if (!was) { return; }
             state.cardTeam = null;
-            if (state.view !== 'playoffs') { return; }
             kit.writeHash();
-            var back = buttonFor(cameFrom) || stage.querySelector('[data-po-team="' + shown + '"]');
+            var back = buttonFor(was.from) || stage.querySelector('[data-po-team="' + was.id + '"]');
             if (back) { back.focus({ preventScroll: true }); }
+        }
+
+        /* Brings the card into line with the team chosen, after a redraw. A link
+           can name one there isn't, and once the field is set there are none. */
+        function matchCard() {
+            var team = model.phase === 'race' ? model.byId[state.cardTeam] : null;
+            if (!team) { closeCard(); state.cardTeam = null; }
+            else if (card && card.id === team.id) { fillCard(); }
+            else { openCard(team.id); }
         }
 
         function openCard(id, from, want) {
             var team = model.byId[id];
-            /* A link can name a team there isn't. */
-            if (!team) { state.cardTeam = null; return; }
             if (!dialog) { buildDialog(); }
-            state.cardTeam = shown = id;
-            goal = want || null;
-            cameFrom = from && from.dataset.poTeam ? from.dataset : null;
+            dropCard();
+            state.cardTeam = id;
+            card = { id: id, goal: want || null, from: from && from.dataset.poTeam ? from.dataset : null };
             dialog.style.setProperty('--team', team.color || 'var(--ink)');
             dialog.style.setProperty('--team-ink', kit.inkOn(team.color));
             dialog.innerHTML = '<div class="po-card-in"><header class="po-card-head">' +
@@ -1307,11 +1320,7 @@
                 kit.setSlug(m.year + ' playoffs', m.sb.winner ? 'won by the ' + m.sb.winner.name : 'the field is set');
             }
 
-            html = '<div class="po"><p class="note">' + (!racing ? 'Press any team to see its season.' : !m.begun ?
-                'The spots fill in once games have been played.' :
-                'The seven spots a side as they stand today. <span class="no is-in" aria-hidden="true">1</span> ' +
-                'Filled in means clinched, and a percentage is their chance of it. Press any team, or any chance below, for its flow chart.') + '</p>' +
-                bracket(m) + (racing ? race(m) : '') + '</div>';
+            html = '<div class="po">' + bracket(m) + (racing ? race(m) : '') + '</div>';
 
             stage.innerHTML = html;
             stage.setAttribute('aria-busy', 'false');
@@ -1365,12 +1374,12 @@
            caught up too, or the bracket would be drawn from the old ones. */
         function phaseOf(board, teams) {
             if (!board) { return 'set'; }
-            var type = (board.season && board.season.type) || state.nowType;
+            var type = (board.season && board.season.type) || 2;
             if (type > 2) { return 'set'; }
 
             var weeks = regularWeeks(board), games = board.events || [];
             var over = type === 2 && board.week && board.week.number === weeks[weeks.length - 1] &&
-                games.length > 0 && games.every(function (ev) { return ev.status.type.completed; }) &&
+                games.length > 0 && games.every(function (ev) { return kit.statusOf(ev).is === 'done'; }) &&
                 teams.every(function (t) { return t.w + t.l + t.t >= weeks.length - 1; });
             return over ? 'set' : 'race';
         }
@@ -1380,8 +1389,8 @@
            kickoff, a final or the standings matter; after it, every score. */
         function gist(board, teams, phase) {
             return ((board && board.events) || []).map(function (ev) {
-                var st = ev.status.type, line = ev.id + st.state + st.completed;
-                return phase === 'race' ? line : line + st.shortDetail +
+                var st = kit.statusOf(ev), line = ev.id + st.is;
+                return phase === 'race' ? line : line + st.said +
                     ev.competitions[0].competitors.map(function (c) { return c.score; });
             }).join() + (phase === 'race' ? teams.map(function (t) { return t.rec + t.seed + t.mark; }).join() : '');
         }
@@ -1391,7 +1400,7 @@
         function load(force) {
             var year = state.year;
             return Promise.all([
-                kit.isCurrentSeason() ? kit.getJSON(kit.SITE + '/scoreboard', kit.TTL.scoreboard, force) : null,
+                kit.isCurrentSeason() ? kit.getBoard(force) : null,
                 kit.getStandings(force)
             ]).then(function (got) {
                 var board = got[0], built = buildTeams(got[1]);
@@ -1421,9 +1430,7 @@
         function show(m) {
             model = m;
             paint();
-            if (m.phase !== 'race') { closeCard(); state.cardTeam = null; }
-            else if (dialog && dialog.open) { fillCard(); }
-            else if (state.cardTeam) { openCard(state.cardTeam); }
+            matchCard();
             kit.writeHash();
         }
 
@@ -1431,7 +1438,6 @@
            things arrive, the bracket first and the odds after. */
         function render(force) {
             var current = kit.takeTurn();
-            clearTimeout(timer);
             kit.setSlug('Playoff picture', state.year + ' season');
             if (state.year < FIRST_BRACKET) { tooEarly(); return; }
             kit.showLoading();
@@ -1459,20 +1465,18 @@
 
         /* The page keeping itself up to date. What is on screen stays exactly as
            it is until the whole of its replacement is ready, odds included, and
-           if that can't be had it is left alone and tried again next time. */
+           if that can't be had it is left alone and tried again in a minute. A
+           season gone by has no board, and nothing left to look for. */
         function watch() {
-            clearTimeout(timer);
-            var wait = model.board ? kit.nextLook(model.board.events, REFRESH) : null;
-            if (model.board && Date.now() < settling) { wait = REFRESH; }
-            if (wait !== null) { timer = setTimeout(look, wait); }
+            if (!model.board) { return; }
+            kit.rest(look, Date.now() < settling ? REFRESH : kit.nextLook(model.board.events, REFRESH));
         }
 
         function look() {
-            if (document.hidden) { timer = setTimeout(look, REFRESH); return; }
             var current = kit.takeTurn(), m = model;
 
             Promise.all([
-                kit.getJSON(kit.SITE + '/scoreboard', 0, true),
+                kit.getBoard(true),
                 m.phase === 'race' ? kit.getStandings(true) : null
             ]).then(function (got) {
                 m.board = got[0];
@@ -1483,15 +1487,17 @@
                 return load(false).then(addOdds).then(function (next) {
                     if (current()) { show(next); }
                 });
-            }).catch(function () { /* the next look is the second try */ }).then(function () {
+            }).then(function () {
                 if (current()) { watch(); }
+            }, function () {
+                if (current()) { kit.rest(look, REFRESH); }
             });
         }
 
         return {
             render: render,
-            /* The tab is being left, or the page is going somewhere else. */
-            leave: function () { clearTimeout(timer); closeCard(); }
+            /* The page is going somewhere else, on this tab or off it. */
+            leave: dropCard
         };
     };
 })(window);

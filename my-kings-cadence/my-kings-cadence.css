@@ -7,9 +7,8 @@
 
    Theme — "the call sheet". The laminated card a coach
    reads the plays from: white, ruled, numbered, a line a
-   play, and laid down here on a field in the snow. In a
-   snow game the crew shovels off the yard lines, so the
-   green shows through where the lines are.
+   play, and laid down here where the field would be, with
+   the empty stands of a stadium going up all round it.
 
    What that means in practice:
 
@@ -42,10 +41,11 @@
 :root {
     color-scheme: light;
 
-    /* The field under the sheet, and the yard lines shovelled clear. */
-    --snow: #e6eef2;
-    --snow-2: #dae5eb;
-    --grass: #4b9465;
+    /* The stands round the sheet: the ground at the foot of them, the wall,
+       and the concrete under the seats. The seats are in stands.svg. */
+    --apron: #e9f0f3;
+    --wall: #3f5563;
+    --concrete: #d3dce1;
 
     --paper: #ffffff;
     --tint: #eef3f6;       /* every other row */
@@ -84,7 +84,7 @@ body {
     font-size: 17px;
     line-height: 1.45;
     color: var(--ink);
-    background: var(--snow);
+    background: var(--concrete);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     /* Figures of one width everywhere: this page is mostly numbers in
@@ -260,24 +260,37 @@ ul {
 }
 
 /* ═══════════════════════════════════════════════
-   THE FIELD AND THE SHEET
+   THE STANDS AND THE SHEET
+
+   The sheet is the field, seen from above. What there is
+   of the stadium is whatever room the window leaves: a
+   row or two of seats on a tablet, the lower deck on a
+   laptop, both decks on a wide screen.
    ═══════════════════════════════════════════════ */
 
 .lawn {
+    /* The stands get 98px a side for as long as the sheet has 1240 left, and
+       28 whatever happens. On a 1470 laptop that is the most they can have
+       with the two playoff races still side by side. */
+    --sheet: min(100vw - 56px, max(1240px, min(1360px, 100vw - 196px)));
     min-height: calc(100vh - 44px);
-    padding: 28px 28px 44px;
-    background:
-        repeating-linear-gradient(transparent 0 157px, var(--grass) 157px 160px),
-        repeating-linear-gradient(var(--snow) 0 160px, var(--snow-2) 160px 320px);
+    padding: 54px 28px 72px;
+    background: var(--concrete);
 }
 
+/* The seats are the sheet's border, hung outside it, so they keep to its
+   edges however tall a tab is. The wall is a shadow and not part of the
+   picture: it has to run on without a join. */
 .sheet {
-    max-width: 1360px;
+    --slice: 640px;
+    max-width: var(--sheet);
     margin: 0 auto;
     padding: 16px;
     background: var(--paper);
+    border: 0 solid transparent;
+    border-image: url("stands.svg?v=20261231e") 640 / var(--slice) / var(--slice) round;
     border-radius: 16px;
-    box-shadow: 0 0 0 1px var(--rule), 0 10px 0 -2px rgba(16, 35, 46, 0.22);
+    box-shadow: 0 0 0 6px var(--apron), 0 0 0 11px var(--wall);
 }
 
 /* A tab with little on it yet still fills the sheet, so nothing below
@@ -292,7 +305,7 @@ ul {
 
 .top {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px 212px;
+    grid-template-columns: minmax(0, 1fr) 340px 190px;
     border: 3px solid var(--ink);
 }
 
@@ -306,7 +319,7 @@ ul {
 }
 
 .bx-title {
-    --end-zone: 5.5%;
+    --end-zone: 46px;
     position: relative;
     justify-content: center;
     padding-block: 7px;
@@ -317,21 +330,34 @@ ul {
    noticed second. */
 .bx-title::before,
 .bx-title::after {
-    content: '';
+    content: 'NFL';
+    /* The same, but not read out where that can be asked for. */
+    content: 'NFL' / '';
     position: absolute;
-    inset-block: 0;
+    top: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
     width: var(--end-zone);
+    /* Turned to face the sideline, the way an end zone is lettered. */
+    writing-mode: vertical-rl;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: calc(var(--end-zone) * 0.92);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: rgba(16, 35, 46, 0.42);
     background: rgba(16, 35, 46, 0.14);
+    border-left: 2px solid rgba(16, 35, 46, 0.3);
 }
 
 .bx-title::before {
     left: 0;
-    border-right: 2px solid rgba(16, 35, 46, 0.3);
+    rotate: 180deg;
 }
 
 .bx-title::after {
     right: 0;
-    border-left: 2px solid rgba(16, 35, 46, 0.3);
 }
 
 .turf {
@@ -344,43 +370,54 @@ ul {
 
 .turf path {
     fill: none;
-    stroke: rgba(16, 35, 46, 0.46);
+    stroke: rgba(16, 35, 46, 0.4);
     stroke-width: 1.5;
     vector-effect: non-scaling-stroke;
+}
+
+.turf .turf-line {
+    stroke: rgba(16, 35, 46, 0.17);
+    stroke-width: 2;
+}
+
+.turf .is-coarse {
+    display: none;
 }
 
 /* The title has a face and a shine of its own. It isn't printed like the
    rest of the sheet, it's stuck on top of it. */
 .wordmark {
-    font-family: 'Outfit', 'Avenir Next', 'Century Gothic', sans-serif;
+    font-family: 'Syne', 'Unbounded', 'Arial Black', sans-serif;
     font-weight: 800;
-    /* The whole line is 8.8em wide, crown and all. */
-    font-size: clamp(2.4rem, 3.95vw, 3.6rem);
+    /* The whole line is 15.5em wide, crown and all, and 8.1em on two. It gets
+       what the boxes beside it and the end zones leave, less a little air. */
+    font-size: min(2.9rem, calc((var(--sheet) - 688px) / 15.5));
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.03em;
+    text-align: center;
     white-space: nowrap;
     /* Over the field. */
     position: relative;
     /* Room for the crown, which stands higher over the line than it hangs
        below it. */
-    padding: 0.41em 0 0.37em;
+    padding: 1.12em 0 0.7em;
 }
 
 .king {
     position: relative;
     isolation: isolate;
     display: inline-block;
-    margin: 0 0.47em 0 0.37em;
+    margin: 0 0.36em 0 0.3em;
 }
 
 .king-crown {
     position: absolute;
     z-index: -1;
     /* The middle of the letters themselves, not of the box they sit in. */
-    left: 1.34em;
-    top: -0.32em;
-    width: 3.5em;
-    height: 1.7em;
+    left: 2.24em;
+    top: -0.83em;
+    width: 5em;
+    height: 2.46em;
     translate: -50% 0;
     overflow: visible;
 }
@@ -424,65 +461,82 @@ ul {
     }
 }
 
-/* What is on this sheet. Plain, because what is on the sheet is the thing to
-   look at. The arrows hold the two ends, so they stay under the pointer
-   however long the name between them is. */
-.bx-slug {
-    justify-content: space-between;
-    gap: 10px;
+/* ── The football ──
+
+   What is on this sheet, printed on a ball. The ball and its print are one
+   drawing (football.js). The arrows are laid over its tips. */
+.bx.bx-slug {
+    justify-content: center;
+    padding: 5px 8px;
 }
 
-.slug-t {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
+.ball {
+    --print: #fbeed6;
+    position: relative;
+    flex: none;
+    width: min(100%, 296px);
+    aspect-ratio: 300 / 148;
+    color: var(--print);
 }
 
-.slug-t h2 {
+.ball-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ball-title,
+.ball-line {
+    font-size: 100px;
+    text-anchor: middle;
+}
+
+.ball-title {
     font-family: var(--display);
     font-weight: 900;
-    font-size: 2.6rem;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
 }
 
-.slug-t h2.is-long {
-    font-size: 2rem;
-    line-height: 1.1;
-    white-space: normal;
-    text-wrap: balance;
+.ball-line {
+    font-weight: 600;
 }
 
-.slug-t p {
-    margin-top: 2px;
-    font-size: 0.94rem;
-    line-height: 1.25;
-}
-
+/* The whole of a tip can be pressed. */
 .step {
+    position: absolute;
+    top: 23%;
+    left: 1.5%;
     display: grid;
     place-items: center;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    padding-bottom: 4px;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    font-size: 1.4rem;
+    width: 48px;
+    height: 60%;
+    padding-bottom: 6px;
+    font-size: 2.9rem;
     font-weight: 700;
     line-height: 1;
     transition: background 0.15s, color 0.15s;
+    text-shadow: 0 -1px 0 rgba(30, 10, 2, 0.75);
 }
 
-.step:hover:not(:disabled) {
-    color: var(--paper);
-    background: var(--ink);
+.step:last-child {
+    left: auto;
+    right: 1.5%;
 }
 
 .step:disabled {
     opacity: 0.35;
     cursor: default;
+}
+
+.step:hover:not(:disabled),
+.step:focus-visible {
+    color: #4a1f0c;
+    text-shadow: none;
+    background: radial-gradient(circle at center, var(--print) 13px, transparent 14px);
+}
+
+.step:focus-visible {
+    outline: 0;
 }
 
 .bx-season {
@@ -561,14 +615,12 @@ ul {
 }
 
 /* ═══════════════════════════════════════════════
-   THE RAIL — a row of boxes to jump by
-
-   The weeks of the season, or the 32 teams.
+   THE RAIL — a row of boxes to jump by: the 32 teams
    ═══════════════════════════════════════════════ */
 
 .rail {
     display: flex;
-    margin-top: 12px;
+    margin-top: var(--gap);
     border: var(--line);
     overflow-x: auto;
     scrollbar-width: none;
@@ -593,38 +645,8 @@ ul {
     border-left: 0;
 }
 
-.cell.is-wide {
-    flex-basis: 52px;
-}
-
-.cell.is-past {
-    color: var(--ink-2);
-    background: var(--tint);
-}
-
 .cell:hover {
     background: var(--rule);
-}
-
-/* The week the season is really in, when some other one is on show. */
-.cell.is-now::after {
-    content: '';
-    position: absolute;
-    left: 5px;
-    right: 5px;
-    bottom: 3px;
-    height: 4px;
-    background: var(--red);
-}
-
-.cell[aria-current='true'] {
-    color: #ffffff;
-    font-weight: 700;
-    background: var(--red);
-}
-
-.cell[aria-current='true']::after {
-    display: none;
 }
 
 /* The way back stays in reach however far the boxes have been pushed along. */
@@ -655,14 +677,14 @@ ul {
 }
 
 .rail-teams .cell:not(.is-back) {
-    flex-basis: 37px;
+    flex-basis: 35px;
 }
 
 .rail-teams .cell.is-first {
     border-left-width: 3px;
 }
 
-.rail-teams .cell[aria-current='true'] {
+.cell[aria-current='true'] {
     background: var(--paper);
     box-shadow: inset 0 0 0 4px var(--red);
 }
@@ -757,18 +779,19 @@ ul {
 
 /* ── The week's bars ──
 
-   A day is a flat bar the green of the field. Sunday is the day with a shape
-   to it, so its bars are one stadium at the hour of kickoff: empty in the
-   morning fog, with the sun going down behind the posts, and under the
-   lights. A game played abroad is on a card of its own under that country's
-   flag. Red and blue are otherwise kept for the AFC and the NFC.
+   A day is a flat bar in a pale tint of the blue the seats in the stands are,
+   so that it doesn't pull against Sunday. Sunday is the day with a shape to it, so its bars are
+   one stadium at the hour of kickoff: empty in the morning fog, with the sun
+   going down behind the posts, and under the lights. A game played abroad is
+   on a card of its own under that country's flag. Red and the full blue are
+   otherwise kept for the AFC and the NFC.
 
    The picture stands in the middle, between the name and the time. How much
    of it there is goes by how wide the bar is, so nothing is drawn behind the
    words. --at moves the middle over on a narrow bar, where the name and the
    time aren't the same length. (A container's width is measured inside its
    padding, so a bar is 24px wider than the numbers below say.) */
-.is-day { --bar: #2f6b4a; --on-bar: #ffffff; }
+.is-day { --bar: #c3d0dc; --on-bar: var(--ink); }
 .sky-morning,
 .sky-early {
     --bar: #e6e2da;
@@ -849,7 +872,8 @@ ul {
 .flag-australia { --stars: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'><path d='M22 30L22.8 32.4L25.1 31.5L23.8 33.6L25.9 34.9L23.4 35.1L23.7 37.6L22 35.8L20.3 37.6L20.6 35.1L18.1 34.9L20.2 33.6L18.9 31.5L21.2 32.4ZM14 14.4L14.7 16.5L16.8 15.8L15.6 17.6L17.5 18.8L15.3 19L15.6 21.2L14 19.6L12.4 21.2L12.7 19L10.5 18.8L12.4 17.6L11.2 15.8L13.3 16.5ZM23 3.4L23.7 5.5L25.8 4.8L24.6 6.6L26.5 7.8L24.3 8L24.6 10.2L23 8.6L21.4 10.2L21.7 8L19.5 7.8L21.4 6.6L20.2 4.8L22.3 5.5ZM32 11.4L32.7 13.5L34.8 12.8L33.6 14.6L35.5 15.8L33.3 16L33.6 18.2L32 16.6L30.4 18.2L30.7 16L28.5 15.8L30.4 14.6L29.2 12.8L31.3 13.5ZM27 20L27.5 21.3L28.9 21.4L27.9 22.3L28.2 23.6L27 22.9L25.8 23.6L26.1 22.3L25.1 21.4L26.5 21.3Z' fill='%23fff'/></svg>"); }
 .flag-australia > .bar::before { --flag: var(--stars) 50% 50% / contain no-repeat; }
 
-.flag > .bar {
+.flag > .bar,
+.is-day > .bar {
     border-bottom: var(--line);
 }
 
@@ -896,9 +920,14 @@ ul {
 }
 
 /* Beside its rows instead of over them. */
-@media (min-width: 721px) {
-    .flag.is-lone > .bar {
+@media (min-width: 781px) {
+    .flag.is-lone > .bar,
+    .is-day.is-lone > .bar {
         border-bottom: 0;
+    }
+
+    .is-day.is-lone > .bar {
+        border-right: var(--line);
     }
 }
 
@@ -1160,7 +1189,7 @@ ul {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--gap);
-    margin-top: 12px;
+    margin-top: var(--gap);
 }
 
 .conf {
@@ -1410,32 +1439,17 @@ ul {
    STANDINGS
    ═══════════════════════════════════════════════ */
 
-.note {
-    margin-top: 11px;
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--ink-2);
-}
-
 /* Won already. Everywhere else a number is only where things stand. */
 .no.is-in {
     color: var(--paper);
     background: var(--ink);
 }
 
-.note .no {
-    display: inline-block;
-    min-width: 22px;
-    margin: 0 3px 0 6px;
-    padding: 0 5px;
-    line-height: 1.45;
-}
-
 /* One conference or the other, on a phone. */
 .pick {
     display: none;
     grid-template-columns: 1fr 1fr;
-    margin-top: 12px;
+    margin-top: var(--gap);
     border: var(--line);
 }
 
@@ -1594,7 +1608,7 @@ ul {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: var(--gap);
-    margin-top: 11px;
+    margin-top: var(--gap);
     --bk-gap: 26px;
 }
 
@@ -2220,6 +2234,23 @@ span.rb-opt {
 
 .rb-short {
     display: none;
+}
+
+/* Side by side on a sheet short of its full width, the next game goes by its
+   short name, so that a team's record doesn't run in under its chances. */
+@container po (min-width: 1240px) and (max-width: 1327px) {
+    .rb {
+        grid-template-columns: 34px minmax(0, 1fr) 62px 58px 58px 66px 46px 46px;
+        gap: 5px;
+    }
+
+    .rb-long {
+        display: none;
+    }
+
+    .rb-short {
+        display: inline;
+    }
 }
 
 @container po (max-width: 1239px) {
@@ -3218,7 +3249,7 @@ button.goal[aria-pressed='true']:hover {
    ═══════════════════════════════════════════════ */
 
 /* Short of the full sheet the margins go first, and give the names room. */
-@media (max-width: 1400px) {
+@media (max-width: 1540px) {
     .by {
         display: none;
     }
@@ -3251,9 +3282,8 @@ button.goal[aria-pressed='true']:hover {
         padding-inline: 12px;
     }
 
-    /* What the two boxes beside it and the end zones leave. */
     .wordmark {
-        font-size: min(3.1rem, calc((89vw - 562px) / 8.8));
+        font-size: calc((100vw - 724px) / 15.5);
     }
 
     .row {
@@ -3461,9 +3491,32 @@ button.goal[aria-pressed='true']:hover {
     }
 }
 
+@media (min-width: 981px) and (max-width: 1140px) {
+    .wordmark {
+        font-size: min(2.1rem, calc((100vw - 724px) / 8.1));
+        padding-bottom: 0.1em;
+    }
+
+    .wm-line {
+        display: block;
+    }
+
+    .wm-line + .wm-line {
+        margin-top: 0.68em;
+    }
+}
+
 @media (max-width: 980px) {
+    /* No room at the sides, so the stands show over the sheet and under it,
+       drawn smaller to get a few rows in. */
     .lawn {
-        padding: 16px 12px 28px;
+        padding: 46px 12px 58px;
+    }
+
+    .sheet {
+        --slice: 440px;
+        max-width: none;
+        box-shadow: 0 0 0 3px var(--apron), 0 0 0 7px var(--wall);
     }
 
     .top {
@@ -3477,7 +3530,7 @@ button.goal[aria-pressed='true']:hover {
     }
 
     .wordmark {
-        font-size: 3.4rem;
+        font-size: min(2.9rem, calc((100vw - 182px) / 15.5));
     }
 
     .bx-slug {
@@ -3574,7 +3627,7 @@ button.goal[aria-pressed='true']:hover {
     }
 
     .lawn {
-        padding: 10px 6px 20px;
+        padding: 40px 6px 52px;
     }
 
     .sheet {
@@ -3606,21 +3659,35 @@ button.goal[aria-pressed='true']:hover {
     }
 
     .bx-title {
-        --end-zone: 4%;
+        --end-zone: 28px;
     }
 
+    .turf .is-fine {
+        display: none;
+    }
+
+    .turf .is-coarse {
+        display: inline;
+    }
+
+    /* On two lines, which on a phone is twice the size. */
     .wordmark {
-        font-size: min(3.4rem, calc((92vw - 44px) / 8.8));
+        font-size: min(2.9rem, calc((100vw - 112px) / 8.1));
+        padding-bottom: 0.1em;
+    }
+
+    .wm-line {
+        display: block;
+    }
+
+    .wm-line + .wm-line {
+        margin-top: 0.68em;
     }
 
     .bx {
         justify-content: center;
         min-height: 0;
         border-left: 0;
-    }
-
-    .bx-slug {
-        min-height: 78px;
     }
 
     .bx-season {
@@ -3697,6 +3764,16 @@ button.goal[aria-pressed='true']:hover {
 
 /* The smallest phones. Everything is in rem, so it all steps down as one. */
 @media (max-width: 360px) {
+    /* The longest names beside the Follow box. */
+    .club-n {
+        gap: 8px;
+        padding-inline: 8px;
+    }
+
+    .club-n h3 {
+        font-size: 1.5rem;
+    }
+
     html {
         font-size: 13.5px;
     }

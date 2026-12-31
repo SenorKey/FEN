@@ -20,19 +20,19 @@
          ported into my-kings-cadence.css so the page still reads as part of
          the site. Same precedent as /doe-v-bonnell/ and /preside-by-side/. -->
     <!-- The ?v= is there because browsers hold on to these files for days.
-         Change it on every one of them, here and at the foot of the page,
-         whenever any of them changes. -->
-    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261230y">
+         Change it on every one of them, here, at the foot of the page and on
+         stands.svg in the css, whenever any of them changes. -->
+    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261231e">
 
     <!-- Sofia Sans in two widths: Extra Condensed for headings and scores, Semi
          Condensed for everything that is read. Both are drawn for tight
          columns, which is what a call sheet is. Shantell Sans is the coach's
-         pen, for the odd note by hand. Outfit is the title's alone. One
+         pen, for the odd note by hand. Syne is the title's alone. One
          request for all four. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Shantell+Sans:wght@700&family=Sofia+Sans+Extra+Condensed:wght@800..900&family=Sofia+Sans+Semi+Condensed:wght@400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@700&family=Sofia+Sans+Extra+Condensed:wght@800..900&family=Sofia+Sans+Semi+Condensed:wght@400..700&family=Syne:wght@800&display=swap"
         rel="stylesheet">
 
     <!-- Logos and data both come from ESPN's public endpoints. Warming the
@@ -103,7 +103,7 @@
         <a href="/hire-me">Hire Me</a>
     </nav>
 
-    <!-- The sheet lies on the field: the yard lines are the page behind it. -->
+    <!-- The sheet is the field, and the stands go up all round it (stands.svg). -->
     <div class="lawn">
         <main id="main-content" class="sheet">
 
@@ -117,17 +117,23 @@
                  ═══════════════════════════════════════════════ -->
             <header class="top">
                 <div class="bx bx-title">
-                    <!-- The box is the field from above: a hash mark every two yards along
-                         both sidelines, a longer one every ten. The end zones are in the css. -->
+                    <!-- The box is the field from above: a line right across it every five
+                         yards and a hash mark for each yard between, along both sidelines.
+                         On a phone, a line every ten and a mark every two. The end zones
+                         are in the css. -->
                     <svg class="turf" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path d="M2 0v4.5M4 0v4.5M6 0v4.5M8 0v4.5M12 0v4.5M14 0v4.5M16 0v4.5M18 0v4.5M22 0v4.5M24 0v4.5M26 0v4.5M28 0v4.5M32 0v4.5M34 0v4.5M36 0v4.5M38 0v4.5M42 0v4.5M44 0v4.5M46 0v4.5M48 0v4.5M52 0v4.5M54 0v4.5M56 0v4.5M58 0v4.5M62 0v4.5M64 0v4.5M66 0v4.5M68 0v4.5M72 0v4.5M74 0v4.5M76 0v4.5M78 0v4.5M82 0v4.5M84 0v4.5M86 0v4.5M88 0v4.5M92 0v4.5M94 0v4.5M96 0v4.5M98 0v4.5M2 100v-4.5M4 100v-4.5M6 100v-4.5M8 100v-4.5M12 100v-4.5M14 100v-4.5M16 100v-4.5M18 100v-4.5M22 100v-4.5M24 100v-4.5M26 100v-4.5M28 100v-4.5M32 100v-4.5M34 100v-4.5M36 100v-4.5M38 100v-4.5M42 100v-4.5M44 100v-4.5M46 100v-4.5M48 100v-4.5M52 100v-4.5M54 100v-4.5M56 100v-4.5M58 100v-4.5M62 100v-4.5M64 100v-4.5M66 100v-4.5M68 100v-4.5M72 100v-4.5M74 100v-4.5M76 100v-4.5M78 100v-4.5M82 100v-4.5M84 100v-4.5M86 100v-4.5M88 100v-4.5M92 100v-4.5M94 100v-4.5M96 100v-4.5M98 100v-4.5" />
-                        <path d="M10 0v9M20 0v9M30 0v9M40 0v9M50 0v9M60 0v9M70 0v9M80 0v9M90 0v9M10 100v-9M20 100v-9M30 100v-9M40 100v-9M50 100v-9M60 100v-9M70 100v-9M80 100v-9M90 100v-9" />
+                        <path class="turf-line" d="M10 0v100M20 0v100M30 0v100M40 0v100M50 0v100M60 0v100M70 0v100M80 0v100M90 0v100" />
+                        <path class="turf-line is-fine" d="M5 0v100M15 0v100M25 0v100M35 0v100M45 0v100M55 0v100M65 0v100M75 0v100M85 0v100M95 0v100" />
+                        <path class="is-fine" d="M1 0v6M2 0v6M3 0v6M4 0v6M6 0v6M7 0v6M8 0v6M9 0v6M11 0v6M12 0v6M13 0v6M14 0v6M16 0v6M17 0v6M18 0v6M19 0v6M21 0v6M22 0v6M23 0v6M24 0v6M26 0v6M27 0v6M28 0v6M29 0v6M31 0v6M32 0v6M33 0v6M34 0v6M36 0v6M37 0v6M38 0v6M39 0v6M41 0v6M42 0v6M43 0v6M44 0v6M46 0v6M47 0v6M48 0v6M49 0v6M51 0v6M52 0v6M53 0v6M54 0v6M56 0v6M57 0v6M58 0v6M59 0v6M61 0v6M62 0v6M63 0v6M64 0v6M66 0v6M67 0v6M68 0v6M69 0v6M71 0v6M72 0v6M73 0v6M74 0v6M76 0v6M77 0v6M78 0v6M79 0v6M81 0v6M82 0v6M83 0v6M84 0v6M86 0v6M87 0v6M88 0v6M89 0v6M91 0v6M92 0v6M93 0v6M94 0v6M96 0v6M97 0v6M98 0v6M99 0v6M1 100v-6M2 100v-6M3 100v-6M4 100v-6M6 100v-6M7 100v-6M8 100v-6M9 100v-6M11 100v-6M12 100v-6M13 100v-6M14 100v-6M16 100v-6M17 100v-6M18 100v-6M19 100v-6M21 100v-6M22 100v-6M23 100v-6M24 100v-6M26 100v-6M27 100v-6M28 100v-6M29 100v-6M31 100v-6M32 100v-6M33 100v-6M34 100v-6M36 100v-6M37 100v-6M38 100v-6M39 100v-6M41 100v-6M42 100v-6M43 100v-6M44 100v-6M46 100v-6M47 100v-6M48 100v-6M49 100v-6M51 100v-6M52 100v-6M53 100v-6M54 100v-6M56 100v-6M57 100v-6M58 100v-6M59 100v-6M61 100v-6M62 100v-6M63 100v-6M64 100v-6M66 100v-6M67 100v-6M68 100v-6M69 100v-6M71 100v-6M72 100v-6M73 100v-6M74 100v-6M76 100v-6M77 100v-6M78 100v-6M79 100v-6M81 100v-6M82 100v-6M83 100v-6M84 100v-6M86 100v-6M87 100v-6M88 100v-6M89 100v-6M91 100v-6M92 100v-6M93 100v-6M94 100v-6M96 100v-6M97 100v-6M98 100v-6M99 100v-6" />
+                        <path class="is-coarse" d="M2 0v6M4 0v6M6 0v6M8 0v6M12 0v6M14 0v6M16 0v6M18 0v6M22 0v6M24 0v6M26 0v6M28 0v6M32 0v6M34 0v6M36 0v6M38 0v6M42 0v6M44 0v6M46 0v6M48 0v6M52 0v6M54 0v6M56 0v6M58 0v6M62 0v6M64 0v6M66 0v6M68 0v6M72 0v6M74 0v6M76 0v6M78 0v6M82 0v6M84 0v6M86 0v6M88 0v6M92 0v6M94 0v6M96 0v6M98 0v6M2 100v-6M4 100v-6M6 100v-6M8 100v-6M12 100v-6M14 100v-6M16 100v-6M18 100v-6M22 100v-6M24 100v-6M26 100v-6M28 100v-6M32 100v-6M34 100v-6M36 100v-6M38 100v-6M42 100v-6M44 100v-6M46 100v-6M48 100v-6M52 100v-6M54 100v-6M56 100v-6M58 100v-6M62 100v-6M64 100v-6M66 100v-6M68 100v-6M72 100v-6M74 100v-6M76 100v-6M78 100v-6M82 100v-6M84 100v-6M86 100v-6M88 100v-6M92 100v-6M94 100v-6M96 100v-6M98 100v-6" />
                     </svg>
-                    <!-- "King's" is gold leaf on a crown. The crown is drawn a hundred
-                         units to the em, so it keeps to the word at every size of the title. -->
-                    <h1 class="wordmark">My <span class="king"><svg class="king-crown" viewBox="0 0 350 170" aria-hidden="true" focusable="false">
+                    <!-- "King's" is gold leaf on a crown. The crown is the mark in the navbar,
+                         five bars over a baseline, with the bars run together behind the word.
+                         It is drawn a hundred units to the em, so it keeps to the word at
+                         every size of the title. -->
+                    <h1 class="wordmark"><span class="wm-line">My <span class="king"><svg class="king-crown" viewBox="0 0 500 246" aria-hidden="true" focusable="false">
                                 <defs>
-                                    <linearGradient id="mkc-gold" x1="0" y1="0" x2="1" y2=".6">
+                                    <linearGradient id="mkc-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="130">
                                         <stop offset="0" stop-color="#ffe89a" />
                                         <stop offset=".4" stop-color="#e2ab27" />
                                         <stop offset=".55" stop-color="#fff3bf" />
@@ -138,19 +144,9 @@
                                         <stop offset="1" stop-color="#0a1116" />
                                     </linearGradient>
                                 </defs>
-                                <path d="M22 146C22 104 16 62 4 20 22 46 74 46 90 7 106 45 157 45 175 2 193 45 244 45 260 7 276 46 328 46 346 20 334 62 328 104 328 146Q175 156 22 146Z"
-                                    fill="url(#mkc-black)" stroke="url(#mkc-gold)" stroke-width="4" stroke-linejoin="round" />
-                                <g fill="url(#mkc-gold)">
-                                    <circle cx="4" cy="16" r="7" />
-                                    <circle cx="90" cy="3" r="7" />
-                                    <circle cx="175" cy="-2" r="7" />
-                                    <circle cx="260" cy="3" r="7" />
-                                    <circle cx="346" cy="16" r="7" />
-                                    <path d="M21 152Q175 163 329 152L328 164Q175 174 22 164Z" />
-                                </g>
-                                <!-- The stones in the band. -->
-                                <path fill="#0a1116" d="M60 157l5 4-5 4-5-4ZM118 159.4l5 4-5 4-5-4ZM175 160.2l5 4-5 4-5-4ZM232 159.4l5 4-5 4-5-4ZM290 157l5 4-5 4-5-4Z" />
-                            </svg><span class="king-t">King&rsquo;s</span></span> Cadence</h1>
+                                <path d="M0 194V20q0 -6 6 -6H24q6 0 6 6V84H117.5V54q0 -6 6 -6H141.5q6 0 6 6V84H235V-16q0 -6 6 -6H259q6 0 6 6V84H352.5V54q0 -6 6 -6H376.5q6 0 6 6V84H470V20q0 -6 6 -6H494q6 0 6 6V194q0 12 -12 12H12q-12 0 -12 -12Z" fill="url(#mkc-black)" stroke="url(#mkc-gold)" stroke-width="6" stroke-linejoin="round" />
+                                <rect x="-14" y="226" width="528" height="20" rx="8" fill="url(#mkc-gold)" />
+                            </svg><span class="king-t">King&rsquo;s</span></span></span> <span class="wm-line">Cadence</span></h1>
                 </div>
                 <div class="bx bx-slug" id="slug"></div>
                 <div class="bx bx-season">
@@ -207,9 +203,10 @@
     </div>
 
     <!-- The page's worker loads the odds script again from this same address. -->
-    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261230y"></script>
-    <script src="/my-kings-cadence/playoffs.js?v=20261230y"></script>
-    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261230y"></script>
+    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261231e"></script>
+    <script src="/my-kings-cadence/playoffs.js?v=20261231e"></script>
+    <script src="/my-kings-cadence/football.js?v=20261231e"></script>
+    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261231e"></script>
 </body>
 
 </html>

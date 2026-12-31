@@ -53,6 +53,12 @@
 
     /* ═══════════════════════════════════════════════
        STATE
+
+       Two things, kept apart. `league` is how far the season has
+       got, which only ESPN can say (see learn). `state` is what the
+       reader has chosen to look at, and moving anywhere is a call
+       to go(). Only the conference switch and the opened playoff
+       card, which redraw nothing around them, are set in passing.
        ═══════════════════════════════════════════════ */
 
     /* The first season with the current 32-team, eight-division shape.
@@ -60,27 +66,36 @@
        layout simply is not what the league looked like. */
     var FIRST_SEASON = 2002;
 
+    var league = {
+        /* Null until the first answer is in. */
+        year: null,
+        /* The week that is on. From the Super Bowl to the preseason that is
+           still the Super Bowl, and `over` says so. */
+        type: null,
+        week: null,
+        over: false,
+        /* Every week there is, in order, across season types. */
+        weeks: [],
+        /* When all this stops being true. */
+        until: 0,
+        /* The week the scoreboard gives when it isn't told which. */
+        bare: null
+    };
+
     var state = {
         view: 'week',
         year: null,
-        /* The season the league is actually in, as distinct from the one
-           being looked at. Seeded once, from the bare scoreboard call. */
-        currentYear: null,
+        /* No week means the one the league is in, whichever that gets to be, so
+           a page left open moves on with it. In a season gone by it means
+           Week 1, since "now" means nothing there. */
         seasonType: null,
         week: null,
-        /* Where the season actually is right now, so the rail can mark it
-           and the "this week" reset has somewhere to go back to. */
-        nowType: null,
-        nowWeek: null,
-        /* Flat, ordered list of navigable weeks across season types. */
-        weeks: [],
         teamId: null,
         conference: 'AFC',
         /* The team whose playoff card is open, if one is. */
         cardTeam: null
     };
 
-    var pollTimer = null;
     var stage = document.getElementById('stage');
     var announcer = document.getElementById('announce');
     var seasonLabel = document.getElementById('season-label');
@@ -101,28 +116,79 @@
 
     function takeTurn() {
         var mine = ++turn;
+        again = null;
+        clearTimeout(timer);
         return function () { return mine === turn; };
     }
 
-    /* How long until the scoreboard is worth another look, or null for never:
-       every `often` while a game is on, and at kickoff when one is due today.
-       ESPN can be slow to call a game started, so a kickoff just gone still
-       counts as due. */
-    var DAY = 24 * 60 * 60 * 1000;
+    /* ── Keeping up to date ──
 
+       A page that is all there rests, and says how it would like to look for
+       news and when. Nobody looks while the tab is out of sight. Coming back
+       to it is worth a look of its own, unless the last was only just now. A
+       page still loading isn't resting, so nothing can cut in on it. */
+    var MINUTE = 60 * 1000, HOUR = 60 * MINUTE;
+    var again = null, timer = null, rested = 0;
+
+    function rest(look, wait) {
+        again = look;
+        rested = Date.now();
+        clearTimeout(timer);
+        timer = setTimeout(wake, wait);
+    }
+
+    function wake() {
+        if (document.hidden || !again) { return; }
+        var look = again;
+        again = null;
+        clearTimeout(timer);
+        look();
+    }
+
+    function welcomeBack() {
+        if (Date.now() - rested > MINUTE / 2) { wake(); }
+    }
+
+    /* How long until the scoreboard is worth another look: every `often` while
+       a game is on, at kickoff when one is due, and otherwise once an hour, for
+       a kickoff that has moved or a week that has ended. ESPN can be slow to
+       call a game started, so a kickoff just gone still counts as due. */
     function nextLook(events, often) {
-        var wait = null;
+        var wait = HOUR;
         (events || []).forEach(function (ev) {
-            var st = (ev.status && ev.status.type) || {};
-            var due = null;
-            if (st.state === 'in') { due = often; }
-            else if (st.state === 'pre' && hasTime((ev.competitions && ev.competitions[0]) || {})) {
+            var is = statusOf(ev).is;
+            if (is === 'live') { wait = Math.min(wait, often); }
+            else if (is === 'due' && hasTime((ev.competitions && ev.competitions[0]) || {})) {
                 var left = new Date(ev.date) - Date.now();
-                if (left < DAY && left > -DAY / 8) { due = Math.max(often, left); }
+                if (left > -3 * HOUR) { wait = Math.min(wait, Math.max(often, left)); }
             }
-            if (due !== null && (wait === null || due < wait)) { wait = due; }
         });
         return wait;
+    }
+
+    /* ── How a game stands ──
+
+       ESPN says it across three fields that have to be read together. A game
+       that was called off is "post", the same as one that was played, and one
+       stopped by lightning is still "in". They are read here and nowhere else,
+       and come out as one word:
+
+         due        still to be played
+         live       being played, or stopped for now, which is `held`
+         done       played to the end
+         postponed  not when it was meant to be
+         canceled   not at all */
+    function statusOf(ev) {
+        var comp = (ev.competitions && ev.competitions[0]) || {};
+        var status = ev.status || comp.status || {}, st = status.type || {}, name = st.name || '';
+        return {
+            is: /CANCEL/.test(name) ? 'canceled' : /POSTPONE/.test(name) ? 'postponed' :
+                st.state === 'in' ? 'live' : st.state !== 'post' ? 'due' :
+                st.completed === false ? 'postponed' : 'done',
+            held: /DELAY|SUSPEND/.test(name),
+            said: st.shortDetail || st.description || '',
+            status: status
+        };
     }
 
     /* ═══════════════════════════════════════════════
@@ -138,32 +204,62 @@
             .replace(/'/g, '&#39;');
     }
 
-    function el(html) {
-        var t = document.createElement('template');
-        t.innerHTML = html.trim();
-        return t.content;
+    /* Puts new markup in where it differs from what is there and nowhere else,
+       so a refresh takes nothing out from under the reader: not the button
+       they are on, nor a line they have selected, nor how far they have
+       pushed the row of teams along. */
+    function patch(was, now) {
+        var old = Array.prototype.slice.call(was.childNodes), fresh = Array.prototype.slice.call(now.childNodes);
+        fresh.forEach(function (n, i) {
+            var o = old[i];
+            if (!o) { was.appendChild(n); return; }
+            if (o.isEqualNode(n)) { return; }
+            if (o.nodeName !== n.nodeName) { was.replaceChild(n, o); return; }
+            if (o.nodeType !== 1) { o.data = n.data; return; }
+            Array.prototype.slice.call(o.attributes).forEach(function (a) {
+                if (!n.hasAttribute(a.name)) { o.removeAttribute(a.name); }
+            });
+            Array.prototype.slice.call(n.attributes).forEach(function (a) {
+                if (o.getAttribute(a.name) !== a.value) { o.setAttribute(a.name, a.value); }
+            });
+            patch(o, n);
+        });
+        old.slice(fresh.length).forEach(function (o) { was.removeChild(o); });
     }
 
-    /* The middle box at the head of the sheet: what this sheet is, a line under
-       it, and arrows where there is a next and a previous one. It is left
-       alone when nothing in it has changed, so a score refresh never takes
-       an arrow out from under the reader. */
+    function repaint(box, html) {
+        var fresh = document.createElement('template');
+        fresh.innerHTML = html;
+        patch(box, fresh.content);
+    }
+
+    function ordinal(n) {
+        var tens = n % 100, ones = n % 10;
+        if (tens > 10 && tens < 14) { return n + 'th'; }
+        return n + (ones === 1 ? 'st' : ones === 2 ? 'nd' : ones === 3 ? 'rd' : 'th');
+    }
+
+    /* The middle box at the head of the sheet: what this sheet is and a line
+       under it, printed on a football (football.js). A week or a team has a next
+       and a previous one, and an arrow to each in the tips. The print is drawn
+       a letter at a time, so there is a plain copy of it to be read out. */
     function setSlug(title, sub, step) {
         function arrow(by) {
             var word = by < 0 ? 'Previous ' : 'Next ';
             return '<button type="button" class="step" data-' + step.kind + '-step="' + by + '" aria-label="' + word + step.kind + '"' +
                 ((by < 0 ? step.prev : step.next) ? '' : ' disabled') + '>' + (by < 0 ? '&#8249;' : '&#8250;') + '</button>';
         }
-        var html = (step ? arrow(-1) : '') +
-            '<div class="slug-t"><h2' + (title.length > 13 ? ' class="is-long"' : '') + '>' + esc(title) + '</h2>' +
-            (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' + (step ? arrow(1) : '');
-        if (setSlug.last === html) { return; }
-        var on = slug.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
-        slug.innerHTML = setSlug.last = html;
-        if (on) {
-            var again = slug.querySelector('[aria-label="' + on + '"]');
-            if (again) { again.focus({ preventScroll: true }); }
-        }
+        setSlug.last = [title, sub, step];
+        repaint(slug, '<div class="ball">' + window.MKCFootball.draw(title, sub, !!step) + (step ? arrow(-1) : '') +
+            '<div class="sr-only"><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div>' + (step ? arrow(1) : '') + '</div>');
+    }
+
+    /* The letters are spaced by their widths, which are only right once the
+       fonts are in. */
+    if (document.fonts && document.fonts.load) {
+        Promise.all(window.MKCFootball.fonts.map(function (f) { return document.fonts.load(f); })).then(function () {
+            if (setSlug.last) { setSlug.apply(null, setSlug.last); }
+        }, function () { /* the stand-in fonts stay, and they were measured */ });
     }
 
     /* The coach's pen: a ring round a followed team's game. */
@@ -274,10 +370,19 @@
         } catch (e) { return null; }
     }
 
+    /* ESPN's answers are big, and a dozen teams fill the space a tab is given.
+       What is in there only saves a request, so it makes way for the newest. */
     function cacheSet(key, value) {
-        try {
-            sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: value }));
-        } catch (e) { /* quota or disabled — the page works without it */ }
+        var box = JSON.stringify({ t: Date.now(), v: value });
+        try { sessionStorage.setItem(key, box); }
+        catch (full) {
+            try {
+                Object.keys(sessionStorage).forEach(function (k) {
+                    if (k.indexOf('mkc:') === 0) { sessionStorage.removeItem(k); }
+                });
+                sessionStorage.setItem(key, box);
+            } catch (e) { /* storage is off — the page works without it */ }
+        }
     }
 
     function getJSON(url, ttl, force) {
@@ -333,13 +438,24 @@
 
     function logoImg(url, abbr, cls) {
         url = normalizeLogo(url);
-        if (!url) {
+        if (!url || lostLogos[url]) {
             return '<span class="' + cls + '-fallback">' + esc(abbr || '') + '</span>';
         }
-        return '<img class="' + cls + '" src="' + esc(url) + '" alt="" loading="lazy" decoding="async" ' +
-            'onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),' +
-            '{className:\'' + cls + '-fallback\',textContent:' + JSON.stringify(String(abbr || '')) + '}))">';
+        return '<img class="' + cls + '" src="' + esc(url) + '" alt="" data-abbr="' + esc(abbr || '') + '" loading="lazy" decoding="async">';
     }
+
+    /* A logo that won't load gives way to the team's letters. It is kept in
+       mind until the reader goes somewhere else, or every refresh would try it
+       again. An image's error doesn't bubble, so it is caught on the way down. */
+    var lostLogos = {};
+
+    document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!img || img.nodeName !== 'IMG' || !img.hasAttribute('data-abbr')) { return; }
+        var url = img.getAttribute('src');
+        lostLogos[url] = true;
+        img.outerHTML = logoImg(url, img.getAttribute('data-abbr'), img.className);
+    }, true);
 
     /* ═══════════════════════════════════════════════
        SEASON CALENDAR
@@ -361,7 +477,6 @@
                     type: type,
                     week: parseInt(entry.value, 10),
                     label: entry.label || ('Week ' + entry.value),
-                    short: entry.alternateLabel || entry.label || '',
                     detail: entry.detail || '',
                     start: entry.startDate,
                     end: entry.endDate
@@ -372,55 +487,103 @@
     }
 
     /* ═══════════════════════════════════════════════
+       WHERE THE LEAGUE IS
+
+       Only the bare scoreboard knows, so everyone who wants it
+       asks here, and every answer is learned from. Nothing can
+       be drawn before the first one: the season selector's upper
+       bound, the "this week" reset and the rail's now-marker all
+       depend on it.
+       ═══════════════════════════════════════════════ */
+
+    function getBoard(force) {
+        return getJSON(SITE + '/scoreboard', TTL.scoreboard, force).then(function (data) {
+            learn(data);
+            return data;
+        });
+    }
+
+    function learn(data) {
+        var year = (data.season && data.season.year) || new Date().getFullYear();
+        var type = (data.season && data.season.type) || 2;
+        var week = (data.week && data.week.number) || 1;
+        var calendar = (data.leagues && data.leagues[0] && data.leagues[0].calendar) || [];
+        var weeks = buildWeeks(calendar, type), until = 0;
+
+        calendar.forEach(function (section) {
+            if (parseInt(section.value, 10) !== type) { return; }
+            /* The off season has an end but no weeks in it. */
+            var on = (section.entries || []).filter(function (e) { return parseInt(e.value, 10) === week; })[0];
+            until = Date.parse((on || section).endDate) || 0;
+        });
+
+        /* Whoever is on this week goes along, into the next season too. */
+        if (state.week === null && state.year === league.year) { state.year = year; }
+
+        var over = type === 4 && weeks.length > 0, last = weeks[weeks.length - 1];
+        league = {
+            year: year, type: over ? last.type : type, week: over ? last.week : week,
+            over: over, weeks: weeks, until: until, bare: { type: type, week: week }
+        };
+    }
+
+    /* Resolves once that is known, which is at once until the week it was told
+       about has ended. If the new answer can't be had the old one will do. */
+    function settle() {
+        if (Date.now() < league.until) { return Promise.resolve(); }
+        return getBoard().catch(function (err) {
+            if (league.year === null) { throw err; }
+        });
+    }
+
+    /* ═══════════════════════════════════════════════
        SEASON
        ═══════════════════════════════════════════════ */
 
     function isCurrentSeason() {
-        return state.year != null && state.year === state.currentYear;
+        return state.year !== null && state.year === league.year;
     }
 
+    /* The same, but only until its Super Bowl has been played. */
+    function underway() { return isCurrentSeason() && !league.over; }
+
     function paintSeasonBar() {
-        if (!seasonLabel) { return; }
         var y = state.year;
-        if (y == null) { return; }
+        if (!seasonLabel || y === null || league.year === null) { return; }
         seasonLabel.textContent = y + ' season';
         seasonLabel.classList.toggle('is-past', !isCurrentSeason());
 
         document.querySelectorAll('[data-season]').forEach(function (b) {
-            var step = parseInt(b.dataset.season, 10);
-            var target = y + step;
-            b.disabled = (target < FIRST_SEASON ||
-                (state.currentYear != null && target > state.currentYear));
+            var target = y + parseInt(b.dataset.season, 10);
+            b.disabled = target < FIRST_SEASON || target > league.year;
         });
     }
 
-    function stepSeason(delta) {
-        if (state.year == null || state.currentYear == null) { return; }
-        var target = state.year + delta;
-        if (target < FIRST_SEASON || target > state.currentYear) { return; }
-        state.year = target;
-
-        /* Returning to the live season lands on the week the league is in;
-           any other season opens at its Week 1, since "now" means nothing
-           there. The week list is rebuilt from whatever the next response
-           carries, so no stale calendar survives the jump. */
-        if (isCurrentSeason()) {
-            state.seasonType = state.nowType;
-            state.week = state.nowWeek;
-        } else {
-            state.seasonType = 2;
-            state.week = 1;
-        }
-        state.weeks = [];
-
-        paintSeasonBar();
-        switchView(state.view);
+    /* The live season opens on the week the league is in, any other on its
+       Week 1. */
+    function goToSeason(year) {
+        if (league.year === null || year < FIRST_SEASON || year > league.year) { return; }
+        go({ year: year, seasonType: null, week: null });
     }
 
-    function weekIndex(type, week) {
-        for (var i = 0; i < state.weeks.length; i++) {
-            if (state.weeks[i].type === type && state.weeks[i].week === week) { return i; }
-        }
+    /* The weeks of the season on show. Another season's come with its first
+       scoreboard, and are kept with the year they are for. */
+    var gone = { year: null, weeks: [] };
+
+    function weekList() {
+        return isCurrentSeason() ? league.weeks : gone.year === state.year ? gone.weeks : [];
+    }
+
+    function chosen() {
+        if (state.week !== null) { return { type: state.seasonType, week: state.week }; }
+        return isCurrentSeason() ? { type: league.type, week: league.week } : { type: 2, week: 1 };
+    }
+
+    function same(a, b) { return a.type === b.type && a.week === b.week; }
+
+    function weekIndex(at) {
+        var list = weekList();
+        for (var i = 0; i < list.length; i++) { if (same(list[i], at)) { return i; } }
         return -1;
     }
 
@@ -428,119 +591,38 @@
        WEEK VIEW
        ═══════════════════════════════════════════════ */
 
-    function scoreboardURL(type, week) {
-        if (type === undefined) { type = state.seasonType; week = state.week; }
+    function getWeek(at, force) {
         /* Bare, the endpoint answers with whatever week the league is in,
            which is exactly this page's default. Asking for that same week
            explicitly would be a second URL for identical data and a second
            network trip, so the live week keeps using the bare form and
-           shares its cache entry with the boot request. */
-        if (week == null) { return SITE + '/scoreboard'; }
-        if (isCurrentSeason() && type === state.nowType && week === state.nowWeek) {
-            return SITE + '/scoreboard';
-        }
-        return SITE + '/scoreboard?dates=' + state.year +
-            '&seasontype=' + type + '&week=' + week;
+           shares its cache entry with everyone else who wants that. */
+        if (isCurrentSeason() && same(at, league.bare)) { return getBoard(force); }
+        return getJSON(SITE + '/scoreboard?dates=' + state.year + '&seasontype=' + at.type + '&week=' + at.week,
+            TTL.scoreboard, force);
     }
 
-    /* `showing` is for the refresh the page does by itself: the games already
-       on screen, which stay there until there is something newer to put in
-       their place, and stay for good if there isn't. */
-    function renderWeek(force, showing) {
-        var current = takeTurn();
-        clearTimeout(pollTimer);
-        if (!showing) { weekSlug(); showLoading(); }
-        getJSON(scoreboardURL(), TTL.scoreboard, force).then(function (data) {
-            if (!current()) { return; }
-            var league = (data.leagues && data.leagues[0]) || {};
-
-            /* Every scoreboard response carries the calendar for the season
-               it answered for, so the week list is rebuilt from the answer
-               rather than cached across a season change. */
-            var weeks = buildWeeks(league.calendar, isCurrentSeason() ? state.nowType : 2);
-            if (weeks.length) { state.weeks = weeks; }
-
-            /* A hand-edited or stale link can name a week this season does
-               not have — 2011 had seventeen, not eighteen. Snap to a real
-               one and re-render rather than leaving both arrows disabled on
-               an empty slate with no way out. The one it snaps to is on the
-               list, so this can't go round twice. */
-            if (state.weeks.length && weekIndex(state.seasonType, state.week) < 0) {
-                state.seasonType = state.weeks[0].type;
-                state.week = state.weeks[0].week;
-                renderWeek(force);
-                return;
-            }
-
-            paintSeasonBar();
-            /* The slate is drawn again whole, so whichever button the reader
-               was on is found again by its place among them. A week picked off
-               the rail keeps the reader on the rail. */
-            var at = showing ? Array.prototype.indexOf.call(stage.querySelectorAll('button'), document.activeElement) : -1;
-            paintWeek(data.events || [], data.week || {});
-            nameNext(current);
-            if (onRail) {
-                var cell = stage.querySelector('.rail [aria-current]');
-                if (cell) { cell.focus({ preventScroll: true }); }
-                onRail = false;
-            }
-            if (at >= 0 && stage.querySelectorAll('button')[at]) {
-                stage.querySelectorAll('button')[at].focus({ preventScroll: true });
-            }
-            writeHash();
-            poll(data.events || []);
-        }).catch(function (err) {
-            if (!current()) { return; }
-            if (showing) { poll(showing); return; }
-            showError('Could not reach the scoreboard (' + err.message + '). It may be a moment ' +
-                'of upstream trouble rather than anything on this end.', function () { renderWeek(true); });
-        });
+    /* The week's games, and the weeks between now and then. Those are for
+       telling whether a followed team's game is the next one they play. That
+       takes knowing they have nothing left before it: no game still to finish
+       this week, or next week if the one on show comes after a bye. A team
+       never sits out two weeks running, so further off than that it can't be. */
+    function askWeek(force) {
+        var at = chosen(), on = weekIndex(at), now = underway() ? weekIndex(league) : -1;
+        var between = followed.length && now >= 0 && on >= now && on - now <= 2 ? weekList().slice(now, on) : null;
+        return Promise.all([
+            getWeek(at, force),
+            between && Promise.all(between.map(function (w) { return getWeek(w); }))
+                .catch(function () { return null; /* the ring is still right without a word on it */ })
+        ]);
     }
 
-    /* "17", "WC", "SB": what a week is called in a box this small. */
-    var SHORT_ROUNDS = [[/wild/i, 'WC'], [/divis/i, 'DIV'], [/conf/i, 'CONF'], [/pro bowl/i, 'PB'], [/super/i, 'SB']];
-
-    function weekShort(w) {
-        if (w.type === 2) { return String(w.week); }
-        for (var i = 0; w.type === 3 && i < SHORT_ROUNDS.length; i++) {
-            if (SHORT_ROUNDS[i][0].test(w.label)) { return SHORT_ROUNDS[i][1]; }
-        }
-        return w.type === 1 ? 'P' + w.week : w.label;
-    }
-
-    function weekSlug() {
-        var idx = weekIndex(state.seasonType, state.week);
-        var meta = state.weeks[idx] || { label: 'Week ' + (state.week || ''), detail: '' };
-        setSlug(meta.label, (meta.detail ? meta.detail.replace('-', '–') + ' · ' : '') + 'times in ' + zoneLabel(), {
-            kind: 'week', prev: idx > 0, next: idx >= 0 && idx < state.weeks.length - 1
-        });
-        return meta;
-    }
-
-    function weekRail() {
-        var live = isCurrentSeason();
-        var strayed = live && !(state.seasonType === state.nowType && state.week === state.nowWeek);
-        var past = true;
-        var html = '<div class="rail" role="group" aria-label="Jump to week">';
-        state.weeks.forEach(function (w) {
-            var isNow = live && (w.type === state.nowType && w.week === state.nowWeek);
-            var isSel = (w.type === state.seasonType && w.week === state.week);
-            if (isNow) { past = false; }
-            html += '<button type="button" class="cell' + (w.type === 2 ? '' : ' is-wide') + (isNow ? ' is-now' : '') +
-                (live && past ? ' is-past' : '') + '"' +
-                ' data-type="' + w.type + '" data-week="' + w.week + '"' +
-                (isSel ? ' aria-current="true"' : '') +
-                ' aria-label="' + esc(w.label) + '"' +
-                ' title="' + esc(w.label) + (w.detail ? ' · ' + esc(w.detail) : '') + '">' + esc(weekShort(w)) + '</button>';
-        });
-        return html + (strayed ? '<button type="button" class="cell is-back" data-now>This week</button>' : '') + '</div>';
-    }
-
-    /* On a phone the boxes run off the side, so bring the chosen one in. */
-    function centerRail() {
-        var rail = stage.querySelector('.rail');
-        var on = rail && rail.querySelector('[aria-current]');
-        if (on) { rail.scrollLeft = on.offsetLeft - rail.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2; }
+    function weekHead() {
+        var at = chosen(), idx = weekIndex(at), list = weekList();
+        var meta = list[idx] || { label: 'Week ' + at.week, detail: '' };
+        return [meta.label, (meta.detail ? meta.detail.replace('-', '–') + ' · ' : '') + 'times in ' + zoneLabel(), {
+            kind: 'week', prev: idx > 0, next: idx >= 0 && idx < list.length - 1
+        }];
     }
 
     /* Group by the reader's local calendar day, not ESPN's. A 8:15pm
@@ -615,31 +697,16 @@
     }
 
     /* Every followed team's game is circled, in any week. It only says "next
-       game" on the one they really play next. That takes knowing they have
-       nothing left before it: no game still to finish this week, or next week
-       if the one on show comes after a bye. A team never sits out two weeks
-       running, so further off than that it can't be the next one. */
-    function nameNext(current) {
-        var rows = stage.querySelectorAll('.game[data-mine]');
-        if (!rows.length || !isCurrentSeason()) { return; }
-        var now = weekIndex(state.nowType, state.nowWeek), on = weekIndex(state.seasonType, state.week);
-        if (now < 0 || on < now || on - now > 2) { return; }
-
-        Promise.all(state.weeks.slice(now, on).map(function (w) {
-            return getJSON(scoreboardURL(w.type, w.week), TTL.scoreboard);
-        })).then(function (before) {
-            if (!current()) { return; }
-            rows.forEach(function (row) {
-                var next = row.dataset.state === 'pre' && row.dataset.mine.split(' ').some(function (id) {
-                    return !before.some(function (data) {
-                        return (data.events || []).some(function (ev) {
-                            return ev.status.type.state !== 'post' && sidesOf(ev).some(function (c) { return String((c.team || {}).id) === id; });
-                        });
-                    });
+       game" on the one they really play next (see askWeek). */
+    function isNext(ids, between) {
+        return !!between && ids.some(function (id) {
+            return !between.some(function (data) {
+                return (data.events || []).some(function (ev) {
+                    var is = statusOf(ev).is;
+                    return (is === 'due' || is === 'live') && sidesOf(ev).some(function (c) { return String((c.team || {}).id) === id; });
                 });
-                if (next) { row.insertAdjacentHTML('beforeend', '<span class="hand">next game</span>'); }
             });
-        }).catch(function () { /* the ring is still right without a word on it */ });
+        });
     }
 
     /* Away first, the way a matchup is spoken. */
@@ -650,8 +717,23 @@
         });
     }
 
-    function paintWeek(events, weekMeta) {
-        var meta = weekSlug(), html = weekRail();
+    function weekPage(got) {
+        var data = got[0], events = data.events || [];
+        if (!isCurrentSeason()) {
+            gone = { year: state.year, weeks: buildWeeks(((data.leagues && data.leagues[0]) || {}).calendar, 2) };
+        }
+
+        /* A hand-edited or stale link can name a week this season does not
+           have — 2011 had seventeen, not eighteen. Go to a real one rather than
+           leaving both arrows disabled on an empty slate with no way out. */
+        var list = weekList();
+        if (list.length && weekIndex(chosen()) < 0) {
+            state.seasonType = list[0].type;
+            state.week = list[0].week;
+            return null;
+        }
+
+        var head = weekHead(), html = '';
 
         /* ── The slate ── */
         if (!events.length) {
@@ -668,7 +750,7 @@
                     html: '<section class="block ' + w.look + (wide ? ' is-split' : '') + '" style="--rows:' + w.games.length +
                         ';--half:' + Math.ceil(w.games.length / 2) + '"><h3 class="bar"><b>' + esc(w.name) + '</b><span>' + esc(when) + '</span></h3>' +
                         '<ol class="rows">' + w.games.map(function (ev, k) {
-                            return gameRow(ev, ++n, w.same, wide && k >= Math.ceil(w.games.length / 2));
+                            return gameRow(ev, ++n, w.same, wide && k >= Math.ceil(w.games.length / 2), got[1]);
                         }).join('') + '</ol></section>'
                 };
             }));
@@ -676,7 +758,7 @@
 
         /* The scoreboard names the teams idle this week; a schedule page
            that cannot answer "why isn't my team on here" is half a page. */
-        var byes = (weekMeta && weekMeta.teamsOnBye) || [];
+        var byes = (data.week && data.week.teamsOnBye) || [];
         if (byes.length) {
             html += '<section class="block byes"><h3 class="bar"><b>On bye</b></h3><ul>';
             byes.forEach(function (t) {
@@ -686,37 +768,33 @@
             html += '</ul></section>';
         }
 
-        stage.innerHTML = html;
-        stage.setAttribute('aria-busy', 'false');
-        centerRail();
-        announce(meta.label + ', ' + state.year + ' season. ' + (events.length ? events.length + ' games.' : 'No games.'));
+        return {
+            head: head, html: html, games: events,
+            say: head[0] + ', ' + state.year + ' season. ' + (events.length ? events.length + ' games.' : 'No games.')
+        };
     }
 
     /* One line a game: number, away, home, and the clock. The kickoff is left
        to the bar above when every game under it starts together. */
-    function gameRow(ev, n, same, second) {
+    function gameRow(ev, n, together, second, between) {
         var comp = (ev.competitions && ev.competitions[0]) || {};
         var sides = sidesOf(ev);
         if (sides.length < 2) { return ''; }
 
-        var st = (ev.status && ev.status.type) || {};
-        var odd = /^STATUS_(POSTPONED|CANCELED|SUSPENDED|DELAYED)$/.test(st.name || '');
-        var live = st.state === 'in' && !odd;
-        var done = st.state === 'post' && !odd;
+        var game = statusOf(ev), live = game.is === 'live', done = game.is === 'done', due = game.is === 'due';
         var net = broadcast(comp), when = '';
         var mine = sides.map(function (c) { return String((c.team || {}).id); }).filter(follows);
 
-        if (odd) { when = '<span class="said">' + esc(st.shortDetail || st.description || 'TBD') + '</span>'; }
-        else if (live) { when = '<span class="live">' + esc(liveClock(ev.status)) + '</span>'; }
-        else if (done) { when = '<span class="said">' + esc(st.shortDetail || 'Final') + '</span>'; }
+        if (live) { when = '<span class="live">' + esc(liveClock(game.status)) + '</span>'; }
+        else if (!due || game.held) { when = '<span class="said">' + esc(game.said || (done ? 'Final' : 'TBD')) + '</span>'; }
         else if (!hasTime(comp)) { when = '<span class="said">TBD</span>'; }
-        else if (!same) { when = '<span class="kick">' + esc(fmtTime.format(new Date(ev.date))) + '</span>'; }
+        else if (!together) { when = '<span class="kick">' + esc(fmtTime.format(new Date(ev.date))) + '</span>'; }
 
-        return '<li class="row game' + (live ? ' is-live' : '') + (second ? ' is-second' : '') + '"' +
-            (mine.length ? ' data-mine="' + esc(mine.join(' ')) + '" data-state="' + (odd ? 'off' : esc(st.state)) + '"' : '') + '><span class="no">' + n + '</span>' +
+        return '<li class="row game' + (live ? ' is-live' : '') + (second ? ' is-second' : '') + '"><span class="no">' + n + '</span>' +
             teamCell(sides[0], live || done, done) + '<span class="at">at</span>' + teamCell(sides[1], live || done, done) +
             '<span class="end">' + when + (net && !done ? '<span class="net">' + esc(net) + '</span>' : '') + '</span>' +
-            (mine.length ? RING + '<span class="sr-only">You follow this game.</span>' : '') + '</li>';
+            (mine.length ? RING + '<span class="sr-only">You follow this game.</span>' : '') +
+            (due && isNext(mine, between) ? '<span class="hand">next game</span>' : '') + '</li>';
     }
 
     function teamCell(c, showScore, done) {
@@ -744,6 +822,8 @@
 
     function liveClock(status) {
         var st = status.type || {};
+        if (/DELAY/.test(st.name)) { return 'Delayed'; }
+        if (/SUSPEND/.test(st.name)) { return 'Suspended'; }
         if (st.name === 'STATUS_HALFTIME') { return 'Half'; }
         if (st.name === 'STATUS_END_PERIOD') { return 'End ' + ordinalPeriod(status.period); }
         var p = status.period || 0;
@@ -776,28 +856,6 @@
         return '';
     }
 
-    var onRail = false;
-
-    function goToWeek(type, week) {
-        onRail = stage.contains(document.activeElement);
-        state.seasonType = type;
-        state.week = week;
-        renderWeek();
-    }
-
-    /* A week with a game in progress refreshes itself, and one with a game
-       due today starts to at kickoff. Every other week is static and is left
-       alone. The timer is cleared on every render so switching views never
-       leaves one running behind the page. */
-    function poll(events) {
-        clearTimeout(pollTimer);
-        var wait = nextLook(events, 30000);
-        if (wait === null) { return; }
-        pollTimer = setTimeout(function () {
-            if (document.hidden) { poll(events); } else { renderWeek(true, events); }
-        }, wait);
-    }
-
     /* ═══════════════════════════════════════════════
        STANDINGS VIEW
 
@@ -813,8 +871,7 @@
     }
 
     function getStandings(force) {
-        var year = state.year || new Date().getFullYear();
-        return getJSON(standingsURL(year), TTL.standings, force);
+        return getJSON(standingsURL(state.year), TTL.standings, force);
     }
 
     function statOf(entry, name) {
@@ -885,79 +942,55 @@
         }).join('') + '</div>';
     }
 
-    function renderStandings(force) {
-        var current = takeTurn();
-        setSlug('Standings', state.year + ', by division');
-        showLoading();
-        getStandings(force).then(function (data) {
-            if (!current()) { return; }
-            var all = [];
-            (data.children || []).forEach(function (conf) {
-                (conf.children || []).forEach(function (div) { all = all.concat((div.standings && div.standings.entries) || []); });
-            });
-            paintSeasonBar();
-
-            if (!all.length) {
-                stage.innerHTML = '<div class="state"><p class="state-title">Standings not posted yet</p>' +
-                    '<p>The league has not published a table for this season.</p></div>';
-                stage.setAttribute('aria-busy', 'false');
-                writeHash();
-                return;
-            }
-
-            /* Seeds go back to 2020 or so. Before that there are only the
-               letters, and before a season starts there is neither. */
-            var seeded = all.some(function (e) { return statNum(e, 'playoffSeed') > 0; });
-            var anyIn = all.some(clinched), now = isCurrentSeason();
-
-            /* Both conferences fit on a wide sheet. A phone shows one at a time,
-               and this picks which. */
-            var html = '<div class="pick" role="group" aria-label="Conference">' + ['AFC', 'NFC'].map(function (k) {
-                return '<button type="button" data-conf="' + k + '" aria-pressed="' + (state.conference === k) + '">' + k + '</button>';
-            }).join('') + '</div>';
-
-            html += '<p class="note">' + (seeded ? 'The number is the team’s playoff seed' + (now ? ' today' : '') + '. ' : '') +
-                (anyIn ? '<span class="no is-in" aria-hidden="true">' + (seeded ? '1' : 'In') + '</span> ' +
-                    (now ? 'Filled in means they have clinched a spot. ' : 'Filled in means they made the playoffs. ') : '') +
-                'Press a team for its season.</p>';
-
-            html += byConference(data, function (entries) {
-                return '<table class="stand"><thead><tr><th scope="col" class="c-no"><span class="sr-only">Seed</span></th>' +
-                    '<th scope="col" class="c-team">Team</th>' +
-                    '<th scope="col">W</th><th scope="col">L</th><th scope="col">T</th><th scope="col">Pct</th>' +
-                    '<th scope="col" class="opt sit">Home</th><th scope="col" class="opt sit">Road</th><th scope="col" class="opt sit">Div</th>' +
-                    '<th scope="col" class="opt">PF</th><th scope="col" class="opt">PA</th><th scope="col" class="opt">Diff</th>' +
-                    '<th scope="col">Strk</th></tr></thead><tbody>' + entries.map(function (e) {
-                    var t = e.team || {}, seed = statNum(e, 'playoffSeed'), isIn = clinched(e);
-                    var logo = (t.logos && t.logos[0] && t.logos[0].href) || '';
-                    var diff = statNum(e, 'pointDifferential'), strk = String(statVal(e, 'streak', ''));
-                    return '<tr><td class="c-no"><span class="no' + (isIn ? ' is-in' : seed > 7 ? ' is-low' : '') + '">' +
-                        (seed || (isIn ? 'In' : '')) + (isIn && seed ? '<span class="sr-only">, clinched</span>' : '') + '</span></td>' +
-                        '<td class="c-team"><button type="button" data-team="' + esc(t.id) + '">' + logoImg(logo, t.abbreviation, 'logo') +
-                        '<b>' + esc(t.shortDisplayName || t.displayName || '') + '</b></button></td>' +
-                        '<td class="strong">' + esc(statVal(e, 'wins', 0)) + '</td>' +
-                        '<td class="strong">' + esc(statVal(e, 'losses', 0)) + '</td>' +
-                        '<td>' + esc(statVal(e, 'ties', 0)) + '</td>' +
-                        '<td>' + esc(statVal(e, 'winPercent', '.000')) + '</td>' +
-                        '<td class="opt sit">' + esc(statVal(e, 'Home')) + '</td>' +
-                        '<td class="opt sit">' + esc(statVal(e, 'Road')) + '</td>' +
-                        '<td class="opt sit">' + esc(statVal(e, 'vs. Div.')) + '</td>' +
-                        '<td class="opt">' + esc(statVal(e, 'pointsFor', 0)) + '</td>' +
-                        '<td class="opt">' + esc(statVal(e, 'pointsAgainst', 0)) + '</td>' +
-                        '<td class="opt strong">' + (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff) + '</td>' +
-                        '<td class="' + (strk.charAt(0) === 'W' ? 'strong' : '') + '">' + esc(strk || '—') + '</td></tr>';
-                }).join('') + '</tbody></table>';
-            });
-
-            stage.innerHTML = html;
-            stage.setAttribute('aria-busy', 'false');
-            announce('Standings, ' + state.year + ' season.');
-            writeHash();
-        }).catch(function (err) {
-            if (!current()) { return; }
-            showError('Could not load the standings (' + err.message + ').',
-                function () { renderStandings(true); });
+    function standingsPage(data) {
+        var head = ['Standings', state.year + ', by division'], all = [];
+        (data.children || []).forEach(function (conf) {
+            (conf.children || []).forEach(function (div) { all = all.concat((div.standings && div.standings.entries) || []); });
         });
+
+        if (!all.length) {
+            return {
+                head: head, say: 'No standings yet for the ' + state.year + ' season.',
+                html: '<div class="state"><p class="state-title">Standings not posted yet</p>' +
+                    '<p>The league has not published a table for this season.</p></div>'
+            };
+        }
+
+        /* Both conferences fit on a wide sheet. A phone shows one at a time,
+           and this picks which. */
+        var html = '<div class="pick" role="group" aria-label="Conference">' + ['AFC', 'NFC'].map(function (k) {
+            return '<button type="button" data-conf="' + k + '" aria-pressed="' + (state.conference === k) + '">' + k + '</button>';
+        }).join('') + '</div>';
+
+        html += byConference(data, function (entries) {
+            return '<table class="stand"><thead><tr><th scope="col" class="c-no"><span class="sr-only">Seed</span></th>' +
+                '<th scope="col" class="c-team">Team</th>' +
+                '<th scope="col">W</th><th scope="col">L</th><th scope="col">T</th><th scope="col">Pct</th>' +
+                '<th scope="col" class="opt sit">Home</th><th scope="col" class="opt sit">Road</th><th scope="col" class="opt sit">Div</th>' +
+                '<th scope="col" class="opt">PF</th><th scope="col" class="opt">PA</th><th scope="col" class="opt">Diff</th>' +
+                '<th scope="col">Strk</th></tr></thead><tbody>' + entries.map(function (e) {
+                var t = e.team || {}, seed = statNum(e, 'playoffSeed'), isIn = clinched(e);
+                var logo = (t.logos && t.logos[0] && t.logos[0].href) || '';
+                var diff = statNum(e, 'pointDifferential'), strk = String(statVal(e, 'streak', ''));
+                return '<tr><td class="c-no"><span class="no' + (isIn ? ' is-in' : seed > 7 ? ' is-low' : '') + '">' +
+                    (seed || (isIn ? 'In' : '')) + (isIn && seed ? '<span class="sr-only">, clinched</span>' : '') + '</span></td>' +
+                    '<td class="c-team"><button type="button" data-team="' + esc(t.id) + '">' + logoImg(logo, t.abbreviation, 'logo') +
+                    '<b>' + esc(t.shortDisplayName || t.displayName || '') + '</b></button></td>' +
+                    '<td class="strong">' + esc(statVal(e, 'wins', 0)) + '</td>' +
+                    '<td class="strong">' + esc(statVal(e, 'losses', 0)) + '</td>' +
+                    '<td>' + esc(statVal(e, 'ties', 0)) + '</td>' +
+                    '<td>' + esc(statVal(e, 'winPercent', '.000')) + '</td>' +
+                    '<td class="opt sit">' + esc(statVal(e, 'Home')) + '</td>' +
+                    '<td class="opt sit">' + esc(statVal(e, 'Road')) + '</td>' +
+                    '<td class="opt sit">' + esc(statVal(e, 'vs. Div.')) + '</td>' +
+                    '<td class="opt">' + esc(statVal(e, 'pointsFor', 0)) + '</td>' +
+                    '<td class="opt">' + esc(statVal(e, 'pointsAgainst', 0)) + '</td>' +
+                    '<td class="opt strong">' + (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff) + '</td>' +
+                    '<td class="' + (strk.charAt(0) === 'W' ? 'strong' : '') + '">' + esc(strk || '—') + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        });
+
+        return { head: head, html: html, say: 'Standings, ' + state.year + ' season.' };
     }
 
     /* Which of the two a phone is showing. Both are on the page already. */
@@ -973,32 +1006,20 @@
        TEAMS VIEW
        ═══════════════════════════════════════════════ */
 
-    function renderTeams(force) {
-        if (state.teamId) { return renderTeamSeason(force); }
+    function teamsHead() { return ['All teams', 'press one for its ' + state.year + ' season']; }
 
-        var current = takeTurn();
-        setSlug('All teams', 'press one for its ' + state.year + ' season');
-        showLoading();
-        getStandings(force).then(function (data) {
-            if (!current()) { return; }
-            var html = byConference(data, function (entries) {
+    function teamsPage(data) {
+        return {
+            head: teamsHead(), say: 'All teams, ' + state.year + ' season.',
+            html: '<div class="pickteam">' + byConference(data, function (entries) {
                 return '<div class="four">' + entries.map(function (e) {
                     var t = e.team || {};
                     var logo = (t.logos && t.logos[0] && t.logos[0].href) || '';
                     return '<button type="button" data-team="' + esc(t.id) + '">' + logoImg(logo, t.abbreviation, 'logo') +
                         '<span><b>' + esc(t.shortDisplayName || t.displayName || '') + '</b><span class="rec">' + esc(recOf(e)) + '</span></span></button>';
                 }).join('') + '</div>';
-            });
-            stage.innerHTML = '<div class="pickteam">' + html + '</div>';
-            stage.setAttribute('aria-busy', 'false');
-            paintSeasonBar();
-            announce('All teams, ' + state.year + ' season.');
-            writeHash();
-        }).catch(function (err) {
-            if (!current()) { return; }
-            showError('Could not load the team list (' + err.message + ').',
-                function () { renderTeams(true); });
-        });
+            }) + '</div>'
+        };
     }
 
     /* Every team in one row, a division at a time. Alphabetical inside it, so
@@ -1018,22 +1039,28 @@
         return list;
     }
 
-    function openTeam(id) {
-        state.teamId = id;
-        if (state.view === 'teams') { renderTeamSeason(); } else { switchView('teams'); }
+    /* On a phone the row of teams runs off the side, so bring this one in. */
+    var ON_RAIL = '.rail [aria-current]';
+
+    function centerRail() {
+        var rail = stage.querySelector('.rail'), on = stage.querySelector(ON_RAIL);
+        if (on) { rail.scrollLeft = on.offsetLeft - rail.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2; }
     }
 
-    /* The teams either side of the one on show, for the arrows. */
-    var neighbors = { '-1': null, '1': null };
+    /* Every team in that same order, for the arrows either side of the name.
+       Where they lead is worked out from the team chosen, which may be one
+       that hasn't come in yet: three quick presses are three teams along. */
+    var teamOrder = [];
 
-    function teamScheduleURL(year, type) {
-        return SITE + '/teams/' + state.teamId + '/schedule?season=' + year + '&seasontype=' + type;
+    function stepTeam(by) {
+        var at = teamOrder.indexOf(String(state.teamId));
+        if (at >= 0 && teamOrder[at + by]) { go({ teamId: teamOrder[at + by] }); }
     }
 
-    function renderTeamSeason(force) {
-        var current = takeTurn();
-        showLoading();
-        var year = state.year || new Date().getFullYear();
+    function askTeam(force) {
+        function schedule(type) {
+            return getJSON(SITE + '/teams/' + state.teamId + '/schedule?season=' + state.year + '&seasontype=' + type, TTL.schedule, force);
+        }
 
         /* The endpoint answers for one season type at a time and defaults to
            the regular season, so a team's playoff run is simply absent unless
@@ -1046,95 +1073,80 @@
            beside the name. The schedule is still worth having without them.
            The record comes from there and not from the schedule's own summary,
            which is always this season's whatever year was asked for. */
-        Promise.all([
-            getJSON(teamScheduleURL(year, 2), TTL.schedule, force),
-            getJSON(teamScheduleURL(year, 3), TTL.schedule, force)
-                .catch(function () { return null; }),
+        return Promise.all([
+            schedule(2),
+            schedule(3).catch(function () { return null; }),
             getStandings(force).catch(function () { return null; })
-        ]).then(function (got) {
-            if (!current()) { return; }
-            var data = got[0], post = got[1], list = teamList(got[2]);
-            var t = data.team || {}, name = t.name || t.shortDisplayName || t.displayName || 'Team';
-            var at = -1;
-            list.forEach(function (x, i) { if (x.id === String(state.teamId)) { at = i; } });
-            var me = list[at] || null;
-            neighbors['-1'] = at > 0 ? list[at - 1].id : null;
-            neighbors['1'] = at >= 0 && at < list.length - 1 ? list[at + 1].id : null;
-
-            setSlug(name, me ? recOf(me.entry) + ', ' + (me.place ? ordinal(me.place) + ' in the ' : '') + me.div : year + ' season',
-                { kind: 'team', prev: !!neighbors['-1'], next: !!neighbors['1'] });
-
-            var html = '<div class="rail rail-teams" role="group" aria-label="Jump to team">' +
-                '<button type="button" class="cell is-back" data-allteams>All teams</button>' +
-                list.map(function (x) {
-                    var logo = (x.team.logos && x.team.logos[0] && x.team.logos[0].href) || '';
-                    return '<button type="button" class="cell' + (x.first ? ' is-first' : '') + '" data-team="' + esc(x.id) + '"' +
-                        (x === me ? ' aria-current="true"' : '') + ' aria-label="' + esc(x.team.displayName) + '" title="' + esc(x.team.displayName) + '">' +
-                        logoImg(logo, x.team.abbreviation, 'logo') + '</button>';
-                }).join('') + '</div>';
-
-            var color = teamColor(t.color, t.alternateColor);
-            html += '<header class="club" style="--team:' + color + ';--team-ink:' + inkOn(color) + '">' +
-                '<div class="club-n">' + logoImg((t.logos && t.logos[0] && t.logos[0].href) || t.logo || '', t.abbreviation, 'club-logo') +
-                '<h3>' + esc(t.displayName || name) + '</h3>' +
-                '<label class="follow" title="Circles their game on the Week tab"><input type="checkbox" data-follow="' + esc(state.teamId) + '"' +
-                (follows(state.teamId) ? ' checked' : '') + '><span>Follow<span class="follow-long"> this team</span></span></label></div>' + (me ? clubFacts(me) : '') + '</header>';
-
-            var events = (data.events || []).map(function (e) { return tag(e, 2); });
-            var after = ((post && post.events) || []).map(function (e) { return tag(e, 3); });
-            [events, after].forEach(function (l) { l.sort(function (a, b) { return weekNum(a) - weekNum(b); }); });
-
-            if (!events.length && !after.length) {
-                html += '<div class="state"><p class="state-title">No schedule yet</p>' +
-                    '<p>Nothing has been published for this team this season.</p></div>';
-            } else {
-                var bye = data.byeWeek ? parseInt(data.byeWeek, 10) : null, rows = [], placed = !bye;
-                events.forEach(function (ev) {
-                    if (!placed && weekNum(ev) > bye) { rows.push({ wk: bye, html: byeRow(bye) }); placed = true; }
-                    rows.push({ wk: weekNum(ev), html: seasonRow(ev, t) });
-                });
-                if (!placed) { rows.push({ wk: bye, html: byeRow(bye) }); }
-
-                var half = Math.ceil(rows.length / 2);
-                var blocks = [rows.slice(0, half), rows.slice(half)].filter(function (l) { return l.length; }).map(function (l, i) {
-                    return {
-                        rows: l.length,
-                        html: '<section class="block ' + (i ? 'is-blue' : 'is-red') + '" style="--rows:' + l.length + '"><h3 class="bar"><b>Weeks ' + l[0].wk + ' to ' + l[l.length - 1].wk +
-                            '</b><span>' + (i ? 'Times in ' + esc(zoneLabel()) : esc(year) + ' season') + '</span></h3><ol class="rows">' +
-                            l.map(function (r) { return r.html; }).join('') + '</ol></section>'
-                    };
-                });
-                if (after.length) {
-                    blocks.push({
-                        rows: after.length, apart: true,
-                        html: '<section class="block is-ink is-post" style="--rows:' + after.length + '"><h3 class="bar"><b>Playoffs</b><span>' + esc(howItEnded(after)) + '</span></h3><ol class="rows">' +
-                            after.map(function (ev) { return seasonRow(ev, t); }).join('') + '</ol></section>'
-                    });
-                }
-                html += pack(blocks);
-            }
-
-            stage.innerHTML = html;
-            stage.setAttribute('aria-busy', 'false');
-            centerRail();
-            paintSeasonBar();
-            announce((t.displayName || 'Team') + ', ' + year + ' season.');
-            writeHash();
-        }).catch(function (err) {
-            if (!current()) { return; }
-            showError('Could not load that team’s schedule (' + err.message + ').',
-                function () { renderTeamSeason(true); });
-        });
+        ]);
     }
 
-    function ordinal(n) { return n + (['', 'st', 'nd', 'rd'][n] || 'th'); }
+    function teamPage(got) {
+        var data = got[0], post = got[1], list = teamList(got[2]), year = state.year;
+        var t = data.team || {}, name = t.name || t.shortDisplayName || t.displayName || 'Team';
+        if (list.length) { teamOrder = list.map(function (x) { return x.id; }); }
+        var at = teamOrder.indexOf(String(state.teamId)), me = (list.length && list[at]) || null;
+
+        var head = [name, me ? recOf(me.entry) + ', ' + (me.place ? ordinal(me.place) + ' in the ' : '') + me.div : year + ' season',
+            { kind: 'team', prev: at > 0, next: at >= 0 && at < teamOrder.length - 1 }];
+
+        var html = '<div class="rail rail-teams" role="group" aria-label="Jump to team">' +
+            '<button type="button" class="cell is-back" data-allteams>All teams</button>' +
+            list.map(function (x) {
+                var logo = (x.team.logos && x.team.logos[0] && x.team.logos[0].href) || '';
+                return '<button type="button" class="cell' + (x.first ? ' is-first' : '') + '" data-team="' + esc(x.id) + '"' +
+                    (x === me ? ' aria-current="true"' : '') + ' aria-label="' + esc(x.team.displayName) + '" title="' + esc(x.team.displayName) + '">' +
+                    logoImg(logo, x.team.abbreviation, 'logo') + '</button>';
+            }).join('') + '</div>';
+
+        var color = teamColor(t.color, t.alternateColor);
+        html += '<header class="club" style="--team:' + color + ';--team-ink:' + inkOn(color) + '">' +
+            '<div class="club-n">' + logoImg((t.logos && t.logos[0] && t.logos[0].href) || t.logo || '', t.abbreviation, 'club-logo') +
+            '<h3>' + esc(t.displayName || name) + '</h3>' +
+            '<label class="follow" title="Circles their game on the Week tab"><input type="checkbox" data-follow="' + esc(state.teamId) + '"' +
+            (follows(state.teamId) ? ' checked' : '') + '><span>Follow<span class="follow-long"> this team</span></span></label></div>' + (me ? clubFacts(me) : '') + '</header>';
+
+        var events = (data.events || []).map(function (e) { return tag(e, 2); });
+        var after = ((post && post.events) || []).map(function (e) { return tag(e, 3); });
+        [events, after].forEach(function (l) { l.sort(function (a, b) { return weekNum(a) - weekNum(b); }); });
+
+        if (!events.length && !after.length) {
+            html += '<div class="state"><p class="state-title">No schedule yet</p>' +
+                '<p>Nothing has been published for this team this season.</p></div>';
+        } else {
+            var bye = data.byeWeek ? parseInt(data.byeWeek, 10) : null, rows = [], placed = !bye;
+            events.forEach(function (ev) {
+                if (!placed && weekNum(ev) > bye) { rows.push({ wk: bye, html: byeRow(bye) }); placed = true; }
+                rows.push({ wk: weekNum(ev), html: seasonRow(ev, t) });
+            });
+            if (!placed) { rows.push({ wk: bye, html: byeRow(bye) }); }
+
+            var half = Math.ceil(rows.length / 2);
+            var blocks = [rows.slice(0, half), rows.slice(half)].filter(function (l) { return l.length; }).map(function (l, i) {
+                return {
+                    rows: l.length,
+                    html: '<section class="block ' + (i ? 'is-blue' : 'is-red') + '" style="--rows:' + l.length + '"><h3 class="bar"><b>Weeks ' + l[0].wk + ' to ' + l[l.length - 1].wk +
+                        '</b><span>' + (i ? 'Times in ' + esc(zoneLabel()) : esc(year) + ' season') + '</span></h3><ol class="rows">' +
+                        l.map(function (r) { return r.html; }).join('') + '</ol></section>'
+                };
+            });
+            if (after.length) {
+                blocks.push({
+                    rows: after.length, apart: true,
+                    html: '<section class="block is-ink is-post" style="--rows:' + after.length + '"><h3 class="bar"><b>Playoffs</b><span>' + esc(howItEnded(after)) + '</span></h3><ol class="rows">' +
+                        after.map(function (ev) { return seasonRow(ev, t); }).join('') + '</ol></section>'
+                });
+            }
+            html += pack(blocks);
+        }
+
+        return { head: head, html: html, say: (t.displayName || 'Team') + ', ' + year + ' season.' };
+    }
 
     /* A playoff run in a few words, off its last game played. */
     function howItEnded(games) {
         var last = null;
         games.forEach(function (ev) {
-            var c = (ev.competitions && ev.competitions[0]) || {};
-            if (c.status && c.status.type && c.status.type.completed) { last = ev; }
+            if (statusOf(ev).is === 'done') { last = ev; }
         });
         if (!last) { return ''; }
         var won = last.competitions[0].competitors.some(function (c) {
@@ -1196,10 +1208,10 @@
         if (!me || !opp) { return ''; }
 
         var ot = opp.team || {};
-        var st = (comp.status && comp.status.type) || (ev.status && ev.status.type) || {};
+        var game = statusOf(ev);
         var when = new Date(ev.date), timed = hasTime(comp), net = broadcast(comp), res, by = '';
 
-        if (st.state === 'post' && st.name === 'STATUS_FINAL') {
+        if (game.is === 'done') {
             var mine = scoreVal(me), theirs = scoreVal(opp);
             var wl = me.winner === true ? 'W' : (mine === theirs ? 'T' : 'L');
             by = marginBar(mine - theirs);
@@ -1207,8 +1219,10 @@
             var after = ev._type === 2 ? recordOf(me) : '';
             res = '<span class="wl is-' + wl + '">' + wl + '</span><span class="score">' + esc(mine) + '–' + esc(theirs) + '</span>' +
                 (after ? '<span class="rec">' + esc(after) + '</span>' : '');
-        } else if (st.state === 'in') {
-            res = '<span class="live">Playing now</span>';
+        } else if (game.is === 'live') {
+            res = '<span class="live">' + (game.held ? esc(liveClock(game.status)) : 'Playing now') + '</span>';
+        } else if (game.is !== 'due') {
+            res = '<span class="said">' + esc(game.said || 'Not played') + '</span>';
         } else {
             res = '<span class="kick">' + (timed ? esc(fmtTime.format(when)) : 'TBD') + '</span>' +
                 (net ? '<span class="net">' + esc(net) + '</span>' : '');
@@ -1244,21 +1258,134 @@
         state: state, stage: stage,
         oddsURL: document.getElementById('odds-script').src,
         crown: document.querySelector('.nav-mark svg').outerHTML.replace('<svg', '<svg class="bk-crown"'),
-        esc: esc, getJSON: getJSON, fetchJSON: fetchJSON, getStandings: getStandings,
+        esc: esc, getJSON: getJSON, fetchJSON: fetchJSON, getBoard: getBoard, getStandings: getStandings,
         statVal: statVal, statNum: statNum, teamColor: teamColor, inkOn: inkOn,
-        logoImg: logoImg, setSlug: setSlug,
-        broadcast: broadcast, liveClock: liveClock,
-        takeTurn: takeTurn, nextLook: nextLook,
+        logoImg: logoImg, ordinal: ordinal, setSlug: setSlug,
+        statusOf: statusOf, broadcast: broadcast, liveClock: liveClock,
+        takeTurn: takeTurn, rest: rest, nextLook: nextLook,
         fmtDay: function (d) { return fmtDayShort.format(d); },
         fmtTime: function (d) { return fmtTime.format(d); },
         isCurrentSeason: isCurrentSeason, paintSeasonBar: paintSeasonBar,
         showLoading: showLoading, showError: showError, announce: announce, writeHash: writeHash,
-        goToSeason: function (year) { stepSeason(year - state.year); },
-        openTeam: openTeam
+        goToSeason: goToSeason,
+        openTeam: function (id) { go({ view: 'teams', teamId: id }); }
     });
 
     /* ═══════════════════════════════════════════════
-       VIEW SWITCHING + ROUTING
+       GOING SOMEWHERE, AND DRAWING IT
+
+       Every tab, arrow, box and pasted link comes down to go(),
+       with just the parts of the place that change. draw() then
+       asks for what the view needs and puts it on the page, and
+       the page draws itself again the same way, only quietly,
+       when it is time to look for news.
+       ═══════════════════════════════════════════════ */
+
+    /* What each view asks for, and the page it makes of the answer: the words
+       for the box at the head of the sheet, the markup, and a line for a
+       screen reader. The playoffs go about it their own way, in two steps. */
+    var VIEWS = {
+        week: { ask: askWeek, page: weekPage, lost: 'reach the scoreboard' },
+        teams: { ask: getStandings, page: teamsPage, lost: 'load the team list' },
+        team: { ask: askTeam, page: teamPage, lost: 'load that team’s schedule' },
+        standings: { ask: getStandings, page: standingsPage, lost: 'load the standings' }
+    };
+
+    function go(to, focus) {
+        var from = state.view;
+        Object.keys(to).forEach(function (k) { state[k] = to[k]; });
+        if (state.view !== 'teams') { state.teamId = null; }
+        if (state.view !== 'playoffs') { state.cardTeam = null; }
+
+        playoffs.leave();
+        document.querySelectorAll('.tab').forEach(function (t) {
+            var on = t.dataset.view === state.view;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (on) { stage.setAttribute('aria-labelledby', t.id); }
+        });
+        draw({ from: from, focus: focus });
+    }
+
+    /* Puts right whatever can't be, once it is known where the league is. */
+    function fit() {
+        if (league.year === null) { return; }
+        if (!(state.year >= FIRST_SEASON && state.year <= league.year)) { state.year = league.year; }
+        if (isCurrentSeason() && same(chosen(), league)) { state.seasonType = state.week = null; }
+        paintSeasonBar();
+    }
+
+    /* `from` is the view being left, `focus` what the reader should find
+       themselves on after, and `force` asks again for what is in the cache.
+       A `quiet` draw leaves what is on screen where it is until there is
+       something newer, and for good if there isn't. */
+    function draw(how) {
+        var current = takeTurn();
+        fit();
+        if (!how.quiet) {
+            lostLogos = {};
+            headFor(how.from);
+            showLoading();
+        }
+
+        settle().then(function () {
+            if (!current()) { return; }
+            fit();
+            if (state.view === 'playoffs') { playoffs.render(how.force); return; }
+
+            var view = VIEWS[state.teamId ? 'team' : state.view];
+            return view.ask(how.force).then(function (got) {
+                if (!current()) { return; }
+                /* The answer may be the first to say that a new week is on. */
+                fit();
+                var page = view.page(got);
+                if (page) { put(page, how); } else { draw(how); }
+            });
+        }).catch(function (err) {
+            if (!current()) { return; }
+            if (how.quiet) { rest(refresh, MINUTE); return; }
+            var lost = league.year === null || state.view === 'playoffs' ? VIEWS.week.lost : VIEWS[state.teamId ? 'team' : state.view].lost;
+            showError('Could not ' + lost + ' (' + err.message + '). It may be a moment ' +
+                'of upstream trouble rather than anything on this end.', function () { draw({ from: how.from, force: true }); });
+        });
+    }
+
+    function put(page, how) {
+        var was = stage.querySelector(ON_RAIL), label = was && was.getAttribute('aria-label');
+        if (how.quiet) { repaint(stage, page.html); } else { stage.innerHTML = page.html; }
+        stage.setAttribute('aria-busy', 'false');
+        setSlug.apply(null, page.head);
+        announce(page.say);
+        writeHash();
+
+        var on = stage.querySelector(ON_RAIL);
+        if (on && !(how.quiet && on.getAttribute('aria-label') === label)) { centerRail(); }
+        /* Only if they haven't gone on to something else in the meantime. */
+        if (how.focus && document.activeElement === document.body && stage.querySelector(how.focus)) {
+            stage.querySelector(how.focus).focus({ preventScroll: true });
+        }
+        if (isCurrentSeason()) { rest(refresh, nextLook(page.games, MINUTE / 2)); }
+    }
+
+    /* Scores are worth asking for again. The rest is only when it has gone
+       stale, and the cache knows when that is. */
+    function refresh() { draw({ quiet: true, force: state.view === 'week' }); }
+
+    /* The head of the sheet while the rest is on its way. Going from one team
+       to the next leaves the last one up, arrows and all. */
+    function headFor(from) {
+        if (league.year === null) {
+            if (state.view === 'week') { setSlug('This week', '', { kind: 'week' }); }
+            else if (state.teamId) { setSlug('Team', '', { kind: 'team' }); }
+            else { setSlug({ teams: 'Teams', standings: 'Standings', playoffs: 'Playoff picture' }[state.view], ''); }
+        }
+        else if (state.view === 'week') { setSlug.apply(null, weekHead()); }
+        else if (state.view === 'standings') { setSlug('Standings', state.year + ', by division'); }
+        else if (state.view === 'teams' && !state.teamId) { setSlug.apply(null, teamsHead()); }
+        else if (state.view === 'teams' && from !== 'teams') { setSlug('Team', state.year + ' season', { kind: 'team' }); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       LINKS
 
        The hash makes any view shareable: #/2025/week/2/9 or
        #/2025/standings/NFC lands exactly there, and
@@ -1272,39 +1399,11 @@
        reached from elsewhere should do.
        ═══════════════════════════════════════════════ */
 
-    function switchView(view) {
-        state.view = view;
-        clearTimeout(pollTimer);
-        playoffs.leave();
-        if (view !== 'playoffs') { state.cardTeam = null; }
-
-        document.querySelectorAll('.tab').forEach(function (t) {
-            var on = t.dataset.view === view;
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-            if (on) { stage.setAttribute('aria-labelledby', t.id); }
-        });
-
-        /* Until boot() has settled which season this is there is nothing to
-           draw a view from. It draws whichever one is chosen when it has. */
-        if (state.currentYear == null) { return; }
-
-        if (view === 'week') { renderWeek(); }
-        else if (view === 'teams') {
-            /* Until the team's own name is in. Going from one team to the next
-               leaves the last one up instead, arrows and all. */
-            if (state.teamId) { setSlug('Teams', state.year + ' season'); }
-            renderTeams();
-        }
-        else if (view === 'playoffs') { playoffs.render(); }
-        else { renderStandings(); }
-    }
-
     var lastHash = null;
 
     function writeHash() {
-        var y = state.year != null ? '/' + state.year : '';
-        var h;
-        if (state.view === 'week') { h = '#' + y + '/week/' + state.seasonType + '/' + state.week; }
+        var y = '/' + state.year, at = chosen(), h;
+        if (state.view === 'week') { h = '#' + y + '/week/' + at.type + '/' + at.week; }
         else if (state.view === 'teams') { h = '#' + y + (state.teamId ? '/team/' + state.teamId : '/teams'); }
         else if (state.view === 'playoffs') { h = '#' + y + '/playoffs' + (state.cardTeam ? '/' + state.cardTeam : ''); }
         else { h = '#' + y + '/standings/' + state.conference; }
@@ -1321,68 +1420,41 @@
        nothing, which reads as a broken page rather than a no-op. */
     function onHashChange() {
         if (location.hash === lastHash) { return; }
-
-        /* Clear anything the incoming link does not itself specify, so the
-           link fully describes the view rather than inheriting leftovers. */
-        state.teamId = null;
-        state.cardTeam = null;
-        state.week = null;
-        state.seasonType = null;
-
-        if (!readHash() || state.currentYear == null) { return; }
-
-        if (state.year == null ||
-            state.year > state.currentYear) {
-            state.year = state.currentYear;
-        }
-        if (state.week == null) {
-            if (isCurrentSeason()) {
-                state.seasonType = state.nowType;
-                state.week = state.nowWeek;
-            } else {
-                state.seasonType = 2;
-                state.week = 1;
-            }
-        }
-
-        state.weeks = [];
-        paintSeasonBar();
-        switchView(state.view);
+        var to = readHash();
+        if (to) { go(to); return; }
+        /* Not a place on this page: "Skip to content" has a hash of its own, and
+           a link can be mangled. The reader stays where they are, and so does
+           the address. */
+        if (league.year !== null) { writeHash(); }
     }
 
+    /* The place a link names, or null. It is the whole of a place, so nothing
+       is left over from the one before, and what the link doesn't say, or says
+       wrong, is left for fit() to fill in. */
     function readHash() {
         var parts = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
-        if (!parts.length) { return false; }
+        var to = { view: 'week', year: null, seasonType: null, week: null, teamId: null, cardTeam: null };
 
         /* A leading four-digit group is the season. Links written before
            the season selector existed have none, and still resolve — they
            just mean "the season the league is in". */
         if (/^\d{4}$/.test(parts[0])) {
-            var y = parseInt(parts[0], 10);
-            if (y >= FIRST_SEASON && y <= 2100) { state.year = y; }
-            parts = parts.slice(1);
+            to.year = parseInt(parts.shift(), 10);
+            if (!parts.length) { return to; }
         }
-        if (!parts.length) { return false; }
 
-        if (parts[0] === 'week' && parts.length >= 3) {
-            state.view = 'week';
-            state.seasonType = parseInt(parts[1], 10);
-            state.week = parseInt(parts[2], 10);
-            return true;
+        var what = parts[0], id = /^\w+$/.test(parts[1]) ? parts[1] : null;
+        if (what === 'week') {
+            if (/^[123]$/.test(parts[1]) && /^\d+$/.test(parts[2])) {
+                to.seasonType = parseInt(parts[1], 10);
+                to.week = parseInt(parts[2], 10);
+            }
         }
-        if (parts[0] === 'team' && parts[1]) {
-            state.view = 'teams';
-            state.teamId = parts[1];
-            return true;
-        }
-        if (parts[0] === 'teams') { state.view = 'teams'; state.teamId = null; return true; }
-        if (parts[0] === 'playoffs') { state.view = 'playoffs'; state.cardTeam = parts[1] || null; return true; }
-        if (parts[0] === 'standings') {
-            state.view = 'standings';
-            state.conference = (parts[1] || 'AFC').toUpperCase() === 'NFC' ? 'NFC' : 'AFC';
-            return true;
-        }
-        return false;
+        else if (what === 'team' || what === 'teams') { to.view = 'teams'; to.teamId = what === 'team' ? id : null; }
+        else if (what === 'playoffs') { to.view = 'playoffs'; to.cardTeam = id; }
+        else if (what === 'standings') { to.view = 'standings'; to.conference = /^nfc$/i.test(id) ? 'NFC' : 'AFC'; }
+        else { return null; }
+        return to;
     }
 
     /* ═══════════════════════════════════════════════
@@ -1392,11 +1464,14 @@
     function init() {
         document.querySelectorAll('.tab').forEach(function (t) {
             t.addEventListener('click', function () {
-                /* Leaving Teams always returns to the picker, so coming back
-                   does not strand the reader inside whichever team they last
-                   looked at with no obvious way out. */
-                if (t.dataset.view !== 'teams') { state.teamId = null; }
-                switchView(t.dataset.view);
+                /* The Teams tab always leads to the picker, so it does not
+                   strand the reader inside whichever team they last looked at
+                   with no obvious way out. */
+                var to = { view: t.dataset.view, teamId: null };
+                /* Pressed from the Week tab itself, it is the way back to this
+                   week from one further off. */
+                if (to.view === 'week' && state.view === 'week') { to.seasonType = to.week = null; }
+                go(to);
             });
         });
 
@@ -1415,7 +1490,7 @@
 
         document.querySelectorAll('[data-season]').forEach(function (b) {
             b.addEventListener('click', function () {
-                stepSeason(parseInt(b.dataset.season, 10));
+                goToSeason(state.year + parseInt(b.dataset.season, 10));
             });
         });
 
@@ -1425,15 +1500,15 @@
             var b = e.target.closest('button');
             if (!b || b.disabled) { return; }
             var d = b.dataset;
+            /* A press on the row of teams keeps the reader on the row. */
+            var focus = b === document.activeElement && b.closest('.rail') ? ON_RAIL : null;
             if (d.weekStep) {
-                var to = state.weeks[weekIndex(state.seasonType, state.week) + parseInt(d.weekStep, 10)];
-                if (to) { goToWeek(to.type, to.week); }
+                var to = weekList()[weekIndex(chosen()) + parseInt(d.weekStep, 10)];
+                if (to) { go({ seasonType: to.type, week: to.week }); }
             }
-            else if (d.week) { goToWeek(parseInt(d.type, 10), parseInt(d.week, 10)); }
-            else if ('now' in d) { goToWeek(state.nowType, state.nowWeek); }
-            else if (d.teamStep) { if (neighbors[d.teamStep]) { openTeam(neighbors[d.teamStep]); } }
-            else if (d.team) { openTeam(d.team); }
-            else if ('allteams' in d) { state.teamId = null; renderTeams(); }
+            else if (d.teamStep) { stepTeam(parseInt(d.teamStep, 10)); }
+            else if (d.team) { go({ view: 'teams', teamId: d.team }, focus); }
+            else if ('allteams' in d) { go({ teamId: null }); }
             else if (d.conf) { showConference(d.conf); }
         });
 
@@ -1445,45 +1520,11 @@
         });
 
         window.addEventListener('hashchange', onHashChange);
+        document.addEventListener('visibilitychange', welcomeBack);
+        window.addEventListener('focus', welcomeBack);
+        window.addEventListener('pageshow', welcomeBack);
 
-        readHash();
-        boot();
-    }
-
-    /* Where the league actually is has to be settled before anything can
-       render: the season selector's upper bound, the "this week" reset and
-       the rail's now-marker all depend on it, and only the bare scoreboard
-       call knows it. One request, cached, and the week view reuses it. */
-    function boot() {
-        setSlug({ teams: 'Teams', standings: 'Standings', playoffs: 'Playoff picture' }[state.view] || 'This week', '');
-        showLoading();
-        getJSON(SITE + '/scoreboard', TTL.scoreboard, false).then(function (data) {
-            state.currentYear = (data.season && data.season.year) || new Date().getFullYear();
-            state.nowType = (data.season && data.season.type) || 2;
-            state.nowWeek = (data.week && data.week.number) || 1;
-
-            if (state.year == null || state.year > state.currentYear) {
-                state.year = state.currentYear;
-            }
-
-            /* A link that named a season but not a week opens that season at
-               its start; the live season opens where the league is. */
-            if (state.week == null) {
-                if (isCurrentSeason()) {
-                    state.seasonType = state.nowType;
-                    state.week = state.nowWeek;
-                } else {
-                    state.seasonType = 2;
-                    state.week = 1;
-                }
-            }
-
-            paintSeasonBar();
-            switchView(state.view);
-        }).catch(function (err) {
-            showError('Could not reach the scoreboard (' + err.message + '). It may be a moment ' +
-                'of upstream trouble rather than anything on this end.', boot);
-        });
+        go(readHash() || {});
     }
 
     if (document.readyState === 'loading') {
