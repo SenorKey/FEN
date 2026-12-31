@@ -288,7 +288,7 @@ ul {
     padding: 16px;
     background: var(--paper);
     border: 0 solid transparent;
-    border-image: url("stands.svg?v=20261231e") 640 / var(--slice) / var(--slice) round;
+    border-image: url("stands.svg?v=20261231f") 640 / var(--slice) / var(--slice) round;
     border-radius: 16px;
     box-shadow: 0 0 0 6px var(--apron), 0 0 0 11px var(--wall);
 }
@@ -463,8 +463,9 @@ ul {
 
 /* ── The football ──
 
-   What is on this sheet, printed on a ball. The ball and its print are one
-   drawing (football.js). The arrows are laid over its tips. */
+   What is on this sheet, printed on a ball. Everything on it is sized by how
+   wide it is (cqw), so the print stays between the laces and the seam, and
+   between the seam and the edge, at any size. */
 .bx.bx-slug {
     justify-content: center;
     padding: 5px 8px;
@@ -474,8 +475,9 @@ ul {
     --print: #fbeed6;
     position: relative;
     flex: none;
-    width: min(100%, 296px);
-    aspect-ratio: 300 / 148;
+    width: min(100%, 306px);
+    aspect-ratio: 320 / 146;
+    container-type: inline-size;
     color: var(--print);
 }
 
@@ -486,19 +488,36 @@ ul {
     height: 100%;
 }
 
-.ball-title,
-.ball-line {
-    font-size: 100px;
-    text-anchor: middle;
+.ball:not(.is-whole) .ball-tips {
+    display: none;
 }
 
-.ball-title {
+/* Pressed into the hide, not laid on it: dark above the letters, light below. */
+.slug-t h2,
+.slug-t p {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 -1px 0 rgba(30, 10, 2, 0.75), 0 1px 0 rgba(255, 214, 170, 0.18);
+}
+
+.slug-t h2 {
+    bottom: 49.5%;
     font-family: var(--display);
     font-weight: 900;
+    text-transform: uppercase;
+    font-size: min(14cqw, calc(165cqw / (var(--title) + 3)));
+    letter-spacing: 0.02em;
 }
 
-.ball-line {
+.slug-t p {
+    top: 58%;
     font-weight: 600;
+    font-size: min(0.98rem, calc(170cqw / var(--sub)));
 }
 
 /* The whole of a tip can be pressed. */

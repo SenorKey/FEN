@@ -240,26 +240,20 @@
     }
 
     /* The middle box at the head of the sheet: what this sheet is and a line
-       under it, printed on a football (football.js). A week or a team has a next
-       and a previous one, and an arrow to each in the tips. The print is drawn
-       a letter at a time, so there is a plain copy of it to be read out. */
+       under it, printed on a football. A week or a team has a next and a
+       previous one, and an arrow to each in the tips. The print is sized by how
+       many letters it has, so that "Conference Championships" fits too. */
+    var BALL = document.getElementById('ball').innerHTML;
+
     function setSlug(title, sub, step) {
         function arrow(by) {
             var word = by < 0 ? 'Previous ' : 'Next ';
             return '<button type="button" class="step" data-' + step.kind + '-step="' + by + '" aria-label="' + word + step.kind + '"' +
                 ((by < 0 ? step.prev : step.next) ? '' : ' disabled') + '>' + (by < 0 ? '&#8249;' : '&#8250;') + '</button>';
         }
-        setSlug.last = [title, sub, step];
-        repaint(slug, '<div class="ball">' + window.MKCFootball.draw(title, sub, !!step) + (step ? arrow(-1) : '') +
-            '<div class="sr-only"><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div>' + (step ? arrow(1) : '') + '</div>');
-    }
-
-    /* The letters are spaced by their widths, which are only right once the
-       fonts are in. */
-    if (document.fonts && document.fonts.load) {
-        Promise.all(window.MKCFootball.fonts.map(function (f) { return document.fonts.load(f); })).then(function () {
-            if (setSlug.last) { setSlug.apply(null, setSlug.last); }
-        }, function () { /* the stand-in fonts stay, and they were measured */ });
+        repaint(slug, '<div class="ball' + (step ? '' : ' is-whole') + '" style="--title:' + title.length + ';--sub:' + sub.length + '">' + BALL +
+            (step ? arrow(-1) : '') + '<div class="slug-t"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
+            (step ? arrow(1) : '') + '</div>');
     }
 
     /* The coach's pen: a ring round a followed team's game. */

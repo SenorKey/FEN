@@ -67,9 +67,8 @@ Live at [frontendneeded.com](https://frontendneeded.com)
   circled on the week's slate. A game abroad gets a card under the flag of the country ESPN
   names; a new country needs one drawn (`FLAGS`). Any season back to 2002 — the first year of
   the current eight-division shape — can be browsed.
-  `playoff-odds.js` works out the chances in the browser from ESPN's chance for each game, and
-  `football.js` draws the ball that every tab's heading is printed on.
-  The four scripts and the stylesheet carry a `?v=` in `index.html`, and `stands.svg` one in
+  `playoff-odds.js` works out the chances in the browser from ESPN's chance for each game.
+  The three scripts and the stylesheet carry a `?v=` in `index.html`, and `stands.svg` one in
   the stylesheet; change it with them.
   Reads ESPN's public keyless endpoints straight from the browser, so there is nothing to host
   and nothing to rotate. Standalone page, same reason as `/case-chronicle/`. Deliberately *not*
