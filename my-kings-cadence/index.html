@@ -22,7 +22,7 @@
     <!-- The ?v= is there because browsers hold on to these files for days.
          Change it on every one of them, here, at the foot of the page and on
          stands.svg in the css, whenever any of them changes. -->
-    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261231f">
+    <link rel="stylesheet" href="/my-kings-cadence/my-kings-cadence.css?v=20261231i">
 
     <!-- Sofia Sans in two widths: Extra Condensed for headings and scores, Semi
          Condensed for everything that is read. Both are drawn for tight
@@ -160,10 +160,17 @@
 
             <!-- The football the heading of every tab is printed on (setSlug). It is seen from the side
                  with the laces up, so the seam runs from tip to tip and parts the two lines of
-                 print. An NFL ball: the white stripes are a college thing. -->
+                 print. The ends are blunt, with a small dent where the seams pull them in. An NFL
+                 ball: the white stripes are a college thing. -->
             <template id="ball">
-                <svg class="ball-art" viewBox="0 0 320 146" aria-hidden="true" focusable="false">
+                <svg class="ball-art" viewBox="0 0 320 162" aria-hidden="true" focusable="false">
                     <defs>
+                        <path id="mkc-outline" d="M7 85C5.9 82.8 4 81.07 4 77.14C4 68.72 14 61.86 21 55.8C52 29.97 108 12 160 12C212 12 268 29.97 299 55.8C306 61.86 316 68.72 316 77.14C316 81.07 314.1 82.8 313 85C314.1 87.2 316 88.93 316 92.86C316 101.28 306 108.14 299 114.2C268 140.03 212 158 160 158C108 158 52 140.03 21 114.2C14 108.14 4 101.28 4 92.86C4 88.93 5.9 87.2 7 85Z" />
+                        <clipPath id="mkc-inside"><use href="#mkc-outline" /></clipPath>
+                        <radialGradient id="mkc-dent">
+                            <stop offset="0" stop-color="#1f0a02" stop-opacity=".8" />
+                            <stop offset="1" stop-color="#1f0a02" stop-opacity="0" />
+                        </radialGradient>
                         <radialGradient id="mkc-hide" cx=".5" cy=".3" r=".62">
                             <stop offset="0" stop-color="#a85c30" />
                             <stop offset=".55" stop-color="#8a4522" />
@@ -174,19 +181,18 @@
                             <path fill="#ffd9b0" opacity=".3" d="M.6 1a.5.5 0 0 1 1 0a.5.5 0 0 1-1 0M3.6 4a.5.5 0 0 1 1 0a.5.5 0 0 1-1 0" />
                         </pattern>
                     </defs>
-                    <path d="M5 77C44 34 100 12 160 12S276 34 315 77C276 120 220 142 160 142S44 120 5 77Z" fill="url(#mkc-hide)" stroke="#3a190a" stroke-width="2" />
-                    <path d="M5 77C44 34 100 12 160 12S276 34 315 77C276 120 220 142 160 142S44 120 5 77Z" fill="url(#mkc-grain)" />
-                    <path d="M46 77H274" stroke="#341506" stroke-width="2.6" />
-                    <path d="M46 79.2H274" stroke="#e2a678" stroke-opacity=".45" stroke-width="1.4" />
-                    <!-- The rest of the seam, for when there are no arrows in the tips. -->
-                    <g class="ball-tips">
-                        <path d="M9 77H46M274 77H311" stroke="#341506" stroke-width="2.6" />
-                        <path d="M12 79.2H46M274 79.2H308" stroke="#e2a678" stroke-opacity=".45" stroke-width="1.4" />
+                    <use href="#mkc-outline" fill="url(#mkc-hide)" stroke="#3a190a" stroke-width="2" />
+                    <use href="#mkc-outline" fill="url(#mkc-grain)" />
+                    <g clip-path="url(#mkc-inside)" fill="url(#mkc-dent)">
+                        <ellipse cx="7" cy="85" rx="15" ry="11" />
+                        <ellipse cx="313" cy="85" rx="15" ry="11" />
                     </g>
+                    <path d="M7 85H313" stroke="#341506" stroke-width="2.6" />
+                    <path d="M12 87.2H308" stroke="#e2a678" stroke-opacity=".45" stroke-width="1.4" />
                     <g fill="none" stroke-linecap="round">
-                        <path stroke="#2c1206" stroke-opacity=".5" stroke-width="7.5" transform="translate(0 1.5)" d="M120.2 10.3L122.3 23.1M131.6 8.7L133.1 21.6M142.9 7.6L143.8 20.6M154.3 7.1L154.6 20.1M165.7 7.1L165.4 20.1M177.1 7.6L176.2 20.6M188.4 8.7L186.9 21.6M199.8 10.3L197.7 23.1" />
-                        <path stroke="#fbf3e2" stroke-width="3.4" d="M114 18.8Q160 10.2 206 18.8" />
-                        <path stroke="#fbf3e2" stroke-width="4.8" d="M120.2 10.3L122.3 23.1M131.6 8.7L133.1 21.6M142.9 7.6L143.8 20.6M154.3 7.1L154.6 20.1M165.7 7.1L165.4 20.1M177.1 7.6L176.2 20.6M188.4 8.7L186.9 21.6M199.8 10.3L197.7 23.1" />
+                        <path stroke="#2c1206" stroke-opacity=".5" stroke-width="7.5" transform="translate(0 1.5)" d="M119.2 10.4L121.4 24.2M130.8 8.8L132.5 22.7M142.5 7.6L143.5 21.6M154.2 7.1L154.5 21.1M165.8 7.1L165.5 21.1M177.5 7.6L176.5 21.6M189.2 8.8L187.5 22.7M200.8 10.4L198.6 24.2" />
+                        <path stroke="#fbf3e2" stroke-width="3.4" d="M113 19.4Q160 10.6 207 19.4" />
+                        <path stroke="#fbf3e2" stroke-width="4.8" d="M119.2 10.4L121.4 24.2M130.8 8.8L132.5 22.7M142.5 7.6L143.5 21.6M154.2 7.1L154.5 21.1M165.8 7.1L165.5 21.1M177.5 7.6L176.5 21.6M189.2 8.8L187.5 22.7M200.8 10.4L198.6 24.2" />
                     </g>
                 </svg>
             </template>
@@ -236,9 +242,9 @@
     </div>
 
     <!-- The page's worker loads the odds script again from this same address. -->
-    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261231f"></script>
-    <script src="/my-kings-cadence/playoffs.js?v=20261231f"></script>
-    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261231f"></script>
+    <script id="odds-script" src="/my-kings-cadence/playoff-odds.js?v=20261231i"></script>
+    <script src="/my-kings-cadence/playoffs.js?v=20261231i"></script>
+    <script src="/my-kings-cadence/my-kings-cadence.js?v=20261231i"></script>
 </body>
 
 </html>

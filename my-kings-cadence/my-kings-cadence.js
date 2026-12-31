@@ -251,7 +251,7 @@
             return '<button type="button" class="step" data-' + step.kind + '-step="' + by + '" aria-label="' + word + step.kind + '"' +
                 ((by < 0 ? step.prev : step.next) ? '' : ' disabled') + '>' + (by < 0 ? '&#8249;' : '&#8250;') + '</button>';
         }
-        repaint(slug, '<div class="ball' + (step ? '' : ' is-whole') + '" style="--title:' + title.length + ';--sub:' + sub.length + '">' + BALL +
+        repaint(slug, '<div class="ball" style="--title:' + title.length + ';--sub:' + sub.length + '">' + BALL +
             (step ? arrow(-1) : '') + '<div class="slug-t"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
             (step ? arrow(1) : '') + '</div>');
     }
@@ -614,7 +614,7 @@
     function weekHead() {
         var at = chosen(), idx = weekIndex(at), list = weekList();
         var meta = list[idx] || { label: 'Week ' + at.week, detail: '' };
-        return [meta.label, (meta.detail ? meta.detail.replace('-', '–') + ' · ' : '') + 'times in ' + zoneLabel(), {
+        return [meta.label, meta.detail.replace('-', '–'), {
             kind: 'week', prev: idx > 0, next: idx >= 0 && idx < list.length - 1
         }];
     }
